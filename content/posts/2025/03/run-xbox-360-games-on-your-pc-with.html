@@ -1,0 +1,24 @@
+---
+title: "Run Xbox 360 Games on Your PC With XenonDecomp"
+date: 2025-03-08T01:11:00+05:30
+lastmod: 2025-03-08T01:11:38+05:30
+url: "/2025/03/run-xbox-360-games-on-your-pc-with.html"
+labels: ["Gaming"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?w=800"
+snippet: "Inspired by the N64: Recompiled project, XenonRecomp does something similar, except for…"
+summary_text: "Inspired by the N64: Recompiled project, XenonRecomp does something similar, except for the PowerPC-equipped Microsoft Xbox 360 game console..."
+description: ""
+blogger_id: "post-4958818490261966132"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="464" src="https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg 3519w, https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?resize=250,145 250w, https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?resize=400,232 400w, https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?resize=800,464 800w, https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?resize=1536,890 1536w, https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?resize=2048,1187 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="404524" data-permalink="https://hackaday.com/2020/03/23/the-new-xbox-just-how-fast-is-12-teraflops/xboxspeed/" data-orig-file="https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg" data-orig-size="3519,2039" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="XboxSpeed" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2020/03/XboxSpeed.jpg?w=800" /></div><p>Inspired by the N64: Recompiled project, <a href="https://github.com/hedge-dev/XenonRecomp" target="_blank">XenonRecomp</a> does something similar, except for the PowerPC-equipped Microsoft Xbox 360 game console. Based around the triple-core IBM CPU codenamed ‘<a href="https://en.wikipedia.org/wiki/Xenon_(processor)" target="_blank">Xenon</a>‘, the Xbox 360 was released in 2005 and generally quite successful over its lifespan despite its Red Ring of Death issues. Although the current Xbox Series X <a href="https://en.wikipedia.org/wiki/List_of_backward-compatible_games_for_Xbox_One_and_Series_X/S" target="_blank">supports</a> running a number of Xbox 360 games, this is done via emulation and only 632 games out of 2,155 are supported.</p>
+<p>This is where XenonRecomp not only promises turning the games into native (x86) software, but also allowing for a range of graphical improvements. Best of all, it allows for Xbox 360 games to be preserved instead of linked to an obsolete console. That said, much like with N64Recomp, it’s not a simple matter of running a tool over the PPC binary. You’re expected to have in-depth systems knowledge, with the tools in XenonRecomp assisting with the decompilation (into C++) and the recompilation into x86 binaries, but support for PPC instructions, VMX (vector instructions) and aspects like jump table conversion and (currently missing) MMIO support are likely to present an enterprising developer with hours of fun to implement and debug when issues arise.</p>
+<p><span id="more-766800"></span></p>
+<p>After recompilation into an x86 binary, the required assets are then expected to be copied in from a (legal) copy of the original game. As a proof of concept the game <em>Sonic Unleashed</em> <a href="https://github.com/hedge-dev/UnleashedRecomp" target="_blank">has been ported</a> in this manner, with [Modern Vintage Gamer] <a href="https://www.youtube.com/watch?v=hqpw-QPsdCg" target="_blank">running through this port</a> and the improvements made over the original game, as well as some issues you may encounter:</p>
+<p><iframe title="XenonRecomp - An incredible new way to preserve Xbox 360 games" width="800" height="450" src="https://www.youtube.com/embed/hqpw-QPsdCg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/07/run-xbox-360-games-on-your-pc-with-xenondecomp/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

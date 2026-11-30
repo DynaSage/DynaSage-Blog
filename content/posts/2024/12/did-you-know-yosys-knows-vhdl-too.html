@@ -1,0 +1,24 @@
+---
+title: "Did You Know YoSys Knows VHDL Too?"
+date: 2024-12-04T22:09:00+05:30
+lastmod: 2024-12-04T22:09:58+05:30
+url: "/2024/12/did-you-know-yosys-knows-vhdl-too.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?w=800"
+snippet: "We’ve been fans of the Yosys / Nextpnr open-source FPGA toolchain for a long while now,…"
+summary_text: "We’ve been fans of the Yosys / Nextpnr open-source FPGA toolchain for a long while now, and like [Michael] we had no idea that their oss-cad..."
+description: ""
+blogger_id: "post-8032164960491358769"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg 3000w, https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?resize=400,242 400w, https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?resize=800,484 800w, https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?resize=1536,929 1536w, https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?resize=2048,1239 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="319286" data-permalink="https://hackaday.com/2018/08/06/learn-fpga-fast-with-hackadays-fpga-boot-camp/vidor/" data-orig-file="https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg" data-orig-size="3000,1815" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="Vidor" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2018/07/vidor.jpg?w=800" /></div><p>We’ve been fans of the Yosys / Nextpnr open-source FPGA toolchain for a long while now, and like [Michael] we had no idea that their <code>oss-cad-suite</code> installer <a href="https://acidbourbon.wordpress.com/2024/12/02/yosyshq-fpga-toolchain-with-vhdl-support/" target="_blank">sets up everything so that you can write in Verilog or VHDL</a>, your choice. Very cool!</p>
+<p>Verilog and VHDL are kind of like the C and ADA of the FPGA world. Verilog will seem familiar to you if you’re used to writing code for computers. For instance, it will turn integer variables into wires that carry the binary values for you. VHDL code looks odd from a software programmer’s perspective because it’s closer to the hardware and strongly typed: an 8-bit integer isn’t the same as eight wires in VHDL. VHDL is a bigger jump if you have software in your brain, but it’s also a lot closer to describing how the hardware actually works.</p>
+<p>We learned Verilog, because it’s what Yosys supported. But thanks to <a href="https://github.com/ghdl/ghdl" target="_blank">GHDL</a>, a VHDL analyzer and synthesizer, and the <a href="https://github.com/ghdl/ghdl-yosys-plugin" target="_blank">yosys-ghdl-plugin</a>, you can write your logic in VHDL too. Does this put an end to the FPGA-language holy wars? Thanks, Yosys.</p>
+<p>[Michael] points out that this isn’t really news, because the <code>oss-cad-suite</code> install has been doing this for a while now, but like him, it was news to us, and we thought we’d share it with you all.</p>
+<p>Want to get started with FPGAs and the open-source toolchain? Our own [Al Williams] wrote up a nice <a href="https://hackaday.com/2018/08/06/learn-fpga-fast-with-hackadays-fpga-boot-camp/">FPGA Boot Camp</a> series that’ll take you from bits to blinking in no time.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/12/04/did-you-know-yosys-knows-vhdl-too/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

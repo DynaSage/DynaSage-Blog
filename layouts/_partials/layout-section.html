@@ -1,0 +1,14 @@
+{{- /* One Blogger section from data/layout.json (Admin -> Layout): its visible gadgets in order.
+     Context: dict "id" (section id) "p" (page) "v" (view flags). A section without visible
+     gadgets renders as Blogger does: an empty <div class='no-items section'>. */ -}}
+{{- $id := .id -}}{{- $p := .p -}}{{- $v := .v -}}
+{{- $sec := dict -}}
+{{- range site.Data.layout.sections }}{{ if eq .id $id }}{{ $sec = . }}{{ end }}{{ end -}}
+{{- $out := slice -}}
+{{- range $sec.widgets }}{{ if .visible }}{{ $out = $out | append (partial "layout-widget" (dict "w" . "p" $p "v" $v)) }}{{ end }}{{ end -}}
+{{- $html := delimit $out "" -}}
+{{- if trim $html " \n" -}}
+<div class='section' id='{{ $id }}'>{{ $html | safeHTML }}</div>
+{{- else -}}
+<div class='no-items section' id='{{ $id }}'></div>
+{{- end -}}

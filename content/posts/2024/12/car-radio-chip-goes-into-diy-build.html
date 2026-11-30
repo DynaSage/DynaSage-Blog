@@ -1,0 +1,26 @@
+---
+title: "Car Radio Chip Goes Into DIY Build"
+date: 2024-12-04T02:37:00+05:30
+lastmod: 2024-12-04T02:37:52+05:30
+url: "/2024/12/car-radio-chip-goes-into-diy-build.html"
+labels: ["Automotive", "DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/12/kit.png?w=800"
+snippet: "[Sjef Verhoeven] still loves radio and enjoys the challenge of listening to radio signa…"
+summary_text: "[Sjef Verhoeven] still loves radio and enjoys the challenge of listening to radio signals from far away. He wanted to build his own radio an..."
+description: ""
+blogger_id: "post-6536269511125145652"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="569" src="https://hackaday.com/wp-content/uploads/2024/12/kit.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/12/kit.png 800w, https://hackaday.com/wp-content/uploads/2024/12/kit.png?resize=250,178 250w, https://hackaday.com/wp-content/uploads/2024/12/kit.png?resize=400,285 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="736492" data-permalink="https://hackaday.com/2024/12/03/car-radio-chip-goes-into-diy-build/kit-3/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/12/kit.png" data-orig-size="800,569" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="kit" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/12/kit.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/12/kit.png?w=800" /></div><p>[Sjef Verhoeven] still loves radio and enjoys the challenge of listening to radio signals from far away. He wanted to build his own radio and turned to the TEF6686 chip, a device often found in car radios. It is known to be very sensitive and seemed perfect for pulling in weak signals. So [Sjef] built this <a href="https://spectrum.ieee.org/hacking-a-car-radio-chip" target="_blank">DIY radio</a> and shares the details in this recent Spectrum post.</p>
+<p>Unlike older radio-on-chip devices, the TEF6686 is a DSP, which, according to the post, is part of the reason it is ultrasensitive. Even though it is made for car radios, the device is versatile and can pick up shortwave as well as the usual broadcast bands, with the right configuration.</p>
+<p><span id="more-736484"></span></p>
+<p>Initially, [Sjef] wanted to design his own tuner but rapidly found inexpensive modules. These had shielding and through-hole pins, making it much easier to deploy a radio using the chip. The modules run around $25 or less.</p>
+<p>The rest of the project centers around an ESP32 and an OLED display, along with switches and encoders. The device requires a host to upload its firmware, so a device with a lot of flash memory was a must. The host must also store fonts for the OLED, and [Sjef] even included a database of ham radio callsigns so that when receiving a North American station, you can instantly see which state or province the station is probably in.</p>
+<p>If you want to build a duplicate of this radio, all the details are on <a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank">GitHub</a>. You can also find kit versions.</p>
+<p>If you want to build your own shortwave radio, you <a href="https://hackaday.com/2024/03/12/stressless-shortwave-reviewed/">could spend more</a>. Or, <a href="https://hackaday.com/2022/08/26/simple-breadboard-sdr-for-shortwave/">break out a breadboard</a>, if you prefer.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/12/03/car-radio-chip-goes-into-diy-build/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

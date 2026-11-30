@@ -1,0 +1,23 @@
+---
+title: "A CO2 Traffic Light On An SAO"
+date: 2024-11-06T14:41:00+05:30
+lastmod: 2024-11-06T14:41:09+05:30
+url: "/2024/11/a-co2-traffic-light-on-sao.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?w=800"
+snippet: "https://github.com/disquisitioner/Supercon-SAO/tree/main/2024/MicroPython \" data-image-…"
+summary_text: "https://github.com/disquisitioner/Supercon-SAO/tree/main/2024/MicroPython \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-..."
+description: ""
+blogger_id: "post-4676630022535883996"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png 3314w, https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?resize=1536,864 1536w, https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?resize=2048,1152 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732960" data-permalink="https://hackaday.com/2024/11/06/a-co2-traffic-light-on-an-sao/co2_sao_v1-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png" data-orig-size="3314,1864" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="CO2_SAO_v1-featured" data-image-description="<p>https://github.com/disquisitioner/Supercon-SAO/tree/main/2024/MicroPython</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/CO2_SAO_v1-featured.png?w=800" tabindex="0" role="button" /></div><p>[David Bryant] clearly has an awareness of the impact of an excess concentration of CO<sub>2</sub> in the local environment and has designed an <a href="https://github.com/disquisitioner/Supercon-SAO/tree/main/2024" target="_blank">SAO board to add a CO<sub>2</sub> traffic light indicator</a> to one of the spare slots on the official Hackaday Supercon 2024 badge.</p>
+<p>The part used is the Sensiron SCD40 ‘true’ CO2 sensor, sitting atop an Adafruit rider board. [David] got a leg up on development by creating a simple SAO breakout board, which could have either the male and female connectors fitted, as required. Next, he successfully guessed that the badge would be based around the RP2040 running MicroPython and hooked up an Adafruit Feather RP2040 board to get started on some software to drive the thing. This made hooking up to the official badge an easy job. Since the SAO has only two GPIOs, [David] needed to decode these to drive the three LEDs. There are a few ways to avoid this, but he wanted to relive his earlier EE college years and do it the direct way using a pair of 74HC00 quad NAND gate chips.</p>
+<p>We’ve seen a few CO<sub>2</sub> monitors over the years. This <a href="https://hackaday.com/2022/08/16/discreet-co2-monitor-hides-elegant-internal-layout/">sleek little unit</a> is based around the Seeeduino XIAO module and uses an LED ring as an indicator. Proper CO<sub>2</sub> monitors can be a little pricey, and <a href="https://hackaday.com/2023/02/18/anatomy-of-a-fake-co2-sensor/">there are fakes out there</a>. Finally, CO<sub>2</sub> is not the only household pollutant; <a href="https://hackaday.com/2020/07/20/a-portable-home-air-quality-meter-with-the-esp32/">check out this project</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/06/a-co2-traffic-light-on-an-sao/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

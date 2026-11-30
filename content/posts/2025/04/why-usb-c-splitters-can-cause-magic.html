@@ -1,0 +1,72 @@
+---
+title: "Why USB-C Splitters Can Cause Magic Smoke Release"
+date: 2025-04-07T17:04:00+05:30
+lastmod: 2025-04-07T17:04:27+05:30
+url: "/2025/04/why-usb-c-splitters-can-cause-magic.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?w=800"
+snippet: "The Hidden Dangers of USB-C Splitters The Hidden Dangers of USB-C Splitters USB has rev…"
+summary_text: "The Hidden Dangers of USB-C Splitters The Hidden Dangers of USB-C Splitters USB has revolutionized how we power our devices. It's incredibly..."
+description: ""
+blogger_id: "post-2448595906814135370"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hidden Dangers of USB-C Splitters</title>
+    <meta name="description" content="Learn why using USB-C splitters can damage your devices and how to avoid the risks of overvoltage.">
+</head>
+<body>
+
+    <h1>The Hidden Dangers of USB-C Splitters</h1>
+
+    <img width="800" height="399" src="https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?w=800" class="attachment-large size-large wp-post-image" alt="USB-C Splitter Danger" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg 1306w, https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?resize=250,125 250w, https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?resize=400,199 400w, https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?resize=800,399 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="770747" data-permalink="https://hackaday.com/2025/04/07/why-usb-c-splitters-can-cause-magic-smoke-release/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg" data-orig-size="1306,651" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/usb-c_multi-port_splitter_magic_smoke_quiescent_current_youtube.jpg?w=800" />
+
+
+    <p>USB has revolutionized how we power our devices.  It's incredibly convenient to use a single standard for charging everything from smartphones to speakers.  This has led to the widespread use of USB splitters, allowing us to charge multiple devices from a single port. However, with the introduction of USB-C and USB Power Delivery (USB-PD), these seemingly harmless splitters can pose a serious threat to your electronics.</p>
+
+    <h2>The Danger of Voltage Negotiation</h2>
+
+    <p>USB-PD allows devices to negotiate a higher voltage than the standard 5V for faster charging. This negotiation happens between the device and the power supply.  The problem arises when a splitter is introduced into this equation.  A device, such as a smartphone, might request and receive 20V from the charger. This 20V is then passed through the splitter to all connected devices.  If one of those devices, like a USB-powered speaker, isn't designed to handle 20V, it can be severely damaged, potentially leading to overheating and even fire.</p>
+
+    <p>This issue is similar to Qualcomm's Quick Charge technology.  <a href="https://en.wikipedia.org/wiki/Quick_Charge" target="_blank">Quick Charge</a> also negotiates higher voltages for faster charging. The key difference is that Quick Charge is typically implemented within the device itself, whereas USB-PD negotiates the voltage over the USB connection. This makes USB-PD more susceptible to issues with splitters.</p>
+
+    <p>The increasing use of USB-C for other functions, like replacing analog audio jacks, has further amplified the demand for splitters.  This widespread adoption makes understanding the potential risks even more critical.</p>
+
+    <h2>How Splitters Can Cause Damage</h2>
+
+    <p>Many USB-C splitters are simple passive devices.  They simply connect the power lines to all connected devices without any voltage regulation. This means that whatever voltage the primary device negotiates with the charger is passed directly to all other devices connected to the splitter.  If those devices aren't designed for that voltage, they can be overloaded, leading to component failure and potentially dangerous overheating.</p>
+
+    <p>The YouTube channel <a href="https://www.youtube.com/watch?v=lvnoz5uaTwE" target="_blank">Quiescent Current</a> recently demonstrated this danger.  In their video, they showed how a simple USB-C splitter could destroy a device not designed for higher voltages.  While the video used a resistor and LED for demonstration purposes, the implications for real-world devices are clear.</p>
+
+    <iframe title="Why USB-C multiport adapters can be dangerous" width="800" height="450" src="https://www.youtube.com/embed/lvnoz5uaTwE?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    <h2>Protecting Your Devices</h2>
+
+    <p>The safest approach is to avoid using USB-C splitters for charging multiple devices, especially if those devices have different power requirements.  Instead, use separate chargers for each device or invest in a powered USB hub that intelligently manages power distribution to each connected device.</p>
+
+    <p>If you must use a splitter, carefully check the specifications of both the splitter and all connected devices to ensure they are compatible with the same voltage range.  Look for splitters that are specifically designed for USB-PD and have built-in overvoltage protection.  Remember, a cheap splitter can end up costing you much more in damaged electronics.</p>
+
+
+    <h2>Key Takeaways</h2>
+
+    <ul>
+        <li>USB-C splitters can be dangerous when used with USB-PD.</li>
+        <li>Voltage negotiation can lead to overvoltage on devices not designed for it.</li>
+        <li>Avoid using splitters for charging multiple devices with varying power needs.</li>
+        <li>Invest in powered hubs or individual chargers for optimal safety.</li>
+        <li>Always check device and splitter specifications for compatibility.</li>
+    </ul>
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/07/why-usb-c-splitters-can-cause-magic-smoke-release/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

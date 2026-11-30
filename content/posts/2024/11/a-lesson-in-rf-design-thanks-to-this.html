@@ -1,0 +1,22 @@
+---
+title: "A Lesson in RF Design Thanks to This Homebrew LNA"
+date: 2024-11-05T05:39:00+05:30
+lastmod: 2024-11-05T05:39:51+05:30
+url: "/2024/11/a-lesson-in-rf-design-thanks-to-this.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?w=800"
+snippet: "If you’re planning on working satellites or doing any sort of RF work where the signal…"
+summary_text: "If you’re planning on working satellites or doing any sort of RF work where the signal lives down in the dirt, you’re going to need a low-no..."
+description: ""
+blogger_id: "post-791881013216267183"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/11/lna.jpg 874w, https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732810" data-permalink="https://hackaday.com/2024/11/04/a-lesson-in-rf-design-thanks-to-this-homebrew-lna/lna-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/lna.jpg" data-orig-size="874,492" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="lna" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/lna.jpg?w=800" tabindex="0" role="button" /></div><p>If you’re planning on working satellites or doing any sort of RF work where the signal lives down in the dirt, you’re going to need a low-noise amplifier. That’s typically not a problem, as the market is littered with dozens of cheap options that can be delivered in a day or two — you just pay your money and get to work. But is there a case to be made for rolling your own LNA?</p>
+<p>[Salil, aka Nuclearrambo] thinks so, and he did a nice job <a href="https://nuclearrambo.com/wordpress/designing-and-testing-a-low-noise-amplifier-part-1/" target="_blank">showing us how it’s done</a>. The first step, as always, is to define your specs, which for [Salil] were pretty modest: a low noise figure, moderate gain, and good linearity. He also wanted a bandpass filter for the 2-meter amateur radio band and for weather satellite downlinks, and a bias-tee to power the LNA over the coax feedline. The blog post has a detailed discussion of the electrical design, plus some good tips on PCB design for RF applications. We also found the discussion on bias-tee design helpful, especially for anyone who has ever struggled with the idea that RF and DC can get along together on a single piece of coax. <a href="https://nuclearrambo.com/wordpress/designing-and-testing-a-low-noise-amplifier-part-2/" target="_blank">Part 2</a> concentrates on testing the LNA, mostly using hobbyist-grade test gear like the <a href="https://hackaday.com/2019/08/11/nanovna-is-a-50-vector-network-analyzer/">NanoVNA</a> and <a href="https://hackaday.com/2020/11/09/product-review-the-tinysa-a-shirt-pocket-sized-spectrum-analyzer/">tiny SA</a> spectrum analyzer. [Salil]’s tests showed the LNA lived up to the design specs and more, making it more than ready to put to work with an RTL-SDR.</p>
+<p>Was this more work than buying an LNA? Absolutely, and probably with the same results. But then again, what’s to learn by just getting a pre-built module in the mail?</p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/04/a-lesson-in-rf-design-thanks-to-this-homebrew-lna/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,66 @@
+---
+title: "Software Hacks Unlock Cheap Spectrometer"
+date: 2025-04-01T13:36:00+05:30
+lastmod: 2025-04-01T13:36:33+05:30
+url: "/2025/04/software-hacks-unlock-cheap-spectrometer.html"
+labels: ["Apps", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?w=800"
+snippet: "Hacking a Budget-Friendly Spectrometer for Open Source Science Hacking a Budget-Friendl…"
+summary_text: "Hacking a Budget-Friendly Spectrometer for Open Source Science Hacking a Budget-Friendly Spectrometer for Open Source Science Spectrometers,..."
+description: ""
+blogger_id: "post-5745817307346099354"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking a Budget-Friendly Spectrometer for Open Source Science</title>
+    <meta name="description" content="Learn how one hacker unlocked the full potential of a cheap spectrometer by reverse-engineering the software and creating open-source tools for data access.">
+</head>
+<body>
+
+    <h1>Hacking a Budget-Friendly Spectrometer for Open Source Science</h1>
+
+    <img width="800" height="380" src="https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Budget-friendly spectrometer" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg 1286w, https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?resize=250,119 250w, https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?resize=400,190 400w, https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?resize=800,380 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="770099" data-permalink="https://hackaday.com/2025/03/31/software-hacks-unlock-cheap-spectrometer/tbspec_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg" data-orig-size="1286,611" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="tbspec_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/tbspec_feat.jpg?w=800" />
+
+
+    <p>Spectrometers, powerful tools for analyzing light and materials, are often prohibitively expensive.  DIY options exist, but they often lack the ease of use and features of commercial models.  Chris from Zoid Technology discovered a portable spectrometer on AliExpress for just $150, complete with an Android app.  Initially, this seemed like an incredible deal.</p>
+
+    <h2>Unlocking the Spectrometer's Full Potential</h2>
+
+    <p>The catch? The manufacturer, Torch Bearer, intentionally limits the functionality of the cheaper model to encourage purchases of their more expensive versions. Features like data export were locked within the software.  Chris's first attempt to bypass these limitations involved reverse-engineering the serial data transmitted by the device.  The spectrometer came with a USB-to-serial adapter, simplifying this process. However, the data itself was obfuscated, making it unusable.</p>
+
+    <figure id="attachment_770098" aria-describedby="caption-attachment-770098" style="width: 800px" class="wp-caption aligncenter">
+        <a href="https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg">
+            <img loading="lazy" decoding="async" data-attachment-id="770098" data-permalink="https://hackaday.com/2025/03/31/software-hacks-unlock-cheap-spectrometer/tbspec_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg" data-orig-size="1223,658" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="tbspec_detail" data-image-description="" data-image-caption="<p>That ain’t right — data over the serial link is obfuscated for your protection fleecing </p>" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg?w=800" class="size-full wp-image-770098" src="https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg" alt="Obfuscated spectrometer data" width="800" height="430" srcset="https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg 1223w, https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg?resize=250,135 250w, https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg?resize=400,215 400w, https://hackaday.com/wp-content/uploads/2025/03/tbspec_detail.jpg?resize=800,430 800w" sizes="auto, (max-width: 800px) 100vw, 800px" />
+        </a>
+        <figcaption id="caption-attachment-770098" class="wp-caption-text">That ain’t right — data over the serial link was obfuscated for your <del>protection</del> fleecing</figcaption>
+    </figure>
+
+
+    <p>Undeterred, Chris decompiled the Android application and modified the code to remove the model number checks. This unlocked the previously disabled features.  Interestingly, some features genuinely required hardware capabilities absent in the cheaper model, confirming that not all limitations were artificial.  Chris also fixed other software bugs and released a patch for others to enhance their own software: <a href="https://github.com/ZoidTechnology/Torch-Bearer-Tools" target="_blank">Torch-Bearer-Tools</a>.</p>
+
+    <h2>Deciphering the Data Obfuscation</h2>
+
+    <p>The breakthrough came while analyzing the Android app's source code. Chris discovered the key to understanding the data obfuscation applied to the serial output.  This led to the development of a Python library that allows direct data retrieval from the spectrometer, bypassing the manufacturer's software entirely. This open-source tool, licensed under GPLv3, promises to empower users and foster community development around the affordable spectrometer.</p>
+
+    <h2>DIY Spectrometer Resources</h2>
+
+    <p>For those inclined to build their own spectrometers, there are excellent resources available online.  Check out some inspiring DIY spectrometer projects for guidance and inspiration: <a href="https://hackaday.com/2021/04/23/pi-based-spectrometer-puts-the-complexity-in-the-software/">Pi-Based Spectrometer</a>.</p>
+
+    <h2>Video Demonstration</h2>
+
+    <iframe loading="lazy" title="Unlocking Hidden Features in a $150 Spectrometer" width="800" height="450" src="https://www.youtube.com/embed/UXphrby4AVw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/03/31/software-hacks-unlock-cheap-spectrometer/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

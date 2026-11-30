@@ -1,0 +1,20 @@
+{{- /* Label order for the Labels gadget and /labels.json (one source, so the first labels rendered
+     in the page and the rest filled in by /js/labels.js always line up):
+     1. data/featuredlabels.json, in that order (Admin -> Layout -> Labels -> Featured labels);
+     2. the other labels, alphabetical or by number of posts (the gadget's sorting), unless the
+        gadget shows only the selected (featured) labels. */ -}}
+{{- $s := partial "label-settings" . -}}
+{{- $out := slice -}}
+{{- range hugo.Data.featuredlabels -}}
+  {{- if and (index hugo.Data.labels .) (not (in $out .)) -}}{{- $out = $out | append . -}}{{- end -}}
+{{- end -}}
+{{- $featured := $out -}}
+{{- if not (and (eq $s.showType "SELECTED") $featured) -}}
+{{- $rest := slice -}}
+{{- range hugo.Data.labelnames -}}
+  {{- if not (in $featured .) -}}{{- $rest = $rest | append (dict "n" . "c" (index hugo.Data.labels .).c) -}}{{- end -}}
+{{- end -}}
+{{- if eq $s.sorting "FREQUENCY" }}{{ $rest = sort $rest "c" "desc" }}{{ end -}}
+{{- range $rest }}{{ $out = $out | append .n }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

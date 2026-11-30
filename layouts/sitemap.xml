@@ -1,0 +1,12 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ site.Home.Permalink }}</loc></url>
+{{- range partialCached "allposts" . "allposts" }}
+{{- if ne .Params.release "noindex" }}
+<url><loc>{{ .Permalink }}</loc><lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod></url>
+{{- end }}
+{{- end }}
+{{- range where site.RegularPages "Section" "p" }}
+<url><loc>{{ .Permalink }}</loc><lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod></url>
+{{- end }}
+</urlset>

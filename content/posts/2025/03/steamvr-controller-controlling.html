@@ -1,0 +1,26 @@
+---
+title: "SteamVR Controller Controlling Addressable LEDs"
+date: 2025-03-02T18:58:00+05:30
+lastmod: 2025-03-02T18:58:18+05:30
+url: "/2025/03/steamvr-controller-controlling.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?w=800"
+snippet: "[Chris] had an idea. When playing VR games like BeatSaber, he realized that spectators…"
+summary_text: "[Chris] had an idea. When playing VR games like BeatSaber, he realized that spectators without headsets weren’t very included in the action...."
+description: ""
+blogger_id: "post-7511142630630594786"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png 1920w, https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?resize=1536,864 1536w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="765980" data-permalink="https://hackaday.com/2025/03/01/steamvr-controller-controlling-addressable-leds/steamvr_openvr-and-wled-0-16-screenshot/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png" data-orig-size="1920,1080" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="SteamVR_OpenVR and WLED 0-16 screenshot" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/SteamVR_OpenVR-and-WLED-0-16-screenshot.png?w=800" /></div><p>[Chris] had an idea. When playing VR games like BeatSaber, he realized that spectators without headsets weren’t very included in the action. He wanted to create some environmental lighting that would make everyone feel more a part of the action. He’s taken the first steps towards that goal, <a href="https://github.com/Copter64/VR_LED_Project/tree/prod/vr_led_controller" target="_blank">interfacing SteamVR controllers with addressable LEDs.</a></p>
+<p>Armed with Python, OpenVR, and some help from ChatGPT, [Chris] got to work. He was soon able to create a mapping utility that let him create a virtual representation of where his <a href="https://kno.wled.ge/" target="_blank">WLED-controlled</a> LED strips were installed in the real world. Once everything was mapped out, he was able to set things up so that pointing the controller to a given location would light the corresponding LED strips. Wave at the windows, the strips on that wall light up. Wave towards the other wall, the same thing happens.</p>
+<p>Right now, the project is just a proof of concept. [Chris] has enabled basic interactivity with the controllers and lights, he just hasn’t fully built it out or gamified it yet. The big question is obvious, though—can you use this setup while actually playing a game?</p>
+<p>“I just found the OpenVR function/object that allows it to act as an overlay, meaning it can function while other games are working,” [Chris] told me. “My longer term goals would be trying to interface more with a game directly such as BeatSaber, and the light in the room would correspond with the game environment.”</p>
+<div>We can’t wait to see where this goes next. We fully expect flashy LED room setups to become the norm at VR cafes hosting BeatSaber competitions in future. We’ve featured <a href="https://hackaday.com/2022/11/29/vr-sickness-a-new-old-problem/">plenty of other coverage of VR lately, too</a>.</div>
+<p><span id="more-765955"></span></p>
+<p><iframe loading="lazy" title="SteamVR/OpenVR and WLED" width="800" height="450" src="https://www.youtube.com/embed/jRTiu2mgVi0?list=PLRmebyFqXJ59bc-pBmX_eTWdJ_3za9_Se" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/01/steamvr-controller-controlling-addressable-leds/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

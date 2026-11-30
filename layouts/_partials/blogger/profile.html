@@ -1,0 +1,54 @@
+{{ $p := .p }}{{ $v := .v }}<div class='profile-image'>
+<div class='profile-g'>
+{{ if true }}
+<img class='profile-img post-thumb lazy' alt='{{ site.Params.author }}' data-src='/images/profile.png' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+{{ else }}
+<div class='default-avatar post-thumb'>
+<svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-person'></use></svg>
+</div>
+{{ end }}
+</div>
+<ul class='profile-media'>
+<li>
+<span class='rounded-social-buttons' title='Facebook'>
+<a class='social-button facebook' aria-label='Facebook' href='https://www.facebook.com/utsanjan/' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i7f464085'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='Instagram'>
+<a class='social-button instagram' aria-label='Instagram' href='https://www.instagram.com/utsanjan/' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i01278b3f'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='Twitter'>
+<a class='social-button twitter' aria-label='Twitter' href='https://twitter.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i271a2971'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='YouTube'>
+<a class='social-button youtube' aria-label='YouTube' href='https://www.youtube.com/@dynasage' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ia70f8714'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='LinkedIn'>
+<a class='social-button linkedin' aria-label='LinkedIn' href='https://www.linkedin.com/in/utsanjan/' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ifa7cc1a7'></use></svg>
+</a>
+</span>
+</li>
+</ul>
+</div>
+<div class='profile-info'>
+<a class='profile-link' href='{{ site.Params.authorProfile }}' rel='author nofollow noreferrer' target='_blank'>{{ site.Params.author }}</a>
+{{ if ne .about false }}
+<div class='profile-text'>- aka DynaSage</div>
+{{ end }}
+</div>

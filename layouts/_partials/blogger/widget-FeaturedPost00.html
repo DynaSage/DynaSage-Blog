@@ -1,0 +1,59 @@
+{{- /* Pinned Post (Blogger's Featured Post gadget): the theme's markup, home page only.
+       Post: settings.post ("/posts/2026/01/name", chosen in Admin -> Layout), else the Blogger
+       post id it had, or the newest post with "Use most recent post". Hidden posts are not shown. */ -}}
+{{- $w := .w -}}{{- $s := $w.settings | default dict -}}
+{{- $posts := partialCached "allposts" .p "allposts" -}}
+{{- $post := false -}}
+{{- if $s.useMostRecentPost -}}
+{{- range first 1 $posts }}{{ $post = . }}{{ end -}}
+{{- else if $s.post -}}
+{{- with site.GetPage $s.post }}{{ if in $posts . }}{{ $post = . }}{{ end }}{{ end -}}
+{{- else if $s.postId -}}
+{{- range first 1 (where $posts "Params.blogger_id" (printf "post-%v" $s.postId)) }}{{ $post = . }}{{ end -}}
+{{- end -}}
+{{- with $post -}}
+{{- $img := and (ne $s.showFirstImage false) .Params.image }}
+<div class='widget FeaturedPost' data-version='2' id='{{ $w.id }}'>
+{{- with $w.title }}
+<div class='widget-title'>
+<h3 class='title'>{{ . }}</h3>
+</div>
+{{- end }}
+<div class='item-featured' role='feed'>
+<article class='post{{ if eq $s.showFirstImage false }} no-thumbnail{{ end }}'>
+{{- if $img }}
+<div class='item-thumbnail'>
+<a href='{{ .Permalink }}'>
+<img class='post-thumb lazy' alt='{{ .Title }}' referrerpolicy='no-referrer' onerror="this.onerror=null;this.src='https://picsum.photos/640/338'" data-src='{{ .Params.image }}' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+</a>
+</div>
+{{- end }}
+<div class='item-content'>
+{{- if and (ne $s.showPostTitle false) .Title }}
+<h4 class='item-title'><a href='{{ .Permalink }}'>{{ .Title }}</a></h4>
+{{- end }}
+{{- if ne $s.showSnippet false }}
+<div class='item-entry'>{{ .Params.snippet }}</div>
+{{- end }}
+<div class='item-header'>
+<div class='item-info'>
+{{- if .Params.labels }}
+<div class='item-label'>
+{{- range first 2 (partial "sortedlabels" .) }}
+<span>{{ . }}</span>
+{{- end }}
+</div>
+{{- end }}
+<div class='item-published'>
+<div class='item-timestamp'>
+<time class='published' datetime='{{ .Date.Format "2006-01-02T15:04:05-07:00" }}'>{{ partial "date" (dict "date" .Date) }}</time>
+</div>
+</div>
+</div>
+<div class='item-comment'></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+{{- end -}}

@@ -1,0 +1,442 @@
+{{ $p := .p }}{{ $v := .v }}{{- /* options of the Blog Posts gadget (Admin -> Layout) */ -}}{{ $o := partialCached "blog-options" . "blog-options" }}{{ if $v.single }}
+<div class='breadcrumbs' itemscope='itemscope' itemtype='https://schema.org/BreadcrumbList'>
+<div class='home-link' itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+<a href='{{ site.Home.Permalink }}' itemprop='item' title='Home'>
+<span itemprop='name'>Home</span>
+</a><meta content='1' itemprop='position'/>
+</div>
+{{ if $p.Params.labels }}
+{{ range $num, $label := partial "sortedlabels" $p }}
+{{ if eq $num 0 }}
+<div itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+<a href='{{ partial "labelurl" $label }}' title='{{ $label }}' itemprop='item'><span itemprop='name'>{{ $label }}</span></a><meta content='{{ add $num 2 }}' itemprop='position'/>
+</div>
+{{ end }}
+{{ if eq $num 1 }}
+<div itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+<a href='{{ partial "labelurl" $label }}' title='{{ $label }}' itemprop='item'><span itemprop='name'>{{ $label }}</span></a><meta content='{{ add $num 2 }}' itemprop='position'/>
+</div>
+{{ end }}
+{{ end }}
+{{ else if $v.post }}
+<div>Uncategorized</div>
+{{ end }}
+<div class='title-link'>
+<span>{{ $p.Title }}</span>
+</div>
+</div>
+{{ end }}
+{{ if $v.post }}
+<input class='font-check font-size1 hidden' id='offfont-check1' name='font-check' type='radio'/>
+<input checked='checked' class='font-check font-size2 hidden' id='offfont-check2' name='font-check' type='radio'/>
+<input class='font-check font-size3 hidden' id='offfont-check3' name='font-check' type='radio'/>
+{{ end }}
+<article class='hentry{{ if and $v.multi (not $p.Params.image) }} noThumbnail{{ end }}{{ if $v.single }} post{{ end }}'>
+{{ if $v.multi }}
+<div class='post-thumbnail'>
+<a href='{{ $p.Permalink }}' title='{{ $p.Title }}'>
+{{ if $p.Params.image }}
+<img class='post-thumb lazy' alt='{{ $p.Title }}' referrerpolicy='no-referrer' onerror="this.onerror=null;this.src='https://picsum.photos/640/338'" data-src='{{ $p.Params.image }}' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+{{ else }}
+<img class='post-thumb lazy' src='https://picsum.photos/640/338'/>
+{{ end }}
+</a>
+</div>
+{{ end }}
+<div class='post-content'>
+<div class='post-headline'>
+{{ if and $v.multi $p.Params.labels }}
+<div class='post-label'>
+{{ range $num, $label := partial "sortedlabels" $p }}
+{{ if eq $num 0 }}
+<a href='{{ partial "labelurl" $label }}' rel='tag'>{{ $label }}</a>
+{{ end }}
+{{ if eq $num 1 }}
+<a href='{{ partial "labelurl" $label }}' rel='tag'>{{ $label }}</a>
+{{ end }}
+{{ end }}
+</div>
+{{ end }}
+{{ if $p.Title }}
+{{ if $v.multi }}
+<h2 class='post-title'>
+<a data-text='{{ $p.Title }}' href='{{ $p.Permalink }}' rel='bookmark'>{{ $p.Title }}</a>
+</h2>
+{{ else }}
+<h1 class='post-title'>{{ $p.Title }}</h1>
+{{ end }}
+{{ end }}
+{{ if $v.multi }}
+<div class='post-snippet'>
+{{ $p.Params.snippet }}
+</div>
+{{ end }}
+{{ if not $v.page }}
+<div class='post-info'>
+<div class='post-header'>
+<div class='post-author'>
+{{ if ne $o.showAuthor false }}
+<span class='post-authorName fn' data-text='{{ $o.authorLabel | default "By" }}'>
+{{ if site.Params.authorProfile }}
+<meta content='{{ site.Params.authorProfile }}' property='author'/>
+<a href='{{ site.Params.authorProfile }}' rel='author nofollow noreferrer' target='_blank'>{{ $p.Params.author }}</a>
+{{ else }}
+{{ $p.Params.author }}
+{{ end }}
+</span>
+{{ end }}
+</div>
+<div class='post-published'>
+{{ if ne $o.showTimestamp false }}
+<div class='post-timestamp'>
+<span class='publish' data-text='{{ $o.timestampLabel | default "On" }}'>
+<time class='published' datetime='{{ $p.Date.Format "2006-01-02T15:04:05-07:00" }}'>{{ partial "date" (dict "date" $p.Date) }}</time>
+</span>
+{{ if not $v.multi }}
+<span class='updated'>{{ partial "date" (dict "date" $p.Lastmod) }}</span>
+{{ end }}
+</div>
+{{ end }}
+</div>
+</div>
+<div class='post-comment'>
+{{ if and $o.showCommentLink $p.Params.comments (gt (int $p.Params.comment_count) 0) }}
+<div class='comments-bubble'>
+<span>{{ $p.Params.comment_count }}</span>
+<svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-chat-bubble'></use></svg>
+</div>
+{{ end }}
+{{ if $v.post }}
+{{ partialCached "blogger/read-aloud" . "read-aloud" }}
+{{ end }}
+{{ if $v.single }}
+{{ if or (not $v.post) (ne $o.showShareButtons false) }}
+<div class='post-shareIcon'>
+<label for='offshare-check'><svg height='24px' viewBox='0 0 800 800' width='24px' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-share'></use></svg></label>
+</div>
+{{ end }}
+{{ if partialCached "has-gadget" "Translate" "Translate" }}
+<div class='translate-container'>
+<button type='button' class='translate-icon' aria-label='Translate this page' title='Translate' aria-haspopup='menu' aria-expanded='false'></button>
+</div>
+{{ end }}
+<div class='post-font'>
+<span onclick='changeFont()'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-format-size'></use></svg></span>
+<div class='post-fontContainer' id='post-font'>
+<ul>
+<li><label for='offfont-check1' onclick='changeFont()'></label></li>
+<li><label for='offfont-check2' onclick='changeFont()'></label></li>
+<li><label for='offfont-check3' onclick='changeFont()'></label></li>
+<li class='close'>
+<span onclick='changeFont()'>
+<svg viewBox='0 0 960 960' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-close'></use></svg>
+</span>
+</li>
+</ul>
+<span class='full-close' onclick='changeFont()'></span>
+</div>
+</div>
+{{ end }}
+</div>
+</div>
+{{ end }}
+</div>
+{{ if $v.post }}
+<div id='postTop'>
+<div class='post-top'></div>
+</div>
+{{ end }}
+{{ if $v.single }}
+<div class='post-entry' id='{{ printf "post-body-%s" (strings.TrimPrefix "post-" $p.Params.blogger_id) }}'>
+<div class='post-body' id='post-body'{{ if $v.post }} data-pagefind-body=''{{ end }}>
+{{ partial "blogger/post-body" $p }}
+{{ partialCached "raw" "66ff5782ba" "66ff5782ba" }}
+</div>
+</div>
+{{ end }}
+{{ if $v.post }}
+<div id='postBottom'{{ if eq $p.Params.comments false }} data-comments='off'{{ end }}>
+<div class='post-bottom'></div>
+</div>
+{{ end }}
+{{ if and $v.post $p.Params.labels (ne $o.showLabels false) }}
+<div class='post-labels byline'>
+{{ range $i, $label := partial "sortedlabels" $p }}
+<a href='{{ partial "labelurl" $label }}' rel='tag'>{{ $label }}</a>
+{{ end }}
+</div>
+{{ end }}
+{{ if and $v.post (ne $o.showShareButtons false) }}
+<div class='post-share' data-share='Share'>
+<div class='share-icon facebookThis'>
+<a aria-label='Share button' href='https://www.facebook.com/sharer.php?u={{ $v.permalink }}' rel='nofollow noreferrer' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i7f464085'></use></svg>
+</a>
+</div>
+<div class='share-icon twitterThis'>
+<a aria-label='Share button' href='https://twitter.com/share?url={{ $v.permalink }}' rel='nofollow noreferrer' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i271a2971'></use></svg>
+</a>
+</div>
+<div class='share-icon whatsappThis'>
+<a aria-label='Share button' href='https://api.whatsapp.com/send?text={{ $v.permalink }}' rel='nofollow noreferrer' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ib1f8e483'></use></svg>
+</a>
+</div>
+<div class='share-icon shareThis'>
+<label for='offshare-check'>
+<svg viewBox='0 0 512 512'><use href='/icons.svg?v=2f2acc90#i5f8bd42a'></use></svg>
+</label>
+</div>
+<input class='share-check hidden' id='offshare-check' type='checkbox'/>
+<div class='share-popup'>
+<ul>
+<li>
+<a href='https://twitter.com/share?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
+<svg class='sh-twitter' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-twitter'></use></svg><span>Twitter</span>
+</a>
+</li>
+<li>
+<a href='https://t.me/share/url?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
+<svg class='sh-telegram' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-telegram'></use></svg><span>Telegram</span>
+</a>
+</li>
+<li>
+<a data-pin-config='beside' href='https://pinterest.com/pin/create/button/?url={{ $v.permalink }}&media={{ $p.Params.image }}' rel='nofollow noreferrer' target='_blank'>
+<svg class='sh-pinterest' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-pinterest'></use></svg><span>Pinterest</span>
+</a>
+</li>
+<li>
+<a href='https://www.linkedin.com/sharing/share-offsite/?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
+<svg class='sh-linkedin' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-linkedin'></use></svg><span>Linkedin</span>
+</a>
+</li>
+<li>
+<a href='https://www.tumblr.com/share/link?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
+<svg class='sh-tumblr' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-tumblr'></use></svg><span>Tumblr</span>
+</a>
+</li>
+<li>
+<a href='https://timeline.line.me/social-plugin/share?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
+<svg class='sh-line' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-line'></use></svg><span>Line</span>
+</a>
+</li>
+<li>
+<a href='mailto:?subject={{ $p.Title }}&body={{ $v.permalink }}' target='_blank'>
+<svg class='sh-email' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-email'></use></svg><span>Email</span>
+</a>
+</li>
+<li>
+<div onclick='copyFunction()'>
+<svg class='sh-copy' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-copy'></use></svg><span>Copy link</span>
+</div>
+<input value='{{ $v.permalink }}' id='getlink' readonly='readonly' type='text'/>
+<div class='share-notif' id='share-notif'></div>
+</li>
+<li class='share-close'>
+<label class='close' for='offshare-check'>
+<svg viewBox='0 0 960 960' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-close'></use></svg>
+</label>
+</li>
+</ul>
+<label class='full-close' for='offshare-check'></label>
+</div>
+</div>
+{{ end }}
+{{ partial "blogger/postMetadataJSON" (dict "p" $p "v" $v) }}
+</div>
+</article>
+{{ if and $v.post (ne $o.showAuthorProfile false) }}
+<div class='author-posts'>
+<div class='authorImage'>
+<div class='authorImg'>
+<img class='post-thumb lazy' alt='{{ $p.Params.author }}' data-src='/images/profile.png' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+</div>
+<ul class='author-link'>
+<li>
+<span class='rounded-social-buttons' title='Facebook'>
+<a class='social-button facebook' aria-label='Facebook' href='https://www.facebook.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i7f464085'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='Instagram'>
+<a class='social-button instagram' aria-label='Instagram' href='https://www.instagram.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i01278b3f'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='Twitter'>
+<a class='social-button twitter' aria-label='Twitter' href='https://x.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i271a2971'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='YouTube'>
+<a class='social-button youtube' aria-label='YouTube' href='https://www.youtube.com/@dynasage' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ia70f8714'></use></svg>
+</a>
+</span>
+</li>
+<li>
+<span class='rounded-social-buttons' title='LinkedIn'>
+<a class='social-button linkedin' aria-label='LinkedIn' href='https://www.linkedin.com/in/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ifa7cc1a7'></use></svg>
+</a>
+</span>
+</li>
+</ul>
+</div>
+<div class='authorInfo'>
+<div class='author-name' data-text='Posted by'>
+<span>{{ $p.Params.author }}</span>
+</div>
+<div class='author-desc'>- aka DynaSage</div>
+</div>
+</div>
+{{ end }}
+{{ if $v.post }}
+{{ end }}
+{{ if and $v.post (ne site.Data.settings.commentLocation "Hide") (or $p.Params.comments (and (not $p.Params.comments_hide) (gt (int $p.Params.comment_count) 0))) }}
+<input class='all-comment hidden' id='offall-comment' type='checkbox'/>
+<div class='show-comment' id='showComments'>
+<label class='button outline' for='offall-comment'><span>{{ if gt (int $p.Params.comment_count) 0 }}Open comments ({{ $p.Params.comment_count }}){{ else }}Post a Comment{{ end }}</span></label>
+</div>
+{{ end }}
+{{ if and $v.post (ne site.Data.settings.commentLocation "Hide") (or $p.Params.comments (and (not $p.Params.comments_hide) (gt (int $p.Params.comment_count) 0))) }}
+<section class='comments threaded' data-embed='true' data-num-comments='{{ $p.Params.comment_count }}' id='comments'>
+<h3 class='title'>
+{{ if gt (int $p.Params.comment_count) 0 }}
+{{ $p.Params.comment_count }} {{ if eq (int $p.Params.comment_count) 1 }}comment{{ else }}comments{{ end }}
+{{ else }}
+Post a Comment
+{{ end }}
+</h3>
+{{ if gt (int $p.Params.comment_count) 0 }}
+<div class='comments-content'>
+<ol id='comment-holder'>
+{{ $comments := index hugo.Data.comments $p.Params.blogger_id }}{{ range $c1 := where $comments "reply_to" "" }}
+<li class='comment {{ if eq $c1.author $p.Params.author }}author-comment{{ else }}user-comment{{ end }}' id='{{ printf "c%s" (strings.TrimPrefix "post-" $c1.id) }}'>
+{{ $cb := $c1 }}
+<div class='avatar-image-container'>
+<div>
+{{ if false }}
+<img class='post-thumb lazy' alt='{{ $cb.author }}' data-src='' title='{{ $cb.author }}' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+{{ end }}
+</div>
+</div>
+<div class='comment-block' itemscope='itemscope' itemtype='https://schema.org/Comment'>
+<div class='comment-header'>
+{{ if ne $cb.author "Anonymous" }}
+<span class='user' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
+<span itemprop='name'>{{ $cb.author }}</span>
+{{ if eq $cb.author $p.Params.author }}
+<svg class='icon blog-author' viewBox='0 0 800 800'><use href='/icons.svg?v=2f2acc90#m-check-circle-f'></use></svg>
+{{ end }}
+</span>
+{{ end }}
+<span class='datetime secondary-text' itemprop='datePublished'>
+<a href='{{ printf "#c%s" (strings.TrimPrefix "post-" $cb.id) }}' itemprop='url'>
+{{ partial "date" (dict "date" (time.AsTime $cb.date) "comment" true) }}
+</a>
+</span>
+</div>
+<div class='comment-content' itemprop='text'>
+{{ $cb.body | plainify }}
+</div>
+</div>
+{{ $commentL2 := where $comments "reply_to" $c1.id }}
+{{ if gt (len $commentL2) 0 }}
+<div class='comment-replies'>
+<input class='thread-show hidden' id='{{ printf "off-%s" (strings.TrimPrefix "post-" $c1.id) }}' type='checkbox'/>
+<div class='comment-thread inline-thread' id='{{ printf "c%s-rt" (strings.TrimPrefix "post-" $c1.id) }}'>
+<label class='thread-toggle thread-expanded' for='{{ printf "off-%s" (strings.TrimPrefix "post-" $c1.id) }}'>
+<svg class='thread-arrow' viewBox='0 0 560 560' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-keyboard-arrow-down'></use></svg>
+<span class='thread-count'>Replies</span>
+</label>
+<ul class='thread-chrome thread-expanded'>
+{{ range $c2 := $commentL2 }}
+<li class='comment {{ if eq $c2.author $p.Params.author }}author-comment{{ else }}user-comment{{ end }}' id='{{ printf "c%s" (strings.TrimPrefix "post-" $c2.id) }}'>
+{{ $cb := $c2 }}
+<div class='avatar-image-container'>
+<div>
+{{ if false }}
+<img class='post-thumb lazy' alt='{{ $cb.author }}' data-src='' title='{{ $cb.author }}' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+{{ end }}
+</div>
+</div>
+<div class='comment-block' itemscope='itemscope' itemtype='https://schema.org/Comment'>
+<div class='comment-header'>
+{{ if ne $cb.author "Anonymous" }}
+<span class='user' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
+<span itemprop='name'>{{ $cb.author }}</span>
+{{ if eq $cb.author $p.Params.author }}
+<svg class='icon blog-author' viewBox='0 0 800 800'><use href='/icons.svg?v=2f2acc90#m-check-circle-f'></use></svg>
+{{ end }}
+</span>
+{{ end }}
+<span class='datetime secondary-text' itemprop='datePublished'>
+<a href='{{ printf "#c%s" (strings.TrimPrefix "post-" $cb.id) }}' itemprop='url'>
+{{ partial "date" (dict "date" (time.AsTime $cb.date) "comment" true) }}
+</a>
+</span>
+</div>
+<div class='comment-content' itemprop='text'>
+{{ $cb.body | plainify }}
+</div>
+</div>
+</li>
+{{ end }}
+</ul>
+</div>
+{{ if false }}
+<div class='comment-reply'>
+<a class='reply-to' data-reply-to='{{ $c1.id }}' href='javascript:;' target='_self'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-reply'></use></svg>Reply</a>
+</div>
+{{ end }}
+</div>
+{{ end }}
+{{ if false }}
+<div class='comment-actions secondary-text'>
+<a class='comment-reply reply-to' data-comment-id='{{ $c1.id }}' data-reply-to='{{ $c1.id }}' href='javascript:;' target='_self'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-reply'></use></svg>Reply</a>
+</div>
+{{ end }}
+</li>
+{{ end }}
+</ol>
+</div>
+{{ if false }}
+<div class='comment-add'>
+{{ partialCached "raw" "768078c0ca" "768078c0ca" }}
+<div aria-label='Berkomentar' class='hidden' id='addcomment' role='button'>Post a Comment</div>
+</div>
+{{ end }}
+{{ else }}
+{{ partialCached "raw" "b38f36f75f" "b38f36f75f" }}
+{{ end }}
+<div class='comment-form'>
+{{ if false }}
+<div id='threaded-comment-form'>
+{{ if false }}
+<p></p>
+{{ end }}
+<iframe class='blogger-iframe-colorize blogger-comment-from-post' data-src='' src='' height='296' id='comment-editor' name='comment-editor' width='100'></iframe>
+</div>
+{{ else }}
+<div class='comment-disable'>
+</div>
+{{ end }}
+</div>
+{{ if false }}
+<div id='comment-popup'>
+<iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'></iframe>
+</div>
+{{ end }}
+</section>
+{{ if false }}
+{{ partialCached "raw" "4fb16dc024" "4fb16dc024" }}
+{{ end }}
+{{ end }}

@@ -1,0 +1,25 @@
+---
+title: "The End of BLHeli_32: Long Live AM32?"
+date: 2024-06-08T10:59:00+05:30
+lastmod: 2024-06-08T10:59:27+05:30
+url: "/2024/06/the-end-of-blheli32-long-live-am32.html"
+labels: ["DIY Hacks", "Robotics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?w=800"
+snippet: "An essential part of drones are the Electronic Speed Controller (ESC) which translate t…"
+summary_text: "An essential part of drones are the Electronic Speed Controller (ESC) which translate the commands from the flight computer into responses b..."
+description: ""
+blogger_id: "post-6341797001525491492"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="385" src="https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg 1348w, https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?resize=250,120 250w, https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?resize=400,193 400w, https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?resize=800,385 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683893" data-permalink="https://hackaday.com/2024/06/07/the-end-of-blheli_32-long-live-am32/electronic_speed_control_on_drone_oscar_liang/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg" data-orig-size="1348,649" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="electronic_speed_control_on_drone_oscar_liang" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/electronic_speed_control_on_drone_oscar_liang.jpg?w=800" /></div><p>An essential part of drones are the Electronic Speed Controller (ESC) which translate the commands from the flight computer into responses by the connected brushless motors (generally BLDCs). As the ESC determines a lot of the performance characteristics of a drone, it has its own firmware, which for (FPV) drones is overwhelmingly BLHeli, specifically the 32-bit version (BLHeli_32). Now the Norwegian company (BLHeli AS) behind this closed source firmware has <a href="https://oscarliang.com/end-of-blheli_32/" target="_blank">thrown in the towel</a>, citing illegal use of its firmware by sanctioned countries like Russia for purposes like warfare. This news and its implications are covered in detail <a href="https://youtu.be/GU0RoH_Pof0" target="_blank">in a video</a> by the [Mads Tech]  YouTube channel, including the message sent to customers by the company’s lawyer.</p>
+<p>So far the <a href="https://github.com/bitdump/BLHeli" target="_blank">GitHub repository</a> is still online, featuring binary images for BLHeli_32, as well as the open source BLHeli (8-bit Atmel/Silabs) firmware and BLHeli_S (multirotor 8-bit Silabs) firmware. Due to the open source nature of these earlier projects forks already exist, such as BlueJay for BLHeli_S, and with the <a href="https://github.com/am32-firmware/AM32" target="_blank">AM32 project</a> there is an open source 32-bit <a href="https://oscarliang.com/esc/" target="_blank">ESC alternative</a>. For 8-bit platforms it would thus seem that even with BLHeli_32 vanishing there is no impact at all, while for 32-bit platforms AM32 seems to be largely a drop-in solution.</p>
+<p>Regardless of the reasons behind BLHeli_32 vanishing like this, the community and businesses can now hopefully move their (financial) support over to the AM32 project, making this more of a blip than an outright disaster for those who are into their high-end multicopter drones.</p>
+<p>Thanks to [Frank Zhao] for the tip.</p>
+<p><span id="more-683772"></span></p>
+<p><iframe title="BLHeli_32 Is Finished ? - Time To Back AM32!" width="800" height="450" src="https://www.youtube.com/embed/GU0RoH_Pof0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/07/the-end-of-blheli_32-long-live-am32/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

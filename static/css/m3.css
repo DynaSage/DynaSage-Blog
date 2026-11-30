@@ -1,0 +1,478 @@
+/* DynaSage: Google Sans + Material You (M3) refinements over the original Median UI theme.
+   Loaded after skin.css; the theme's own colors (#1abc9c on dark #1e1e1e / #2d2d30) are kept.
+   Only shape, type, state layers and motion change. Delete the <link> in head.html to switch off. */
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/google-sans-latin-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/google-sans-latin-ext-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Google Sans";font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/google-sans-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Google Sans";font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/google-sans-latin-ext-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* hover glow of every card */
+:root{--m3-glow:0 0 0 1px rgba(26,188,156,.28),0 4px 22px 1px rgba(26,188,156,.24)}
+:root{--m3-primary:#1abc9c;--m3-state:rgba(26,188,156,.12);--m3-state-strong:rgba(26,188,156,.18);--m3-ease:cubic-bezier(.2,0,0,1)}
+
+/* ---- type: Google Sans everywhere (code keeps its monospace, the coffee button its script font) ---- */
+body,h1,h2,h3,h4,h5,h6,input,button,select,textarea,.button,
+body :not(pre):not(code):not(kbd):not(samp):not(.bmc-button):not(.bmc-button *):not(svg):not(svg *){font-family:"Google Sans","Nunito Sans",Roboto,Arial,sans-serif!important}
+body{letter-spacing:.1px}
+h1,h2,h3,h4,h5,h6{letter-spacing:0}
+
+/* ---- top app bar: pill search field ---- */
+.header .searchbar input[type=text]{border-radius:28px!important}
+.header .searchbar input[type=text]:focus{box-shadow:0 0 0 2px var(--m3-primary)!important}
+
+/* ---- navigation drawer: rounded active-indicator pills instead of the 2px bar ---- */
+.navigation-menu>li:not(.sosmed):not(.close){padding:0 12px!important}
+.navigation-menu>li:before{display:none!important}
+.navigation-menu>li:not(.sosmed):not(.close)>.link{padding:10px 8px 10px 13px;border-radius:28px;transition:background-color .2s var(--m3-ease),color .2s var(--m3-ease)}
+.navigation-menu>li:not(.sosmed):not(.close)>.link:hover{background-color:var(--m3-state)}
+.navigation-menu>li.break:after{margin:10px 8px 10px 13px!important;width:auto!important}
+/* submenus (Tools): the row's 10px bottom padding moved into the pill above, so the list is drawn
+   10px higher (a relative offset, which leaves the rows below where they were) and 13px further in,
+   back in the theme's own box; the link's padding is cancelled by its margin so the text sits
+   where the theme puts it, and each highlight is as wide as its own label (the list keeps the
+   room on the right so the longest one is not clipped) */
+.navigation-menu>li:not(.sosmed):not(.close)>ul{margin:0 0 0 13px;position:relative;top:-10px}
+.navigation-menu>li:not(.sosmed):not(.close)>ul li a{width:max-content;max-width:calc(100% + 32px);box-sizing:border-box;border-radius:20px;padding:8px 12px;margin:-8px 0 -8px -12px;transition:background-color .2s var(--m3-ease)}
+.navigation-menu>li:not(.sosmed):not(.close)>ul li a:hover{background-color:var(--m3-state)}
+
+/* ---- cards (M3 shape scale: medium 12 / large 16 / extra-large 28) ---- */
+.Blog article,.FeaturedPost article,.Blog .related-posts li,.Blog .author-posts,.Blog .post-toc,.Profile .individual,.Blog .comments ol>li,.Blog .sitemaps .sitemap-box,.Blog .download-info{border-radius:16px!important}
+.Blog article.post{border-radius:0!important}
+.Blog article .post-thumbnail a,.FeaturedPost article .item-thumbnail a,.Blog .related-posts li .item-thumbnail>*,.PopularPosts article .item-thumbnail a{border-radius:12px!important;overflow:hidden}
+.Blog article.post img,.Blog .table,.Blog pre,.Blog blockquote.style-1,.lazy-youtube{border-radius:12px!important}
+.ss-container{border-radius:16px!important}
+.Blog .comments ol>li>.comment-replies{border-radius:0 0 16px 16px!important}
+
+/* ---- buttons: full-pill M3 buttons, 40dp tall, medium-weight labels ---- */
+.button,.Blog .blog-pager>*,.Blog .post-pagenav>*,.ckWrap .btn,.load-more,.widget input[type=submit],.widget input[type=button],.FollowByEmail .follow-by-email-label{border-radius:20px!important;font-weight:500!important;letter-spacing:.1px;transition:all .2s var(--m3-ease)}
+.Blog .blog-pager>*,.load-more{min-height:40px;font-size:13px;padding-left:24px!important;padding-right:24px!important}
+.button:hover,.Blog .blog-pager>*:hover,.load-more:hover,.ckWrap .btn:hover{box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15)}
+
+/* ---- text fields ---- */
+.widget input[type=email],.widget input[type=text],.widget textarea{border-radius:12px!important}
+
+/* ---- chips: labels and the share sheet ---- */
+.Label .cloud-label a,.Label .cloud-label .label-show label{border-radius:8px!important}
+.Blog article.post .post-share .share-icon>*,.Blog article.post .post-share .share-notif span{border-radius:12px!important}
+
+/* ---- dialogs, sheets and toasts ---- */
+.ckWrap{border-radius:28px!important}
+.navigation-mobile{border-radius:28px 28px 0 0!important}
+.tNtf span,.tNt{border-radius:12px!important}
+.error-container{border-radius:28px!important}
+.Profile .team .all-member .all-memberBox{border-radius:28px!important}
+
+/* ---- carousel: M3 page indicator (the current page stretches into a pill) ---- */
+.dot{transition:width .3s var(--m3-ease),background-color .3s var(--m3-ease),border-radius .3s var(--m3-ease)}
+.dot.activa{width:22px!important;border-radius:4px!important;background-color:var(--m3-primary)!important}
+
+/* ---- motion ---- */
+a,.link{transition:color .2s var(--m3-ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important}}
+
+/* the "DynaSage." title beside the logo keeps the theme's original Poppins Bold */
+#header-widget .header-inner h1,#header-widget .header-inner h2,#header-widget .header-inner h1 a,#header-widget .header-inner h2 a{font-family:Poppins,sans-serif!important;font-weight:700}
+
+/* ---- Material motion (nothing here moves an element that contains a popup) ---- */
+/* cards rise into place as the page loads (also cards added by "Load more"); the post page article is excluded */
+@keyframes m3-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes m3-fade{from{opacity:0}to{opacity:1}}
+.Blog .blog-posts article.hentry:not(.post){animation:m3-rise .5s var(--m3-ease) backwards}
+.Blog .blog-posts article.hentry:not(.post):nth-child(2){animation-delay:.04s}
+.Blog .blog-posts article.hentry:not(.post):nth-child(3){animation-delay:.08s}
+.Blog .blog-posts article.hentry:not(.post):nth-child(4){animation-delay:.12s}
+.Blog .blog-posts article.hentry:not(.post):nth-child(5){animation-delay:.16s}
+.Blog .blog-posts article.hentry:not(.post):nth-child(6){animation-delay:.2s}
+.Blog .blog-posts article.hentry:not(.post):nth-child(n+7){animation-delay:.24s}
+.sidebar .widget,.PopularPosts article,.Blog .related-posts li{animation:m3-fade .5s var(--m3-ease) backwards .1s}
+/* card hover: elevation and a soft state layer (shadow and colour only, no movement of the card) */
+.Blog .blog-posts article.hentry:not(.post),.Blog .related-posts li,.FeaturedPost article{transition:box-shadow .3s var(--m3-ease),background-color .3s var(--m3-ease)}
+.Blog .blog-posts article.hentry:not(.post):hover,.Blog .related-posts li:hover,.FeaturedPost article:hover{box-shadow:var(--m3-glow),inset 0 0 0 100vmax rgba(255,255,255,.03)}
+/* thumbnail zoom on the image itself, keeping the theme's centring transform */
+.widget .post-thumb{transition:transform .6s var(--m3-ease)}
+.Blog .blog-posts article.hentry:not(.post):hover .post-thumb,.Blog .related-posts li:hover .post-thumb,.FeaturedPost article:hover .post-thumb{transform:translate(-50%,-50%) scale(1.05)}
+/* buttons: M3 state layers (hover 8%, pressed 12%) */
+.button:hover,.load-more:hover,.ckWrap .btn:hover,.Blog .blog-pager>*:hover{background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08))}
+.button:active,.load-more:active,.ckWrap .btn:active,.Blog .blog-pager>*:active{background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12));box-shadow:none}
+/* labels and popular posts: colour transitions */
+.PopularPosts .post-title a,.Blog .post-title a,.item-popular a{transition:color .2s var(--m3-ease),background-color .2s var(--m3-ease)}
+/* smooth switch between dark and light mode */
+body{transition:background-color .35s var(--m3-ease),color .35s var(--m3-ease)}
+
+/* Labels list: an M3 list-item highlight over the whole row (name, count, icon), with room around
+   it; the negative margin cancels the padding so no label moves */
+.Label li a{padding:7px 10px;margin:-7px -10px;border-radius:12px;transition:background-color .2s var(--m3-ease),color .2s var(--m3-ease)}
+.Label li a:hover{background-color:var(--m3-state);color:var(--m3-primary)}
+.Label li a:hover .label-title{text-decoration:none}
+.Label li a:hover .label-count{color:inherit}
+/* the "+ more" list clips its content (for the expand animation): give the row highlight room
+   inside it, cancelled by a negative margin so the labels stay where they are */
+.Label .label-show ul{padding:0 10px;margin:0 -10px}
+.Label .label-input:checked + .label-all ul{padding:7px 10px;margin:-7px -10px}
+
+/* Buy me a coffee: the theme's own button language instead of the grey glow and fade. A white
+   state layer brightens the green and it lifts on the cards' glow.
+   (The widget's stylesheet loads later with !important, hence the doubled class.) */
+.bmc-button.bmc-button{transition:background-color .25s var(--m3-ease),box-shadow .3s var(--m3-ease),transform .3s var(--m3-ease)!important}
+.bmc-button.bmc-button:hover,.bmc-button.bmc-button:focus-visible{opacity:1!important;background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08))!important;box-shadow:var(--m3-glow)!important;transform:translateY(-1px)}
+.bmc-button.bmc-button:active{opacity:1!important;background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12))!important;box-shadow:0 1px 2px rgba(0,0,0,.3)!important;transform:none}
+.bmc-button.bmc-button:focus:not(:focus-visible):not(:hover){box-shadow:0 10px 20px 0 rgba(30,30,30,.08)!important;background-image:none!important}
+
+/* Carousel. The incoming slide fades and glides in from the side it is coming from (the theme
+   only animated the outgoing one; --dx follows the direction of the slide going out), both on M3
+   emphasized easing. The page indicator stretches smoothly, and the picture eases in a touch on hover. */
+.ss-container .mySlides{transition:opacity .7s var(--m3-ease),transform .7s var(--m3-ease)}
+.ss-container .mySlides.active{animation:m3-slide-in .7s var(--m3-ease)}
+.ss-container:has(.mySlides.fade-left){--m3-dx:60px}
+.ss-container:has(.mySlides.fade-right){--m3-dx:-60px}
+@keyframes m3-slide-in{from{opacity:0;transform:translateX(var(--m3-dx,0))}to{opacity:1;transform:none}}
+.ss-container .mySlides img{transition:transform .8s var(--m3-ease)}
+.ss-container:hover .mySlides.active img{transform:scale(1.012)}
+/* the whole left and right side of the carousel (the width of the theme's dark gradient) is the button */
+.ss-container .prev,.ss-container .next{top:0;width:60px;height:100%;padding:0;display:flex;align-items:center;justify-content:center;transform:none;border-radius:0;text-decoration:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .3s var(--m3-ease),color .25s var(--m3-ease),text-shadow .3s var(--m3-ease)}
+.ss-container .prev{left:0}
+.ss-container .next{right:0}
+.ss-container .prev span,.ss-container .next span{transition:transform .3s var(--m3-ease)}
+.ss-container .prev:hover span{transform:translateX(-3px)}
+.ss-container .next:hover span{transform:translateX(3px)}
+.ss-container .prev:active span,.ss-container .next:active span{transform:scale(.85)}
+.ss-container .prev:hover,.ss-container .next:hover{color:#fff!important}
+@media (max-width:640px){.ss-container .prev,.ss-container .next{width:48px}}
+span.dot.dot{transition:width .35s var(--m3-ease),background-color .35s var(--m3-ease),border-radius .35s var(--m3-ease),transform .2s var(--m3-ease)}
+span.dot.dot:not(.activa):hover{transform:scale(1.3)}
+
+/* ---- translate button and its language menu (static/js/theme/translate.js) ---- */
+button.translate-icon{border:0;padding:0;cursor:pointer;outline-offset:4px}
+.translate-container{overflow:visible!important}
+button.translate-icon.busy{animation:m3-pulse .9s ease-in-out infinite alternate}
+@keyframes m3-pulse{from{opacity:1}to{opacity:.3}}
+.tr-menu{position:absolute;z-index:60;width:280px;max-width:calc(100vw - 32px);max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:8px 0 0;border-radius:12px;background:#fefefe;color:#1e1e1e;box-shadow:0 2px 6px 2px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);scrollbar-width:thin;animation:tr-in .2s var(--m3-ease)}
+@keyframes tr-in{from{opacity:0;transform:scale(.92)}}
+.tr-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;box-sizing:border-box;padding:0 16px 0 12px;border:0;background:none;color:inherit;font-size:15px;line-height:20px;text-align:left;cursor:pointer;transition:background-color .15s var(--m3-ease)}
+.tr-menu button:hover,.tr-menu button:focus-visible{background:var(--m3-state);outline:0}
+.tr-menu svg{flex:none;width:20px;height:20px;fill:var(--m3-primary);visibility:hidden}
+.tr-menu [aria-checked=true] svg{visibility:visible}
+.tr-menu [aria-checked=true]{color:var(--m3-primary)}
+.tr-menu span{flex:1;min-width:0}
+.tr-menu small{font-size:13px;color:#767676}
+.tr-menu p{margin:4px 16px 8px;font-size:13px;line-height:18px;color:#d93025}
+.tr-foot{position:sticky;bottom:0;padding:10px 16px;border-top:1px solid rgba(0,0,0,.1);background:inherit;font-size:12px;line-height:16px;color:#767676}
+.dark-mode .tr-menu{background:#2d2d30;color:#fefefe}
+.dark-mode .tr-menu small,.dark-mode .tr-foot{color:#989b9f}
+.dark-mode .tr-foot{border-color:rgba(255,255,255,.1)}
+.dark-mode .tr-menu p{color:#f28b82}
+@media (prefers-reduced-motion:reduce){.tr-menu,button.translate-icon.busy{animation:none}}
+
+/* ---- Newest / Home / Oldest on posts and pages: same side padding as the article (the theme used the wider container) ---- */
+.singleItem .Blog .blog-pager{padding:0 27px;box-sizing:border-box;flex-wrap:nowrap}
+@media (max-width:1100px){.singleItem .Blog .blog-pager{padding:0 12px}}
+@media (min-width:769px) and (max-width:880px){.singleItem .Blog .blog-pager>*{padding-left:10px!important;padding-right:10px!important}}
+@media (max-width:640px){.singleItem .Blog .blog-pager{max-width:540px;margin-left:auto;margin-right:auto}}
+@media (max-width:480px){.singleItem .Blog .blog-pager>*{padding-left:16px!important;padding-right:16px!important}}
+
+/* ---- the same hover glow on the remaining cards ---- */
+.Profile .individual,.Blog .author-posts,.Blog .post-toc,.Blog .comments ol>li,.Blog .sitemaps .sitemap-box,.Blog .download-info,.ss-container,.Blog article.post .post-share .share-icon>*{transition:box-shadow .3s var(--m3-ease),background-color .3s var(--m3-ease)}
+@media (hover:hover){
+.Profile .individual:hover,.Blog .author-posts:hover,.Blog .post-toc:hover,.Blog .comments ol>li:hover,.Blog .sitemaps .sitemap-box:hover,.Blog .download-info:hover,.ss-container:hover,.Blog article.post .post-share .share-icon>*:hover{box-shadow:var(--m3-glow)}
+}
+
+/* ---- profile and author cards: the social icons of the left menu, a size up to suit the card ---- */
+.Profile .individual .profile-media,.Blog .author-posts .author-link{gap:16px}
+.Profile .individual .profile-media li,.Blog .author-posts .author-link li{padding:0;margin:0}
+.Profile .individual .profile-media .rounded-social-buttons,.Blog .author-posts .author-link .rounded-social-buttons{display:flex}
+.Profile .individual .profile-media li a.social-button,.Blog .author-posts .author-link li a.social-button{display:inline-flex;width:32px;height:32px;padding:0;margin:0;border-radius:10px;box-sizing:border-box;transition:transform .3s var(--m3-ease),background-color .3s var(--m3-ease)}
+.Profile .individual .profile-media li a.social-button svg,.Blog .author-posts .author-link li a.social-button svg{width:19px;height:19px}
+.Profile .individual .profile-media li a.social-button.twitter svg,.Blog .author-posts .author-link li a.social-button.twitter svg{width:17px;height:17px}
+.rounded-social-buttons .social-button.linkedin svg{fill:#0a66c2!important}
+.dark-mode .rounded-social-buttons .social-button.linkedin svg{fill:#4b9fe8!important}
+@media (max-width:1100px){.Profile .individual .profile-media,.Blog .author-posts .author-link{gap:10px}}
+@media (max-width:640px){
+.Profile .individual .profile-media,.Blog .author-posts .author-link{gap:clamp(8px,calc(9vw - 20px),18px)}
+.Profile .individual .profile-media li a.social-button,.Blog .author-posts .author-link li a.social-button{width:36px;height:36px;border-radius:12px}
+.Profile .individual .profile-media li a.social-button svg,.Blog .author-posts .author-link li a.social-button svg{width:21px;height:21px}
+.Profile .individual .profile-media li a.social-button.twitter svg,.Blog .author-posts .author-link li a.social-button.twitter svg{width:19px;height:19px}
+}
+@media (min-width:641px) and (max-width:800px){.Blog .author-posts .author-link{gap:6px}}
+
+/* ---- images in posts: the cover (the first image) fills the column; the others keep their own size,
+   never wider than the column (skin.css; the theme stretched every image to 100%) ---- */
+.post-body img[data-cover]{width:100%}
+.post-body .wp-caption:has(img[data-cover]){width:100%!important}
+/* an image has its line to itself, centered, whatever its source wrapped it in; icons stay in the text, small ones may stand side by side */
+.post-body{overflow-wrap:break-word}
+.post-body::after{content:'';display:block;clear:both}
+.Blog article.post .post-body img:not([data-icon],.wp-smiley,.emoji){display:block;margin:16px auto}
+.Blog article.post .post-body :is(figure,.wp-caption) img{margin-top:0;margin-bottom:0}
+.Blog article.post .post-body :is(.post-body,body,div,section,article,main,td)>img:not([data-icon],.wp-smiley,.emoji),.Blog article.post .post-body>img:not([data-icon],.wp-smiley,.emoji),.Blog article.post .post-body>a>img:only-child:not([data-icon]),.Blog article.post .post-body div>a>img:only-child:not([data-icon]){margin-top:20px;margin-bottom:20px}
+.Blog article.post .post-body>img:first-child,.Blog article.post .post-body>:first-child>img:first-child{margin-top:0}
+.Blog article.post .post-body img:not([data-icon])+img:not([data-icon]){margin-top:12px}
+.Blog article.post .post-body :is(img[data-mid]:has(+img[data-mid]),img[data-mid]+img[data-mid],a:has(>img[data-mid]):has(+a>img[data-mid])>img,a:has(>img[data-mid])+a>img[data-mid]){display:inline-block;margin:4px 0;vertical-align:top}
+.Blog article.post .post-body img[data-cover],.Blog article.post .post-body :is(figure,div):has(>img[data-cover],>a>img[data-cover]){float:none!important;margin-left:auto!important;margin-right:auto!important}
+.Blog article.post .post-body img[style*="float"]:not([data-cover]){max-width:50%}
+@media (max-width:640px){.Blog article.post .post-body :is([style*="float"],[align="left"],[align="right"]):is(img,figure,div){float:none!important;max-width:100%;margin:16px auto!important}}
+/* sliders: a strip to swipe; their second set of the same pictures (thumbnails) and the empty arrow and dot bars are hidden */
+.post-body :is(.image-slider-thumb,.arrow-navigation,.dot-navigation){display:none}
+.post-body :is(.image-slider-large,.custom-carousel){display:flex;align-items:center;gap:12px;margin:20px 0;padding-bottom:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.post-body :is(.image-slider-large,.custom-carousel)>*{flex:0 0 86%;width:auto;max-width:none;padding:0;margin:0;scroll-snap-align:center}
+.post-body .custom-carousel>:is(.col-lg-3,.col-lg-4){flex-basis:44%}
+.post-body :is(.image-slider-large,.custom-carousel)>:only-child{flex-basis:100%}
+.Blog article.post .post-body :is(.image-slider-large,.custom-carousel) img{margin:0 auto;max-height:520px;object-fit:contain}
+.post-body .wp-block-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.post-body .wp-block-gallery figure{margin:0}
+/* captions, embeds, tables */
+.post-body h1[style*="font-size"]{font-size:1.6em!important}
+.post-body :is(figure,.wp-caption){margin:20px auto;max-width:100%}
+.post-body :is(figcaption,.wp-caption-text,.image-caption){margin:8px 0 0!important;font-size:13px;line-height:1.5;text-align:center;opacity:.8}
+.post-body iframe:is([src*="youtube.com/embed"],[src*="youtube-nocookie.com"],[src*="player.vimeo.com"]){display:block;width:100%;height:auto;aspect-ratio:16/9;margin:20px auto;border-radius:12px}
+.post-body iframe{max-width:100%}
+.post-body table:not(.tr-caption-container){display:block;max-width:100%;height:auto!important;overflow-x:auto}
+.post-body svg:has(use[href^="http"]){display:none}
+/* one text color, as in paragraphs; colors made for a white page do not stay on the dark one */
+.dark-mode .post-body{color:#989b9f}
+.dark-mode .post-body :is(h1,h2,h3,h4,h5,h6,th,.btn){color:#fefefe}
+.dark-mode .post-body :is(a,button,.btn)[style*="background"]{color:#fff!important}
+.dark-mode .post-body :not(a,button,.btn):is([style*="background-color: #f"],[style*="background-color:#f"],[style*="background: #f"],[style*="background-color: #e"],[style*="background: #e"],[style*="background-color: white"],[style*="background: white"],[style*="background-color: rgb(2"]){background:rgba(255,255,255,.05)!important}
+.post-body a:is(.btn,.button,.product-btn,[style*="background"]){max-width:100%;white-space:normal}
+.post-body :is(a.btn,.btn a,button a,a.product-btn){color:#fff!important}
+.post-body :is(.wp-video,video,picture){max-width:100%!important;height:auto}
+.post-body .instagram-media *{max-width:100%}
+.post-body .row{margin-left:0;margin-right:0}
+.post-body .row>*{min-width:0}
+.post-body blockquote:is(.reddit-embed-bq,.twitter-tweet,.tiktok-embed,.instagram-media){height:auto!important;min-width:0!important}
+.dark-mode .post-body [style*="--bs-body"]{color:inherit!important;background:none!important}
+.dark-mode .post-body :is(h1,h2,h3,h4,h5,h6)[style*="color"]{color:#fefefe!important}
+.dark-mode .post-body :is(p,span,li,ul,ol,div,strong,em,td,small,figcaption,blockquote):is([style^="color: #333"],[style*="; color: #333"],[style*=";color: #333"],[style*=";color:#333"],[style^="color:#333"],[style^="color: #444"],[style*="; color: #444"],[style*=";color: #444"],[style*=";color:#444"],[style^="color:#444"],[style^="color: #222"],[style*="; color: #222"],[style*=";color: #222"],[style*=";color:#222"],[style^="color:#222"],[style^="color: #111"],[style*="; color: #111"],[style*=";color: #111"],[style*=";color:#111"],[style^="color:#111"],[style^="color: #000"],[style*="; color: #000"],[style*=";color: #000"],[style*=";color:#000"],[style^="color:#000"],[style^="color: #555"],[style*="; color: #555"],[style*=";color: #555"],[style*=";color:#555"],[style^="color:#555"],[style^="color: #666"],[style*="; color: #666"],[style*=";color: #666"],[style*=";color:#666"],[style^="color:#666"],[style^="color: #2d3748"],[style*="; color: #2d3748"],[style*=";color: #2d3748"],[style*=";color:#2d3748"],[style^="color:#2d3748"],[style^="color: #2c3e50"],[style*="; color: #2c3e50"],[style*=";color: #2c3e50"],[style*=";color:#2c3e50"],[style^="color:#2c3e50"],[style^="color: #34495e"],[style*="; color: #34495e"],[style*=";color: #34495e"],[style*=";color:#34495e"],[style^="color:#34495e"],[style^="color: #1a202c"],[style*="; color: #1a202c"],[style*=";color: #1a202c"],[style*=";color:#1a202c"],[style^="color:#1a202c"],[style^="color: #4a5568"],[style*="; color: #4a5568"],[style*=";color: #4a5568"],[style*=";color:#4a5568"],[style^="color:#4a5568"],[style^="color: #212529"],[style*="; color: #212529"],[style*=";color: #212529"],[style*=";color:#212529"],[style^="color:#212529"],[style^="color: black"],[style*="; color: black"],[style*=";color: black"],[style*=";color:black"],[style^="color:black"],[style^="color: rgb(0, 0, 0)"],[style*="; color: rgb(0, 0, 0)"],[style*=";color: rgb(0, 0, 0)"],[style*=";color:rgb(0, 0, 0)"],[style^="color:rgb(0, 0, 0)"],[style^="color: rgb(51, 51, 51)"],[style*="; color: rgb(51, 51, 51)"],[style*=";color: rgb(51, 51, 51)"],[style*=";color:rgb(51, 51, 51)"],[style^="color:rgb(51, 51, 51)"]):not([style*="background"]){color:inherit!important}
+/* images on their own line are centered */
+.Blog article.post .post-body img:is(.aligncenter,.wp-post-image,.media__image,.size-full,.size-large,.size-medium_large,.single-image),.Blog article.post .post-body :is(figure,.separator,.wp-caption)>img:only-of-type,.Blog article.post .post-body :is(figure,.separator,.wp-caption)>a>img:only-child{display:block;margin-left:auto;margin-right:auto}
+
+/* ---- buttons: the same hover glow as the cards ---- */
+@media (hover:hover){
+.button:hover,.load-more:hover,.ckWrap .btn:hover,.read-aloud button:hover,.Blog .blog-pager>*:hover,.Blog .post-pagenav>*:hover,.widget input[type=submit]:hover,.widget input[type=button]:hover,.FollowByEmail .follow-by-email-label:hover,.rounded-social-buttons .social-button.social-button:hover,.Label .label-more:hover>svg,.top-link a:hover,.navigation-menu .top-link a:hover,.post-labels a:hover{box-shadow:var(--m3-glow)}
+}
+.rounded-social-buttons .social-button{transition:box-shadow .3s var(--m3-ease),transform .3s var(--m3-ease),background-color .3s var(--m3-ease)}
+
+/* ---- gadgets that can be added in Layout ---- */
+.BlogSearch form{display:flex;gap:8px}
+.BlogSearch input[type=text]{flex:1;min-width:0}
+.BlogArchive details{margin:0 0 4px}
+.BlogArchive summary{cursor:pointer;line-height:32px}
+.BlogArchive ul{padding:0 0 6px 20px}
+.BlogArchive li,.PageList li,.Subscribe li,.LinkList li,.TextList li{line-height:30px}
+.BlogArchive .label-count{font-size:12px;opacity:.7}
+.section .widget .widget-content>ul{list-style:none;margin:0}
+.comment-message{margin:0 0 20px}
+
+/* ---- image lightbox ---- */
+.post-body img{cursor:default}
+.lightbox{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);animation:m3-fade .2s var(--m3-ease)}
+.lightbox img{max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);border-radius:8px;object-fit:contain}
+.lightbox button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background-color .2s,box-shadow .3s}
+.lightbox button:hover{background:rgba(255,255,255,.22);box-shadow:var(--m3-glow)}
+.lb-x{top:16px;right:16px}.lb-p{left:16px;top:calc(50% - 24px)}.lb-n{right:16px;top:calc(50% - 24px)}
+.lightbox.one .lb-p,.lightbox.one .lb-n{display:none}
+
+/* ---- adult content warning ---- */
+#adult-warning{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:#1e1e1e}
+#adult-warning .adult-box{max-width:480px;padding:32px;border-radius:28px;background:#2d2d30;color:#fefefe;text-align:center}
+#adult-warning .adult-box>div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+#adult-warning .button{border:0;cursor:pointer}
+
+/* social icons: a glow in their own size, and room for it (the menu's list clipped it) */
+.navigation-menu .sosmed ul.sosmed-link{overflow:visible}
+@media (hover:hover){.rounded-social-buttons .social-button.social-button:hover{box-shadow:0 0 0 1px rgba(26,188,156,.4),0 0 10px 1px rgba(26,188,156,.35)}}
+
+/* ---- dark mode for what the theme left light: share and text-size popups, "..." button, author photo, 404 ---- */
+.dark-mode .Blog article.post .post-share .share-popup ul,.dark-mode .Blog .post-font .post-fontContainer ul{background-color:#2d2d30}
+.dark-mode .Blog article.post .post-share .share-popup ul:before,.dark-mode .Blog .post-font .post-fontContainer ul:before{color:#fefefe}
+.dark-mode .Blog article.post .post-share li>* span{color:#b8bbbf}
+.dark-mode .Blog article.post .post-share li:not(.share-close)>* svg{fill:#d6d8da;background-color:#3a3a3d;transition:background-color .2s var(--m3-ease),box-shadow .3s var(--m3-ease)}
+.dark-mode .Blog article.post .post-share li:not(.share-close)>* svg.line{fill:none;stroke:#d6d8da}
+.dark-mode .Blog .author-posts .authorImage div,.dark-mode .Blog .author-posts .authorImg{background-color:#3a3a3d}
+.dark-mode .Profile .team .all-member .all-memberBox,.dark-mode .Profile .team .all-member .all-memberBox:before{background-color:#2d2d30;color:#fefefe}
+.dark-mode .error-container{background-color:#2d2d30;color:#d6d8da}
+.dark-mode .error-container h3,.dark-mode .error-container p{color:#fefefe}
+.dark-mode .navigation-menu .close{background-color:#2d2d30}
+@media (hover:hover){.Blog article.post .post-share li:not(.share-close):hover>* svg{box-shadow:var(--m3-glow)}}
+.dark-mode .Blog .post-font .post-fontContainer li label:before{color:#6b6e73}
+.dark-mode .Blog .post-font .post-fontContainer li label:hover:before,.dark-mode .font-size1:checked+.font-size2+.font-size3+article .post-font .post-fontContainer li:nth-child(1) label:before,.dark-mode .font-size2:checked+.font-size3+article .post-font .post-fontContainer li:nth-child(2) label:before,.dark-mode .font-size3:checked+article .post-font .post-fontContainer li:nth-child(3) label:before{color:#fefefe!important}
+
+/* the "+" badge on the profile and author photos: drawn, so it is centered whatever the font (white in both modes) */
+.Profile .individual .profile-g:after,.Profile .team .team-member>* .profile-image:after,.Blog .author-posts .authorImage div:after{content:'';background:linear-gradient(var(--m3-primary),var(--m3-primary)) center/8px 2px no-repeat,linear-gradient(var(--m3-primary),var(--m3-primary)) center/2px 8px no-repeat,#fefefe}
+
+/* carousel dots: inside the carousel, in a dark translucent pill that stays readable on any slide; each
+   dot has a bigger touch area than it shows */
+.ss-container .dots{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:22px;padding:0 11px;border-radius:11px;background:rgba(20,20,20,.64);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ss-container .dots .dot.dot{position:relative;flex:none;margin:0;background-color:rgba(255,255,255,.8)}
+.ss-container .dots .dot.activa.activa{background-color:var(--m3-primary)!important}
+.ss-container .dots .dot.dot::after{content:'';position:absolute;inset:-18px -4px -20px}
+@media (max-width:640px){.ss-container .dots{bottom:7px;height:16px;padding:0 8px;border-radius:8px;gap:7px}.ss-container .dots .dot.dot{width:6px;height:6px}.ss-container .dots .dot.activa.activa{width:18px!important}.ss-container .dots .dot.dot::after{inset:-18px -3.5px -14px}}
+
+/* ---- right column: related things closer together (the theme had 50px everywhere) ---- */
+#sidebar-widget>.widget:not(:last-child){margin-bottom:32px}
+#sidebar-widget>.widget.Profile:not(:last-child){margin-bottom:20px}
+#sidebar-widget .HTML .widget-content:has(.bmc-button){display:flex}
+#sidebar-widget .title{margin-bottom:16px}
+#sidebar-widget .PopularPosts article:not(:last-child){margin-bottom:20px}
+
+/* ---- Disqus reads the colors it uses from here: set outright and without a fade, so it never reads a color from the middle of a mode switch ---- */
+#disqus_thread,#disqus_thread *{transition:none!important}
+#disqus_thread{color:#161617;background:transparent}
+#disqus_thread a{color:#1abc9c}
+.dark-mode #disqus_thread{color:#fefefe}
+#disqus_thread iframe{color-scheme:light;background:transparent!important}
+
+/* ---- icons: Material Symbols Rounded, weight 300 (tools/icons.py) ---- */
+.Blog .comments ol>li>.comment-actions svg,.Blog .comments .comment-reply svg,.Blog .comments .comment-thread .thread-toggle svg{fill:#767676;stroke:none}
+.dark-mode .Blog .comments ol>li>.comment-actions svg,.dark-mode .Blog .comments .comment-reply svg,.dark-mode .Blog .comments .comment-thread .thread-toggle svg{fill:#989b9f;stroke:none}
+.ss-container .prev svg,.ss-container .next svg{display:block;width:30px;height:30px;fill:currentColor;filter:drop-shadow(0 0 6px rgba(10,10,10,.6))}
+@media (max-width:640px){.ss-container .prev svg,.ss-container .next svg{width:22px;height:22px}}
+.lightbox button{display:flex;align-items:center;justify-content:center;padding:0}
+.lightbox button svg{width:26px;height:26px;fill:currentColor}
+
+/* ---- share sheet: each icon in its brand's color, all the same size ---- */
+.Blog article.post .post-share li>* svg.sh-twitter{fill:#000}.dark-mode .Blog article.post .post-share li:not(.share-close)>* svg.sh-twitter{fill:#fff}
+.Blog article.post .post-share li>* svg.sh-telegram.sh-telegram{fill:#26a5e4}
+.Blog article.post .post-share li>* svg.sh-pinterest{fill:#e60023}.dark-mode .Blog article.post .post-share li:not(.share-close)>* svg.sh-pinterest{fill:#ff4d5f}
+.Blog article.post .post-share li>* svg.sh-linkedin{fill:#0a66c2}.dark-mode .Blog article.post .post-share li:not(.share-close)>* svg.sh-linkedin{fill:#4b9fe8}
+.Blog article.post .post-share li>* svg.sh-tumblr{fill:#36465d}.dark-mode .Blog article.post .post-share li:not(.share-close)>* svg.sh-tumblr{fill:#8fa8cc}
+.Blog article.post .post-share li>* svg.sh-line.sh-line{fill:#06c755}
+.Blog article.post .post-share li>* svg.sh-email.sh-email{fill:var(--m3-primary)}
+
+/* ---- translate button in the header (everywhere but posts, which have theirs beside the share icon) ---- */
+.header .navicon>.translate-link{display:flex;align-items:center;justify-content:center;width:20px;height:20px;margin:auto 18px auto 0;padding:0;border:0;background:none;outline-offset:6px;outline-color:var(--m3-primary);border-radius:4px;-webkit-tap-highlight-color:transparent}
+.header .navicon>.translate-link svg{width:18px;height:18px;fill:#48525c;transition:fill .2s var(--m3-ease)}
+.dark-mode .header .navicon>.translate-link svg{fill:#fefefe}
+@media (hover:hover){.header .navicon>.translate-link:hover svg,.dark-mode .header .navicon>.translate-link:hover svg{fill:var(--m3-primary)}}
+.header .navicon>.translate-link[aria-expanded=true] svg,.dark-mode .header .navicon>.translate-link[aria-expanded=true] svg{fill:var(--m3-primary)}
+.header .navicon>.translate-link.busy{animation:m3-pulse .9s ease-in-out infinite alternate}
+
+/* ---- frosted glass: the header and small floating things; a light blur behind popups. Solid without support
+   or when the reader asked for less transparency. The header only where it stays while scrolling (and the search
+   field inside it, which is fixed on phones, would otherwise be caught in it). ---- */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+@media (min-width:641px){
+.header{background-color:rgba(254,254,254,.8);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(0,0,0,.06),0 2px 10px 0 rgba(0,0,0,.07)}
+.dark-mode .header{background-color:rgba(45,45,48,.8);box-shadow:0 1px 0 rgba(255,255,255,.06),0 2px 10px 0 rgba(0,0,0,.07)}
+.navigation-mobile .top-link a{background-color:rgba(232,236,239,.75);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.dark-mode .navigation-mobile .top-link a{background-color:rgba(58,58,61,.75)}
+}
+.tr-menu{background:rgba(254,254,254,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.dark-mode .tr-menu{background:rgba(45,45,48,.86)}
+.tr-foot,.dark-mode .tr-foot{background:#fefefe}
+.dark-mode .tr-foot{background:#2d2d30}
+.tNtf span{background:rgba(50,50,50,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.Blog article.post .post-share .share-check:checked+.share-popup .full-close,.Profile .team .all-team:checked+.all-member .full-close,.Blog .post-font .post-fontContainer.active .full-close,.nav-menu:checked+.mainWrapper .asideIner .full-close.nav-close{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+@media (max-width:640px){.header .searchbar input[type=text]:focus+.search-button+.navicon.search+.full-close.search{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
+.lightbox{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media (prefers-reduced-transparency:reduce){
+.header,.tr-menu{background-color:#fefefe;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dark-mode .header,.dark-mode .tr-menu{background-color:#2d2d30}
+.navigation-mobile .top-link a{background-color:#e8ecef;-webkit-backdrop-filter:none;backdrop-filter:none}.dark-mode .navigation-mobile .top-link a{background-color:#3a3a3d}
+.tNtf span,.ckWrap.ckWrap,.lightbox,.full-close{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tNtf span{background:#323232}.lightbox{background:rgba(0,0,0,.92)}.ckWrap.ckWrap{background:#fefefe!important}.dark-mode .ckWrap.ckWrap{background:#2d2d30!important}
+#arlinablock{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* ---- cookie notice in the theme's colors ---- */
+.ckWrap.ckWrap{padding:28px clamp(20px,calc(11.5vw - 17px),28px);background:rgba(254,254,254,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(30,30,30,.18),0 0 0 1px rgba(0,0,0,.06)}
+@media (min-width:768px){.ckWrap.ckWrap{padding:30px 38px}}
+.dark-mode .ckWrap.ckWrap{background:rgba(45,45,48,.86);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07)}
+.ckWrap .ckCont svg{width:40px;height:40px;margin:0 auto;fill:var(--m3-primary)!important;stroke:none!important}
+.ckWrap .ckCont h2{margin:6px 0 0;font-size:18px;font-weight:700;color:#161617}
+.ckWrap .ckCont p{margin:8px 0 20px;font-size:13px;line-height:1.65;color:#48525c}
+.dark-mode .ckWrap .ckCont h2{color:#fefefe}.dark-mode .ckWrap .ckCont p{color:#b8bbbf}
+.ckWrap .btn{min-height:40px;padding:8px 24px;background-color:var(--m3-primary)}
+.ckWrap .btn:hover{opacity:1;transform:none}
+.ckWrap .btn.outl{background-color:transparent;color:#161617;border-color:#767676}
+.dark-mode .ckWrap .btn.outl{color:#fefefe}
+.ckWrap .btn.outl:hover{border-color:var(--m3-primary)}
+
+/* ---- ad-block notice (Layout: Arlina, off by default) in the theme ---- */
+#arlinablock{z-index:5000001!important;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:m3-fade .25s var(--m3-ease)}
+#arlinablock .inner{opacity:1;padding:28px 24px 24px;border-radius:28px;background:#fefefe;color:#48525c;box-shadow:0 10px 30px rgba(30,30,30,.18);animation:m3-rise .4s var(--m3-ease)}
+#arlinablock h2{margin:0 0 6px;font-size:20px;color:#161617;opacity:1}
+#arlinablock p{margin:0 0 18px;font-size:13px}
+#arlinablock button{min-height:40px;padding:8px 24px;border:1px solid #767676;border-radius:20px;background:none;color:#161617;font-size:13px;font-weight:500;box-shadow:none}
+#arlinablock button:hover{border-color:var(--m3-primary);border-radius:20px;background:none;color:#161617;box-shadow:var(--m3-glow)}
+#arlinablock button.active,#arlinablock button:hover.active{border-color:transparent;border-radius:20px;background:var(--m3-primary);color:#fefefe;box-shadow:none}
+#arlinablock .fixblock{border-radius:16px;background:#f7f9f8;color:#48525c;font-size:13px;line-height:1.7;box-shadow:none}
+#arlinablock li{margin-bottom:12px}
+#arlinablock img{max-width:100%;margin-top:6px;border-radius:8px}
+.dark-mode #arlinablock .inner{background:#2d2d30;color:#b8bbbf}
+.dark-mode #arlinablock h2,.dark-mode #arlinablock button{color:#fefefe}
+.dark-mode #arlinablock .fixblock{background:#252526;color:#b8bbbf}
+
+/* ---- footer (layouts/_partials/blogger/footer.html): one compact block in the middle, the same gap between its parts,
+   their headings on one line; it adapts to its own width, whether the menu is open or collapsed ---- */
+main>#add-widget:not(:has(.widget)){display:none}
+main>#main-widget:has(+#add-widget:not(:has(.widget))){margin-bottom:0}
+.footbar{padding-top:0;padding-bottom:20px;font-size:13px;line-height:20px}
+.footbar::before{content:'';display:block;margin-bottom:32px;border-top:1px solid #ebeced}
+.dark-mode .footbar::before{border-color:rgba(255,255,255,.1)}
+@media (min-width:641px){.nav-menu:checked+.mainWrapper .mainIner.mainIner .footbar{padding-left:90px;padding-right:30px}}
+.foot-in{max-width:1040px;margin:0 auto;container-type:inline-size}
+.footbar ul{list-style:none;margin:0;padding:0}
+.footbar p{margin:0}
+.footbar a{color:inherit;transition:color .2s var(--m3-ease)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px 40px;align-items:center;color:#48525c}
+.foot-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 40px;align-items:start}
+.dark-mode .foot,.dark-mode .footbar .credit{color:#989b9f}
+.foot h2,.foot-brand{height:30px;margin:0 0 8px}
+.foot h2{font-size:14px;line-height:30px;font-weight:700;color:#161617}
+.dark-mode .foot h2{color:#fefefe}
+.foot-brand{display:flex;align-items:center;gap:8px;width:max-content}
+.footbar .foot-brand,.dark-mode .footbar .foot-brand{color:#161617}.dark-mode .footbar .foot-brand{color:#fefefe}
+.foot-brand img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 5px 0 rgba(125,125,125,.63)}
+body .footbar.footbar .foot-in .foot-brand.foot-brand>span:not(pre):not(code):not(kbd){font:700 18px/30px Poppins,sans-serif!important;letter-spacing:.1px}
+.foot-about p{line-height:22.75px}
+.foot-social{display:flex;gap:16px;margin-top:20px!important}
+.foot-social li a.social-button{width:32px;height:32px;margin:0;border-radius:10px;box-sizing:border-box}
+.foot-social li a.social-button svg{width:19px;height:19px}
+.foot-social li a.social-button.twitter svg{width:17px;height:17px}
+.foot-links{display:grid;grid-template-columns:auto auto;gap:0 40px}
+.foot-links li{line-height:22px}
+.foot-links ul+h2{margin-top:4px}
+/* the landing page's card, value for value (.news in its style.css) */
+.foot-news{padding:28px 30px 26px;border-radius:16px;font-size:14px;line-height:22.4px;background:#fefefe;box-shadow:0 10px 20px 0 rgba(30,30,30,.07);transition:box-shadow .3s var(--m3-ease),background-color .35s var(--m3-ease)}
+.dark-mode .foot-news{background:#2d2d30}
+.foot .foot-news h2{height:auto;margin:0 0 8px;font-size:18px;line-height:22.5px}
+.foot-news p{font-size:13px;line-height:21.45px}
+.foot-news form{display:flex;gap:10px;margin:18px 0 10px}
+.foot-news label{position:relative;flex:1;min-width:0}
+.foot-news label svg{position:absolute;top:11px;left:16px;width:18px;height:18px;fill:#48525c;pointer-events:none;transition:fill .2s var(--m3-ease)}
+.dark-mode .foot-news label svg{fill:#989b9f}
+.foot-news label:focus-within svg{fill:var(--m3-primary)}
+.foot-news input{display:block;width:100%;height:40px;box-sizing:border-box;padding:0 18px 0 44px;border:0;border-radius:28px;outline:0;background:rgba(236,239,241,.8);color:#161617;font-size:13px;line-height:20.8px;letter-spacing:.1px;transition:box-shadow .2s var(--m3-ease)}
+.dark-mode .foot-news input{background:#252526;color:#fefefe}
+.foot-news input::placeholder{color:#48525c;opacity:1}.dark-mode .foot-news input::placeholder{color:#989b9f}
+.foot-news input:focus{box-shadow:0 0 0 2px var(--m3-primary)}
+.foot-news .button{flex:none;justify-content:center;margin:0;min-height:40px;padding:8px 24px;border:1px solid transparent;font-size:13px;line-height:22px;box-shadow:0 10px 20px 0 rgba(30,30,30,.1);cursor:pointer}
+.foot-news .button:hover{opacity:1}
+.footbar .foot-note,.footbar .credit{font-size:11.9px}
+.footbar .foot-note{line-height:19.635px}
+.footbar .foot-note a,.footbar .credit-content a{color:var(--m3-primary)}
+.footbar .credit{margin-top:28px}
+.footbar .credit p{margin:0;white-space:normal}
+@media (hover:hover){.foot-links a:hover,.foot-brand:hover{color:var(--m3-primary)}.foot-note a:hover{text-decoration:underline}.foot-news:hover{box-shadow:var(--m3-glow)}}
+@container (max-width:960px){.foot{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:540px){.foot-main{grid-template-columns:minmax(0,1fr)}.foot-links{grid-template-columns:1fr 1fr}.foot-links li{line-height:32px}.foot-news{padding:24px 20px 22px}}
+@container (max-width:390px){.foot-news form{flex-direction:column}.foot-news label{flex:none}}
+@media (max-width:640px){.footbar{padding-bottom:70px}.footbar::before{margin-bottom:28px}}
+
+/* ---- collapsed menu (computers and tablets): round highlights centered on the icons, the icons and lines centered
+   in the bar, and the item's name floating beside the pointer (static/js/theme/tips.js) ---- */
+@media (min-width:641px){
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li:not(.close)>.link{display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;margin-left:2px;padding:0;border-radius:50%;transition:background-color .2s var(--m3-ease)}
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li:not(.close)>.link svg:not(.name){width:20px;height:20px}
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li.break:after{margin:10px 12px!important}
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>.sosmed{padding:11px 14px 21px}
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li.sosmed>.link{margin-left:0;cursor:pointer}
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li>.link:focus-visible{outline:2px solid var(--m3-primary);outline-offset:-2px}
+@media (hover:hover){.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>.sosmed>.link:hover{background-color:var(--m3-state)}}
+}
+
+/* ---- hover texts: a frosted label that floats along with the pointer (static/js/theme/tips.js) ---- */
+.tip{position:fixed;z-index:5000002;top:0;left:0;max-width:min(320px,calc(100vw - 16px));padding:5px 12px;box-sizing:border-box;border-radius:13px;font-size:11.5px;font-weight:500;line-height:16px;letter-spacing:.1px;overflow-wrap:anywhere;pointer-events:none;opacity:0;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 4px 14px rgba(0,0,0,.16);transition:opacity .15s var(--m3-ease);border:1px solid rgba(0,0,0,.08);background:rgba(254,254,254,.72);color:#161617}
+.dark-mode .tip{border:1px solid rgba(255,255,255,.12);background:rgba(58,58,61,.68);color:#fefefe}
+.tip.show{opacity:1;transition:opacity .15s var(--m3-ease),transform .12s var(--m3-ease)}
+@media (prefers-reduced-transparency:reduce){.tip{background:#fefefe;-webkit-backdrop-filter:none;backdrop-filter:none}.dark-mode .tip{background:#3a3a3d}}

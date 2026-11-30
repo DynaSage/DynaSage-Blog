@@ -1,0 +1,25 @@
+---
+title: "Photochromic Dye Makes Up This Novel Optical Memristor"
+date: 2024-10-10T21:04:00+05:30
+lastmod: 2024-10-10T21:04:07+05:30
+url: "/2024/10/photochromic-dye-makes-up-this-novel.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/10/memristor.png?w=800"
+snippet: "Despite being much in the zeitgeist lately, we have to confess to still being a bit fog…"
+summary_text: "Despite being much in the zeitgeist lately, we have to confess to still being a bit foggy about exactly what memristors are. The “mem” part ..."
+description: ""
+blogger_id: "post-2773919149416028385"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/10/memristor.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/10/memristor.png 1089w, https://hackaday.com/wp-content/uploads/2024/10/memristor.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/10/memristor.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/10/memristor.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="727269" data-permalink="https://hackaday.com/2024/10/10/photochromic-dye-makes-up-this-novel-optical-memristor/memristor-3/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/10/memristor.png" data-orig-size="1089,613" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="memristor" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/10/memristor.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/10/memristor.png?w=800" tabindex="0" role="button" /></div><p>Despite being much in the zeitgeist lately, we have to confess to still being a bit foggy about exactly what memristors are. The “mem” part of their name seems to be the important bit, implying a memory function, but the rest of the definition seems somewhat negotiable — enough so that you can <a href="https://www.youtube.com/watch?v=ng_8gWLobhQ" target="_blank">make a memristor from a bit of photochromic dye</a>.</p>
+<p>Now, we’ll leave the discussion of whether [Markus Bindhammer]’s rather complex optical memory cell officially counts as a memristor to the comments below, and just go through the technical details here. The heart of this experimental device is a photochromic dye known as <em>cis</em>-1,2-dicyano-1,2-bis(2,4,5-<wbr />trimethyl-3-thienyl)ethene, mercifully shortened to CMTE, which has the useful property of having two stable states. Transitioning from the open state to the closed state occurs when UV light shines upon it, while switching back to the closed state is accomplished with a pulse of green light. Absent the proper wavelength of light, both states are stable, making non-volatile information storage possible.</p>
+<p>To accomplish this trick, [Markus] filled a quartz cuvette with a little CMTE-doped epoxy resin. Inside a light-tight enclosure, two lasers — one at 405 nm wavelength, the other at 532 nm — are trained on the cuvette through a dichroic mirror. On the other side of the CMTE resin, he placed a VEML7700 high-accuracy ambient light sensor. An Arduino Nano reads the light sensor and controls the lasers. Writing and erasing are accomplished by turning on the proper laser for a short amount of time; reading the state of the cell involves a carefully timed pulse from the 405 nm laser followed by a 532 nm pulse and watching the output of the sensor.</p>
+<p>Is a one-bit memory device that uses a dye that goes for €300 per gram and a pair of laser diodes practical? Of course not, but it’s still pretty cool, and we appreciate all the effort and expense [Markus] went to with this one. Now, if you want some fuel for the “It’s not a memristor” fire, <a href="https://hackaday.com/2018/08/23/memristor-may-be-fake-news/">memristors might not even be a thing</a>.</p>
+<p><span id="more-727261"></span></p>
+<p><iframe title="A novel bistable photochromic dye memristor" width="800" height="450" src="https://www.youtube.com/embed/ng_8gWLobhQ?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/10/photochromic-dye-makes-up-this-novel-optical-memristor/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

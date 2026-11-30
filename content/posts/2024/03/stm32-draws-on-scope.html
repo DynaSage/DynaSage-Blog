@@ -1,0 +1,26 @@
+---
+title: "STM32 Draws on Scope"
+date: 2024-03-10T16:38:00+05:30
+lastmod: 2024-03-10T16:38:37+05:30
+url: "/2024/03/stm32-draws-on-scope.html"
+labels: ["DIY Hacks", "Retro Computing"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/3dscope.png?w=800"
+snippet: "Drawing on an oscilloscope’s XY mode isn’t a new idea. However, if you’ve ever wanted t…"
+summary_text: "Drawing on an oscilloscope’s XY mode isn’t a new idea. However, if you’ve ever wanted to give it a go, you’d be hard-pressed to find more in..."
+description: ""
+blogger_id: "post-6283521842260300535"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="486" src="https://hackaday.com/wp-content/uploads/2024/03/3dscope.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/3dscope.png 800w, https://hackaday.com/wp-content/uploads/2024/03/3dscope.png?resize=250,152 250w, https://hackaday.com/wp-content/uploads/2024/03/3dscope.png?resize=400,243 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="668455" data-permalink="https://hackaday.com/2024/03/10/stm32-draws-on-scope/3dscope/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/3dscope.png" data-orig-size="800,486" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="3dscope" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/3dscope.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/3dscope.png?w=800" /></div><p>Drawing on an oscilloscope’s XY mode isn’t a new idea. However, if you’ve ever wanted to give it a go, you’d be hard-pressed to find <a href="https://www.youtube.com/watch?v=TAfWea21ooM" target="_blank">more information</a> than the nearly hour-and-a-half video about the topic from [Low Byte Productions]. You can check out the video below.</p>
+<p>If you prefer to jump straight into the code, there’s a <a href="https://github.com/lowbyteproductions/3d-oscilloscope-renderer" target="_blank">GitHub</a> page. While the code is specific to the STM32, you can apply the ideas to anything.</p>
+<p><span id="more-668448"></span></p>
+<p>The theory, of course, is simple. Generate voltages for the scope’s X and Y inputs. How hard can it be? The devil, of course, is in the details. You need a reliable way to generate voltages in sync with each other, and depending on how you do that, you may need additional filtering to get good results.</p>
+<p>The filtering is particularly important in this case because [Low Byte Productions] uses PWM outputs. While these are very simple to create, they do tend to have high-frequency noise on their outputs.</p>
+<p>Once you have the idea, there are plenty of things you can do with a scope output. These projects work great with old analog scopes, and we see <a href="https://hackaday.com/2013/07/01/turning-grandpas-o-scope-into-a-clock/">clocks</a> made like this fairly often. We also see a number of <a href="https://hackaday.com/2020/05/07/scopetrex-is-a-game-console-for-your-oscilloscope/">video games</a>. Heck, <a href="https://hackaday.com/2023/10/18/2023-hackaday-supercon-badge-welcome-to-the-vectorscope/">even a badge</a>.</p>
+<p><iframe title="Rendering 3D Graphics On An Oscilloscope" width="800" height="450" src="https://www.youtube.com/embed/TAfWea21ooM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/10/stm32-draws-on-scope/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

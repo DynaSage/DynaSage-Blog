@@ -1,0 +1,67 @@
+---
+title: "Hybrid Mechanical Clock Shows it Both Ways"
+date: 2025-04-01T18:35:00+05:30
+lastmod: 2025-07-06T16:42:45+05:30
+url: "/2025/04/hybrid-mechanical-clock-shows-it-both.html"
+labels: ["3D Printing", "DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?w=800"
+snippet: "Hybrid Mechanical Clock Blends Digital and Analog Time Hybrid Mechanical Clock Blends D…"
+summary_text: "Hybrid Mechanical Clock Blends Digital and Analog Time Hybrid Mechanical Clock Blends Digital and Analog Time Inspired by recent innovative ..."
+description: ""
+blogger_id: "post-8649369962281512318"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hybrid Mechanical Clock Blends Digital and Analog Time</title>
+  <meta name="description" content="This innovative 3D-printed clock combines analog and digital timekeeping with a unique, single-motor mechanism. Learn how it works and how to build your own.">
+</head>
+<body>
+
+<h1>Hybrid Mechanical Clock Blends Digital and Analog Time</h1>
+
+<div>
+<img width="800" height="447" src="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Hybrid Mechanical Clock" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg 1298w, https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?resize=250,140 250w, https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?resize=400,224 400w, https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?resize=800,447 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="770109" data-permalink="https://hackaday.com/2025/04/01/hybrid-mechanical-clock-shows-it-both-ways/hybridclock_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg" data-orig-size="1298,726" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hybridclock_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_feat.jpg?w=800" />
+</div>
+
+<p>Inspired by recent innovative clock designs, maker [shiura] has created a stunning 3D-printed hybrid clock that seamlessly blends analog and digital time displays. This unique timepiece showcases a captivating mechanism powered by a single motor, making it a remarkable feat of engineering.</p>
+
+<h2>Ingenious Mechanism Driven by a Single Motor</h2>
+
+<p>The clock's face features multiple rotating rings, giving it a complex appearance. However, the underlying mechanism is surprisingly simple, driven by a single stepper motor.  Each ring has a small hook that interacts with its neighboring ring. As one ring completes a full rotation from 0 to 9, its hook advances the next ring by one digit. This chain reaction continues across all the rings, creating a captivating visual display of time.</p>
+
+<p>The rightmost ring represents the single minutes, rotating continuously from 0 to 9.  Once it completes a rotation, it triggers the ten-minute ring to advance.  This cascading effect continues for the remaining rings, representing the hours.  While this mechanism means the analog minute hand jumps forward every ten minutes instead of moving smoothly, it's a clever compromise for the elegant simplicity of the design.</p>
+
+<a href="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg" target="_blank"><img loading="lazy" decoding="async" data-attachment-id="770108" data-permalink="https://hackaday.com/2025/04/01/hybrid-mechanical-clock-shows-it-both-ways/hybridclock_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg" data-orig-size="1080,683" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hybridclock_detail" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg?w=800" class="alignright size-medium wp-image-770108" src="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg?w=400" alt="Detail of the Hybrid Clock Mechanism" width="400" height="253" srcset="https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg 1080w, https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg?resize=250,158 250w, https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg?resize=400,253 400w, https://hackaday.com/wp-content/uploads/2025/03/hybridclock_detail.jpg?resize=800,506 800w" sizes="auto, (max-width: 400px) 100vw, 400px" /></a>
+
+<h2>Electronics and Control</h2>
+
+<p>The electronics driving this ingenious clock are surprisingly minimal. A 28BYJ-48 geared stepper motor, combined with its driver board, provides the mechanical power.  A Seeed Studio XIAO ESP32C6 microcontroller acts as the brains of the operation. This WiFi-enabled microcontroller fetches the current time from the internet and controls the stepper motor accordingly.  It's important to note that because of the mechanical nature of the time display, updating the time can take a while as the rings rotate into position. The video embedded below demonstrates this process at 60x speed.</p>
+
+<h2>Recreating the Hybrid Clock</h2>
+
+<p>Detailed instructions for building this clock are available on Instructables. <a href="https://www.instructables.com/Hybrid-Clock-Mechanical-Fusion-of-Digital-and-Anal/" target="_blank">You can find the complete guide here.</a> The most challenging aspect of recreating this project is likely the 3D printing process. The original design utilizes multi-material printing to achieve the detailed finish and color variations.  While it's possible to print the clock using a standard single-material 3D printer, some surface details on the face might be lost, and careful planning of filament swaps will be necessary.</p>
+
+<h2>Inspiration and Further Exploration</h2>
+
+<p>[shiura] mentions being inspired by a recent post about a sliding tile clock, which sparked the idea for this hybrid creation. You can check out the sliding tile clock project <a href="https://hackaday.com/2025/03/31/building-a-sliding-tile-clock/">here</a>.  This demonstrates how innovative projects often inspire new and exciting creations within the maker community.</p>
+
+
+<h2>Watch the Clock in Action</h2>
+
+<p>See the hybrid clock in motion and witness the intricate mechanism at work:</p>
+
+<iframe loading="lazy" title="Hybrid Clock - Mechanical Fusion of Digital and Analog Clocks" width="800" height="450" src="https://www.youtube.com/embed/1tuMgLnDYpg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/01/hybrid-mechanical-clock-shows-it-both-ways/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

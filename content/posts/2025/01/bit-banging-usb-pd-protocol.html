@@ -1,0 +1,22 @@
+---
+title: "Bit-Banging the USB-PD Protocol"
+date: 2025-01-11T02:32:00+05:30
+lastmod: 2025-01-11T02:32:57+05:30
+url: "/2025/01/bit-banging-usb-pd-protocol.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?w=800"
+snippet: "For one-off projects, adding a few integrated circuits to a PCB is not too big of a dea…"
+summary_text: "For one-off projects, adding a few integrated circuits to a PCB is not too big of a deal. The price of transistors is extremely low thanks t..."
+description: ""
+blogger_id: "post-5425643349072610987"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="600" src="https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg 1067w, https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?resize=250,187 250w, https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?resize=400,300 400w, https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?resize=800,600 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="752994" data-permalink="https://hackaday.com/2025/01/10/bit-banging-the-usb-pd-protocol/esp32-usbpd-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg" data-orig-size="1067,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="esp32-usbpd-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/01/esp32-usbpd-main.jpg?w=800" /></div><p>For one-off projects, adding a few integrated circuits to a PCB is not too big of a deal. The price of transistors is extremely low thanks to Moore and his laws, so we’re fairly free to throw chips around like peanuts. But for extremely space-constrained projects, huge production runs, or for engineering challenges, every bit of PCB real estate counts. [g3gg0] falls into the latter group, and this project aims to remove the dedicated USB-PD module from a lighting project and instead <a href="https://www.g3gg0.de/esp32/esp32-pd-usb-pd-using-esp32-zigbee-crib/" target="_blank">bit-bang the protocol with the ESP32 already on the board</a>.</p>
+<p>The modern USB power delivery (PD) protocol isn’t quite as simple as older USB ports that simply present a 5V source to whatever plugs itself into the port. But with the added complexity we get a lot more capability including different voltages and greater power handling capabilities. The first step with the PD protocol is to communicate with a power source, which requires a 1.2V 600kHz signal. Just generating the signal is challenging enough, but the data encoding for USB requires level changes to encode bits rather than voltage levels directly. With that handled, the program can then move on to encoding packets and sending them out over the bus.</p>
+<p>After everything is said and done, [g3gg0] has a piece of software that lets the ESP32 request voltages from a power supply, sniff and log PD communication, and inject commands with vendor defined messages (VDM), all without needing to use something like a CH224K chip which would normally offload the USB-PD tasks. For anyone looking to save PCB space for whatever reason, this could be a valuable starting point. To see some more capabilities of the protocol, <a href="https://hackaday.com/2024/01/10/usb-c-power-supply-pushes-almost-2-kw/">check out this USB-PD power supply that can deliver 2 kW</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/01/10/bit-banging-the-usb-pd-protocol/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

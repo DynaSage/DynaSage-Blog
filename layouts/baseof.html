@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+{{- $v := partial "view" . }}
+<html dir='ltr' lang='{{ site.Data.settings.language | default "en" }}' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:dmata='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+{{ partial "head" (dict "p" . "v" $v) }}
+</head>
+<body class='dark-mode' id='mainContent'>
+{{- if site.Data.settings.adultContent }}{{ partial "adult-warning" . }}{{ end }}
+<!-- Reading Progress bar -->
+<div class='progress-container'>
+<div class='progress-bar' id='myBar' style='width:0%;'></div>
+</div>
+<!-- Toast Notification -->
+<div class='tNtf' id='toastNotif'></div>
+<!-- Preloader -->
+<div id='preloader'>
+<div id='loader' style='max-width:100%; max-height:100%;'>
+<div class='load'>
+<div class='one'></div>
+<div class='two'></div>
+<div class='three'></div>
+</div></div>
+<div style='width: 100px; height: 100px'>
+</div></div>
+{{ partialCached "raw" "body-dark" "body-dark" }}
+<input autocomplete='off' class='nav-menu hidden' id='offnav-menu' type='checkbox'/>
+<script>try{document.getElementById('offnav-menu').checked=innerWidth>640&&localStorage.getItem('menu')==='collapsed'}catch(e){}document.currentScript.remove()</script>
+<div class='mainWrapper'>
+<div class='mainIner{{ if $v.multi }} multipleItem{{ end }}{{ if $v.home }} home{{ end }}{{ if $v.single }} singleItem{{ end }}{{ if $v.page }} page{{ end }}{{ if $v.post }} post{{ end }}{{ if $v.error }} error-404{{ end }}' id='mainIner'>
+{{- if not $v.error }}
+<!-- Header -->
+{{ partial "shared" (dict "name" "header" "html" (partial "blogger/header" (dict "p" . "v" $v))) }}
+<!-- Iklan Billboard -->
+{{- if $v.multi }}
+{{ partial "layout-section" (dict "id" "large-ads" "p" . "v" $v) }}
+{{- end }}
+<div class='mainContainer'>
+<div class='mainbar'>
+<main>
+{{ block "main" (dict "p" . "v" $v) }}{{ end }}
+</main>
+</div>
+{{ partial "shared" (dict "name" "sidebar" "html" (partial "sidebar" (dict "p" . "v" $v))) }}
+</div>
+<!-- Blog Footer -->
+{{ partial "shared" (dict "name" "footer" "html" (partialCached "blogger/footer" . "footer")) }}
+{{- else }}
+{{ block "error" . }}{{ end }}
+{{- end }}
+</div>
+{{- if not $v.error }}
+<div class='asideIner{{ if $v.single }} singleItem{{ end }}'>
+{{ partial "shared" (dict "name" "nav" "html" (partialCached "nav-widget" . "nav-widget")) }}
+</div>
+{{- end }}
+</div>
+{{- if not $v.error }}
+{{- with site.Data.settings.language }}{{ if ne . "en" }}<script>window.BLOG_LANG='{{ . }}'</script>{{ end }}{{ end }}
+{{ partialCached "raw" "foot-common" "foot-common" }}
+<script src='/js/theme/menu.js?v={{ substr (readFile "static/js/theme/menu.js" | md5) 0 8 }}' defer='defer'></script>
+<script src='/js/theme/tips.js?v={{ substr (readFile "static/js/theme/tips.js" | md5) 0 8 }}' defer='defer'></script>
+{{- if $v.multi }}
+{{ partialCached "raw" "foot-multi" "foot-multi" }}
+<script src='/js/labels.js' defer='defer'></script>
+{{- end }}
+{{- if $v.single }}
+{{- if $v.post }}
+<script src='/js/theme/read-aloud.js?v={{ substr (readFile "static/js/theme/read-aloud.js" | md5) 0 8 }}' defer='defer'></script>
+{{- end }}
+{{- if ne site.Data.settings.lightbox false }}
+<script src='/js/lightbox.js?v={{ substr (readFile "static/js/lightbox.js" | md5) 0 8 }}' defer='defer'></script>
+{{- end }}
+{{ partialCached "raw" "foot-single" "foot-single" }}
+{{- end }}
+{{ block "scripts" (dict "p" . "v" $v) }}{{ end }}
+{{- end }}
+</body>
+</html>

@@ -1,0 +1,7 @@
+{{- /* <aside class='sidebar'>: sections sidebar-widget and sidebar-sticky, arranged in
+     data/layout.json (Admin -> Layout). Hidden gadgets are not rendered, exactly as on Blogger. */ -}}
+{{- $v := .v -}}
+<aside class='sidebar'>
+{{ partial "layout-section" (dict "id" "sidebar-widget" "p" $.p "v" $v) }}
+{{ partial "layout-section" (dict "id" "sidebar-sticky" "p" $.p "v" $v) }}
+</aside>

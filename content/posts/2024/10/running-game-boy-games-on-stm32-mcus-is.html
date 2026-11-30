@@ -1,0 +1,22 @@
+---
+title: "Running Game Boy Games On STM32 MCUs is Peanuts"
+date: 2024-10-08T21:05:00+05:30
+lastmod: 2024-10-08T21:05:34+05:30
+url: "/2024/10/running-game-boy-games-on-stm32-mcus-is.html"
+labels: ["Gaming"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?w=800"
+snippet: "Using a STM32F429 Discovery board [Jan Zwiener] put together a Game Boy-compatible syst…"
+summary_text: "Using a STM32F429 Discovery board [Jan Zwiener] put together a Game Boy-compatible system called STM32Boy. It is based around the Peanut-GB ..."
+description: ""
+blogger_id: "post-4019152250240649088"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="364" src="https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png 975w, https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?resize=250,114 250w, https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?resize=400,182 400w, https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?resize=800,364 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="727087" data-permalink="https://hackaday.com/2024/10/08/running-game-boy-games-on-stm32-mcus-is-peanuts/stm32boy_tetris/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png" data-orig-size="975,444" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="stm32boy_tetris" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/10/stm32boy_tetris.png?w=800" tabindex="0" role="button" /></div><p>Using a STM32F429 Discovery board [Jan Zwiener] put together a Game Boy-compatible system called <a href="https://github.com/jnz/stm32boy" target="_blank">STM32Boy</a>. It is based around the <a href="https://github.com/deltabeard/Peanut-GB" target="_blank">Peanut-GB</a> Game Boy emulator core, which is a pretty nifty and fast single-header GB emulator library in C99. Considering that the average 32-bit MCU these days is significantly faster than the ~4 MHz  8-bit Sharp SM83 (Intel 8080/Zilog Z80 hybrid) in the original Game Boy it’s probably no surprise that the STM32F429 (up to 180 MHz) can emulate this 8-bit SoC just fine.</p>
+<p>Since Peanut-GB is a library, the developer using it is expected to provide their own routines to read and write RAM and ROM and to handle errors. Optional are the line drawing, audio read/write and serial Tx/Rx functions, with the library providing reset and a host of other utility functions. Audio functionality is provided externally, such as using the provided MiniGB APU. Although fast, it comes with a range of caveats that limit compatibility and accuracy.</p>
+<p>For STM32Boy, [Jan] uses the LCD screen that’s on the STM32 development board to render the screen on, along with a Game Boy skin. The LCD’s touch feature is then used for the controls, as can be elucidated from the <a href="https://github.com/jnz/stm32boy/blob/main/Core/Src/main.c" target="_blank">main source file</a>. Of note is that the target GB ROM is directly compiled into the firmware image rather than provided via an external SD card. This involves using the <a href="https://linux.die.net/man/1/xxd" target="_blank">xxd</a> tool to create a hex version of the ROM image that can be included. Not a bad way to get a PoC up and running, but we imagine that if you want to create a more usable GB-like system it should at least be able to play more than one game without having to reflash the MCU.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/08/running-game-boy-games-on-stm32-mcus-is-peanuts/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

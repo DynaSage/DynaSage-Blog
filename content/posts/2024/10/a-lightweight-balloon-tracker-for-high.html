@@ -1,0 +1,22 @@
+---
+title: "A Lightweight Balloon Tracker For High Altitude Missions"
+date: 2024-10-04T01:31:00+05:30
+lastmod: 2024-10-04T01:31:01+05:30
+url: "/2024/10/a-lightweight-balloon-tracker-for-high.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?w=800"
+snippet: "It’s pretty easy to take a balloon, fill it up with helium, and send it up in to the up…"
+summary_text: "It’s pretty easy to take a balloon, fill it up with helium, and send it up in to the upper atmosphere. It’s much harder to keep track of it ..."
+description: ""
+blogger_id: "post-4977868227398170021"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="448" src="https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png 924w, https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?resize=250,140 250w, https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?resize=400,224 400w, https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?resize=800,448 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="725240" data-permalink="https://hackaday.com/2024/10/03/a-lightweight-balloon-tracker-for-high-altitude-missions/screenshot-2024-09-30-210638/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png" data-orig-size="924,518" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="Screenshot 2024-09-30 210638" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/Screenshot-2024-09-30-210638-e1727694418516.png?w=800" tabindex="0" role="button" /></div><p>It’s pretty easy to take a balloon, fill it up with helium, and send it up in to the upper atmosphere. It’s much harder to keep track of it and recover it when it falls back to Earth. If you’re trying to do that, you might find some value <a href="https://github.com/New-England-Weather-Balloon-Society/Tiny4FSK" target="_blank">in the Tiny4FSK project from the New England Weather Balloon Society.</a></p>
+<p>Tiny4FSK is intended to be a very small solution for high-altitude tracking. As you might have guessed from the name, it communicates via 4FSK—four frequency shift keying. Basically, it communicates data via four separate tones. Based around the SAMD21G18A microcontroller, it’s designed to run on a single AA battery, which should last for anywhere from 10-17 hours. It communicates via a Si4063 transmitter set up to communicate on 433.2 MHz, using the <a href="https://github.com/projecthorus/horusdemodlib/wiki/2---Modem-Details#horus-binary-v1-mode-4-fsk" target="_blank">Horus Binary v2 system</a>. As for data, it’s hooked up with a GPS module and a BME280 environmental sensor for location. The balloon can figure out where it is, and tell you the temperature, pressure, and humidity up there, too.</p>
+<p>If you’re looking for a lightweight balloon tracker, this one might be very much up your alley. <a href="https://hackaday.com/2021/03/10/high-altitude-balloon-tracker-does-landing-prediction-with-pi-pico/">We’ve featured other projects in this vein, too.</a> Meanwhile, if you’re developing something new in the high-altitude ballooning space, you could keep it to yourself. Or, alternatively, you could tell us <a href="http://hackaday.com/submit-a-tip">via the tipsline</a> and we’ll tell everybody else. Your call!</p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/03/a-lightweight-balloon-tracker-for-high-altitude-missions/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

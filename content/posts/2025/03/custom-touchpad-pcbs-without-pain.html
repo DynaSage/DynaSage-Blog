@@ -1,0 +1,23 @@
+---
+title: "Custom Touchpad PCBs Without The Pain"
+date: 2025-03-07T01:11:00+05:30
+lastmod: 2025-03-07T01:11:06+05:30
+url: "/2025/03/custom-touchpad-pcbs-without-pain.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg?w=800"
+snippet: "Many of us use touch pads daily on our laptops, but rarely do we give much thought abou…"
+summary_text: "Many of us use touch pads daily on our laptops, but rarely do we give much thought about what they really do. In fact they are a PCB matrix ..."
+description: ""
+blogger_id: "post-2841558093590358949"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="766676" data-permalink="https://hackaday.com/2025/03/06/custom-touchpad-pcbs-without-the-pain/touchpad-pcb-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="touchpad-pcb-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/touchpad-pcb-featured.jpg?w=800" /></div><p>Many of us use touch pads daily on our laptops, but rarely do we give much thought about what they really do. In fact they are a PCB matrix of conductive pads, with a controller chip addressing it and sensing the area of contact. Such a complex and repetitive pattern can be annoying to create by hand in an EDA package, so <a href="https://github.com/timonsku/Touchpad-Generator" target="_blank">[Timonsku] has written a script</a> to take away the work.</p>
+<p>It starts with an OpenSCAD script (originally written by Texas Instruments, and released as open source) that creates a diamond grid, which can be edited to the required dimensions and resolution. This is then exported as a DXF file, and the magic begins in a Python script. After adjustment of variables to suit, it finishes with an Eagle-compatible board file which should be importable into other EDA packages.</p>
+<p>We’ve never made a touchpad ourselves, but having dome other such repetitive PCB tasks we feel the pain of anyone who has. Looking at this project we’re struck by the thought that its approach could be adapted for other uses, so it’s one to file away for later.</p>
+<p>This isn’t the first <a href="https://hackaday.com/2021/11/16/making-your-own-touchpad-with-pwm-and-rust/">home-made touchpad project</a> we’ve brought you.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/06/custom-touchpad-pcbs-without-the-pain/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

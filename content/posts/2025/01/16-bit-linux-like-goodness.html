@@ -1,0 +1,25 @@
+---
+title: "16-bit Linux-like Goodness"
+date: 2025-01-05T17:34:00+05:30
+lastmod: 2025-01-05T17:34:36+05:30
+url: "/2025/01/16-bit-linux-like-goodness.html"
+labels: ["DIY Hacks", "Linux"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/01/elks.png?w=731"
+snippet: "We see many 16-bit retrocomputers around here based on Intel and Intel-like chips such…"
+summary_text: "We see many 16-bit retrocomputers around here based on Intel and Intel-like chips such as the 8086, 8088, V20, and similar. While they don’t..."
+description: ""
+blogger_id: "post-991089637342690790"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="731" height="625" src="https://hackaday.com/wp-content/uploads/2025/01/elks.png?w=731" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/01/elks.png 800w, https://hackaday.com/wp-content/uploads/2025/01/elks.png?resize=250,214 250w, https://hackaday.com/wp-content/uploads/2025/01/elks.png?resize=400,342 400w, https://hackaday.com/wp-content/uploads/2025/01/elks.png?resize=731,625 731w" sizes="(max-width: 731px) 100vw, 731px" data-attachment-id="752304" data-permalink="https://hackaday.com/2025/01/05/16-bit-linux-like-goodness/elks/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/01/elks.png" data-orig-size="800,684" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="elks" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/01/elks.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/01/elks.png?w=731" /></div><p>We see many 16-bit retrocomputers around here based on Intel and Intel-like chips such as the 8086, 8088, V20, and similar. While they don’t seem very powerful by today’s standards, they were perfectly capable machines and, thanks to <a href="https://github.com/ghaerr/elks" target="_blank">Elks</a> (Embeddedable Linux Kernel Subset), you can run something fairly Linux-like on these devices.</p>
+<p>The requirements are light: 512K of RAM is desirable, but you can do something with 256K. If you have ROM, you can even get by with 128K. Most importantly, the system doesn’t require a memory management unit to remap memory like many operating systems.</p>
+<p><span id="more-752298"></span></p>
+<p>The project has been around for a bit, but has had some recent updates both for the runtime and the build system. For example, you can now build under WSL or using the Open Watcom C compiler. Executables are now compressed, and there’s a new cache system. The kernel and standard library no longer use long division, to improve perfomance.</p>
+<p>If you want to try the system, you can boot it in an emulator on your <a href="https://copy.sh/v86/?profile=elks" target="_blank">browser</a>. Just log in as “root.” There’s even a fake serial port available. Plus you can play Adventure. Or Doom.</p>
+<p>We’ve seen Elks in some <a href="https://hackaday.com/2024/09/21/theres-no-lower-spec-linux-machine-than-this-one/">very strange places</a>. <a href="https://hackaday.com/2023/10/13/because-you-can-linux-on-an-arduino-uno/">Really strange</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/01/05/16-bit-linux-like-goodness/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

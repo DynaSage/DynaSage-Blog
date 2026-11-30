@@ -1,0 +1,188 @@
+---
+title: "Apple's A12 and A13 Chips Facing New Unpatchable Exploit"
+date: 2026-06-20T14:15:09+05:30
+lastmod: 2026-06-20T14:15:09+05:30
+url: "/2026/06/apples-a12-and-a13-chips-facing-new.html"
+labels: ["Apple", "iPhone", "Security"]
+author: "Utsanjan Maity"
+image: "https://images.macrumors.com/article-new/2023/06/iPhone-11-Pro-Feature-Green.jpg"
+snippet: "A New, Unpatchable Exploit Threatens Apple's A12 and A13 iPhones In a significant devel…"
+summary_text: "A New, Unpatchable Exploit Threatens Apple's A12 and A13 iPhones In a significant development for the world of cybersecurity and Apple devic..."
+description: ""
+blogger_id: "post-8940233246611513437"
+comments: true
+comment_count: 0
+release: published
+---
+<body>
+
+    <h1>A New, Unpatchable Exploit Threatens Apple's A12 and A13 iPhones</h1>
+
+    <p>In a significant development for the world of cybersecurity and Apple device users, the security research firm Paradigm Shift recently <a href="https://ps.tc/pages/blog-usbliter8.html">unveiled</a> critical details about a novel hardware vulnerability. This exploit, dubbed "usbliter8," targets the foundational BootROM in Apple's A12 and A13 chips. What makes this discovery particularly concerning is that, much like its predecessors, a BootROM vulnerability cannot be fixed with software updates, leaving affected devices permanently susceptible to this exploit for their entire lifespan.</p>
+
+    <img src="https://images.macrumors.com/article-new/2023/06/iPhone-11-Pro-Feature-Green.jpg" alt="" width="2500" height="1406" class="aligncenter size-full wp-image-901956" />
+
+    <p>This news resonates deeply within the tech community, especially for owners of devices powered by these chips, including the popular iPhone XS, iPhone XR, iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, and the second-generation iPhone SE, alongside certain iPad models. The ability to permanently compromise a device at its most fundamental level opens doors to persistent custom modifications, advanced forensic analysis, and potentially more sophisticated attacks.</p>
+
+    <h2>Understanding the Foundation: What is the BootROM?</h2>
+
+    <p>To truly grasp the significance of "usbliter8," it's essential to understand what the BootROM is and why its compromise is so impactful. The BootROM, often referred to as SecureROM, is a small, unchangeable piece of code embedded directly into the silicon chip of your iPhone during the manufacturing process. Think of it as the device's very first set of instructions – the initial spark of intelligence that an iPhone executes the moment it powers on.</p>
+
+    <p>This initial code is responsible for verifying the integrity of the next stages of the boot process, ensuring that only trusted and signed software loads onto the device. It's the ultimate gatekeeper, designed to be immutable and inherently secure. Because it's "baked" into the hardware, it cannot be altered or updated once the chip has been made. This immutability is a double-edged sword: it’s incredibly secure if flawless, but catastrophic if a flaw is found.</p>
+
+    <p>If a vulnerability exists within this critical BootROM code, it means there's an irreversible backdoor into the device's core. Unlike software bugs, which Apple can patch with a simple iOS update, a BootROM vulnerability is permanent. For affected devices, this means no future software update can ever seal off this particular entry point. This permanence is what makes "usbliter8" and similar exploits so powerful and concerning for long-term device security.</p>
+
+    <h2>A Blast from the Past: The Legacy of "checkm8"</h2>
+
+    <p>The concept of an unpatchable BootROM exploit isn't entirely new in the Apple ecosystem. Many will recall the <a href="https://www.macrumors.com/2019/09/27/checkm8-bootrom-exploit-iphones-ipads/">"checkm8" exploit, released in 2019</a>. That landmark discovery sent ripples through the jailbreaking and security communities, affecting a wide range of devices from the venerable iPhone 4S all the way up to the iPhone X. "checkm8" leveraged a similar hardware flaw in the BootROM, allowing permanent control over those devices.</p>
+
+    <p>"checkm8" became the foundation for popular "tethered" jailbreaks like checkra1n, enabling users to run unsigned code and deeply customize their iPhones. Its impact was profound, demonstrating the power of a hardware-level exploit and establishing a new paradigm for persistent device compromise. For years, the iPhone X stood as the pinnacle of vulnerability to "checkm8," marking a clear line in Apple's security history.</p>
+
+    <p>Now, "usbliter8" extends this lineage, pushing the boundary of hardware exploits into a newer generation of Apple silicon. While "checkm8" covered devices through the A11 chip (iPhone X), "usbliter8" picks up where it left off, covering the A12 and A13 chips found in devices like the iPhone XS, iPhone XR, and the entire iPhone 11 series. This means that a continuous chain of unpatchable BootROM vulnerabilities now spans nearly a decade of iPhone models, from 2011's iPhone 4S right up to 2019's iPhone 11 Pro Max. This ongoing narrative underscores the immense challenge of designing perfectly secure hardware.</p>
+
+    <h2>Diving Deeper: How "usbliter8" Exploits the USB Controller</h2>
+
+    <p>So, how exactly does "usbliter8" manage to bypass Apple's stringent security measures and gain control over the BootROM? The core of the exploit lies in a cleverly identified flaw within the USB controller, a dedicated piece of hardware built into Apple's chips. This controller is responsible for handling all communication that flows through the device's USB port, especially during the crucial startup phase.</p>
+
+    <p>During startup, when an iPhone receives data via its USB port, the USB controller temporarily stores this incoming information in a special area of memory known as a buffer. Think of this buffer as a temporary holding zone or a waiting room for data packets. As data arrives, the controller uses an internal hardware pointer – an indicator that points to a specific location in memory – to keep track of where to write the incoming data within this buffer.</p>
+
+    <p>Paradigm Shift's researchers discovered a critical bug: by sending a very specific and unusual sequence of extremely small USB data packets, they could manipulate this internal hardware pointer. Instead of moving forward, as it's designed to do, the pointer could be tricked into "walking backwards" through memory. Imagine a cursor in a text document, but instead of moving right to type new letters, it starts moving left, overwriting previously written text or even the instructions of the program itself.</p>
+
+    <p>This backward movement of the pointer is catastrophic. It allows the exploit to write malicious data into memory locations that it should never, under normal circumstances, be able to access. Crucially, these restricted areas can include parts of memory where the BootROM's own instructions are stored. By overwriting these critical instructions with their own malicious code, the researchers could effectively hijack the device's boot process and gain control.</p>
+
+    <p>The researchers emphasize that this isn't a flaw in Apple's software, but rather a bug deeply embedded within the USB controller hardware itself. This distinction is vital because, as previously mentioned, hardware flaws of this nature are incredibly difficult, if not impossible, to remediate once the chip is manufactured. It's a fundamental design oversight, not a coding error that can be patched with an update.</p>
+
+    <h2>The Vulnerability Window: A11 vs. A12/A13 vs. A14+</h2>
+
+    <p>One of the most interesting aspects of the "usbliter8" vulnerability is its specific targeting of the A12 and A13 chips, while leaving preceding and succeeding generations unaffected. This reveals a fascinating glimpse into the continuous cat-and-mouse game between security researchers and hardware designers at Apple.</p>
+
+    <p>Let's consider the chips that escaped this particular flaw:</p>
+    <ul>
+        <li>
+            <strong>A11 Chip (iPhone X): Not Affected.</strong> The A11 chip, which powered the iPhone X, is immune to "usbliter8." This isn't due to any advanced, proactive defense against this specific type of pointer manipulation. Instead, its USB driver (the software component that manages the USB hardware) manually resets the memory pointer after each incoming packet. This seemingly small implementation detail acts as an accidental safeguard, preventing the pointer from ever "walking backwards" in the way required by the exploit. It’s a testament to how subtle design choices can have unforeseen security implications, both good and bad.
+        </li>
+        <li>
+            <strong>A14 and Later Chips (iPhone 12 series and newer): Also Safe.</strong> Apple has clearly learned lessons from previous exploits and continuously strives to harden its hardware. In the A14 chip and subsequent generations, Apple correctly configures a robust memory protection feature at the BootROM level. This protection acts as a formidable barrier, preventing unauthorized writes to critical memory regions, even if a pointer were somehow manipulated. This proactive defense ensures that even if a similar USB controller flaw existed, its exploitation would be significantly hampered or rendered impossible by these deeper hardware-level security measures.
+        </li>
+    </ul>
+
+    <p>This leaves the A12 and A13 chips in what Paradigm Shift aptly describes as a "vulnerable middle ground." These chips lack the accidental protection of the A11's USB driver and predate the comprehensive memory protection implemented in the A14 and later chips. They represent a specific window in Apple's silicon development where the conditions were just right for "usbliter8" to thrive. This highlights the evolutionary nature of hardware security, where each generation incorporates new defenses, but sometimes leaves transient vulnerabilities in its wake.</p>
+
+    <h2>Conquering the A13: Bypassing Pointer Authentication Codes (PAC)</h2>
+
+    <p>While gaining code execution on A12 devices proved relatively straightforward for Paradigm Shift, the A13 chip presented a much more significant challenge. This increased difficulty is attributed to a sophisticated security feature introduced by Apple called Pointer Authentication Codes, or PAC. PAC represents a major advancement in defensive security, designed to make many types of memory-related exploits far more difficult, if not impossible.</p>
+
+    <h3>What are Pointer Authentication Codes (PAC)?</h3>
+    <p>At its core, PAC is an innovative hardware-backed security mechanism that adds a cryptographic signature, or "code," to pointers. Pointers are fundamental to how computer programs access memory; they're essentially memory addresses. If a malicious actor tries to tamper with a pointer – for instance, by changing its destination to point to malicious code – PAC is designed to detect this. Before a pointer can be used, the system checks its embedded PAC signature. If the signature doesn't match the expected value (i.e., it's been tampered with), the system immediately blocks its use, preventing the exploit from succeeding.</p>
+    <p>Think of it like this: every time you try to use a key (a pointer) to open a door (a memory location), the key has a hidden cryptographic seal. If someone tries to forge the key or modify it, the seal will be broken, and the lock won't open. This makes it incredibly difficult for attackers to redirect program execution by simply overwriting a pointer, which is a common technique in many exploits.</p>
+
+    <h3>The Challenge and Triumph on A13</h3>
+    <p>The introduction of PAC on the A13 chip significantly raised the bar for exploit development. While the "usbliter8" flaw still allowed the researchers to write data to arbitrary memory locations, simply overwriting a pointer with the address of their malicious code wouldn't work. The PAC mechanism would detect the tampered pointer and prevent its execution, crashing the system instead of granting control.</p>
+    <p>Working around PAC on the A13 was a formidable task, requiring a "lengthy multi-step process," as described by Paradigm Shift. This likely involved finding ways to either:</p>
+    <ul>
+        <li><strong>Bypass PAC entirely:</strong> Discovering a flaw in the PAC implementation itself, or a way to turn it off temporarily.</li>
+        <li><strong>Forge valid PACs:</strong> Developing a method to generate a correct PAC for a malicious pointer, which requires understanding Apple's proprietary PAC generation algorithms.</li>
+        <li><strong>Find PAC-less execution paths:</strong> Identifying parts of the BootROM or early boot process where PAC checks are not yet active or can be circumvented.</li>
+    </ul>
+    <p>The successful bypass of PAC on the A13 is a testament to the sophisticated skills of the Paradigm Shift researchers. It signifies a major breakthrough, as PAC was specifically designed to mitigate the very types of memory corruption exploits that "usbliter8" leverages. Their achievement demonstrates that even advanced hardware defenses, while making exploits vastly more difficult, are not impregnable against determined and skilled adversaries.</p>
+
+    <h2>What Happens After the Exploit? Gaining Control and Capabilities</h2>
+
+    <p>Once "usbliter8" successfully exploits the BootROM, whether on an A12 or by overcoming PAC on an A13 chip, it unlocks a powerful set of capabilities that fundamentally alter the device's security posture. The exploit doesn't just crash the device; it takes control and establishes a persistent foothold.</p>
+
+    <h3>Installing a Custom Handler and Persistence</h3>
+    <p>The first crucial step after gaining initial control is to install a "custom handler." This is essentially a small piece of code injected by the exploit that takes over specific functions or interrupts during the boot process. The most important aspect of this handler is its ability to survive a device restart. This means that even if you power down your iPhone and turn it back on, the effects of the exploit (or at least the handler that facilitates them) will persist. This is a hallmark of truly powerful hardware exploits, distinguishing them from temporary software vulnerabilities that vanish after a reboot.</p>
+
+    <h3>Temporarily Lowering Security Settings</h3>
+    <p>With the custom handler in place, the exploit gains the ability to temporarily lower the device's security settings. This isn't about disabling all security forever, but rather about creating a window of opportunity during the boot process where standard security checks are relaxed or completely bypassed. This temporary relaxation of security is critical for enabling the next capability: running unsigned software.</p>
+
+    <h3>Booting Unsigned Software Without Verification</h3>
+    <p>One of Apple's core security tenets is its strict code signing policy. Every piece of software, from the operating system kernel to individual apps, must be cryptographically signed by Apple (or by a developer approved by Apple and installed through the App Store). The BootROM and subsequent boot stages rigorously verify these signatures. If a piece of software isn't signed or its signature is invalid, the device simply refuses to run it.</p>
+    <p>The "usbliter8" exploit, by taking control of the BootROM and lowering security settings, effectively disables these signature verification checks. This means that an affected device can now be forced to boot and run "unsigned software." This is the holy grail for communities interested in custom firmware, deep system modifications, and jailbreaking. It opens the door to installing alternative operating systems, custom kernels, and powerful utilities that Apple would never officially sanction.</p>
+
+    <h3>The "PWND" Signal: A Badge of Compromise</h3>
+    <p>As a final flourish, and a nod to a long-standing tradition in the hacking community, the exploit injects the string "PWND" into the iPhone's USB serial number. "PWND," a slang term derived from "owned," signifies that the device has been successfully compromised or "pwned." This convention carries over directly from <a href="https://www.macrumors.com/2019/09/27/checkm8-bootrom-exploit-iphones-ipads/">checkm8 and earlier exploits</a>, serving as a clear and unambiguous signal that the BootROM has been successfully taken over. It's a digital trophy, visible through specific diagnostic tools, confirming the exploit's success.</p>
+
+    <p>These post-exploit capabilities lay the groundwork for a range of uses, from legitimate security research and forensic data extraction (even on locked devices) to enabling "permanent" jailbreaks that persist across iOS updates. For users, it means an unparalleled level of control over their device, but also exposes them to potential risks if malicious actors were to leverage such capabilities.</p>
+
+    <h2>The Secure Enclave: An Unseen Battleground</h2>
+
+    <p>While "usbliter8" offers deep control over the main processor and boot process, it's important to clarify its relationship with the Secure Enclave. The Secure Enclave is a separate, highly isolated, and dedicated secure coprocessor within Apple's chips. Its sole purpose is to handle and protect your most sensitive data, such as your Face ID/Touch ID biometric information, cryptographic keys, and other critical security functions. It operates independently, even from the main processor, and has its own dedicated secure boot process and memory.</p>
+
+    <p>Paradigm Shift explicitly notes that "usbliter8" does not directly affect the Secure Enclave. This is a crucial distinction. It means that the fundamental hardware protections for your biometric data and critical encryption keys within the Secure Enclave remain intact, even if the main processor's BootROM is compromised. An attacker cannot simply use "usbliter8" to extract your Face ID data or cryptographic keys directly from the Secure Enclave.</p>
+
+    <p>However, the researchers also add a significant caveat: a BootROM compromise of this kind "opens up wider avenues for attacking it." This refers to the concept of an "exploit chain." While "usbliter8" doesn't directly touch the Secure Enclave, gaining such deep control over the main processor and its boot process provides an attacker with unprecedented capabilities to launch further, more sophisticated attacks. For example, with root-level access and the ability to run custom code during boot, an attacker could:</p>
+    <ul>
+        <li><strong>Monitor communications:</strong> Intercept and analyze communication channels between the main processor and the Secure Enclave, searching for information leakage or new vulnerabilities.</li>
+        <li><strong>Fuzz the Secure Enclave:</strong> Send specially crafted, malformed inputs to the Secure Enclave to try and trigger a separate, undiscovered vulnerability within its own firmware.</li>
+        <li><strong>Lower main system security:</strong> While the Secure Enclave remains isolated, the main system's reduced security might still indirectly expose components that interact with the Secure Enclave, making it easier to probe for weaknesses.</li>
+    </ul>
+    <p>So, while your biometrics aren't immediately exposed, the fundamental compromise of the main processor provides a significantly advantageous platform for a skilled attacker to then launch targeted, follow-up attacks against the Secure Enclave itself. It transforms a formidable fortress into a highly exposed target, greatly increasing the likelihood of eventual Secure Enclave compromise through a subsequent, chained exploit.</p>
+
+    <h2>Responsible Disclosure and the Security Ecosystem</h2>
+
+    <p>Paradigm Shift's handling of this vulnerability exemplifies the best practices in the world of ethical cybersecurity research, known as responsible disclosure. The firm explicitly states that it reported its findings to Apple Product Security before making any public announcement. This proactive communication is vital, allowing vendors like Apple the opportunity to understand the vulnerability, assess its impact, and potentially develop countermeasures (even if a hardware bug cannot be fully patched, mitigations might be possible for future hardware or software interactions).</p>
+
+    <p>Working with Apple on "coordinated disclosure" means that both parties agreed on a timeline and strategy for releasing the information to the public. This collaborative approach minimizes risk by ensuring that the vendor is prepared for the public release, can answer user questions, and has had time to implement any possible preventative measures or warnings. It prevents a "zero-day" situation where the vulnerability is publicly known before the vendor has any chance to react, which can be highly dangerous for users.</p>
+
+    <p>Accompanying the detailed write-up, Paradigm Shift has also published the full proof-of-concept (PoC) code at <a href="https://ps.tc/pages/blog-usbliter8.html">ps.tc</a>. Releasing a PoC is common practice in security research. It serves several purposes:</p>
+    <ul>
+        <li><strong>Verification:</strong> Allows other researchers and Apple itself to independently verify the existence and functionality of the exploit.</li>
+        <li><strong>Education:</strong> Provides valuable insights for security professionals, helping them understand the intricacies of hardware exploitation and develop better defenses.</li>
+        <li><strong>Transparency:</strong> Demonstrates the validity and seriousness of the findings, adding credibility to the research.</li>
+    </ul>
+    <p>While the publication of PoC code always carries the theoretical risk of being used by malicious actors, the security community generally agrees that the benefits of transparency and enabling defensive research outweigh the risks, especially for unpatchable hardware flaws where the cat is already out of the bag. The disclosure process by Paradigm Shift underscores a mature and responsible approach to security research, balancing public awareness with industry collaboration.</p>
+
+    <h2>What This Means for You: User Implications and Recommendations</h2>
+
+    <p>The discovery of "usbliter8" has several important implications for users, particularly those owning devices with A12 and A13 chips. Understanding who is affected and what this means for your device's security is crucial.</p>
+
+    <h3>Who is Affected?</h3>
+    <p>The following popular Apple devices are vulnerable to the "usbliter8" exploit:</p>
+    <ul>
+        <li><strong>iPhone XS and iPhone XS Max</strong> (A12 Bionic chip)</li>
+        <li><strong>iPhone XR</strong> (A12 Bionic chip)</li>
+        <li><strong>iPhone 11</strong> (A13 Bionic chip)</li>
+        <li><strong>iPhone 11 Pro and iPhone 11 Pro Max</strong> (A13 Bionic chip)</li>
+        <li><strong>iPhone SE (2nd generation, 2020)</strong> (A13 Bionic chip)</li>
+        <li><strong>Certain iPad models</strong> also featuring the A12 or A13 Bionic chip (e.g., iPad Air 3, iPad mini 5, iPad 8th Gen, iPad 9th Gen).</li>
+    </ul>
+    <p>If you own one of these devices, your device's BootROM has an unfixable hardware vulnerability.</p>
+
+    <h3>Can You Protect Yourself?</h3>
+    <p>Unfortunately, because this is a hardware-level flaw in the BootROM, there is no software patch that Apple can release to fix it. This means that if you own an affected device, it will remain vulnerable to "usbliter8" for its entire operational life. This is the enduring and frustrating reality of BootROM exploits.</p>
+    <p>However, it's important not to panic. Exploiting "usbliter8" typically requires physical access to the device and a specialized USB connection. It's not a remote exploit that can be triggered over the internet or Wi-Fi. For the average user, the risk of a casual, widespread attack leveraging "usbliter8" is relatively low, especially if you maintain good security hygiene.</p>
+    <p>That said, for targeted attacks (e.g., by state-sponsored actors, law enforcement, or highly motivated individuals) or for those concerned about advanced forensic data extraction, this vulnerability significantly increases the risk.</p>
+
+    <h3>Recommendations:</h3>
+    <ul>
+        <li><strong>Keep Your Software Updated:</strong> While "usbliter8" can't be patched, it's still absolutely critical to keep your iOS software updated to the latest version. These updates patch countless other software vulnerabilities that *can* be exploited remotely or without physical access. Don't let an unpatchable BootROM flaw deter you from protecting against other common threats.</li>
+        <li><strong>Guard Physical Access:</strong> Since "usbliter8" requires physical access, securing your device is paramount. Use strong passcodes/passwords, enable Face ID/Touch ID, and never leave your device unattended.</li>
+        <li><strong>Be Mindful of Charging Accessories:</strong> While highly unlikely for a general user, be cautious about using unknown or untrusted USB charging cables or accessories, especially those found in public places, as a sophisticated attacker could potentially embed exploit capabilities.</li>
+        <li><strong>Consider Device Lifecycle:</strong> If you are highly security-conscious or work in a field that makes you a target for advanced attacks, you might consider upgrading to an iPhone 12 or newer (A14 chip and above), which are not affected by this particular vulnerability.</li>
+        <li><strong>Selling/Recycling Affected Devices:</strong> If you plan to sell or recycle an affected device, perform a full factory reset. While the BootROM vulnerability persists, a factory reset will wipe your personal data, and the exploit itself does not persist across a full wipe unless a custom permanent firmware has been installed.</li>
+    </ul>
+    <p>Ultimately, the impact of "usbliter8" depends largely on your threat model. For the vast majority of users, it will likely remain a theoretical vulnerability. For high-value targets or those in specific communities (like jailbreakers), it opens up significant possibilities and risks.</p>
+
+    <h2>Conclusion: The Enduring Challenge of Hardware Security</h2>
+
+    <p>The discovery of "usbliter8" by Paradigm Shift serves as a potent reminder of the complex and continuous battle being waged in the realm of hardware security. This unpatchable BootROM vulnerability in Apple's A12 and A13 chips once again highlights the profound and lasting impact that flaws embedded at the deepest levels of a device's architecture can have. From the iPhone XS to the iPhone 11 series, a significant portion of Apple's user base now owns devices with a permanent, hardware-level backdoor that cannot be closed.</p>
+
+    <p>Much like its predecessor "checkm8," "usbliter8" reshapes the landscape for device owners, security researchers, and even those with malicious intent. It provides unprecedented control over affected iPhones, enabling the booting of unsigned software, lowering core security settings, and establishing a persistent beachhead that survives reboots. While the Secure Enclave remains directly unaffected, the deep compromise of the main processor undeniably opens up "wider avenues" for sophisticated, chained attacks against even this highly protected component.</p>
+
+    <p>Apple's continuous efforts to bolster security are evident in the immunity of the A14 chip and later, which incorporate robust memory protection features. However, the "vulnerable middle ground" occupied by the A12 and A13 chips underscores the evolutionary nature of hardware design and the inherent difficulty in anticipating every potential flaw during the manufacturing process. The meticulous work of Paradigm Shift, including their challenging bypass of Pointer Authentication Codes (PAC) on the A13, further illustrates the incredible dedication and skill required to uncover such profound vulnerabilities.</p>
+
+    <p>While the exploit requires physical access, making it less of a threat for casual users, its permanence makes it a significant concern for targeted individuals, forensic specialists, and the jailbreaking community. The responsible disclosure process, where Paradigm Shift collaborated with Apple before public release, is a testament to the ethical framework that underpins much of advanced security research.</p>
+
+    <p>As technology advances, so too will the ingenuity of those seeking to find and exploit its weaknesses. The story of "usbliter8" is another chapter in the endless arms race between creators and crackers, reinforcing the critical importance of layered security, ongoing research, and user vigilance in an increasingly complex digital world. For now, users of affected devices must remain aware of their device's inherent vulnerability and continue to practice good security hygiene, while the industry learns from this latest breakthrough in hardware exploitation.</p>
+
+    <h2>Further Reading & Discussion</h2>
+    <div class="linkback">Tag: <a href="https://www.macrumors.com/guide/apple-security/">Apple Security</a></div>
+    <div class="linkback">Related Forum: <a href="https://forums.macrumors.com/forums/iphone.99">iPhone</a></div>
+    <p>This article, "<a href="https://www.macrumors.com/2026/06/18/a12-and-a13-chips-facing-exploit/">Apple's A12 and A13 Chips Facing New Unpatchable Exploit</a>" first appeared on <a href="https://www.macrumors.com">MacRumors.com</a></p>
+    <p><a href="https://forums.macrumors.com/threads/apples-a12-and-a13-chips-facing-new-unpatchable-exploit.2484172/">Discuss this article</a> in our forums</p>
+
+</body><br>
+<br>
+from <a href="https://www.macrumors.com/2026/06/18/a12-and-a13-chips-facing-exploit/">MacRumors</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

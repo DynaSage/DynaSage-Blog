@@ -1,0 +1,116 @@
+---
+title: "3D Printering: Listen to Klipper"
+date: 2024-10-08T22:55:00+05:30
+lastmod: 2024-10-08T22:55:39+05:30
+url: "/2024/10/3d-printering-listen-to-klipper.html"
+labels: ["3D Printing", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=800"
+snippet: "I recently wrote about using Klipper to drive my 3D printers, and one natural question…"
+summary_text: "I recently wrote about using Klipper to drive my 3D printers, and one natural question is: Why use Klipper instead of Marlin? To some degree..."
+description: ""
+blogger_id: "post-8194798642678580475"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Art of 3D printer in the middle of printing a Hackaday Jolly Wrencher logo" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg 3520w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=1536,864 1536w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=2048,1152 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="401355" data-permalink="https://hackaday.com/2020/03/05/3d-printering-getting-started-is-still-harder-than-it-needs-to-be/3d-printering-header-new/" data-orig-file="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg" data-orig-size="3520,1980" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="3D Printering Header New" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=800" tabindex="0" role="button" /></div><p>I recently wrote about <a href="https://hackaday.com/2024/09/04/3d-printering-switch-and-klipper/">using Klipper to drive my 3D printers</a>, and one natural question is: Why use Klipper instead of Marlin? To some degree that’s like asking why write in one programming language instead of another. However, Klipper does offer some opportunities to extend the environment more easily. Klipper runs on a Linux host, so you can do all of the normal Linux things.</p>
+<p>What if you wanted to create a custom G-code that would play a wave file on a speaker? That would let you have custom sounds for starting a print, aborting a print, or even finishing a print.</p>
+<p>If you recall, I mentioned that the Klipper system is really two parts. Well, actually more than two parts, but two important parts at the core. Klipper is, technically, just the small software stub that runs on your 3D printer. It does almost nothing. The real work is in Klippy, which is mostly Python software that runs on a host computer like a Raspberry Pi or, in my case, an old laptop.</p>
+<p>Because it is Python and quite modular, it is very simple to write your own extensions without having to major surgery or even fork Klipper. At least in theory. Most of the time, you wind up just writing G-code macros. That’s fine, but there are some limitations. This time, I’m going to show you how easy it can be using the sound player as an example.</p>
+<h2>Macros All the Way Down</h2>
+<p>Normally, you think of gcode as something like: G1 X50 Y50. Some of the newer codes don’t start with G, but they look similar. But with Klipper, G1, M205, and MeltdownExtruder are all legitimate tokens that could be “G-code.”</p>
+<p>For example, suppose you wanted to implement a new command called G_PURGE to create a purge line (case doesn’t matter, by the way). That’s easy. You just need to put in your configuration file:</p>
+<pre>[gcode_macro g_purge]
+gcode:
+# do your purge code here</pre>
+<p>The only restriction is that numbers have to occur at the end of the name, if at all. You can create a macro called “Hackaday2024,” but you can’t create one called “Hackaday2024_Test.” At least, the documentation says so. We haven’t tried it.</p>
+<p>There’s more to macros. You can add descriptions, for example. You can also override an existing macro and even call it from within your new macro. Suppose you want to do something special before and after a G28 homing command:</p>
+<pre>[gcode_macro g28]
+description: Macro to do homing (no arguments)
+rename_existing: g28_original
+gcode:
+M117 Homing...
+g28_original
+M117 Home done....</pre>
+<p><span id="more-707608"></span></p>
+<h2>Not Enough!</h2>
+<p>By default, your G-code macros can’t call shell commands. There are some ways to add that feature, but letting a file just run any old command seems like an unnecessary invitation for mayhem. Instead, we’ll write a Klippy “extra.” This is a Python class that resides in your <code>klipper/klippy/extra</code> directory.</p>
+<p>Your code will run with a config object that lets you learn about the system in different ways. Suppose you are writing code to set up one single item, and it doesn’t make sense that you might have more than one. For example, consider an extra that raises the print speed for all printing. Then, you’d provide an entry point, <code>load_config</code>, and it would receive the config object.</p>
+<p>However, it is more common to write code to handle things that could — at least in theory — have multiple instances. For example, if you wanted to control a fan, you might imagine that a printer could have more than one of these fans. In that case, you use <code>load_config_prefix</code>. That allows someone who writes a configuration file to specify multiple copies of the thing you define:</p>
+<pre>[hackaday_fan fan1]
+pin: 8
+[hackaday_fan_fan2]
+pin: 9</pre>
+<h2>The Sounds</h2>
+<p>In this case, we do want to allow for different sounds to play, so we’ll use <code>load_config_prefix</code>. Here’s the <a href="https://gist.github.com/wd5gnr/24e0caf3f14f64f0d1a89e4d4d6dfaa6" target="_blank">short bit of code</a> that does the trick:</p>
+<pre class="brush: python; title: ; notranslate">
+
+<h1>Play a sound from gcode</h1>
+
+#
+
+<h1>Copyright (C) 2023 Al Williams</h1>
+
+<h1> </h1>
+
+#
+
+<h1>This file may be distributed under the terms of the GNU GPLv3 license.</h1>
+
+import os
+import shlex
+import subprocess
+import logging
+class AplayCommand:
+   def <strong>init</strong>(self, config):
+   self.name = config.get_name().split()[-1] # get our name
+   self.printer = config.get_printer()
+   self.gcode = self.printer.lookup_object(&#039;gcode&#039;) # get wave and path
+   wav = config.get(&#039;wave&#039;)
+   path = config.get(&#039;path&#039;,None)
+   if path!=None:
+      wav = &quot;aplay &quot;+path+&#039;/&#039;+wav
+   else:
+      wav = &quot;aplay &quot; + wav
+   self.wav = shlex.split(wav) # build command line
+   self.gcode.register_mux_command( # register new command for gcode_macro
+       &quot;APLAY&quot;, &quot;SOUND&quot;, self.name,
+       self.cmd_APLAY_COMMAND, # worker for new command
+   desc=self.cmd_APLAY_COMMAND_help) # help text
+
+cmd_APLAY_COMMAND_help = &quot;Play a sound&quot;
+
+def cmd_APLAY_COMMAND(self, params):
+      try:
+         proc = subprocess.run(self.wav) # run aplay
+      except Exception:
+         logging.exception(
+         &quot;aplay: Wave {%s} failed&quot; % (self.name))
+      raise self.gcode.error(&quot;Error playing {%s}&quot; % (self.name))
+
+<h1>main entry point</h1>
+
+def load_config_prefix(config):
+   return AplayCommand(config)
+
+</pre>
+<p>Note that the <code>AplayCommand</code> object does all the actual configuration when you initialize it with a config object. So, to create an “aplay object” in your config files:</p>
+<pre>[aplay startup]
+wave: powerup.wav
+path: /home/klipper/sounds
+
+[aplay magic]
+wave: /home/klipper/sounds/wand.wav</pre>
+<p>Then, to use that sound in a macro, you only need to use:</p>
+<pre>[gcode_macro get_ready]
+gcode:
+   aplay sound=startup</pre>
+<p>You can make as many different sounds as you like, and if you provide an entire path for the wave parameter, you can omit the path. Optional parameters like this require a default in your code:</p>
+<pre> path = config.get('path',None)</pre>
+<p>Obviously, this assumes your Klipper computer has <code>aplay</code> installed and the wave files you want to play. Or, switch players and use whatever format you want.</p>
+<p>You can read more about options and other things you can do in the “Adding a host module” section of the <a href="https://www.klipper3d.org/Code_Overview.html" target="_blank">code overview documentation</a>. Another good resource is <a href="https://github.com/Klipper3d/klipper/tree/master/klippy/extras" target="_blank">the source code for the stock extras</a>, many of which aren’t really things you’d probably consider as extra.</p>
+<p>So next time you want to add some features to your printer, you can do it in Python with less work than you probably thought. Haven’t tried Klipper? You can <a href="https://hackaday.com/2024/08/29/3d-printering-klipper-the-free-3d-printer-upgrade/">learn more</a> and get set up <a href="https://hackaday.com/2024/09/04/3d-printering-switch-and-klipper/">fairly quickly</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/08/3d-printering-listen-to-klipper/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

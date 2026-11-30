@@ -1,0 +1,22 @@
+---
+title: "Large Language Models on Small Computers"
+date: 2024-09-07T14:12:00+05:30
+lastmod: 2024-09-07T14:12:21+05:30
+url: "/2024/09/large-language-models-on-small-computers.html"
+labels: ["Artificial Intelligence"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?w=800"
+snippet: "As technology progresses, we generally expect processing capabilities to scale up. Ever…"
+summary_text: "As technology progresses, we generally expect processing capabilities to scale up. Every year, we get more processor power, faster speeds, g..."
+description: ""
+blogger_id: "post-4683215803820557653"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="553" src="https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg 1158w, https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?resize=250,173 250w, https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?resize=400,276 400w, https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?resize=800,553 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="705868" data-permalink="https://hackaday.com/2024/09/07/large-language-models-on-small-computers/esp32-llm-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg" data-orig-size="1158,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="esp32-llm-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/esp32-llm-main.jpg?w=800" tabindex="0" role="button" /></div><p>As technology progresses, we generally expect processing capabilities to scale up. Every year, we get more processor power, faster speeds, greater memory, and lower cost. However, we can also use improvements in software to get things running on what might otherwise be considered inadequate hardware. Taking this to the extreme, while large language models (LLMs) like GPT are running out of data to train on and having difficulty scaling up, [DaveBben] is experimenting with scaling down instead, <a href="https://github.com/DaveBben/esp32-llm" target="_blank">running an LLM on the smallest computer that could reasonably run one</a>.</p>
+<p>Of course, some concessions have to be made to get an LLM running on underpowered hardware. In this case, the computer of choice is an ESP32, so the dataset was reduced from the trillions of parameters of something like GPT-4 or even hundreds of billions for GPT-3 down to only 260,000. The dataset comes from the <a href="https://huggingface.co/karpathy/tinyllamas/tree/main/stories260K" target="_blank">tinyllamas checkpoint</a>, and llama.2c is the implementation that [DaveBben] chose for this setup, as it can be streamlined to run a bit better on something like the ESP32. The specific model is the ESP32-S3FH4R2, which was chosen for its large amount of RAM compared to other versions since even this small model needs a minimum of 1 MB to run. It also has two cores, which will both work as hard as possible under (relatively) heavy loads like these, and the clock speed of the CPU can be maxed out at around 240 MHz.</p>
+<p>Admittedly, [DaveBben] is mostly doing this just to see if it can be done since even the most powerful of ESP32 processors won’t be able to do much useful work with a large language model. It does turn out to be possible, though, and somewhat impressive, considering the ESP32 has about as much processing capability as a 486 or maybe an early Pentium chip, to put things in perspective. If you’re willing to devote a few more resources to an LLM, though, <a href="https://hackaday.com/2023/07/30/self-hosted-chatbot-focuses-on-privacy/">you can self-host it and use it in much the same way as an online model such as ChatGPT</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/07/large-language-models-on-small-computers/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

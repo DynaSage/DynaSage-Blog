@@ -1,0 +1,23 @@
+---
+title: "The Pi Pico, An SDR Receiver Front End"
+date: 2024-06-06T08:18:00+05:30
+lastmod: 2024-06-06T08:18:35+05:30
+url: "/2024/06/the-pi-pico-sdr-receiver-front-end.html"
+labels: ["DIY Hacks", "Electronics", "Raspberry Pi"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?w=800"
+snippet: "The BOOTSEL button won’t erase history — we think. (Photo by [Phiarc] CC-BY_SA 4.0) \" d…"
+summary_text: "The BOOTSEL button won’t erase history — we think. (Photo by [Phiarc] CC-BY_SA 4.0) \" data-medium-file=\"https://hackaday.com/wp-content/uplo..."
+description: ""
+blogger_id: "post-823984200287756856"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="378" src="https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg 1920w, https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?resize=250,118 250w, https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?resize=400,189 400w, https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?resize=800,378 800w, https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?resize=1536,726 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="615935" data-permalink="https://hackaday.com/2023/09/20/button-button-whos-got-the-pico-button/raspberry_pi_pico_top/" data-orig-file="https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg" data-orig-size="1920,907" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="Raspberry_Pi_Pico_top" data-image-description="" data-image-caption="<p>The BOOTSEL button won’t erase history — we think. (Photo by [Phiarc] CC-BY_SA 4.0)</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2023/09/Raspberry_Pi_Pico_top.jpg?w=800" /></div><p>Making a software defined radio (SDR) receiver is a relatively straightforward process, given the right radio front end electronics and analogue-to-digital converters. Two separate data streams are generated using clocks at a 90 degree phase shift, and these are passed to the software signal processing for demodulation. But what happens if you lack a pair of radio front ends and a suitable clock generator? Along comes [Mordae] with <a href="https://blog.porucha.net/2024/pico-sdr/" target="_blank">an SDR using only the hardware on a Raspberry Pi Pico</a>. The result is a fascinating piece of lateral thinking, extracting something from the hardware that it was never designed to do.</p>
+<p>The onboard RP2040 ADC is of course far too slow for the task, so instead an input is used, with a negative feedback arrangement from another GPIO to form a crude 1-bit ADC. A PIO peripheral is then used to perform the quadrature mixing, resulting in the requisite pair of data streams. At this point these are sent over USB to GNU Radio for demodulating, mainly for convenience rather than necessarily because the microcontroller lacks the power.</p>
+<p>The result is a working SDR front end, demonstrated pulling in an FM broadcast station. The Pico has to be overclocked to reach that frequency and it’s more than a little noisy, but we’re extremely impressed with how much has been done with so little. Oddly it isn’t the first Pico SDR we’ve seen, but the previous one was <a href="https://hackaday.com/2021/03/16/the-raspberry-pi-pico-as-an-sdr-receiver/">a much more conventional</a> and lower-frequency affair for the European Long Wave band.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/05/the-pi-pico-an-sdr-receiver-front-end/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

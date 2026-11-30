@@ -1,0 +1,11 @@
+{{- /* Posts shown on a list view (home, /search, label, archive), newest first. */ -}}
+{{- $posts := partialCached "allposts" . "allposts" -}}
+{{- if eq .Layout "label" -}}
+  {{- $t := index site.Taxonomies.labels (lower .Params.label) -}}
+  {{- $posts = cond (ne $t nil) $t.Pages slice -}}
+{{- else if eq .Layout "archive" -}}
+  {{- $key := .Params.year -}}
+  {{- with .Params.month }}{{ $key = printf "%s/%s" $key . }}{{ end -}}
+  {{- $posts = index (partialCached "archivegroups" . "archivegroups") $key | default slice -}}
+{{- end -}}
+{{- return $posts -}}

@@ -1,0 +1,306 @@
+
+/* Animation */
+@keyframes fadeInDown {
+	0% {
+		opacity: 0;
+		transform: translateY(-20px)
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0)
+	}
+}
+
+/* StyleSheet */
+#arlinablock .header {
+	margin: 0;
+	display: none;
+}
+  
+#arlinablock h2 {
+  	margin-top: 15px;
+	color: #161617;
+  	opacity: 80%;
+}
+
+#arlinablock {
+	backdrop-filter: blur(7px);
+	-webkit-backdrop-filter: blur(7px);
+	background: rgba(0, 0, 0, 0.350);
+	position: fixed;
+	inset: 0;
+	overflow: auto;
+	z-index: 999999999999999999;
+	animation: fadeInDown 1s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+
+#arlinablock .inner {
+	background: #EEEEEE;
+	opacity: 90%;
+	color: #212121;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+	text-align: center;
+	margin: 0;
+	width: 600px;
+	max-width: 90vw;
+	padding: 25px 20px 20px 20px;
+	border-radius: 15px;
+	animation: rubberBand 1s;
+}
+
+#arlinablock button {
+	padding: 10px 20px;
+	border: 0;
+	background: rgba(0, 0, 0, 0.15);
+	color: #fff;
+	border-radius: 7px;
+	margin-top: 5px;
+	margin-left: 5px;
+	margin-right: 5px;
+	margin-bottom: 20px;
+	cursor: pointer;
+	transition: all .3s;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1)
+}
+
+#arlinablock button:hover {
+	background: rgba(0, 0, 0, 0.35);
+	color: #fff;
+	outline: none;
+	border-radius: 7px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1)
+}
+
+#arlinablock button.active,
+#arlinablock button:hover.active {
+	background: #1ABC9C;
+	color: #FFF;
+	outline: none;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+	border-radius: 7px
+}
+
+#arlinablock .fixblock {
+	background: #fff;
+	text-align: left;
+	color: #000;
+	padding: 20px;
+	height: 300px;
+	overflow: auto;
+	line-height: 30px;
+	border-radius: 10px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1)
+}
+
+#arlinablock .fixblock div {
+	display: none
+}
+
+#arlinablock ol {
+	margin-left: 20px
+}
+
+#arlinablock .fixblock div.active {
+	display: block
+}
+
+@media(max-width:768px) {
+	#arlinablock .inner {
+		width: calc(100% - 20px);
+		margin: 10px auto;
+		padding: 15px
+	}
+}
+
+/* Google Translate */
+.translate-container {
+	position: relative;
+  	margin-left: 15px;
+	width: 20px;
+	height: 20px;
+	display: inline-block;
+	overflow: hidden;
+}
+
+.translate-icon {
+    background-color: transparent !important;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 -960 960 960' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m584.92-222-38.23 103.15q-3.23 8.31-10.73 13.58T519.15-100q-15.38 0-24.61-12.66-9.23-12.65-3.16-27.65l155.47-401.23q3.84-8.31 11.15-13.38 7.31-5.08 16.23-5.08h22.31q8.92 0 16.23 5.08 7.3 5.07 11.15 13.38l155.46 401.85q6.08 14.38-2.84 27.03Q867.61-100 852.23-100q-9.92 0-17.12-5.27-7.19-5.27-11.03-14.19L785.85-222H584.92ZM359.31-416.39 181.46-238.77q-8.31 8.69-20.58 9-12.26.31-21.57-9-8.69-8.69-8.69-21.08 0-12.38 8.69-21.07l177.84-178.23q-34.61-35-65.8-83.08Q220.15-590.31 200-640h63.61q17.31 36.31 42.12 72.62 24.81 36.3 53.58 66.07 42.61-43 80.61-104.42T493.62-720H97.69q-12.77 0-21.38-8.62-8.62-8.61-8.62-21.38t8.62-21.38Q84.92-780 97.69-780H330v-34.61q0-12.77 8.62-21.39 8.61-8.61 21.38-8.61t21.38 8.61q8.62 8.62 8.62 21.39V-780h232.31q12.77 0 21.38 8.62 8.62 8.61 8.62 21.38t-8.62 21.38q-8.61 8.62-21.38 8.62h-67.93q-19.46 67.38-62.03 140.88-42.58 73.5-90.89 121.2l98.69 101.07-22.69 61.62-118.15-121.16Zm244.84 141.31h162.46l-81.23-218.23-81.23 218.23Z' fill='%23767676'/%3E%3C/svg%3E") center / 12px no-repeat;
+    -webkit-transition: all .2s ease;
+    transition: all .2s ease;
+    background-size: 20px 20px;
+    width: 20px;
+    height: 20px;
+    display: block;
+    margin: 0;
+}
+
+.dark-mode .translate-icon {
+	background-color: transparent !important;
+	background: url("data:image/svg+xml,%3Csvg viewBox='0 -960 960 960' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m584.92-222-38.23 103.15q-3.23 8.31-10.73 13.58T519.15-100q-15.38 0-24.61-12.66-9.23-12.65-3.16-27.65l155.47-401.23q3.84-8.31 11.15-13.38 7.31-5.08 16.23-5.08h22.31q8.92 0 16.23 5.08 7.3 5.07 11.15 13.38l155.46 401.85q6.08 14.38-2.84 27.03Q867.61-100 852.23-100q-9.92 0-17.12-5.27-7.19-5.27-11.03-14.19L785.85-222H584.92ZM359.31-416.39 181.46-238.77q-8.31 8.69-20.58 9-12.26.31-21.57-9-8.69-8.69-8.69-21.08 0-12.38 8.69-21.07l177.84-178.23q-34.61-35-65.8-83.08Q220.15-590.31 200-640h63.61q17.31 36.31 42.12 72.62 24.81 36.3 53.58 66.07 42.61-43 80.61-104.42T493.62-720H97.69q-12.77 0-21.38-8.62-8.62-8.61-8.62-21.38t8.62-21.38Q84.92-780 97.69-780H330v-34.61q0-12.77 8.62-21.39 8.61-8.61 21.38-8.61t21.38 8.61q8.62 8.62 8.62 21.39V-780h232.31q12.77 0 21.38 8.62 8.62 8.61 8.62 21.38t-8.62 21.38q-8.61 8.62-21.38 8.62h-67.93q-19.46 67.38-62.03 140.88-42.58 73.5-90.89 121.2l98.69 101.07-22.69 61.62-118.15-121.16Zm244.84 141.31h162.46l-81.23-218.23-81.23 218.23Z' fill='%23999b9f'/%3E%3C/svg%3E") center / 12px no-repeat;
+	-webkit-transition: all .2s ease;
+	transition: all .2s ease;
+	background-size: 20px 20px;
+}
+
+
+#google_translate_element {
+	display: none;
+}
+
+/* Google's own bar, tooltip and text highlight */
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+	display: none !important;
+}
+
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+	background: none !important;
+	box-shadow: none !important;
+}
+
+body {
+	top: 0px !important;
+}
+
+.quickedit,
+.pSnpt {
+	display: none !important;
+}
+ 
+/* Social Icons */
+.rounded-social-buttons {
+  text-align: center;
+}
+
+.rounded-social-buttons .social-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  width: 23px;
+  height: 23px;
+  border: none;
+  padding: 0;
+  color: #fafafa;
+  font-size: 12px;
+  border-radius: 7px;
+  margin-left: 0.8px;
+  margin-right: 0.8px;
+  text-decoration: none;
+  margin-bottom: 0.25rem;
+  transition: all 0.5s ease;
+  background-color: #E8ECEF;
+  border: 1px solid #D0D4D8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+  
+.dark-mode .rounded-social-buttons .social-button {
+  background-color: #3A3A3D;
+  border: 1px solid #4A4A4D;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media only screen and (max-width: 640px) {
+  .rounded-social-buttons .social-button {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-right: 0.5rem;
+  }
+}
+
+.rounded-social-buttons .social-button:hover,
+.rounded-social-buttons .social-button:focus {
+  transform: scale(0.95);
+}
+
+.rounded-social-buttons .fa-brands {
+  font-size: inherit !important;
+}
+
+.rounded-social-buttons .social-button.facebook {
+  color: #1877F2;
+}
+.rounded-social-buttons .social-button.twitter {
+  color: #000000;
+}
+.rounded-social-buttons .social-button.blogger {
+  color: #F28C38;
+}
+.rounded-social-buttons .social-button.youtube {
+  color: #FF0000;
+}
+.rounded-social-buttons .social-button.instagram {
+  color: #E1306C;
+}
+.rounded-social-buttons .social-button:hover {
+  background-color: #D8DEE2;
+}
+  
+.dark-mode .rounded-social-buttons .social-button.facebook {
+  color: #4B8EF5;
+}
+.dark-mode .rounded-social-buttons .social-button.twitter {
+  color: #FFFFFF;
+}
+.dark-mode .rounded-social-buttons .social-button.blogger {
+  color: #F7A05C;
+}
+.dark-mode .rounded-social-buttons .social-button.youtube {
+  color: #FF3333;
+}
+.dark-mode .rounded-social-buttons .social-button.instagram {
+  color: #EC6090;
+}
+.dark-mode .rounded-social-buttons .social-button:hover {
+  background-color: #4A4A4D;
+}
+
+/* Icon sizing inside existing .social-button box */
+.rounded-social-buttons .social-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media only screen and (max-width: 640px) {
+  .rounded-social-buttons .social-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* X's glyph reads visually larger than the circular logos at equal box size */
+.rounded-social-buttons .social-button.twitter svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media only screen and (max-width: 640px) {
+  .rounded-social-buttons .social-button.twitter svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Explicit fill per brand — avoids relying on currentColor inheritance,
+   which is getting overridden somewhere else in your stylesheet */
+.rounded-social-buttons .social-button.facebook svg  { fill: #1877F2 !important; }
+.rounded-social-buttons .social-button.twitter svg    { fill: #000000 !important; }
+.rounded-social-buttons .social-button.blogger svg    { fill: #F28C38 !important; }
+.rounded-social-buttons .social-button.youtube svg    { fill: #FF0000 !important; }
+.rounded-social-buttons .social-button.instagram svg  { fill: #E1306C !important; }
+
+.dark-mode .rounded-social-buttons .social-button.facebook svg  { fill: #4B8EF5 !important; }
+.dark-mode .rounded-social-buttons .social-button.twitter svg    { fill: #FFFFFF !important; }
+.dark-mode .rounded-social-buttons .social-button.blogger svg    { fill: #F7A05C !important; }
+.dark-mode .rounded-social-buttons .social-button.youtube svg    { fill: #FF3333 !important; }
+.dark-mode .rounded-social-buttons .social-button.instagram svg  { fill: #EC6090 !important; }

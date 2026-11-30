@@ -1,0 +1,5 @@
+{{- /* Builds one /shared/*.js file; called through partialCached by "shared" (once per distinct block). */ -}}
+{{- $min := (resources.FromString (printf "shared/src/%s.%s.html" .name .key) .html | minify).Content -}}
+{{- $js := printf "document.write(%s);(function(s){if(s&&s.parentNode)s.parentNode.removeChild(s)})(document.currentScript);\n" (jsonify $min) -}}
+{{- $r := resources.FromString (printf "shared/%s.%s.js" .name (substr .key 0 10)) $js -}}
+<script src='{{ $r.RelPermalink }}'></script>

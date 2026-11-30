@@ -1,0 +1,25 @@
+---
+title: "Hacking Digital Calipers for Automated Measurements and Sorta-Micron Accuracy"
+date: 2025-03-06T23:15:00+05:30
+lastmod: 2025-03-06T23:15:17+05:30
+url: "/2025/03/hacking-digital-calipers-for-automated.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?w=800"
+snippet: "We’ll take a guess that most readers have a set of digital calipers somewhere close to…"
+summary_text: "We’ll take a guess that most readers have a set of digital calipers somewhere close to hand right now. The cheapest ones tend to be a little..."
+description: ""
+blogger_id: "post-8118626183049548666"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg 1920w, https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="766658" data-permalink="https://hackaday.com/2025/03/06/hacking-digital-calipers-for-automated-measurements-and-sorta-micron-accuracy/calipers-3/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg" data-orig-size="1920,1080" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="calipers" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/calipers.jpeg?w=800" /></div><p>We’ll take a guess that most readers have a set of digital calipers somewhere close to hand right now. The cheapest ones tend to be a little unsatisfying in the hand, a bit crusty and crunchy to use. But as [Matthias Wandel] shows us, <a href="https://github.com/Matthias-Wandel/caliper-interface" target="_blank">these budget tools are quite hackable and a lot more precise than they appear to be</a>.</p>
+<p>[Matthias] is perhaps best known around these parts for making machine tools using mainly wood. It’s an unconventional material for things like <a href="https://hackaday.com/2025/02/09/matthias-wandel-hates-cnc-machines-in-person/">the CNC router he loves to hate</a>, but he makes it work through a combination of clever engineering and a willingness to work within the limits of the machine. To assess those limits, he connected some cheap digital calipers to a Raspberry Pi by hacking the serial interface that seems to be built into all of these tools. His particular calipers output a pair of 24-bit words over a synchronous serial connection a couple of times per second, but at a level too low to be read by the Pi. He solved this with a clever resistor ladder to shift the signals to straddle the 1.8 volt transition on the Pi, and after solving some noise problems with a few strategically placed capacitors and some software debouncing, he was gathering data on his Pi.</p>
+<p>Although his setup was fine for the measurements he needed to make, [Matthias] couldn’t help falling down the rabbit hole of trying to milk better resolution from the calipers. On paper, the 24-bit output should provide micron-ish resolution, but sadly, the readings seem to fluctuate rapidly between two levels, making it difficult to obtain an average quickly enough to be useful. Still, it’s a good exercise, and overall, these hacks should prove handy for anyone who wants to dip a toe into automated metrology on a budget.</p>
+<p><span id="more-766653"></span></p>
+<p><iframe title="Digital calipers Raspberry Pi interface and getting micron resolution" width="800" height="450" src="https://www.youtube.com/embed/0PA-KvnAwJM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>Thanks to [Dragan] for the tip.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/06/hacking-digital-calipers-for-automated-measurements-and-sorta-micron-accuracy/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

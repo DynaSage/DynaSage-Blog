@@ -1,0 +1,8 @@
+{{- /* HTML gadgets of the main-widget section under each post (InFeed Ads, Article Header/Footer...),
+     in the order and visibility set in data/layout.json; same on every post. */ -}}
+{{- $ctx := . -}}
+{{- range site.Data.layout.sections }}{{ if eq .id "main-widget" }}
+{{- range .widgets }}{{ if and .visible (in (slice "HTML" "Text" "Image" "LinkList" "TextList" "BlogSearch" "BlogArchive" "PageList" "Subscribe" "Label" "PopularPosts" "Translate") .type) }}
+{{ partial "layout-widget" (dict "w" . "p" $ctx.p "v" $ctx.v) }}
+{{- end }}{{ end }}
+{{- end }}{{ end -}}

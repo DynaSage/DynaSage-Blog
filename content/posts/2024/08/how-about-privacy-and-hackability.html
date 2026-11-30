@@ -1,0 +1,30 @@
+---
+title: "How About Privacy and Hackability?"
+date: 2024-08-03T19:40:00+05:30
+lastmod: 2024-08-03T19:40:29+05:30
+url: "/2024/08/how-about-privacy-and-hackability.html"
+labels: ["DIY Hacks", "Security"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?w=800"
+snippet: "Many smart electric meters in the US use the 900 MHz band to broadcast their usage out…"
+summary_text: "Many smart electric meters in the US use the 900 MHz band to broadcast their usage out to meter readers as they walk the neighborhood. [Jeff..."
+description: ""
+blogger_id: "post-5299075799963253089"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg 3000w, https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?resize=400,242 400w, https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?resize=800,484 800w, https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?resize=1536,929 1536w, https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?resize=2048,1239 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="269759" data-permalink="https://hackaday.com/2017/08/22/the-enigma-enigma-how-the-enigma-machine-worked/enigma-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg" data-orig-size="3000,1815" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="Enigma" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2017/08/enigma.jpg?w=800" tabindex="0" role="button" /></div><p>Many smart electric meters in the US use the 900 MHz band to broadcast their usage out to meter readers as they walk the neighborhood. [Jeff Sandberg] used an RTL-SDR dongle and some software to <a href="https://pdx.su/blog/2024-03-17-reading-my-electric-meter-with-rtlsdr/" target="_blank">integrate this data into his own home automation system</a>, which lets him keep track of his home’s power usage.</p>
+<p>Half of the comment section was appalled that the meters broadcast this data in the clear, and these readers thought this data should be encrypted even if the reach is limited to the home-owner’s front yard. But that would have stopped [Jeff] from accessing <em>his own data</em> as well, and that would be a shame. So there’s clearly a tradeoff in play here.</p>
+<p>We see this tradeoff in a lot of hardware devices as well – we want to be able to run <em>our</em> firmware on them, but we don’t want criminals to do the same. We want the smart device to work with the cloud service, but to <em>also</em> work with our own home automation system if we have one. And we want to be able to listen in to our smart meters, but don’t necessarily want others to do so.</p>
+<p>The solution here is as easy as it is implausible that it will get implemented. If the smart meters transmitted encrypted, each with their own individual password, then everyone would win. The meter reader would have a database of passwords linked to meter serial numbers or addresses, and the home owner could just read it off of a sticker, optimally placed on each unit. Privacy <em>and</em> usability would be preserved.</p>
+<p>This issue isn’t just limited to electric meters. Indeed, think of all of the data that is being sent out from or about you, and what percentage of it is not encrypted and should be, but also about what data is sent out encrypted that you could use access to. The solution is to put <em>you</em> in control of the encryption, by selecting a password or having access to one that’s set for you. Because after all, if it’s your data, it should be <em>your</em> data: private and usable.</p>
+<div id="sidebar-mobile-1" class="widget_text widget widget_custom_html amr_widget"><div class="textwidget custom-html-widget"><div id="newsletter-blurb">
+This article is part of the Hackaday.com newsletter, delivered every seven days for each of the last 200+ weeks. It also includes our favorite articles from the last seven days that you can see on <a href="https://mailchi.mp/hackaday.com/hackaday-newsletter-649368" target="_blank">the web version of the newsletter</a>.
+
+Want this type of article to hit your inbox every Friday morning? <a href="http://eepurl.com/gTMxQf" target="_blank">You should sign up</a>!
+
+</div></div></div><br>
+<br>
+from <a href="https://hackaday.com/2024/08/03/how-about-privacy-and-hackability/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

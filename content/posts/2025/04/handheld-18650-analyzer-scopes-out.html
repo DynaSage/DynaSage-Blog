@@ -1,0 +1,69 @@
+---
+title: "Handheld 18650 Analyzer Scopes Out Salvaged Cells"
+date: 2025-04-03T20:35:00+05:30
+lastmod: 2025-07-03T02:47:20+05:30
+url: "/2025/04/handheld-18650-analyzer-scopes-out.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?w=800"
+snippet: "Handheld 18650 Analyzer for Salvaged Batteries Handheld 18650 Analyzer for Salvaged Bat…"
+summary_text: "Handheld 18650 Analyzer for Salvaged Batteries Handheld 18650 Analyzer for Salvaged Batteries You can often salvage 18650 lithium-ion batter..."
+description: ""
+blogger_id: "post-8398439504099665436"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handheld 18650 Analyzer for Salvaged Batteries</title>
+    <meta name="description" content="Learn how to build a portable 18650 battery analyzer to test salvaged lithium-ion cells from old gadgets. This DIY project uses a fuel gauge IC and Arduino to determine battery health and capacity.">
+</head>
+<body>
+
+    <h1>Handheld 18650 Analyzer for Salvaged Batteries</h1>
+
+    <div>
+        <img width="800" height="461" src="https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Handheld 18650 Battery Analyzer" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg 1031w, https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?resize=250,144 250w, https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?resize=400,230 400w, https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?resize=800,461 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="770298" data-permalink="https://hackaday.com/2025/04/03/handheld-18650-analyzer-scopes-out-salvaged-cells/18650health_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg" data-orig-size="1031,594" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="18650health_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/18650health_feat.jpg?w=800" />
+    </div>
+
+    <p>You can often salvage 18650 lithium-ion batteries from old electronics like vapes and power tools.  The challenge is determining if these salvaged batteries are still usable. Just because a battery accepts a charge doesn't mean it has retained its capacity or can handle a heavy load.  You need a way to test them.</p>
+
+    <h2>Testing Your Salvaged Batteries</h2>
+
+    <p>For serious battery salvaging, investing in a smart charger with capacity testing capabilities is recommended. However, for a more hands-on approach, you can build your own portable battery health monitor. This DIY project, designed by DIY GUY Chris, offers a portable and affordable solution for testing individual 18650 cells.</p>
+
+    <p><a href="https://hackaday.io/project/202764-diy-lithium-battery-health-monitor-soc-soh" target="_blank">“Battery Health Monitor” designed by [DIY GUY Chris]</a> might be single-cell limited,  its portability makes it ideal for on-the-go testing during salvaging expeditions, powered simply by a USB-C connection.</p>
+
+
+    <h2>The Hardware Behind the Analyzer</h2>
+
+    <p><a href="https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png" target="_blank"><img loading="lazy" decoding="async" data-attachment-id="770297" data-permalink="https://hackaday.com/2025/04/03/handheld-18650-analyzer-scopes-out-salvaged-cells/18650health_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png" data-orig-size="881,1020" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="18650health_detail" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png?w=345" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png?w=540" class="alignright size-medium wp-image-770297" src="https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png?w=345" alt="" width="345" height="400" srcset="https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png 881w, https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png?resize=216,250 216w, https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png?resize=345,400 345w, https://hackaday.com/wp-content/uploads/2025/04/18650health_detail.png?resize=540,625 540w" sizes="auto, (max-width: 345px) 100vw, 345px" /></a>This project relies on two key integrated circuits (ICs) from Texas Instruments. The BQ27441 is a "fuel gauge" IC that measures the remaining capacity of the 18650 battery. By comparing this measurement to the battery's original design capacity, the IC can estimate the battery's overall health.  The second IC, the BQ24075, is a battery charge controller.  It monitors the charging process to ensure the battery is charged safely and efficiently.</p>
+
+
+    <h2>Software and User Interface</h2>
+
+    <p>An ATmega328P microcontroller, programmed with Arduino-compatible firmware, acts as the brains of the operation, connecting the two specialized ICs. The user interface consists of two WS2812B addressable LED bars, which visually display the battery’s health and charge levels.  For more detailed data, connecting the device to a computer allows access to charging statistics via the serial port.</p>
+
+
+    <h2>Building Your Own Analyzer</h2>
+
+    <p>The entire project is open-source, released under the MIT license. All the necessary files, including STL files for 3D printing the enclosure and the Arduino code for the microcontroller, are available. Detailed step-by-step assembly instructions and a build video are provided, making it easy to follow along and create your own battery analyzer.</p>
+
+    <h2>Scaling Up Your Battery Testing</h2>
+
+    <p>If you’re dealing with a large quantity of salvaged batteries, a single-cell tester might not be efficient.  For larger-scale operations, consider upgrading to a more robust solution, such as a 40-slot wall-mounted unit. You can find more information about building a larger testing station here: <a href="https://hackaday.com/2020/09/21/building-a-cell-testing-station-for-18650s/">40-slot wall mounted unit</a>.</p>
+
+
+    <h2>Build Video</h2>
+    <iframe loading="lazy" title="Build This DIY Lithium Battery Health Monitor! (BQ27441 + Arduino)" width="800" height="450" src="https://www.youtube.com/embed/RCJagutQ1Ck?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/03/handheld-18650-analyzer-scopes-out-salvaged-cells/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

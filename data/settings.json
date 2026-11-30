@@ -1,0 +1,52 @@
+{
+ "_comment": "Blogger settings (Admin -> Settings). Seeded from the Blogger Takeout settings.csv. Values with a real effect on this site are also written to hugo.toml / static files by the admin.",
+ "title": "DynaSage.",
+ "description": "Stay updated with the DynaSage Tech Blog! Discover the latest cutting edge news, insightful software reviews, practical tutorials, and cybersecurity updates, all expertly curated daily. Join us on this exciting tech journey together!",
+ "language": "en",
+ "adultContent": false,
+ "analyticsId": "",
+ "searchable": true,
+ "httpsRedirect": true,
+ "readerAccess": "Public",
+ "archiveFrequency": "Monthly",
+ "postTemplate": "",
+ "lightbox": true,
+ "lazyLoad": false,
+ "webp": false,
+ "commentLocation": "Hide",
+ "whoCanComment": "Users with Google Accounts",
+ "commentModeration": "Always",
+ "moderationDays": 14,
+ "moderationEmail": "",
+ "commentCaptcha": true,
+ "commentMessage": "",
+ "postByEmail": "Disabled",
+ "timeZone": "Asia/Kolkata",
+ "dateHeaderFormat": "Saturday, November 28, 2026",
+ "archiveDateFormat": "November 2026",
+ "timestampFormat": "November 28, 2026",
+ "commentTimestampFormat": "November 28, 2026 at 1:44 PM",
+ "searchDescriptionEnabled": true,
+ "custom404": "",
+ "customRobotsEnabled": true,
+ "customRobotsHeaderEnabled": false,
+ "robotsHome": [
+  "all"
+ ],
+ "robotsArchive": [
+  "noindex"
+ ],
+ "robotsPost": [
+  "all"
+ ],
+ "customAdsEnabled": true,
+ "feedBlog": "Full",
+ "feedPost": "Full",
+ "feedComment": "Full",
+ "feedPerPost": "Full",
+ "feedRedirect": "",
+ "feedFooter": "",
+ "enclosureLinks": false,
+ "useBloggerDraft": false,
+ "readingList": []
+}

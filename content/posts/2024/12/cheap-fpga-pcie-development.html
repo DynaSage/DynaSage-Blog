@@ -1,0 +1,24 @@
+---
+title: "Cheap FPGA PCIe Development"
+date: 2024-12-08T11:31:00+05:30
+lastmod: 2024-12-08T11:31:24+05:30
+url: "/2024/12/cheap-fpga-pcie-development.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/12/fpga.png?w=800"
+snippet: "Typically, if you want to build an FPGA project inside a PC, you’d need a fairly expens…"
+summary_text: "Typically, if you want to build an FPGA project inside a PC, you’d need a fairly expensive development board that plugs into the bus. Howeve..."
+description: ""
+blogger_id: "post-3940173922309693301"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="448" src="https://hackaday.com/wp-content/uploads/2024/12/fpga.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/12/fpga.png 800w, https://hackaday.com/wp-content/uploads/2024/12/fpga.png?resize=250,140 250w, https://hackaday.com/wp-content/uploads/2024/12/fpga.png?resize=400,224 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="736927" data-permalink="https://hackaday.com/2024/12/07/cheap-fpga-pcie-development/fpga-40/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/12/fpga.png" data-orig-size="800,448" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="fpga" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/12/fpga.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/12/fpga.png?w=800" /></div><p>Typically, if you want to build an FPGA project inside a PC, you’d need a fairly expensive development board that plugs into the bus. However, [CircuitValley] found some IBM RS-485 boards that are little more than a PCIe board with an Intel FPGA onboard. These are widely avaiable on the surplus market for around $20 shipped. He’s been <a href="https://github.com/circuitvalley/Intel_FPGA_Board_98Y2610" target="_blank">documenting how to use them</a>.</p>
+<p>The FPGA onboard is a Cyclone IV with about 21,000 logic elements and a little over 750 kbits of memory. The board itself has configuration memory, power management, and a few connectors. The JTAG header is unpopulated, but the footprint is there. You simply need to supply a surface-mount pin header and an external JTAG probe, and you can program. Even if you aren’t interested in using an FPGA board, the reverse engineer steps are fun to watch.</p>
+<p>The situation reminds us a little of the RTL-SDR — when a device uses a programmable device to perform nearly all of its functions, it is subject to your reprogramming. What would you do with a custom PCIe card? You tell us. Need a <a href="https://hackaday.com/series_of_posts/pcie-for-hackers/">refresher on the bus</a>? We can help. Thinking of building some sort of FPGA accelerator? Maybe try <a href="https://hackaday.com/2018/02/17/catching-the-pcie-bus/">RIFFA</a>.</p>
+<p><span id="more-736925"></span></p>
+<p><iframe title="How to Reverse Engineer a 12 EUR Intel PCIe FPGA Card  IBM 98Y2610" width="800" height="450" src="https://www.youtube.com/embed/8liWiCM8JM4?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/12/07/cheap-fpga-pcie-development/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,7 @@
+{{- /* /labels.json: [[name, url, count], ...] in the widget's order (see _partials/orderedlabels.html).
+     /js/labels.js fills the "Show more" part of the Labels widget from it. */ -}}
+[{{- range $i, $name := partialCached "orderedlabels" . "orderedlabels" -}}
+{{- $l := index hugo.Data.labels $name -}}
+{{- if $i }},{{ end -}}
+[{{ $name | jsonify }},{{ $l.u | jsonify }},{{ $l.c }}]
+{{- end -}}]

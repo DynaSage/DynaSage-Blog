@@ -1,0 +1,20 @@
+{{- /* Blog widget "titlePostWidget" includable */ -}}
+{{- $v := .v -}}
+<div class='blog-title widget-title'>
+<h3 class='heading'>
+{{- if $v.home }}Latest Posts
+{{- else }}
+{{- if $v.label }}
+Labels: <b>{{ $v.pageName }}</b>
+{{- else if $v.search }}
+Search: <b class='search-query'>{{ $v.query }}</b>
+{{- else }}
+Posts
+{{- end }}
+{{- if $v.archive }} Blog Archive: <b>{{ $v.pageName }}</b>{{ end }}
+{{- end }}
+</h3>
+{{- if $v.home }}
+<a class='view-all' href='{{ site.Home.Permalink }}search'>View all</a>
+{{- end }}
+</div>

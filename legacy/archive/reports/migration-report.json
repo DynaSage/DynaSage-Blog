@@ -1,0 +1,27 @@
+{
+  "blog_title": "DynaSage.",
+  "found": {
+    "posts_live": 9166,
+    "posts_draft": 351,
+    "pages": 6,
+    "comments": 2,
+    "labels": 3266
+  },
+  "migrated": {
+    "posts_live": 9166,
+    "posts_draft": 351,
+    "pages": 6,
+    "comments": 2,
+    "labels": 3266,
+    "labels_with_exact_url": 3013,
+    "blogger_images_localized": 57
+  },
+  "skipped": [
+    {
+      "url": "/2026/11/the-shark-powerpro-flex-reveal-plus.html",
+      "title": "The Shark PowerPro Flex Reveal Plus vacuum hits best-ever price ahead of Black Friday — save $180.01",
+      "reason": "status SOFT_TRASHED"
+    }
+  ],
+  "image_failures": []
+}

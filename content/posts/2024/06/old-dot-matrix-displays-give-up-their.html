@@ -1,0 +1,25 @@
+---
+title: "Old Dot-Matrix Displays Give Up Their Serial Secrets"
+date: 2024-06-04T16:00:00+05:30
+lastmod: 2024-06-04T16:00:44+05:30
+url: "/2024/06/old-dot-matrix-displays-give-up-their.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?w=800"
+snippet: "If there’s one thing we like better around here than old, obscure displays, it’s old, o…"
+summary_text: "If there’s one thing we like better around here than old, obscure displays, it’s old, obscure displays with no documentation that need a hea..."
+description: ""
+blogger_id: "post-85551717009025870"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg 1200w, https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683320" data-permalink="https://hackaday.com/2024/06/04/old-dot-matrix-displays-give-up-their-serial-secrets/plessey/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg" data-orig-size="1200,675" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="plessey" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/plessey.jpg?w=800" /></div><p>If there’s one thing we like better around here than old, obscure displays, it’s old, obscure displays with no documentation that need a healthy dose of reverse engineering before they can be put to use. <a href="https://hackaday.io/project/196374-plessey-gpd340-reverse-engineering" target="_blank">These Plessey dot-matrix displays</a> are a perfect example of that.</p>
+<p>We’re not sure where [Michael] scored these displays, but they look fantastic. Each 8-pin DIP has two 5×7-matrix, high-visibility LED displays. They bear date codes from the late 80s under the part number, GPD340, but sadly, precious little data about them could be dredged up from the Interwebz. With 70 pixels and only six pins after accounting for power and ground, [Michael] figured there would be a serial protocol involved, but which pins?</p>
+<p>He decided to brute-force the process of locating them, using a Pico to sequentially drive every combination while monitoring the current used with a current sensor. This paid off after only a few minutes, revealing that each character of the display has its own clock and data pins. The protocol is simple: pull the clock and data pins high then send 35 bits, which the display sorts out and lights the corresponding pixels. The video below shows a 12-character scrolling display in action.</p>
+<p>Plessey made a lot of displays for military hardware, and these chunky little modules certainly have a martial air about them. Given that and the date code, these might have come from a Cold War-era bit of military hardware, like this <a href="https://hackaday.com/2019/08/19/milspec-teardown-id-2124-howitzer-data-display/">Howitzer data display</a> which sports another Plessey-made display.</p>
+<p><span id="more-683224"></span></p>
+<p><iframe title="Plessey GPD340" width="640" height="480" src="https://www.youtube.com/embed/wOGMNzhhQZg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/04/old-dot-matrix-displays-give-up-their-serial-secrets/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

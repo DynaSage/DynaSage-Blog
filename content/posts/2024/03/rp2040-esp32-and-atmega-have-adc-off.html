@@ -1,0 +1,22 @@
+---
+title: "RP2040, ESP32, And An Atmega Have An ADC-Off"
+date: 2024-03-08T11:33:00+05:30
+lastmod: 2024-03-08T11:33:35+05:30
+url: "/2024/03/rp2040-esp32-and-atmega-have-adc-off.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?w=800"
+snippet: "[Simon Monk] got frustrated with bad ADC performance when tinkering with an ESP32 board…"
+summary_text: "[Simon Monk] got frustrated with bad ADC performance when tinkering with an ESP32 board, and decided to put three of the nowadays-iconic boa..."
+description: ""
+blogger_id: "post-4746806839159533195"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?w=800" class="attachment-large size-large wp-post-image" alt="A graph from the article, showing dead zones and error bars for the ESP32 ADC" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png 1280w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="665869" data-permalink="https://hackaday.com/2024/03/07/rp2040-esp32-and-an-atmega-have-an-adc-off/hadimg_adc_comparison_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_adc_comparison_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_adc_comparison_feat.png?w=800" /></div><p>[Simon Monk] got frustrated with bad ADC performance when tinkering with an ESP32 board, and decided to <a href="https://www.doctormonk.com/2024/01/comparingadcs.html" target="_blank">put three of the nowadays-iconic boards to the test</a> – a classic ESP32 devboard, a Pi Pico with an RP2040, and an Arduino Uno R3 with an ATmega328P. To do that, he took a bench PSU, added a filter circuit to it, went through the entire ADC range for each board, took a large number of samples at different points and plotted the results. The plots show us both linearity and precision, as well as ADC dead zones, and the results are quite surprising.</p>
+<p>The ESP32 doesn’t only have the most limited ADC with maximum 1V input, it also produces the worst results out of all three, with large error bars and sizeable dead zones at both ends. The Pi Pico, despite being colloquially known for its subpar ADC, produces better results than the ESP32. However, both of them are dwarfed by the ATMega328P’s performance. If you need a dedicated ADC, it might just be a good idea to put an ATMega328P on your board.</p>
+<p>The example code is provided, and we are wondering whether there are methodology errors. For instance, the ATMega328P code is written in Arduino-supplied C++, but ESP32 and RP2040 in particular used MicroPython, which does more than just running the code, and MicroPython for ESP32 in particular creates a WiFi access point – something known to induce noise into ADC readings. Nevertheless, this is a fun comparison, and we like when hackers do microcontroller standoffs like that – for instance, check out this review from 2017 which <a href="https://hackaday.com/2017/11/07/which-microcontroller-is-best-microcontroller/">pits a dozen microcontrollers of the time against each other!</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/07/rp2040-esp32-and-an-atmega-have-an-adc-off/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

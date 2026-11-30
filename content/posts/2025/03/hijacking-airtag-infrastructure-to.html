@@ -1,0 +1,22 @@
+---
+title: "Hijacking AirTag Infrastructure To Track Arbitrary Devices"
+date: 2025-03-04T15:23:00+05:30
+lastmod: 2025-03-04T15:23:10+05:30
+url: "/2025/03/hijacking-airtag-infrastructure-to.html"
+labels: ["Apple", "DIY Hacks", "Mac"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?w=800"
+snippet: "In case you weren’t aware, Apple devices around you are constantly scanning for AirTags…"
+summary_text: "In case you weren’t aware, Apple devices around you are constantly scanning for AirTags. Now, imagine you’re carrying your laptop around – n..."
+description: ""
+blogger_id: "post-4776013760559296048"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?w=800" class="attachment-large size-large wp-post-image" alt="An excerpt from the website, showing the nRootTag block diagram and describing its structure" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png 1280w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?resize=800,450 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="766154" data-permalink="https://hackaday.com/2025/03/03/hijacking-airtag-infrastructure-to-track-arbitrary-devices/hadimg_nroottag_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_nroottag_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_nroottag_feat.png?w=800" /></div><p>In case you weren’t aware, Apple devices around you are constantly scanning for AirTags. Now, imagine you’re carrying your laptop around – no WiFi connectivity, but BLE’s on as usual, and there’s a little bit of hostile code running at user privileges, say, a third-party app. Turns out, it’d be possible to <a href="https://nroottag.github.io/" target="_blank">make your laptop or phone pretend to be a lost AirTag</a> – making it and you trackable whenever an iPhone is around.</p>
+<p>The<a href="https://nroottag.github.io/" target="_blank"> <code>nroottag</code> website</a> isn’t big on details, but the paper ought to detail more; the hack does require a bit of GPU firepower, but nothing too out of the ordinary. The specific vulnerabilities making this possible have been patched in newer iOS and MacOS versions, but it’s still possible to pull off as long as an outdated-firmware Apple device is nearby!</p>
+<p>Of course, local code execution is often considered a game over, but it’s pretty funny that you can do this while making use of the Apple AirTag infrastructure, relatively unprivileged, and, exfiltrate location data without any data connectivity whatsoever, all as long as an iPhone is nearby. You might also be able to exflitrate other data, for what it’s worth – here’s how you can use AirTag infrastructure to <a href="https://hackaday.com/2022/05/30/check-your-mailbox-using-the-airtag-infrastructure/">track new letter arrivals in your mailbox</a>!</p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/03/hijacking-airtag-infrastructure-to-track-arbitrary-devices/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

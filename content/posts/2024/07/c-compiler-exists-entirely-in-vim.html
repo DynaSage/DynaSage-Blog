@@ -1,0 +1,23 @@
+---
+title: "C Compiler Exists Entirely in Vim"
+date: 2024-07-07T22:32:00+05:30
+lastmod: 2024-07-07T22:32:39+05:30
+url: "/2024/07/c-compiler-exists-entirely-in-vim.html"
+labels: ["Apps", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/vim.png?w=706"
+snippet: "8cc.vim is a C compiler that exists as pure Vimscript. Is it small? It sure is! How abo…"
+summary_text: "8cc.vim is a C compiler that exists as pure Vimscript. Is it small? It sure is! How about fast? Absolutely not! Efficient? Also no. But does..."
+description: ""
+blogger_id: "post-2546388926258082927"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="706" height="397" src="https://hackaday.com/wp-content/uploads/2024/07/vim.png?w=706" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/vim.png 706w, https://hackaday.com/wp-content/uploads/2024/07/vim.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/07/vim.png?resize=400,225 400w" sizes="(max-width: 706px) 100vw, 706px" data-attachment-id="695540" data-permalink="https://hackaday.com/2024/07/07/c-compiler-exists-entirely-in-vim/vim-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/vim.png" data-orig-size="706,397" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="vim" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/vim.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/vim.png?w=706" /></div><p><a href="https://github.com/rhysd/8cc.vim" target="_blank">8cc.vim</a> is a C compiler that exists as pure Vimscript. Is it small? It sure is! How about fast? Absolutely not! Efficient? Also no. But does it work and is it neat? You betcha!</p>
+<p>Ever typed <code>:wq</code> to write the buffer and exit in <a href="https://hackaday.com/2023/09/01/on-vim-modal-interfaces-and-the-way-we-interact-with-computers/">Vim</a>? When you do that, you’re using <a href="https://learnvimscriptthehardway.stevelosh.com/" target="_blank">Vimscript</a>. Whenever one enters command mode <code>:</code> in Vim, one is in fact using a live Vimscript interpreter. That’s the space in which this project exists and does its magic. Given enough time, anyway.</p>
+<p>Vimscript itself was created by [Bram Moolenaar] in 1991. The idea was to execute batches of vim commands programmatically. It’s been used for a variety of purposes since then.</p>
+<p><a href="https://github.com/rui314/8cc" target="_blank">8cc</a> is a lightweight C compiler that has been supplanted by <a href="https://github.com/rui314/chibicc" target="_blank">chibicc</a>, but that doesn’t matter much because as author [rhysd] admits, this is really just a fun concept project more than anything. It may take <a href="https://github.com/rhysd/8cc.vim?tab=readme-ov-file#compile-c-code" target="_blank">twenty minutes or more to compile “hello world”</a>, but doing it entirely from within Vim is a trip.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/07/c-compiler-exists-entirely-in-vim/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

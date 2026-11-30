@@ -1,0 +1,23 @@
+---
+title: "Turbocase Generates A PCB Shell For You"
+date: 2024-06-03T16:39:00+05:30
+lastmod: 2024-06-03T16:39:27+05:30
+url: "/2024/06/turbocase-generates-pcb-shell-for-you.html"
+labels: ["Electronics", "Tutorials"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?w=800"
+snippet: "Our PCBs greatly benefit from cases – what’s with all the pins that can be accidentally…"
+summary_text: "Our PCBs greatly benefit from cases – what’s with all the pins that can be accidentally shorted, connectors that stick out of the outline, a..."
+description: ""
+blogger_id: "post-10245591703053254"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?w=800" class="attachment-large size-large wp-post-image" alt="An example of the case generated for a simple PCB, being shown in the OpenSCAD viewer" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png 1280w, https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="682034" data-permalink="https://hackaday.com/2024/06/03/turbocase-generates-a-pcb-shell-for-you/hadimg_turbocase_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_turbocase_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/05/hadimg_turbocase_feat.png?w=800" /></div><p>Our PCBs greatly benefit from cases – what’s with all the pins that can be accidentally shorted, connectors that stick out of the outline, and cables pulling the board into different directions. Designing a case for your PCB might feel like a fair bit of effort – but it likely isn’t, thanks to projects like <a href="https://sr.ht/~martijnbraam/turbocase/" target="_blank">turbocase</a> from [Martijn Braam].</p>
+<p>This script generates simple and elegant OpenSCAD cases for your KiCad PCBs – you only need to draw a few extra lines in the PCB Editor, that’s it. It makes connector openings, too – add a “Height” property to your connector footprints to have them be handled automatically. Oh, and there’s <a href="https://git.sr.ht/~martijnbraam/turbocase/tree/master/item/TurboCase.pretty" target="_blank">a few quality-of-life features</a> – if your project has mounting holes, the script will add threaded-insert-friendly standoffs to the case; yet another argument for adding mounting holes to your boards, in case you needed more.</p>
+<p><a href="https://sr.ht/~martijnbraam/turbocase/#installation" target="_blank">Installing the script</a> is a single line, running it is merely another, and that will cover an overwhelming majority of boards out there; <a href="https://git.sr.ht/~martijnbraam/turbocase/tree/master" target="_blank">the code is all open</a> too, of course. Want some more customization? Here’s some general project <a href="https://hackaday.com/2020/07/07/designing-3d-printed-enclosures-for-kicad-pcbs/">enclosure</a> <a href="https://hackaday.com/2018/03/02/printed-it-custom-enclosure-generator/">tutorials</a> for OpenSCAD, and a KiCad-friendly <a href="https://hackaday.com/2022/01/31/this-parametric-project-box-generator-is-super-easy/">StepUp tutorial.</a> Oh, and of course, there’s many more ways to enclose PCBs – our own [Bob Baddeley] has written <a href="https://hackaday.com/2021/09/15/the-many-ways-to-solve-your-enclosure-problems/">a guide to project enclosures</a> that you are bound to learn new things from.</p>
+<p>We thank [adistuder] for sharing this with us!</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/03/turbocase-generates-a-pcb-shell-for-you/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

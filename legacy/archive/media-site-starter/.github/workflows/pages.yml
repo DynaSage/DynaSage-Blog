@@ -1,0 +1,50 @@
+# Media site for blog.dynasage.com: images uploaded in the blog admin (branch main, uploads/)
+# and the search index (branch "search", force-pushed by the blog's build on every deploy).
+# Served at https://dynasage.github.io/media/ ; GitHub Pages sends
+# "Access-Control-Allow-Origin: *", so the blog can load the search index from here.
+name: Deploy media site
+
+on:
+  push:
+    branches: [main, search]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          fetch-depth: 1
+      - name: Search index (branch "search")
+        uses: actions/checkout@v4
+        continue-on-error: true   # absent until the blog's first build with MEDIA_DEPLOY_KEY
+        with:
+          ref: search
+          path: site/pagefind
+          fetch-depth: 1
+      - run: rm -rf site/.git site/.github site/pagefind/.git
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

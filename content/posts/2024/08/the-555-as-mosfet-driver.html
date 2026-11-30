@@ -1,0 +1,24 @@
+---
+title: "The 555 As A MOSFET Driver"
+date: 2024-08-06T07:36:00+05:30
+lastmod: 2024-08-06T07:36:50+05:30
+url: "/2024/08/the-555-as-mosfet-driver.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg?w=800"
+snippet: "To drive a MOSFET requires more than merely a logic level output, there’s a requirement…"
+summary_text: "To drive a MOSFET requires more than merely a logic level output, there’s a requirement to charge the device’s gate which necessitates a sui..."
+description: ""
+blogger_id: "post-4097398755331278551"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="451" src="https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg?resize=400,226 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699366" data-permalink="https://hackaday.com/2024/08/05/the-555-as-a-mosfet-driver/555-driver-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg" data-orig-size="800,451" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="555-driver-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/555-driver-featured.jpg?w=800" tabindex="0" role="button" /></div><p>To drive a MOSFET requires more than merely a logic level output, there’s a requirement to charge the device’s gate which necessitates a suitable buffer amplifier. A variety of different approaches can be taken, from a bunch of logic buffers in parallel to a specialised MOSFET driver, but [Mr. T’s Design Graveyard] is here with a surprising alternative. As it turns out, the ever-useful 555 timer chip does the job admirably.</p>
+<p>It’s a simple enough circuit, the threshold pin is pulled high so the output goes high, and the PWM drive from an Arduino is hooked up to the reset pin. A bipolar 555 can dump a surprising amount of current, so it’s perfectly happy with a MOSFET. We’re warned that the CMOS variants don’t have this current feature, and he admits that the 555 takes a bit of current itself, but if you have the need and a 555 is in your parts bin, why not!</p>
+<p>This will of course come as little surprise to anyone who played with robots back in the day, as a 555 or particularly the 556 dual version made a pretty good and very cheap driver for small motors. If you’ve ever wondered how these classic hips work, <a href="https://hackaday.com/2024/07/11/why-the-555-is-not-a-timer-but-can-be-one/">we recently featured an in-depth look</a>.</p>
+<p><span id="more-699363"></span></p>
+<p><iframe title="NE555: The MOSFET Driver That Time Forgot (Until Now!)" width="800" height="450" src="https://www.youtube.com/embed/FKqkRDM0Al0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/05/the-555-as-a-mosfet-driver/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,24 @@
+---
+title: "Create Virtual USB Sticks With a Raspberry Pi Zero"
+date: 2024-03-09T17:38:00+05:30
+lastmod: 2024-03-09T17:38:37+05:30
+url: "/2024/03/create-virtual-usb-sticks-with.html"
+labels: ["Automotive", "DIY Hacks", "Raspberry Pi"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?w=800"
+snippet: "Infotainment system playing back from USB. (Folkert van Heusden) \" data-medium-file=\"ht…"
+summary_text: "Infotainment system playing back from USB. (Folkert van Heusden) \" data-medium-file=\"https://hackaday.com/wp-content/uploads/2024/03/infotai..."
+description: ""
+blogger_id: "post-941821880884787982"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="462" src="https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Infotainment system playing back from USB. (Folkert van Heusden)" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg 810w, https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?resize=250,144 250w, https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?resize=400,231 400w, https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?resize=800,462 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="667734" data-permalink="https://hackaday.com/2024/03/09/create-virtual-usb-sticks-with-a-raspberry-pi-zero/infotainment_usb_playback/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg" data-orig-size="810,468" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="infotainment_usb_playback" data-image-description="" data-image-caption="<p>Infotainment system playing back from USB. (Folkert van Heusden)</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/infotainment_usb_playback.jpg?w=800" /></div><p>Playing back music files from USB sticks is a common feature these days, and is built-into the infotainment system in [Folkert van Heusden]’s Opel Astra. Unfortunately such USB playback features often come with a range of limitations on things like audio codecs, and in the case of [Folkert]’s car, a 1000 file limit. This had him <a href="https://vanheusden.com/electronics/virtual-usb/" target="_blank">looking at an alternative</a> to lugging a lot of USB sticks around to avoid the horror of hearing the same songs within a week while commuting. The solution? Make a Raspberry Pi Zero into a virtual USB mass storage device using the Mass Storage Gadget (<a href="https://www.kernel.org/doc/html/latest/usb/mass-storage.html" target="_blank">MSG</a>) driver in the Linux kernel.</p>
+<p>Picking USB storage as the ideal option here comes mostly from the age of the infotainment system, which lacks Bluetooth, and the audio input jack is rather crackly. Of course, having the Raspberry Pi Zero pretend to be a storage device via the MSG driver wouldn’t solve the file limit, but to get around this two Python scripts were written: one which creates images from a folder of music files, and another which randomly picks one of the available images from the Zero’s SD card and configures the MSG driver to use it.</p>
+<p>As for the list of future improvements, there is mounting the RPi Zero’s SD card as read-only to deal with the power-off when the car is shut down, and the creating of images requires to be run as root due to the use of loopback devices. As a Proof-of-Concept it does seem to be on the right track.</p>
+<p>It’s not just the older infotainment systems that get to have all the fun. If you’re lucky enough to have Linux running in the dashboard, you might be little more than a <a href="https://hackaday.com/2021/01/30/nissan-gives-up-root-shell-thanks-to-hacked-usb-drive/">Bash script away from bending the system to your will</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/09/create-virtual-usb-sticks-with-a-raspberry-pi-zero/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

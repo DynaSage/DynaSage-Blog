@@ -1,0 +1,1 @@
+{{- /* Blogger's cloud size 1-5, by number of posts */ -}}{{- return (int (math.Max 1 (math.Ceil (mul 5.0 (div (math.Sqrt .c) (math.Sqrt .max)))))) -}}

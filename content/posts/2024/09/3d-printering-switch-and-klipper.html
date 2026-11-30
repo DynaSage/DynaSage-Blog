@@ -1,0 +1,83 @@
+---
+title: "3D Printering: Switch and Klip(per)"
+date: 2024-09-04T19:40:00+05:30
+lastmod: 2024-09-04T19:40:14+05:30
+url: "/2024/09/3d-printering-switch-and-klipper.html"
+labels: ["3D Printing", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=800"
+snippet: "Last time I tried to convince you that, if you haven’t already, you should try running…"
+summary_text: "Last time I tried to convince you that, if you haven’t already, you should try running your 3D printer with Klipper. There are several ways ..."
+description: ""
+blogger_id: "post-8749671379813885016"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Art of 3D printer in the middle of printing a Hackaday Jolly Wrencher logo" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg 3520w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=1536,864 1536w, https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?resize=2048,1152 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="401355" data-permalink="https://hackaday.com/2020/03/05/3d-printering-getting-started-is-still-harder-than-it-needs-to-be/3d-printering-header-new/" data-orig-file="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg" data-orig-size="3520,1980" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="3D Printering Header New" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2020/02/3D-Printering-Header-New.jpg?w=800" tabindex="0" role="button" /></div><p>Last time I tried to convince you that, if you haven’t already, you should <a href="https://hackaday.com/2024/08/29/3d-printering-klipper-the-free-3d-printer-upgrade/">try running your 3D printer with Klipper</a>. There are several ways to actually make it work.</p>
+<p>The first thing you need is something to run the Klipper host. Most people use a Raspberry Pi and if you already have one that runs OctoPrint, for example, you might well use it. Just tuck your SD card away in case you give up and install a fresh Linux system on a new card.</p>
+<figure id="attachment_702175" aria-describedby="caption-attachment-702175" style="width: 400px" class="wp-caption alignright"><a href="https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg"><img decoding="async" data-attachment-id="702175" data-permalink="https://hackaday.com/2024/09/04/3d-printering-switch-and-klipper/pxl_20240826_131626339/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg" data-orig-size="3148,1743" data-comments-opened="1" data-image-meta="{"aperture":"1.85","credit":"","camera":"Pixel 7","caption":"","created_timestamp":"1724660186","copyright":"","focal_length":"6.81","iso":"295","shutter_speed":"0.00833","title":"","orientation":"1"}" data-image-title="PXL_20240826_131626339" data-image-description="" data-image-caption="<p>The Creality Sonic Pad has plusses and minuses, but it does work.</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?w=800" tabindex="0" role="button" class=" wp-image-702175" src="https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?w=250" alt="" width="400" height="221" srcset="https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg 3148w, https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?resize=250,138 250w, https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?resize=400,221 400w, https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?resize=800,443 800w, https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?resize=1536,850 1536w, https://hackaday.com/wp-content/uploads/2024/08/PXL_20240826_131626339.jpg?resize=2048,1134 2048w" sizes="(max-width: 400px) 100vw, 400px" /></a><figcaption id="caption-attachment-702175" class="wp-caption-text">The Creality Sonic Pad has issues, but it does work.</figcaption></figure>
+<p>However, a Pi isn’t your only option. You should be able to make it work on nearly anything that runs Linux. We’ve even seen it <a href="https://3dpandme.com/2022/08/25/tutorial-running-klipper-on-a-windows-pc-using-wsl/" target="_blank">running on Windows under WSL</a>. If you have an old laptop that can run Linux, that would work, too. We’ve even heard it works on a Chromebook.</p>
+<p>The other option is to get a “pad.” Several vendors make touchscreens with some Linux single-board computer bundled together with Klipper preinstalled. For example, there is the Creality Sonic Pad, along with similar devices from other 3D printing companies.</p>
+<p>If you decide to go that route, you might want to make sure it is easy to install your own software easily. Some pads, like the Creality unit, are notorious for having so much customization that they don’t lend themselves to upgrades unless they come from the manufacturer. In some cases, you can wipe out the stock firmware and <a href="https://github.com/Jpe230/SonicPad-Debian" target="_blank">install a normal operating system</a>, but at that point, you could probably just buy a Pi and a touchscreen, right?</p>
+<p><span id="more-701780"></span></p>
+<h2>Installation</h2>
+<p>If you use something like a pad, it probably has a menu option to provide prebuilt firmware for your printer. Typically, you let it save the code to an SD card or a USB stick and then you are expected to flash it to your printer which, of course, depends on what kind of printer you have.</p>
+<p>If you are rolling your own, you use a menu configuration program something like building a Linux kernel. If you have a pre-built configuration file, it will probably tell you in its comments what things you should pick. You need to know, for example, the type of CPU your board has, the bootloader offset, and if you are connecting via USB or serial. You can find details on the <a href="https://www.klipper3d.org/Installation.html" target="_blank">Klipper project pages</a>.</p>
+<figure id="attachment_702248" aria-describedby="caption-attachment-702248" style="width: 382px" class="wp-caption alignleft"><a href="https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png"><img decoding="async" data-attachment-id="702248" data-permalink="https://hackaday.com/2024/09/04/3d-printering-switch-and-klipper/screenshot_20240826_154932/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png" data-orig-size="688,546" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="Screenshot_20240826_154932" data-image-description="" data-image-caption="<p>KIAUH makes installing Klipper and supporting programs painless.</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png?w=688" tabindex="0" role="button" class=" wp-image-702248" src="https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png?w=250" alt="" width="382" height="304" srcset="https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png 688w, https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png?resize=250,198 250w, https://hackaday.com/wp-content/uploads/2024/08/Screenshot_20240826_154932.png?resize=400,317 400w" sizes="(max-width: 382px) 100vw, 382px" /></a><figcaption id="caption-attachment-702248" class="wp-caption-text">KIAUH makes installing Klipper and supporting programs painless.</figcaption></figure>
+<p>Installing the Linux side is easy because there is a nice script called <a href="https://github.com/dw-0/kiauh" target="_blank">KIHUH</a>. The easiest thing to do is clone the Git repository and run it. From there, you can install Klipper, Moonraker, Fluidd, Mainsail, and some other things, too.</p>
+<p>The real trick isn’t installing the software. The challenge is creating a proper configuration file for your printer. If you have a totally stock and popular printer, you’ll probably be in luck. But, how many of us can say that?</p>
+<p>Start with the <a href="https://github.com/Klipper3d/klipper/tree/master/config" target="_blank">GitHub list</a> to see if your printer or board is there. Even if it isn’t an exact match for your hardware, it will give you a start. For example, my custom printer is a Fysetc Spider, but the canned configuration is for a core XY machine, which means I have to make changes.</p>
+<p>Even if you get a pad that claims to be “plug and play,” don’t count on it. For example, a Creality Sonic Pad’s instructions for installing with a Creality Ender 3 first asks you to take the printer apart to determine the type of motherboard you have. That’s not really plug and play! Any deviation from the stock machine is likely to require you to change the default profile.</p>
+<h2>Ch…Ch…Ch…Changes</h2>
+<p>In addition to just setting things up to match my exact hardware, I also needed to adjust the extruder step count. That has to be simple, right? Most firmware requires you to plug in the number of steps per millimeter of filament.</p>
+<p>Klipper, on the other hand, wants to know how many millimeters extrude from a full rotation of the stepper. If you know how many steps (and microsteps) your printer uses, you can easily calculate either number from the other. For example, if you have 200 steps per rotation and 16 microsteps, that’s 3200 steps total. If your current steps per millimeter is 100, then your Klipper “rotation distance” is 3200/100=32.</p>
+<h2>Configuration Example</h2>
+<p>I had another major change to make. My printers have a non-standard filament sensor that detects the filament moving. That way, it can detect not only broken filaments but jammed filaments, too.</p>
+<p>To install it, I had to add a few lines to my printer.cfg file and restart Klipper. Since I have more than one printer with the same sensor, I put all the lines in a single file and then included it in each printer. So the printer.cfg change was very simple:</p>
+<pre class="brush: cpp; title: ; notranslate">
+[include sfs.cfg]
+</pre>
+<p>Then the real work is in sfs.cfg:</p>
+<pre class="brush: plain; title: ; notranslate">
+[filament_motion_sensor SFS_T0]
+detection_length: 10.00 
+extruder: extruder
+switch_pin: ^PA4 
+pause_on_runout: True 
+event_delay: 3.0
+pause_delay: 0.5
+runout_gcode:
+  M117 Runout Detected!
+
+[delayed_gcode DISABLEFILAMENTSENSOR] 
+initial_duration: 1
+gcode:
+ SET_FILAMENT_SENSOR SENSOR=SFS_T0 ENABLE=0
+
+[gcode_macro SFS_ENABLE] ; Add this to PRINT_START
+description: Enable smart filament sensor
+gcode:
+  M117 ENABLING the Smart Filament Sensor
+  G92 E0
+  SET_FILAMENT_SENSOR SENSOR=SFS_T0 ENABLE=1
+
+[gcode_macro SFS_DISABLE] ; Add this to PRINT_END and PRINT_CANCEL
+description: Disable smart filament sensor
+gcode:
+  M117 DISABLING the Smart Filament Sensor
+  G92 E0
+  SET_FILAMENT_SENSOR SENSOR=SFS_T0 ENABLE=0
+
+</pre>
+<p>This defines a few macros you can use elsewhere. Like Python, the indentation matters. You can organize your files using [include], and that’s especially useful if you have multiple printers that can share files.</p>
+<h2>Reference</h2>
+<p>So, how do you know what’s available? The <a href="https://www.klipper3d.org/Config_Reference.html" target="_blank">Klipper reference</a>. It will show you all the configuration sections you can use and what can possibly go in them. Don’t forget that some features — like print status notifications — will be in the Moonraker configuration <a href="https://moonraker.readthedocs.io/en/latest/configuration/" target="_blank">which is a separate document</a>.</p>
+<p>Since the system is in Python, you can hack on it to your heart’s content. Just <a href="https://github.com/Staubgeborener/Klipper-Backup/blob/main/install.sh" target="_blank">back up</a> first. For example, you can add some custom Python scripts in the klipper/extras directory, like the one<a href="https://github.com/dw-0/kiauh/blob/master/resources/gcode_shell_command.py" target="_blank"> that can run arbitrary system commands</a> from G-code.</p>
+<p>Tinkering is what most of us like the best, and there’s plenty of opportunity to tinker with here. Klipper is also a good way to put new life in a very old printer since what runs on the printer is very simple, and all the heavy lifting is done elsewhere.</p>
+<p>Klipper can easily do <a href="https://hackaday.com/2024/06/26/3dprintering-adaptive-bed-leveling/">adaptive bed leveling</a>, for example. If you can work in Python, it is also easy to experiment with things like <a href="https://hackaday.com/2023/04/06/fast-scanning-bed-leveling/">exotic sensors</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/04/3d-printering-switch-and-klipper/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

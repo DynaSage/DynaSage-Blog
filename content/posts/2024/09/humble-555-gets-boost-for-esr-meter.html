@@ -1,0 +1,25 @@
+---
+title: "Humble 555 Gets a Boost for ESR Meter"
+date: 2024-09-05T04:40:00+05:30
+lastmod: 2024-09-05T04:40:12+05:30
+url: "/2024/09/humble-555-gets-boost-for-esr-meter.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/schematic.png?w=800"
+snippet: "[Peter Demchenko] wanted to use a low power TS555 in an ESR meter design. The problem i…"
+summary_text: "[Peter Demchenko] wanted to use a low power TS555 in an ESR meter design. The problem is, he needed to handle significant current sink requi..."
+description: ""
+blogger_id: "post-5132906207458663974"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="400" src="https://hackaday.com/wp-content/uploads/2024/09/schematic.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/schematic.png 800w, https://hackaday.com/wp-content/uploads/2024/09/schematic.png?resize=250,125 250w, https://hackaday.com/wp-content/uploads/2024/09/schematic.png?resize=400,200 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="705595" data-permalink="https://hackaday.com/2024/09/04/humble-555-gets-a-boost-for-esr-meter/schematic-27/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/schematic.png" data-orig-size="800,400" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="schematic" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/schematic.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/schematic.png?w=800" tabindex="0" role="button" /></div><p>[Peter Demchenko] wanted to use a low power TS555 in an ESR meter design. The problem is, he needed to handle significant current sink requirements for cases where the capacitor under test had a low ESR. The <a href="https://www.edn.com/mighty-555-and-esr-meter/" target="_blank">TS555 wasn’t up to the task</a>.</p>
+<p>However, [Peter] made an interesting observation. the output pin of the device can sink or source current. However, the discharge pin is exactly the same output but can only sink current.</p>
+<p>But what if you tied them together? Using some equalizing resistors, that’s exactly what he did, and this roughly doubles the rated current sink capability. According to [Peter], you do make the circuit more sensitive to power supply variations, but that could be an acceptable trade, depending on your application.</p>
+<p><span id="more-705590"></span></p>
+<p>The meter schematic confused us for a moment because the R3 and R4 designations are corrupted. Both the equalizing resistors, it appears, are 110 ohms. The schematic legend should read “R3 110” not “3 110.” The same for R4 which appears as “4 110.”</p>
+<p>We do love <a href="https://hackaday.com/2022/01/20/congratulations-winners-of-the-2021-555-timer-contest/">unusual ways to use a 555</a>. If you need to read ESR, and you have one of those <a href="https://hackaday.com/2015/04/24/review-transistor-tester/">ubiquitous component testers</a> handy, they will give you a reading of ESR, among other things.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/04/humble-555-gets-a-boost-for-esr-meter/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

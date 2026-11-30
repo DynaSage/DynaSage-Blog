@@ -1,0 +1,24 @@
+---
+title: "Fortran and WebAssembly: Bringing Zippy Linear Algebra to NodeJS & Browsers"
+date: 2024-04-08T16:31:00+05:30
+lastmod: 2024-04-08T16:31:14+05:30
+url: "/2024/04/fortran-and-webassembly-bringing-zippy.html"
+labels: ["Apps"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg?w=526"
+snippet: "With the rise of WebAssembly (wasm) it’s become easier than ever to run native code in…"
+summary_text: "With the rise of WebAssembly (wasm) it’s become easier than ever to run native code in a browser. As mostly just another platform to target,..."
+description: ""
+blogger_id: "post-1129975351997538846"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="526" height="236" src="https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg?w=526" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg 526w, https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg?resize=250,112 250w, https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg?resize=400,179 400w" sizes="(max-width: 526px) 100vw, 526px" data-attachment-id="175102" data-permalink="https://hackaday.com/2015/10/26/this-is-not-your-fathers-fortran/fortran-card/" data-orig-file="https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg" data-orig-size="526,236" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="fortran card" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2015/10/fortran-card.jpg?w=526" /></div><p>With the rise of WebAssembly (wasm) it’s become easier than ever to run native code in a browser. As mostly just another platform to target, it would be remiss if Fortran was not a part of this effort, which is why a number of projects have sought to get Fortran supported on wasm.</p>
+<p>For the ‘why’, <a href="https://gws.phd/posts/fortran_wasm/" target="_blank">[George Stagg] makes the point</a> that software packages like BLAS and LAPACK for Fortran are still great for scientific computing, while the ‘how’ is a bit more hairy, but getting better courtesy of the still-in-development LLVM front-end for Fortran (flang-new). Using it for wasm is not straightforward yet, due to the lack of a wasm32 target, but as [George] demonstrates, this is easily patched around.</p>
+<p><a href="https://hackaday.com/2016/12/27/fortran-for-the-web/">We reported on Fortran and wasm back in 2016</a>, with things having changed somewhat in the intervening eight years (yes, that long). The Fortran-to-C translator utility (f2c) is effectively EOL, while LFortran is coming along but still missing many features. The Dragonegg GCC-frontend-for-LLVM project was the best shot in 2020 for Fortran and WebAssembly, but obsolete now. Classic Flang has been in LLVM for a while, but is to be replaced with what is now called flang-new. The wish by [George] is now to find a way to get his patched flang-new code for wasm support into the project.</p>
+<p>In the article, the diff for patching the flang-new toolchain to target wasm is provided. During compilation of the standard Fortran runtime it was then found that the flang-new code assumes that target system <code>sizeof()</code> results are identical to those of the host system, which of course falls flat for wasm32. One more patch (or hardcoded hack, rather) later the ‘Hello World’ example in Fortran was up and running, clearing the way to build the BLAS (Basic Linear Algebra Subprograms) and LAPACK (Linear Algebra Package) libraries and create a few example projects in Fortran-for-wasm32 which uses them.</p>
+<p>The advantage of being able to use extremely well-optimized software packages like these when limited to a browser environment should be obvious, in addition to the benefit of using existing codebases. It is certainly [George]’s hope that flang-new will soon officially support wasm (32 and 64-bit) as targets, and he actively seeks help with making this a reality.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/08/fortran-and-webassembly-bringing-zippy-linear-algebra-to-nodejs-browsers/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

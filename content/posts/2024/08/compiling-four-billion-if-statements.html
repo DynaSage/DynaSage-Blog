@@ -1,0 +1,23 @@
+---
+title: "Compiling Four Billion If Statements"
+date: 2024-08-08T00:27:00+05:30
+lastmod: 2024-08-08T00:27:29+05:30
+url: "/2024/08/compiling-four-billion-if-statements.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?w=800"
+snippet: "With modern tools, you have to try very hard to do something stupid, because the tools…"
+summary_text: "With modern tools, you have to try very hard to do something stupid, because the tools (rightly) recognize you’re doing something stupid. [A..."
+description: ""
+blogger_id: "post-4884429958977020010"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="533" src="https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png 1200w, https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?resize=250,167 250w, https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?resize=400,267 400w, https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?resize=800,533 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699601" data-permalink="https://hackaday.com/2024/08/07/compiling-four-billion-if-statements/four-billion-if-statements_featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png" data-orig-size="1200,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="four-billion-if-statements_featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/four-billion-if-statements_featured.png?w=800" tabindex="0" role="button" /></div><p>With modern tools, you have to try very hard to do something stupid, because the tools (rightly) recognize you’re doing something stupid. [Andreas Karlsson] can speak to that first hand as <a href="https://andreasjhkarlsson.github.io/jekyll/update/2023/12/27/4-billion-if-statements.html" target="_blank">he tried to get four billion if statements to compile</a>.</p>
+<p>You may ask what state space requires four billion comparisons to evaluate? The answer is easy: the range of an unsigned 32-bit integer. The whole endeavor started with a simple idea: what if instead of evaluating whether an integer is even or odd with a modulo or bit mask, you just did an if statement for every case? Small ranges like 0-10 are trivial to write out by hand, but you reach for more automated solutions as you pass 8 bits and move towards 16. [Andreas] wrote some Python that outputs a valid C program with all the comparisons. For 16 bits, the source only clocks in at 130k lines with the executable less than 2 MB.</p>
+<p>Of course, scaling to 32 bits is a very different problem. The source file balloons to 330 GB, and most compilers barf at that point. Undeterred, [Andreas] modified the Python to output x86_64 assembly instead of C. Of course, the executable format of Windows (PE) only allows executables up to 4 GB, so a helper program mapped the 40 GB generated executable and jumped into it.</p>
+<p>What’s incredible about this whole journey is how performant the program is. Even large numbers complete in a few seconds. Considering that it has to thrash 40 GB of an executable through memory, we can’t help but shake our heads at how even terrible solutions can work. We love seeing someone turn a bad idea<span style="margin: 0px; padding: 0px;"> into an interesting one, like</span><a href="https://hackaday.com/2021/01/06/bad-idea-for-desoldering-actually-might-be-pretty-smart/"> this desoldering setup</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/07/compiling-four-billion-if-statements/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

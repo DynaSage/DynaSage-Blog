@@ -1,0 +1,84 @@
+---
+title: "Control the Glowing Apple Logo on Your New MacBook Pro"
+date: 2026-11-08T22:20:14+05:30
+lastmod: 2026-11-08T22:20:14+05:30
+url: "/2026/11/control-glowing-apple-logo-on-your-new.html"
+labels: ["Apple", "Mac"]
+author: "Utsanjan Maity"
+image: "https://images.macrumors.com/article-new/2026/11/macbook-apple-logo.jpg"
+snippet: "If you recently purchased a new 14-inch or 16-inch MacBook Pro, you might have noticed…"
+summary_text: "If you recently purchased a new 14-inch or 16-inch MacBook Pro, you might have noticed the return of the iconic glowing Apple logo on the di..."
+description: ""
+blogger_id: "post-1819905709350691864"
+comments: true
+comment_count: 0
+release: published
+---
+<p>If you recently purchased a new 14-inch or 16-inch MacBook Pro, you might have noticed the return of the iconic <strong>glowing Apple logo</strong> on the display lid. Learn how to turn off or re-enable the backlit Apple logo on your Mac using a quick Terminal command, along with the fascinating history behind this beloved feature.</p>
+
+<p>Once a common sight across university lecture halls and local coffee shops, the illuminated emblem featured on the lid of Apple notebooks launched in the early 2000s was a signature hardware detail. Now, Apple has officially brought back this much-loved design element on the new 14-inch and 16-inch MacBook Pro models equipped with PROLED XDR displays.</p>
+
+<p>The updated <strong>glowing Apple logo</strong> lights up whenever your Mac is awake. It also works dynamically with your environment, automatically dimming or brightening based on your screen's brightness level and the ambient light in the room.</p>
+
+<img src="https://images.macrumors.com/article-new/2026/11/macbook-apple-logo.jpg" alt="Glowing Apple logo illuminated on the lid of a new MacBook Pro" width="1920" height="1278" />
+<p><em>Image credit: MacRumors forum member <a href="https://forums.macrumors.com/threads/backlit-apple-logo-could-make-a-comeback-on-future-macbooks.2368357/?post=31688745#post-31688745">sniffies</a></em></p>
+
+<h2>How to Turn Off the Glowing Apple Logo on MacBook Pro</h2>
+
+<p>If you would rather keep the logo dark during presentations or low-light work, Apple has provided a way to turn off the illumination. Unusually, there is no simple toggle switch inside System Settings. Instead, controlling the logo light requires entering a short command in the Terminal app.</p>
+
+<p>If using Terminal sounds intimidating, do not worry. It is a single line of text that you can quickly copy and paste. Note that this command only works on MacBook Pro models featuring a PROLED XDR display.</p>
+
+<h3>Step-by-Step Terminal Instructions</h3>
+
+<ol>
+<li>Open Terminal on your Mac. You can find it by navigating to your <strong>Applications</strong> folder, opening <strong>Utilities</strong>, and double-clicking <strong>Terminal</strong>. Alternatively, press <strong>Command + Space</strong> to open Spotlight search, type "Terminal", and press Enter.</li>
+<li>Type or paste the following command into the window and press <strong>Enter</strong>:<br /><strong>sudo defaults write com.apple.CoreBrightness LEBacklightMode -int 0</strong></li>
+<li>When prompted, type your administrator password and press <strong>Enter</strong>. Terminal does not display characters on screen while typing your password.</li>
+</ol>
+
+<p>After completing these steps, the <strong>glowing Apple logo</strong> turns off immediately with no system restart required. This change applies across all macOS user accounts on the computer. It also carries over if you start up from macOS Recovery or migrate your settings to a new Mac in the future.</p>
+
+<h2>How to Relight the Glowing Apple Logo</h2>
+
+<p>If you later decide you want to turn the logo illumination back on, restoring it is straightforward. Reinstalling macOS automatically resets the light to its active default state. However, you can also re-enable the light manually at any time using Terminal.</p>
+
+<p>To turn the logo back on, open Terminal and execute this command:</p>
+
+<p><strong>sudo defaults delete com.apple.CoreBrightness LEBacklightMode</strong></p>
+
+<p>Remember to press <strong>Enter</strong> after typing or pasting the command. The <strong>glowing Apple logo</strong> will immediately light back up whenever your laptop screen is active.</p>
+
+<h2>The History and Origins of the Backlit Apple Emblem</h2>
+
+<img src="https://images.macrumors.com/article-new/2025/03/mac-apple-logo-lit.jpg" alt="Classic illuminated Apple logo lit up on the back of a laptop lid" width="1920" height="1080" />
+
+<p>The first Mac laptop featuring a <strong>glowing Apple logo</strong> was the third-generation PowerBook G3, released in 1999. The lit emblem proved to be a mainstay across consecutive Apple laptops for the next 16 years.</p>
+
+<p>The only major design tweak during that 16-year period was flipping the orientation of the symbol upright. Originally, the emblem was placed so it looked right-side up to the user when closing the lid, but upside-down to onlookers when the laptop was open in public.</p>
+
+<p>According to former Apple employee <a href="http://blog.joemoreno.com/2012/05/upside-down-apple-logo.html">Joe Moreno</a>, the initial upside-down design was intentional. Apple's design group noticed that users frequently tried to open their laptops from the wrong end when the logo was oriented toward them.</p>
+
+<p>Former CEO Steve Jobs initially prioritized the owner's immediate physical experience over the perspective of public onlookers. However, Jobs later reversed this design decision after evaluating how the laptop looked when opened.</p>
+
+<p>As Moreno explained, opening a laptop from the wrong side is a self-correcting problem that lasts only a few seconds. Viewing an upside-down logo in public, on the other hand, is an aesthetic distraction that lasts indefinitely.</p>
+
+<img src="https://images.macrumors.com/article-new/2026/11/Carrie-with-her-Mac.-001.jpg.jpg" alt="Earlier upside-down glowing Apple logo orientation on a PowerBook featured in Sex and the City" width="460" height="276" />
+<p><em>The earlier orientation, seen in <em>Sex and the City</em> (Image: HBO/Everett/Rex Features)</em></p>
+
+<h2>Why Apple Removed the Logo in 2015</h2>
+
+<p>In 2015, Apple began removing the illuminated emblem across its notebook line, starting with the ultra-thin 12-inch MacBook. That model featured a polished metal logo integrated into the casing, matching the design aesthetic of iPads before it.</p>
+
+<p>In 2016, a redesigned generation of MacBook Pro models continued the unlit metal logo trend. Apple did not launch another laptop with a lit insignia for years, until returning the feature to the latest MacBook Pro hardware.</p>
+
+<p>Whether you prefer keeping your laptop lid lit up or turned off, adjusting the <strong>glowing Apple logo</strong> takes only a moment using Terminal on supported MacBook Pro models.</p>
+
+<p>Related Roundup: <a href="https://www.macrumors.com/roundup/macbook-pro/">MacBook Pro</a></p>
+<p>Buyer's Guide: <a href="https://buyersguide.macrumors.com/#MacBook_Pro_16">MacBook Pro (Buy Now)</a></p>
+<p>Related Forum: <a href="https://forums.macrumors.com/forums/macbook-pro.90">MacBook Pro</a></p>
+<p>This article, "<a href="https://www.macrumors.com/how-to/turn-glowing-apple-logo-macbook-pro/">Control the Glowing Apple Logo on Your New MacBook Pro</a>" first appeared on <a href="https://www.macrumors.com">MacRumors.com</a></p>
+<p><a href="https://forums.macrumors.com/threads/control-the-glowing-apple-logo-on-your-new-macbook-pro.2493836/">Discuss this article</a> in our forums</p><br>
+<br>
+from <a href="https://www.macrumors.com/how-to/turn-glowing-apple-logo-macbook-pro/">MacRumors</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

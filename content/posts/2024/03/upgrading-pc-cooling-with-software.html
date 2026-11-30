@@ -1,0 +1,22 @@
+---
+title: "Upgrading PC Cooling With Software"
+date: 2024-03-10T05:38:00+05:30
+lastmod: 2024-03-10T05:38:37+05:30
+url: "/2024/03/upgrading-pc-cooling-with-software.html"
+labels: ["Apps", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?w=800"
+snippet: "As computing power increases with each new iteration of processors, actual power consum…"
+summary_text: "As computing power increases with each new iteration of processors, actual power consumption tends to increase as well. All that waste heat ..."
+description: ""
+blogger_id: "post-7879643939697150008"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="600" src="https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg 1067w, https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?resize=250,187 250w, https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?resize=400,300 400w, https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?resize=800,600 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="666869" data-permalink="https://hackaday.com/2024/03/09/upgrading-pc-cooling-without-upgrading-parts/cooling-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg" data-orig-size="1067,800" data-comments-opened="1" data-image-meta="{"aperture":"1.8","credit":"","camera":"iPhone 11","caption":"","created_timestamp":"1709474387","copyright":"","focal_length":"4.25","iso":"800","shutter_speed":"0.04","title":"","orientation":"1"}" data-image-title="cooling-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/cooling-main.jpeg?w=800" /></div><p>As computing power increases with each new iteration of processors, actual power consumption tends to increase as well. All that waste heat has to go somewhere, and while plenty of us are content to add fans and heat sinks for a passable air-cooled system there are others who prefer a liquid cooling solution of some sort. [Cal] uses a liquid cooler on his system, but when he upgraded his AMD chip to one with double the number of cores he noticed the cooling fans on the radiator were ramping quickly and often. <a href="https://calbryant.uk/blog/better-pc-cooling-with-python/" target="_blank">To solve this problem he turned to Python</a> instead of building a new cooling system.</p>
+<p>The reason for the rapid and frequent fan cycling was that the only trigger for the cooling fans available on his particular motherboard is CPU temperature. For an air cooled system this might be fine, but a water cooled system with much more thermal mass should be better able to absorb these quick changes in CPU temperature without constantly adjusting fan speed. Using a python script set up to run as a systemd service, the control loop monitors not only the CPU temperature but also the case temperature and the temperature of the coolant, and then preferentially tries to dump heat from the CPU into the thermal mass of the water cooler before much ramping of cooling fans happens.</p>
+<p>An additional improvement here is that the fans can run at a much lower speed, reducing dust in the computer case and also reducing noise compared to before the optimizations. The computer now reportedly runs almost silently unless it has been under load for several minutes. The script is specific to this setup but easily could be modified for other computers using liquid cooling, and using Grafana to monitor the changes can easily be done as [Cal] also demonstrates when calibrating and testing the system. On the other hand, if you prefer a more flashy cooling system as a living room centerpiece, <a href="https://hackaday.com/2021/07/06/bellow-cooled-pc-is-a-well-engineered-display-piece/">we have you covered there as well</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/09/upgrading-pc-cooling-without-upgrading-parts/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

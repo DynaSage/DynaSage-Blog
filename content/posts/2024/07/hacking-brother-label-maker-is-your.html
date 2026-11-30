@@ -1,0 +1,25 @@
+---
+title: "Hacking a Brother Label Maker: Is your CUPS half empty or half full?"
+date: 2024-07-07T13:37:00+05:30
+lastmod: 2024-07-07T13:37:11+05:30
+url: "/2024/07/hacking-brother-label-maker-is-your.html"
+labels: ["DIY Hacks", "Linux"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/brother.png?w=800"
+snippet: "On the one hand, we were impressed that a tiny Brother label maker actually uses CUPS t…"
+summary_text: "On the one hand, we were impressed that a tiny Brother label maker actually uses CUPS to support printing. Like [Sdomi], we were less than i..."
+description: ""
+blogger_id: "post-878814578415698021"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="404" src="https://hackaday.com/wp-content/uploads/2024/07/brother.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/brother.png 800w, https://hackaday.com/wp-content/uploads/2024/07/brother.png?resize=250,126 250w, https://hackaday.com/wp-content/uploads/2024/07/brother.png?resize=400,202 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="695515" data-permalink="https://hackaday.com/2024/07/07/hacking-a-brother-label-maker-is-your-cups-half-empty-or-half-full/brother-4/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/brother.png" data-orig-size="800,404" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="brother" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/brother.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/brother.png?w=800" /></div><p>On the one hand, we were impressed that a tiny Brother label maker actually uses CUPS to support printing. Like [Sdomi], we were less than impressed at how old a copy it was using – – 1.6.1. Of course, [Sdomi] managed to gain access to the OS and set things up the right way, and we get an <a href="https://sdomi.pl/weblog/20-pwning-a-labelmaker/" target="_blank">over-the-shoulder view</a>.</p>
+<p>It wasn’t just the old copy of CUPS, either. The setup page was very dated and while that’s just cosmetic, it still strikes a nerve. The Linux kernel in use was also super old. Luckily, the URLs looked like good candidates for command injection.</p>
+<p><span id="more-695501"></span></p>
+<p>Worst of all, the old version of CUPS had some known vulnerabilities, so there were several avenues of attack. The interface had some filtering, so slashes and spaces were not passed, but several other characters could get around the limitations. Very clever.</p>
+<p>The post contains a few good tricks to file away for future use. It also turned out that despite the Brother branding, the printer is really from another company, which was useful to know, too. In the end, does the printer work any better? Probably not. But we get the urge to check some of the other devices we own.</p>
+<p>The last time we saw CUPS save an old printer, it had to <a href="https://hackaday.com/2024/06/13/raspberry-pi-saves-printer-from-junk-pile/">be bolted on</a>. CUPS was meant to <a href="https://hackaday.com/2015/08/20/drivers-for-3d-printers-and-why-we-need-them/">support 3D printers</a>, but we never see anyone using it like that.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/07/hacking-a-brother-label-maker-is-your-cups-half-empty-or-half-full/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

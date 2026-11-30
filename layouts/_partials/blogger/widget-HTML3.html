@@ -1,0 +1,8 @@
+<div class='after-post'>
+{{- with site.Data.settings.commentMessage }}
+<p class='comment-message'>{{ . }}</p>
+{{- end }}
+<script>window.DISQUS_SHORTNAME='{{ site.Params.disqusShortname }}'</script>
+{{ partialCached "raw" "widget-HTML3" "widget-HTML3" }}
+{{ partialCached "raw" "005546f847" "005546f847" }}
+</div>

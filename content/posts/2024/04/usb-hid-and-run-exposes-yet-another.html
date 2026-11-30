@@ -1,0 +1,23 @@
+---
+title: "USB HID And Run Exposes Yet Another BadUSB Surface"
+date: 2024-04-05T11:38:00+05:30
+lastmod: 2024-04-05T11:38:30+05:30
+url: "/2024/04/usb-hid-and-run-exposes-yet-another.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg?w=800"
+snippet: "You might think you understand the concept of BadUSB attacks and know how to defend it,…"
+summary_text: "You might think you understand the concept of BadUSB attacks and know how to defend it, because all you’ve seen is opening a terminal window..."
+description: ""
+blogger_id: "post-226576244745901194"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="672882" data-permalink="https://hackaday.com/2024/04/04/usb-hid-and-run-exposes-yet-another-badusb-surface/usb-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="usb-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/usb-featured.jpg?w=800" /></div><p>You might think you understand the concept of BadUSB attacks and know how to defend it, because all you’ve seen is opening a terminal window. Turns out there’s still more attack surface to cover, as [piraija] tells us in<a href="https://github.com/piraija/usb-hid-and-run" target="_blank"> their USB-HID-and-run publication</a>. If your system doesn’t do scrupulous HID device filtering, you might just be vulnerable to a kind of BadUSB attack you haven’t seen yet, rumoured to have been the pathway a few ATMs got hacked – simply closing the usual BadUSB routes won’t do.</p>
+<p>The culprit is the Consumer Control specification – an obscure part of HID standard that defines media buttons, specifically, the “launch browser” and “open calculator” kinds of buttons you see on some keyboards, that operating systems, surprisingly, tend to support. If the underlying OS you’re using for kiosk purposes isn’t configured to ignore these buttons, they provide any attacker with unexpected pathways to bypass your kiosk environment, and it works astonishingly well.</p>
+<p>[piraija] tells us that this attack provides us with plenty of opportunities, having tested it on a number of devices in the wild. For your own tests, the writeup has <a href="https://github.com/piraija/usb-hid-and-run?tab=readme-ov-file#emulating-ccbs" target="_blank">Arduino example code</a> you can <a href="https://hackaday.com/2017/01/24/malduino-open-source-badusb/">upload onto any USB-enabled microcontroller,</a> and for better equipped hackers out there, we’re even getting <a href="https://github.com/WithSecureLabs/usb-consumer-control" target="_blank">a Flipper Zero application</a> you can employ instead. While we’ve seen some doubts that USB devices can be a proper attack vector, modern operating systems are complex and bloated enough than even meets the eye, often for hardly any reason – for example, if you’re on Windows 10 or 11, press Ctrl+Shift+Alt+Win+L and behold. And, of course, you can make a hostile USB implant small enough that you can build them into <a href="https://hackaday.com/2021/07/03/wifiwart-linux-pentesting-device-gets-first-pcbs/">a charger</a> or <a href="https://hackaday.com/2023/03/26/is-your-usb-c-dock-out-to-hack-you/">a USB-C dock</a>.</p>
+<p>USB image: Inductiveload, <a href="https://commons.wikimedia.org/wiki/File:USB_Type-A_plug_B%26W.svg" target="_blank">Public domain</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/04/usb-hid-and-run-exposes-yet-another-badusb-surface/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

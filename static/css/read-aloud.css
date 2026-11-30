@@ -1,0 +1,13 @@
+/* Listen (read aloud), in the post's toolbar beside share, translate and text size */
+.Blog article.post .post-info .post-comment{width:auto;align-items:center}
+.Blog article.post .post-info .post-header{width:auto;flex:1;min-width:0}
+.Blog article .post-info .post-comment>.read-aloud{display:flex;align-items:center;gap:8px;margin-right:12px}
+.read-aloud button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px 0 10px;border:0;border-radius:17px;background:rgba(26,188,156,.14);color:#1abc9c;font-size:13px;font-weight:500;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,box-shadow .3s}
+.read-aloud button[hidden]{display:none}
+.Blog article .post-info .post-comment>.read-aloud svg{width:20px;height:20px;margin:0;fill:currentColor;display:block}
+.read-aloud button:hover{background:rgba(26,188,156,.22)}
+.read-aloud button.on{background:#1abc9c;color:#fff}
+#reloadButton{width:34px;min-width:34px;padding:0;border-radius:50%}
+.ra-i{display:flex}
+@media (max-width:480px){.read-aloud #readButton{width:34px;padding:0;border-radius:50%}.ra-t{display:none}.Blog article .post-info .post-comment>.read-aloud{gap:6px;margin-right:6px}}
+@media (min-width:641px) and (max-width:900px),(max-width:359px){.Blog article.post .post-info{flex-wrap:wrap;gap:10px}.Blog article.post .post-info .post-header{flex:1 0 100%}.Blog article.post .post-info .post-comment{width:100%;justify-content:flex-start}}

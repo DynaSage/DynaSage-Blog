@@ -1,0 +1,24 @@
+---
+title: "SerenityOS On Real Hardware"
+date: 2025-01-10T22:02:00+05:30
+lastmod: 2025-01-10T22:02:56+05:30
+url: "/2025/01/serenityos-on-real-hardware.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg?w=800"
+snippet: "One of the problems facing any developer working on their own operating system is that…"
+summary_text: "One of the problems facing any developer working on their own operating system is that of hardware support. With many thousands of periphera..."
+description: ""
+blogger_id: "post-4924301153158897511"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="752938" data-permalink="https://hackaday.com/2025/01/10/serenityos-on-real-hardware/dell-chromebook-mb-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="dell-chromebook-mb-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/01/dell-chromebook-mb-featured.jpg?w=800" /></div><p>One of the problems facing any developer working on their own operating system is that of hardware support. With many thousands of peripherals and components that can be found in a modern computer, keeping up requires either the commercial resources of Microsoft or the huge community of Linux.</p>
+<p>For a small project such as SerenityOS this becomes a difficult task, and for that reason the primary way to run that OS has always been in an emulator. [Sdomi] however has other ideas, and has put a lot of effort to <a href="https://sdomi.pl/weblog/23-serenityos-realhw/" target="_blank">getting the OS to run on some real hardware</a>. The path to that final picture of a laptop with a SerenityOS desktop is long, but it makes for a fascinating read.</p>
+<p>The hardware in question is an Intel powered Dell Chromebook. An odd choice you might think, but they’re cheap and readily available, and they have some useful debugging abilities built in. We’re treated to an exploration of the hardware and finding those debug ports, and since the USB debugging doesn’t work, a Pi Pico clone is squeezed into the case. We like that it’s wired up to the flash chip as well as serial.</p>
+<p>Getting access to the serial port from the software turned out to be something of a pain, because the emulated UART wasn’t on the port you’d expect. Though it’s an Intel machine it’s not a PC clone, so it has no need. Some epic hackery involving rerouting serial to the PC debug port ensued, enabling work to start on an MMC driver for the platform. The eventual result is a very exclusive laptop, maybe the only one running SerenityOS on hardware.</p>
+<p>We like this OS, and we hope this work will lead to it becoming usable on more platforms. <a href="https://hackaday.com/2023/10/10/jennys-daily-drivers-serenityos-and-in-particular-ladybird/">We took a look at it back in 2023,</a> and it’s good to hear that it’s moving forward.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/01/10/serenityos-on-real-hardware/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

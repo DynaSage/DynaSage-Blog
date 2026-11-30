@@ -1,0 +1,25 @@
+---
+title: "WiFi Meets LoRa for Long Range"
+date: 2024-10-07T13:34:00+05:30
+lastmod: 2024-10-07T13:34:57+05:30
+url: "/2024/10/wifi-meets-lora-for-long-range.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/10/lora.png?w=800"
+snippet: "What do you get when you cross WiFi and LoRa? Researchers in China have been doing this…"
+summary_text: "What do you get when you cross WiFi and LoRa? Researchers in China have been doing this, and they call the result WiLo. They claim to get re..."
+description: ""
+blogger_id: "post-6679976241768336337"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="376" src="https://hackaday.com/wp-content/uploads/2024/10/lora.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/10/lora.png 800w, https://hackaday.com/wp-content/uploads/2024/10/lora.png?resize=250,118 250w, https://hackaday.com/wp-content/uploads/2024/10/lora.png?resize=400,188 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="726963" data-permalink="https://hackaday.com/2024/10/07/wifi-meets-lora-for-long-range/lora-8/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/10/lora.png" data-orig-size="800,376" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="lora" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/10/lora.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/10/lora.png?w=800" tabindex="0" role="button" /></div><p>What do you get when you cross WiFi and LoRa? Researchers in China have been doing this, and they call the result <a href="https://spectrum.ieee.org/wi-fi-lora-hybrid" target="_blank">WiLo</a>. They claim to get reliable connections over about half a kilometer. Typical WiFi runs 40 to 60 meters, barring any Pringle’s cans or other exotic tricks.</p>
+<p>According to [Michelle Hampson] writing in IEEE Spectrum, the researchers manipulated Wi-Fi’s OFDM multiplexing to emulate LoRa’s chirp-spreading signal. The advantage is that existing WiFi hardware can use the protocol to increase range.</p>
+<p><span id="more-726957"></span></p>
+<p>While LoRa is known for being economical with power, this might not be the case with repurposed WiFi devices. The researchers plan to explore ways to make WiLo more energy efficient. You can read the <a href="https://www.researchgate.net/publication/383692369_WiLo_Long-Range_Cross-Technology_Communication_From_Wi-Fi_to_LoRa" target="_blank">research paper</a> if you want to dig into the details.</p>
+<p>There are also some efficiency issues. The WiFi header, trailer, and preamble can’t contribute to the fake LoRa signal, so they are ignored by the LoRa receiver. We aren’t sure, but we wondered if some or most WiFi cards are now based on SDR technology anyway. If you had the internal details of the SDR, it seems like you could simply reprogram the entire unit to do whatever protocol you wanted. Still, those details are probably hard to obtain.</p>
+<p>LoRa seems <a href="https://hackaday.com/2024/03/29/lora-with-no-radio/">prime for hacking</a>. Of course, <a href="https://hackaday.com/2023/09/15/new-lora-distance-record-830-miles/">500 meters is just the tip of the iceberg</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/07/wifi-meets-lora-for-long-range/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

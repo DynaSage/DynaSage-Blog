@@ -1,0 +1,26 @@
+---
+title: "Why have Seven Segments When You Can Have 21?"
+date: 2024-09-11T01:44:00+05:30
+lastmod: 2024-09-11T01:44:55+05:30
+url: "/2024/09/why-have-seven-segments-when-you-can.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?w=625"
+snippet: "https://hackaday.io/project/197637-sc-002 \" data-image-caption=\"\" data-medium-file=\"htt…"
+summary_text: "https://hackaday.io/project/197637-sc-002 \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-content/uploads/2024/09/60372417..."
+description: ""
+blogger_id: "post-1383801059399753088"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="625" height="625" src="https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?w=625" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png 1240w, https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?resize=250,250 250w, https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?resize=400,400 400w, https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?resize=625,625 625w" sizes="(max-width: 625px) 100vw, 625px" data-attachment-id="706760" data-permalink="https://hackaday.com/2024/09/10/why-have-seven-segments-when-you-can-have-21/attachment/6037241724747507563/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png" data-orig-size="1240,1240" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="6037241724747507563" data-image-description="<p>https://hackaday.io/project/197637-sc-002</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/6037241724747507563.png?w=625" tabindex="0" role="button" /></div><p>IO user [monte] was pointed towards an 1898 display patent issued to a [George Mason] and liked the look of the ‘creepy’ font it defined. The layout used no less than 21 discrete segments to display the complete roman alphabet and numerals, which is definitely not possible with the mere seven segments we are all familiar with. [monte] then did the decent thing and <a href="https://hackaday.io/project/197637-sc-002" target="_blank">created a demonstration digit using modern parts</a>.</p>
+<p>For the implementation, [monte] created a simple PCB by hand (with an obvious mistake) and 3D-printed an enclosure and diffuser to match. After a little debugging, a better PCB was ordered from one of the usual overseas factories. There isn’t a schematic yet, but they mention using a CH32V003 Risc-V micro, which can be seen sitting on the rear of the PCB.</p>
+<p>Maximum flexibility is ensured by storing every glyph as a 32-bit integer, with each LED corresponding to a single bit. It’s interesting to note the display incorporates serifs, which are definitely optional, although you could display sans-serif style glyphs if you wanted to. There is now a bit of a job to work out how to map character codes to glyph codes, but you can <a href="https://subjectiverealitylabs.com/SC002/" target="_blank">have a go at that yourself here</a>. It’s still early doors on this project, but it has some real potential for a unique-looking display.</p>
+<p>We love displays—every kind. Here’s a layout reminiscent of a VFD digit <a href="https://hackaday.com/2022/10/08/ill-see-your-seven-segment-mechanical-display-and-raise-you-to-16-segments/">but done purely mechanically</a>. And if you must limit yourself to seven digits, what about <a href="https://hackaday.com/2022/10/06/seven-segments-but-not-as-we-know-them/">this unique thing</a>?</p>
+<p><span id="more-703775"></span></p>
+<p><iframe title="Mason’s 21-segment display" width="800" height="450" src="https://www.youtube.com/embed/V7O3_IHwjD0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/10/why-have-seven-segments-when-you-can-have-21/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

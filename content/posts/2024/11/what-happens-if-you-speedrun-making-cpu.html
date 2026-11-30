@@ -1,0 +1,70 @@
+---
+title: "What Happens If You Speedrun Making A CPU?"
+date: 2024-11-06T23:45:00+05:30
+lastmod: 2024-11-06T23:45:19+05:30
+url: "/2024/11/what-happens-if-you-speedrun-making-cpu.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?w=800"
+snippet: "Usually, designing a CPU is a lengthy process, especially so if you’re making a new ISA…"
+summary_text: "Usually, designing a CPU is a lengthy process, especially so if you’re making a new ISA too. This is something that can take months or even ..."
+description: ""
+blogger_id: "post-8198457877152683803"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg 3000w, https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?resize=400,242 400w, https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?resize=800,484 800w, https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?resize=1536,929 1536w, https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?resize=2048,1239 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732996" data-permalink="https://hackaday.com/2024/11/06/what-happens-if-you-speedrun-making-a-cpu/speedrun/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg" data-orig-size="3000,1815" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="Speedrun" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/10/Speedrun.jpg?w=800" tabindex="0" role="button" /></div><p>Usually, designing a CPU is a lengthy process, especially so if you’re making a new ISA too. This is something that can take months or even years before you first get code to run. But what if it wasn’t? What if one were to try to make a CPU as fast as humanly possible? That’s what I asked myself a couple weeks ago.</p>
+<p><figure id="attachment_724598" aria-describedby="caption-attachment-724598" style="width: 250px" class="wp-caption alignright"><a href="https://hackaday.com/wp-content/uploads/2024/09/romsize.png"><img loading="lazy" decoding="async" data-attachment-id="724598" data-permalink="https://hackaday.com/2024/11/06/what-happens-if-you-speedrun-making-a-cpu/romsize/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/romsize.png" data-orig-size="576,576" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="romsize" data-image-description="" data-image-caption="<p>Relative ROM size. Left: Stovepipe, center: Ben Eater’s, right: GR8CPU Rev. 2</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/romsize.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/romsize.png?w=576" tabindex="0" role="button" class="size-thumbnail wp-image-724598" src="https://hackaday.com/wp-content/uploads/2024/09/romsize.png?w=250" alt="Left-to-right: Green, orange and red rectangle with 1:2 aspect ratio. Each rectangle further right has 4x the area of its neighbor on the left." width="250" height="250" srcset="https://hackaday.com/wp-content/uploads/2024/09/romsize.png 576w, https://hackaday.com/wp-content/uploads/2024/09/romsize.png?resize=250,250 250w, https://hackaday.com/wp-content/uploads/2024/09/romsize.png?resize=400,400 400w" sizes="(max-width: 250px) 100vw, 250px" /></a><figcaption id="caption-attachment-724598" class="wp-caption-text">Relative ROM size. Left: Stovepipe, center: [Ben Eater]’s, right: GR8CPU Rev. 2</figcaption></figure>Enter the <a href="https://github.com/robotman2412/cpu-any-percent-speedrun" target="_blank">“Stovepipe” CPU</a> (I don’t have an explanation for that name other than that I “needed” one). Stovepipe’s hardware was made in under 4 hours, excluding a couple small bugfixes. I started by designing the ISA, which is the simplest ISA I ever made. Instead of continuously adding things to make it more useful, I removed things that weren’t strictly necessary until I was satisfied. Eventually, all that was left were 8 major opcodes and a mere 512 bits to represent it all. That is far less than <a href="https://github.com/robotman2412/GR8CPU-Rev2/" target="_blank">GR8CPU</a> (8192 bit), my previous in this class of CPU, and still less than <a href="https://eater.net/8bit" target="_blank">[Ben Eater]’s breadboard CPU</a> (2048 bit), which is actually less flexible than Stovepipe. All that while taking orders of magnitude less time to create than either larger CPU. How does that compare to other CPUs? And: How is that possible?<br />
+<span id="more-724591"></span></p>
+<h2>Stovepipe was made at break-neck speeds</h2>
+<p>Like I said earlier, Stovepipe’s hardware was finished after a mere 4 hours. Add another 2 total hours for the assembler I made afterwards, for a total of 6 including the programs, spread over one week. I estimate GR8CPU was originally designed in just over a year, including tooling, in occasional afternoons after school spent designing. That timespan is notably over 50 times longer than the week that Stovepipe was spread over. In a similar light, Boa³²’s minimum viable product (RV32I) was completed in almost exactly two months, or 8-ish weeks. Still, 8 times as long as Stovepipe took to make. I have no concrete numbers of course but I believe that the real time spent in hours to be even worse for both GR8CPU and Boa³²; almost certainly more than 50x and 8x the hours (so 300 and 48 at the very bare minimum) respectively. How is that possible?</p>
+<h2>Because it is a simple CPU</h2>
+<p>Part of it is, of course, experience. GR8CPU, <a href="https://hackaday.com/2021/03/09/full-diy-a-unix-clone-on-ttl/">which has appeared on Hackaday long before I was a writer</a>, was my second ever microarchitecture and [Ben Eater] didn’t exactly start studying CPUs immediately after his YouTube series like I did. However, Stovepipe is also an exercise in minimalism; unlike both GR8CPU and [Ben Eater]’s, the only user-accessibe register is the accumulator and every calculation with a second operand has to deal with memory. It has 256 bytes of RAM, on par with GR8CPU, but no I/O ports of any kind; all I/O must be memory-mapped. Stovepipe instructions take 1 cycle to fetch and 1-3 to run (except NOP, which takes 0 cycles to run). On par with both GR8CPU and [Ben Eater]’s, it has a carry out flag and zero flag.</p>
+<p>Compare this to my most recent previous CPU, <a href="https://github.com/robotman2412/boa-risc-v" target="_blank">Boa³²</a> (a RISC-V implementation), which is larger by a seemingly extreme amount despite being only about as powerful as modern microcontrollers. It’s 32-bit, has 31 general-purpose registers, 3 of which are usually used for special purposes, a full 4GiB address space, 512KiB of which contains RAM, hardware multiply/divide and atomics, etc. And most importantly, is pipelined and has separate address and data busses, unlike Stovepipe, GR8CPU and [Ben Eater]’s, all of which are multi-cycle single-bus architectures with a dedicated address register.</p>
+<h2>But how does it perform?</h2>
+<p>Let’s compare two programs: Computing the fibonacci sequence and multiplying an 8-bit number; across three CPUs: Stovepipe, GR8CPU and Boa³². I will write it in assembly for all three, ignoring Boa³²’s hardware multiply to keep it fair. Let’s dust off the old projects for a short moment, shall we?</p>
+<table>
+<thead>
+<tr>
+<th align="left">CPU</th>
+<th align="center">Multiply set-up</th>
+<th align="center">Multiply loop</th>
+<th align="center">Fibonacci set-up</th>
+<th align="center">Fibonacci loop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">GR8CPU</td>
+<td align="center">27</td>
+<td align="center">22-38</td>
+<td align="center">24</td>
+<td align="center">40</td>
+</tr>
+<tr>
+<td align="left">Boa³²</td>
+<td align="center">2</td>
+<td align="center">7-8</td>
+<td align="center">3</td>
+<td align="center">8</td>
+</tr>
+<tr>
+<td align="left">Stovepipe</td>
+<td align="center">18</td>
+<td align="center">22-29</td>
+<td align="center">15</td>
+<td align="center">27</td>
+</tr>
+</tbody>
+</table>
+<p>To my surprise, GR8CPU actually performs significantly worse than Stovepipe, mainly due to it needing 3 cycles to load an instruction compared to Stovepipe’s 1. On the other hand, to absolutely nobody’s surprise, Boa³² wipes the floor with both Stovepipe and GR8CPU because of its 32 registers and pipelined nature. It executes most instructions in a single cycle spread over its 5-stage pipeline.</p>
+<h2>Conclusion</h2>
+<p>Trying to speedrun making a CPU was clearly a success given the scope; in merely 4 total hours, I made a CPU that outperforms my old 8-bit CPU while being much smaller. The whole exercise shows that simpler is sometimes better, though not always, because the speed-optimized Boa³² easily beats the size-optimized Stovepipe in a landslide performance victory. Stovepipe, however, completely demolishes most CPUs I know in terms of size; [Ben Eater]’s, GR8CPU and better-known CPUs like the 8086, 6502, z80, etc. are all easily defeated by Stovepipe in this respect. That’s not a world record, though; I believe that [olofk]’s <a href="https://github.com/olofk/serv" target="_blank">SERV</a> CPU is smaller than Stovepipe, though I cannot make a direct comparison due to Stovepipe existing only in a logic simulator.</p>
+<p>By the way: If I do ever do a Stovepipe 2, I’ll record the entire time with an actual speedrun timer ;)<br />
+<figure id="attachment_733434" aria-describedby="caption-attachment-733434" style="width: 800px" class="wp-caption aligncenter"><a href="https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png"><img loading="lazy" decoding="async" data-attachment-id="733434" data-permalink="https://hackaday.com/2024/11/06/what-happens-if-you-speedrun-making-a-cpu/screenshot_20241106_164810/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png" data-orig-size="1253,927" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="Screenshot_20241106_164810" data-image-description="" data-image-caption="<p>A screenshot of Stovepipe, because you all (rightly) asked for one.</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png?w=800" tabindex="0" role="button" src="https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png?w=800" alt="The logic diagram of the Stovepipe CPU" width="800" height="592" class="size-large wp-image-733434" srcset="https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png 1253w, https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png?resize=250,185 250w, https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png?resize=400,296 400w, https://hackaday.com/wp-content/uploads/2024/11/Screenshot_20241106_164810.png?resize=800,592 800w" sizes="(max-width: 800px) 100vw, 800px" /></a><figcaption id="caption-attachment-733434" class="wp-caption-text">A screenshot of Stovepipe, because you all (rightly) asked for one.</figcaption></figure></p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/06/what-happens-if-you-speedrun-making-a-cpu/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

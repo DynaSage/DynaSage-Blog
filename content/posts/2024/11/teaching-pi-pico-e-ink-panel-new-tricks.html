@@ -1,0 +1,25 @@
+---
+title: "Teaching a Pi Pico E-Ink Panel New Tricks"
+date: 2024-11-08T15:17:00+05:30
+lastmod: 2024-11-08T15:17:46+05:30
+url: "/2024/11/teaching-pi-pico-e-ink-panel-new-tricks.html"
+labels: ["Electronics", "Raspberry Pi"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/ink.png?w=800"
+snippet: "We’ve noticed that adding electronic paper displays to projects is getting easier. [Ner…"
+summary_text: "We’ve noticed that adding electronic paper displays to projects is getting easier. [NerdCave] picked up a 4.2-inch E-ink panel but found its..."
+description: ""
+blogger_id: "post-4768619198514789145"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/11/ink.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/11/ink.png 800w, https://hackaday.com/wp-content/uploads/2024/11/ink.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/11/ink.png?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="733541" data-permalink="https://hackaday.com/2024/11/08/teaching-a-pi-pico-e-ink-panel-new-tricks/ink-5/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/ink.png" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ink" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/ink.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/ink.png?w=800" tabindex="0" role="button" /></div><p>We’ve noticed that adding electronic paper displays to projects is getting easier. [NerdCave] picked up a 4.2-inch E-ink panel but found its documentation a bit lacking when it came to using the display under MicroPython. <a href="https://nerdcave.xyz/docs/pico-products-review/e-ink-display/" target="_blank">Eventually he worked it out</a>, and was kind enough to share with the rest of the class.</p>
+<p>These paper-like displays draw little power and can hold static images. There were examples from the vendor of how to draw some simple objects and text, but [NerdCave] wanted to do graphics. There was C code to do it, but it wasn’t clear how to port it to Python.</p>
+<p>The key was to use the <a href="https://javl.github.io/image2cpp/" target="_blank">image2cpp</a> website (we’ve <a href="https://hackaday.com/2023/10/26/simple-badge-is-simple-but-its-yours/">used it before, but you can also use GIMP</a>). Instead of C code, though, you get the raw bytes out and place them in your Python code. Once you know the workflow, it isn’t that hard, and this is an inexpensive way to add a different kind of display to your projects. The same image conversion will help you work with other displays, too.</p>
+<p>We aren’t sure what driver chip this particular display uses, but if you have one with the UC8151/IL0373, you can find some <a href="https://hackaday.com/2024/03/23/clever-e-ink-driver-does-32-levels-of-grey-avoids-update-flicker-and-more/">amazing MicroPython drivers for those chips</a>.</p>
+<p><span id="more-733479"></span></p>
+<p><iframe title="Raspberry Pi Pico e Paper Display" width="800" height="450" src="https://www.youtube.com/embed/RGil4N-uiQw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/08/teaching-a-pi-pico-e-ink-panel-new-tricks/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

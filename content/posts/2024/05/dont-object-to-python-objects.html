@@ -1,0 +1,25 @@
+---
+title: "Don’t Object to Python Objects"
+date: 2024-05-03T09:20:00+05:30
+lastmod: 2024-05-03T09:20:12+05:30
+url: "/2024/05/dont-object-to-python-objects.html"
+labels: ["Apps"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?w=800"
+snippet: "There’s the old joke about 10 kinds of programmers, but the truth is when it comes to p…"
+summary_text: "There’s the old joke about 10 kinds of programmers, but the truth is when it comes to programming, there are often people who make tools and..."
+description: ""
+blogger_id: "post-878607562206260234"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="533" src="https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png 1200w, https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?resize=250,167 250w, https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?resize=400,267 400w, https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?resize=800,533 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="631288" data-permalink="https://hackaday.com/dsc_0146_featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png" data-orig-size="1200,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="DSC_0146_featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2023/10/DSC_0146_featured.png?w=800" /></div><p>There’s the old joke about 10 kinds of programmers, but the truth is when it comes to programming, there are often people who make tools and people who use tools. The Arduino system is a good example of this. Most people use it like a C compiler. However, it really uses C++, and if you want to provide “things” to the tool users, you need to create objects. For example, when you put Serial in a program, you use an object someone else wrote. Python — and things like Micropython — have the same kind of division. Python started as a scripting language, but it has added object features, allowing a rich set of tools for scripters to use. [Damilola Oladele] shows the ins and outs of <a href="https://www.freecodecamp.org/news/how-to-use-oop-in-python/" target="_blank">object-oriented Python</a> in a recent post.</p>
+<p>Like other languages, Python allows you to organize functions and data into classes and then create instances that belong to that class. Class hierarchies are handy for reusing code, customizing behavior, and — through polymorphism — building device driver-like architectures.</p>
+<p><span id="more-676069"></span></p>
+<p>For example, you might build a class for temperature sensors and then create specialized subclasses for different specific sensors. The code to convert the sensor reading to degrees would live in each subclass. However, common code, such as getting an average of several samples, could be used in the main class. Even more importantly, any part of your code that needs a temperature sensor will just deal with the main class and won’t care what kind of sensor is actually in use except, of course, when you instantiate the sensor.</p>
+<p>Python’s implementation of object orientation does have a few quirks. For example, if you create a class variable, it can be read from a subclass without specifying scope like you’d expect. But if you try to write to it from a subclass, you create a new variable for that particular subclass, which then hides the parent class version.</p>
+<p>Still, objects can make your tools and libraries much more reusable, and Python makes it relatively easy compared to some other languages. If you want to see how objects can improve common constructs<a href="https://hackaday.com/2015/11/14/object-oriented-state-machine-operating-system-goes-open-source/"> like state tables</a>, you’ll have to read a different language. If you want to see an admittedly hairy Python example, check out VectorOS, the operating system for the <a href="https://hackaday.com/2023/10/18/2023-hackaday-supercon-badge-welcome-to-the-vectorscope/">2023 Hackaday Supercon badge</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/02/dont-object-to-python-objects/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

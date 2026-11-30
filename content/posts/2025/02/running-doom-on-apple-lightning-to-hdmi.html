@@ -1,0 +1,24 @@
+---
+title: "Running Doom on an Apple Lightning to HDMI Adapter"
+date: 2025-02-07T03:40:00+05:30
+lastmod: 2025-02-07T03:40:18+05:30
+url: "/2025/02/running-doom-on-apple-lightning-to-hdmi.html"
+labels: ["Apple", "DIY Hacks", "Mac"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?w=800"
+snippet: "As a general rule of thumb, anything that has some kind of display output and a process…"
+summary_text: "As a general rule of thumb, anything that has some kind of display output and a processor more beefy than an early 90s budget PC can run Doo..."
+description: ""
+blogger_id: "post-5426318465463156029"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="386" src="https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg 1336w, https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?resize=250,121 250w, https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?resize=400,193 400w, https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?resize=800,386 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="757830" data-permalink="https://hackaday.com/2025/02/06/running-doom-on-an-apple-lightning-to-hdmi-adapter/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg" data-orig-size="1336,645" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/doom_on_apple_lightning_hdmi_adapter_nyan_satan_youtube.jpg?w=800" /></div><p>As a general rule of thumb, anything that has some kind of display output and a processor more beefy than an early 90s budget PC can run Doom just fine. As [John] AKA [Nyan Satan] <a href="https://www.youtube.com/watch?v=4XCkeN0XuqA" target="_blank">demonstrates in a recent video</a>, this includes running the original Doom on an Apple Lightning to HDMI Adapter. These adapters were required after Apple moved to Lightning from the old 30-pin connector which had dedicated pins for HDMI output.</p>
+<p>As the USB 2.0 link used with Lightning does not have the bandwidth for 1080p HDMI, compression was used, requiring a pretty beefy processor in the adapter. Some enterprising people at the time took a <a href="https://blog.panic.com/the-lightning-digital-av-adapter-surprise/" target="_blank">hacksaw to one of these adapters</a> to see what’s inside them and figure out the cause of the visual artifacts. Inside is a 400 MHz ARM SoC made by Samsung lovingly named the S5L8747. The 256 MB of RAM is mounted on top of the package, supporting the RAM disk that the firmware is loaded into.</p>
+<p>Although designed to only run the Apple-blessed firmware, these adapters are susceptible to the same <a href="https://theapplewiki.com/wiki/Checkm8_Exploit" target="_blank">Checkm8 bootROM exploit</a>, which enables the running of custom code. [John] <a href="https://github.com/NyanSatan/obscurantistic_checkm8" target="_blank">adapted this exploit</a> to target this adapter, allowing this PoC Doom session to be started. As the link with the connected PC (or Mac) is simply USB 2.0, this presumably means that sending keyboard input and the like is also possible, though the details are somewhat scarce on this aspect.</p>
+<p><span id="more-757795"></span></p>
+<p><iframe title="DOOM running on Apple Lightning to HDMI dongle" width="800" height="450" src="https://www.youtube.com/embed/4XCkeN0XuqA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2025/02/06/running-doom-on-an-apple-lightning-to-hdmi-adapter/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

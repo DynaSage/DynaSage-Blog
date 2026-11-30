@@ -1,0 +1,22 @@
+---
+title: "Mouse Doesn’t Play Pong… It IS Pong!"
+date: 2024-08-09T10:42:00+05:30
+lastmod: 2024-08-09T10:42:43+05:30
+url: "/2024/08/mouse-doesnt-play-pong-it-is-pong.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/pong.png?w=800"
+snippet: "From the “why didn’t we think of that” department comes [dupontgu’s] pong mouse project…"
+summary_text: "From the “why didn’t we think of that” department comes [dupontgu’s] pong mouse project. The mouse appears and acts like a normal computer m..."
+description: ""
+blogger_id: "post-2872646459817030292"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="451" src="https://hackaday.com/wp-content/uploads/2024/08/pong.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/pong.png 800w, https://hackaday.com/wp-content/uploads/2024/08/pong.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/08/pong.png?resize=400,226 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699744" data-permalink="https://hackaday.com/2024/08/08/mouse-doesnt-play-pong-it-is-pong/pong-13/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/pong.png" data-orig-size="800,451" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="pong" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/pong.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/pong.png?w=800" tabindex="0" role="button" /></div><p>From the “why didn’t we think of that” department comes [dupontgu’s] <a href="https://github.com/dupontgu/pov_pong_mouse" target="_blank">pong mouse project</a>. The mouse appears and acts like a normal computer mouse until you click the scroll wheel. When you do, the mouse rapidly moves the cursor on the connected computer to play pong. Obviously, though, the paddles and the ball all look like your cursor, whatever that happens to be. So, how do you tell the score? Well, when a score happens, the cursor shows between the two paddles. In the middle means the game is tied. Otherwise, the player closest to the score indicator is winning.<span id="more-699742"></span> The mouse is an off-the-shelf unit, but inside is a tiny XIAO RP2040 board that can act as both a USB host and a USB device. The RP2040 intercepts the USB traffic and can modify it as it sees fit or just pass it unchanged. Part of the secret sauce is to make the mouse use absolute mode so that it can teleport the cursor between two spots. This is common with, for example, touchscreen drivers. However, it is unusual for a mouse to use this mode. Of course, the cursor is actually only in one place at a time, but your eye thinks it is in multiple places at the same time.</p>
+<p>The code itself isn’t very long. A few hundred lines of C++ and, of course, plenty of libraries to handle the USB. We can think of lots of reasons we might want to filter a USB device.</p>
+<p>This version of pong doesn’t take a lot of <a href="https://hackaday.com/2022/03/23/old-school-mechanical-pong-still-amazes/">mechanical parts</a>. Or, you could try making one with <a href="https://hackaday.com/2022/04/06/pong-in-hardware-virtually/">no parts at all</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/08/mouse-doesnt-play-pong-it-is-pong/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

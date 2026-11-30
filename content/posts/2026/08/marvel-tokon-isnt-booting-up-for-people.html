@@ -1,0 +1,158 @@
+---
+title: "Marvel Tōkon Isn’t Booting Up For People At Launch, But Here’s How To Fix It"
+date: 2026-08-07T22:28:11+05:30
+lastmod: 2026-08-07T22:28:11+05:30
+url: "/2026/08/marvel-tokon-isnt-booting-up-for-people.html"
+labels: ["Tutorials"]
+author: "Utsanjan Maity"
+image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
+snippet: "Arc System Works’ New Marvel Fighting Game is Giving Folks Trouble at the Boot Screen:…"
+summary_text: "Arc System Works’ New Marvel Fighting Game is Giving Folks Trouble at the Boot Screen: How to Fix It The fighting game community is buzzing ..."
+description: ""
+blogger_id: "post-8111956651642494232"
+comments: true
+comment_count: 0
+release: published
+---
+<body>
+
+    <h1>Arc System Works’ New Marvel Fighting Game is Giving Folks Trouble at the Boot Screen: How to Fix It</h1>
+
+    <p>The fighting game community is buzzing with excitement over the prospect of a high-octane, anime-style Marvel fighting game developed by the legendary Arc System Works. Known for their breathtaking visual presentation, deep gameplay mechanics, and buttery-smooth netcode in titles like <em>Guilty Gear -Strive-</em> and <em>Dragon Ball FighterZ</em>, any new project from this studio immediately captures global attention. However, as with many highly anticipated modern PC releases, early adopters are hitting a frustrating roadblock before they can even throw their first punch: the dreaded boot screen freeze.</p>
+
+    <p>Reports have flooded forums on Steam, Reddit, and various social media platforms about the game crashing, hanging on a black screen, or getting stuck in an infinite loading loop during startup. If you are staring at a frozen screen instead of pulling off flashy combos with your favorite superheroes, do not panic. This comprehensive troubleshooting guide will break down why these boot screen issues happen and provide step-by-step solutions to get you into the training mode in no time.</p>
+
+    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Gamers playing a fast-paced fighting game with arcade controllers" />
+
+    <h2>Why Does the Game Freeze on the Boot Screen?</h2>
+
+    <p>Before diving into the fixes, it helps to understand why modern fighting games are prone to crashing when you first launch them. When you click "Play" on Steam or your console dashboard, the game does not just load local graphics files. It initiates a complex sequence of background tasks, including:</p>
+
+    <ul>
+        <li><strong>Server Handshakes:</strong> Modern fighting games check for active server connections immediately to load your player profile, rank, and online currency data.</li>
+        <li><strong>Controller Initialization:</strong> The game engine scans your system's USB ports to detect arcade sticks, hitboxes, or standard gamepads.</li>
+        <li><strong>Graphics API Handshakes:</strong> The engine configures your DirectX or Vulkan settings to match your monitor's refresh rate and resolution.</li>
+        <li><strong>Anti-Cheat Verification:</strong> Security software runs in the background to ensure no modded files are active during online play.</li>
+    </ul>
+
+    <p>If any of these steps fail or take too long to respond, the game will freeze, crash to the desktop, or leave you staring at a blank black screen. Let us look at the most effective ways to solve these issues.</p>
+
+    <h2>1. Verify the Integrity of Game Files</h2>
+
+    <p>The most common cause of startup crashes is a corrupted or incomplete installation. During a large download, a tiny network hiccup can corrupt a vital file. Fortunately, Steam has a built-in feature to scan and repair these files automatically.</p>
+
+    <h3>How to Verify Game Files on Steam:</h3>
+    <ol>
+        <li>Launch the <strong>Steam</strong> client on your PC.</li>
+        <li>Navigate to your <strong>Library</strong> and locate the game.</li>
+        <li>Right-click on the game title and select <strong>Properties</strong>.</li>
+        <li>Go to the <strong>Installed Files</strong> tab on the left menu.</li>
+        <li>Click the <strong>Verify integrity of game files</strong> button.</li>
+        <li>Wait for Steam to complete the scanning process. This may take several minutes depending on your storage drive speed.</li>
+    </ol>
+    <p>If Steam finds any missing or damaged files, it will automatically download clean replacements. Once completed, try relaunching the game to see if the boot loop is resolved.</p>
+
+    <h2>2. Resolve Controller and Fight Stick Conflicts</h2>
+
+    <p>Arc System Works titles are built to support a massive array of input devices, from custom-built arcade cabinets to specialized fight sticks and standard console controllers. However, this wide compatibility can sometimes cause conflicts during the game's startup sequence, especially if you have multiple USB devices plugged in.</p>
+
+    <p>If the game detects conflicting inputs (for example, a flight simulator joystick, a racing wheel, and a fight stick all plugged in at once), it may freeze while trying to map the default keys.</p>
+
+    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="A close-up of a customized arcade stick with colorful buttons" />
+
+    <h3>How to Fix USB Input Conflicts:</h3>
+    <ul>
+        <li><strong>Unplug Unnecessary Devices:</strong> Disconnect all USB devices except your keyboard, mouse, and the primary controller you intend to use for the game.</li>
+        <li><strong>Configure Steam Input:</strong> Right-click the game in your Steam Library, select <strong>Properties</strong>, go to the <strong>Controller</strong> tab, and override the settings to "Enable Steam Input." This forces Steam to translate your controller's signals into a standardized format the game can easily read.</li>
+        <li><strong>Avoid Virtual Controller Software:</strong> Programs like DS4Windows or JoyToKey can sometimes conflict with Steam's native controller support. Try closing these programs before launching the game.</li>
+    </ul>
+
+    <h2>3. Bypass Server Communication Delays</h2>
+
+    <p>Arc System Works games are famous for trying to connect to regional servers the absolute second the game boots up. If the game servers are experiencing a heavy launch-day load, or if your local network connection is experiencing packet loss, the game can hang indefinitely on the "Communicating with Server" screen.</p>
+
+    <p>To test if this is a network issue, you can force the game to boot in offline mode.</p>
+
+    <h3>Steps to Force Offline Boot:</h3>
+    <ol>
+        <li>Disconnect your PC or console from the internet entirely (unplug the Ethernet cable or turn off your Wi-Fi).</li>
+        <li>Launch the game.</li>
+        <li>If the game boots up successfully and takes you to the main menu, the issue is related to server communication.</li>
+        <li>Once you are past the main menu, you can reconnect your internet to see if you can access the online lobbies.</li>
+    </ol>
+    <p>If this resolves your issue, you may want to set a custom DNS on your system. Using a fast, reliable DNS server like Google DNS (8.8.8.8 and 8.8.4.4) or Cloudflare DNS (1.1.1.1) can drastically improve how your PC resolves connection handshakes with gaming servers.</p>
+
+    <h2>4. Update Your Graphics Drivers</h2>
+
+    <p>A brand-new game release often utilizes the latest rendering techniques, which require updated drivers to run correctly. If your graphics card drivers are outdated, the game may crash immediately upon trying to initialize the graphics engine.</p>
+
+    <p>Make sure you download and perform a clean installation of the latest drivers for your specific graphics hardware:</p>
+    <ul>
+        <li>For NVIDIA users, download the latest software via the <a href="https://www.nvidia.com/en-us/geforce/geforce-experience/" target="_blank" rel="noopener noreferrer">NVIDIA GeForce Experience</a> app or their official website.</li>
+        <li>For AMD users, update your system using the <a href="https://www.amd.com/en/support" target="_blank" rel="noopener noreferrer">AMD Software: Adrenalin Edition</a>.</li>
+        <li>For Intel users, utilize the <a href="https://www.intel.com/content/www/us/en/support/detect.html" target="_blank" rel="noopener noreferrer">Intel Driver & Support Assistant</a>.</li>
+    </ul>
+    <p>During installation, select the "Express Install" or "Clean Installation" option to ensure any old, corrupted driver profiles are completely wiped from your computer's memory.</p>
+
+    <h2>5. Disable Intrusive Screen Overlays</h2>
+
+    <p>Screen overlays are incredibly convenient for chatting with friends, recording gameplay clips, or monitoring your system's performance. However, these overlays inject code directly into the game's rendering pipeline. On launch day, this can lead to severe compatibility issues that freeze the game at startup.</p>
+
+    <img src="https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?auto=format&fit=crop&w=800&q=80" alt="A modern gaming PC setup with neon lighting" />
+
+    <p>Try disabling the following popular overlays to see if it fixes the boot issue:</p>
+
+    <ul>
+        <li><strong>Steam Overlay:</strong> Go to Steam &gt; Settings &gt; In-Game, and toggle off "Enable the Steam Overlay while in-game."</li>
+        <li><strong>Discord Overlay:</strong> Open Discord, go to User Settings &gt; Game Overlay, and turn off "Enable in-game overlay."</li>
+        <li><strong>GeForce Experience Share:</strong> Open GeForce Experience, click the gear icon (Settings), and toggle off the "In-Game Overlay."</li>
+        <li><strong>RivaTuner Statistics Server (RTSS) / MSI Afterburner:</strong> Temporarily close these performance-monitoring applications before launching the game.</li>
+    </ul>
+
+    <h2>6. Configure Antivirus and Firewall Exceptions</h2>
+
+    <p>Sometimes, your system's protective security software can be a little too overprotective. Antivirus programs often flags new game executables as potential threats simply because they are unrecognized files attempting to communicate with external servers.</p>
+
+    <p>To ensure your firewall or antivirus is not silently blocking the game:</p>
+    <ol>
+        <li>Open your <strong>Windows Security</strong> settings.</li>
+        <li>Go to <strong>Virus & threat protection</strong>, then click on <strong>Manage settings</strong>.</li>
+        <li>Scroll down to <strong>Exclusions</strong> and click on <strong>Add or remove exclusions</strong>.</li>
+        <li>Add the entire installation folder of the game to your exclusion list.</li>
+        <li>Additionally, check your Windows Defender Firewall settings to ensure both public and private network access are allowed for the game's executable file.</li>
+    </ol>
+
+    <h2>7. Run the Game as Administrator</h2>
+
+    <p>If the game is struggling to write temporary save files, download update packages, or access your system's graphics configurations, granting it administrative privileges can solve the problem instantly.</p>
+
+    <h3>How to Grant Administrative Privileges:</h3>
+    <ol>
+        <li>Right-click on the game in your Steam library, hover over <strong>Manage</strong>, and select <strong>Browse local files</strong>.</li>
+        <li>Locate the main executable file of the game (usually ending in `.exe`).</li>
+        <li>Right-click on the `.exe` file and select <strong>Properties</strong>.</li>
+        <li>Navigate to the <strong>Compatibility</strong> tab.</li>
+        <li>Check the box that says <strong>Run this program as an administrator</strong>.</li>
+        <li>Click <strong>Apply</strong> and then <strong>OK</strong>.</li>
+    </ol>
+
+    <h2>What if the Issue Persists?</h2>
+
+    <p>If you have tried all of the steps above and are still staring at a broken boot screen, the problem might lie with a deeper optimization bug that requires an official patch from Arc System Works. In the meantime, you can reach out directly to the developers or consult community boards for specialized workarounds:</p>
+
+    <ul>
+        <li>Keep an eye on the official <a href="https://www.arcsystemworks.jp/portal/co_link_en/" target="_blank" rel="noopener noreferrer">Arc System Works Support Portal</a> for hotfixes and developer statements.</li>
+        <li>Check the Steam Community Discussions hub for the game, where players often share niche, system-specific files and engine configuration tweaks.</li>
+        <li>Report your specific system specs (CPU, GPU, RAM, and Windows version) to the game's official bug reporting channels to help the development team track down and fix the issue faster.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+
+    <p>There is nothing more frustrating than having your gaming session cut short before it even begins, especially when it involves a highly anticipated release featuring iconic Marvel characters. Fortunately, most boot screen freezes are easily solved by verifying your game files, managing your active USB devices, or updating your graphics drivers.</p>
+
+    <p>By following these steps, you will minimize system conflicts and ensure your PC is fully optimized to handle the game's intense graphics and fast-paced networking systems. Keep your drivers updated, stay tuned to community forums for incoming developer patches, and we will see you online in the lobbies soon!</p>
+
+</body><br>
+<br>
+from <a href="https://kotaku.com/marvel-tokon-isnt-booting-up-for-people-at-launch-but-heres-how-to-fix-it-2000722241">Kotaku</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

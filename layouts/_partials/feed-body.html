@@ -1,0 +1,10 @@
+{{- /* A post in the feeds: Settings -> Allow blog feed (Full, Until Jump Break, Short) and Post feed footer. */ -}}
+{{- $S := site.Data.settings -}}
+{{- $b := .RawContent -}}
+{{- if eq $S.feedBlog "Short" -}}
+{{- $b = .Params.summary_text | default .Params.snippet -}}
+{{- else if eq $S.feedBlog "Until Jump Break" -}}
+{{- $b = index (split (replaceRE `<a name=["']more["']></a>` "<!--more-->" $b) "<!--more-->") 0 -}}
+{{- end -}}
+{{- with $S.feedFooter }}{{ $b = print $b . }}{{ end -}}
+{{- $b -}}

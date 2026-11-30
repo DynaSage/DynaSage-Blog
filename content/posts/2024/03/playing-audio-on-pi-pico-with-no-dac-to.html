@@ -1,0 +1,22 @@
+---
+title: "Playing Audio on The Pi Pico With No DAC To Speak Of"
+date: 2024-03-13T01:33:00+05:30
+lastmod: 2024-03-13T01:33:54+05:30
+url: "/2024/03/playing-audio-on-pi-pico-with-no-dac-to.html"
+labels: ["Audio", "DIY Hacks", "Raspberry Pi"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?w=800"
+snippet: "Normally, if you want to play music or other audio on a microcontroller, you need to ge…"
+summary_text: "Normally, if you want to play music or other audio on a microcontroller, you need to get yourself a DAC. Or at least, that’s the easiest way..."
+description: ""
+blogger_id: "post-2261654853433354257"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg 900w, https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="668676" data-permalink="https://hackaday.com/2024/03/12/playing-audio-on-the-pi-pico-with-no-dac-to-speak-of/piuco1_292e05/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg" data-orig-size="900,506" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="piuco1_292e05" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/piuco1_292e05.jpg?w=800" /></div><p>Normally, if you want to play music or other audio on a microcontroller, you need to get yourself a DAC. Or at least, that’s the easiest way to go about it and the one most likely to get you good, intelligible audio. You don’t have to go that way, though, <a href="http://antirez.com/news/143" target="_blank">as [antirez] demonstrates.</a></p>
+<p>[antirez] decided to do this with a Pi Pico, but it’s applicable to other microcontrollers too. It’s all done with a single pin and a PWM output. The PWM output is set to a very high frequency beyond human hearing. In this case, it was 100 KHz. Then, the duty cycle of the PWM is changed to essentially output various average voltage levels at the pin. Vary the output voltage as per your desired sound file by using each sample to vary the duty cycle of the PWM. Voila! You can output whatever sound you want on that pin! [antirez] steps through the basics of doing this, including processing simple WAV files into a raw format that can be dumped into MicroPython code.</p>
+<p>There’s no sound sample on the project page, and we’d have to assume it sounds pretty crunchy when hooked up to a speaker. And yet, it could prove a useful technique if you’re designing <a href="https://hackaday.com/2016/12/24/lo-fi-greeting-card-sampler/">your own audio greeting cards</a> or something, so keep that in mind!</p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/12/playing-audio-on-the-pi-pico-with-no-dac-to-speak-of/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

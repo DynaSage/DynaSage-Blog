@@ -1,0 +1,1 @@
+{{- $o := dict -}}{{- range site.Data.layout.sections }}{{ range .widgets }}{{ if eq .type "Blog" }}{{ $o = .settings }}{{ end }}{{ end }}{{ end -}}{{- return $o -}}

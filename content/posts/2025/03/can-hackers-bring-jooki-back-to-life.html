@@ -1,0 +1,62 @@
+---
+title: "Can Hackers Bring Jooki Back to Life?"
+date: 2025-03-30T21:22:00+05:30
+lastmod: 2025-03-30T21:22:16+05:30
+url: "/2025/03/can-hackers-bring-jooki-back-to-life.html"
+labels: ["Audio", "DIY Hacks", "Security"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?w=800"
+snippet: "Resurrecting the Jooki: A Hacker's Journey to Revive a Beloved Kids' Audio Player Resur…"
+summary_text: "Resurrecting the Jooki: A Hacker's Journey to Revive a Beloved Kids' Audio Player Resurrecting the Jooki: A Hacker's Journey to Revive a Bel..."
+description: ""
+blogger_id: "post-4726992146746750850"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resurrecting the Jooki: A Hacker's Journey to Revive a Beloved Kids' Audio Player</title>
+    <meta name="description" content="The Jooki, a screen-free audio player for kids, was abandoned by its creators. Now, hackers are exploring its vulnerabilities, hoping to bring it back to life.">
+</head>
+<body>
+
+    <h1>Resurrecting the Jooki: A Hacker's Journey to Revive a Beloved Kids' Audio Player</h1>
+
+    <div><img width="800" height="381" src="https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Jooki Audio Player" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg 1050w, https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?resize=250,119 250w, https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?resize=400,190 400w, https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?resize=800,381 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="769910" data-permalink="https://hackaday.com/2025/03/30/can-hackers-bring-jooki-back-to-life/jooki_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg" data-orig-size="1050,500" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="jooki_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/jooki_feat.jpg?w=800" /></div>
+
+    <p>Another internet-connected device bites the dust.  This time, it's the Jooki, a screen-free audio player designed for children. Its unique feature was the use of physical tokens.  Kids would place these tokens on the Jooki to play pre-programmed music or stories. Parents could easily manage the content associated with each token through a smartphone app, allowing even very young children to choose their own audio entertainment independently.</p>
+
+    <p>Unfortunately, the company behind the Jooki went bankrupt and shut down its servers, effectively bricking the devices.  However, a security researcher, <a href="https://nv1t.github.io/blog/reviving-jooki/" target="_blank">[nuit]</a>, has shared their impressive progress in uncovering vulnerabilities within the Jooki's firmware.  While full functionality hasn't been restored yet, their work provides several promising avenues for the community to explore and potentially resurrect these beloved audio players.</p>
+
+    <h2>Exploring the Jooki's Inner Workings</h2>
+
+    <p>Unsurprisingly, the Jooki runs on a streamlined version of Linux.  [nuit]'s initial investigation focused on analyzing the device's partitions and filesystem.  Their research also delves into the over-the-air (OTA) update process, which could prove crucial for installing community-developed firmware in the future.</p>
+
+    <h2>A Treasure Trove of Vulnerabilities</h2>
+
+    <p>The real excitement begins when the Jooki boots up and exposes its HTTP API on the local network. This API includes some intriguing endpoints, like <code>/flags</code>, which allows control over various device functions. However, the most significant discovery is the <code>/ll</code> endpoint – a built-in backdoor that executes any command with root privileges! This glaring security flaw is so unexpected in a commercial product that it leads one to believe it might have been intended to be named <code>/lol</code>. Regardless, it's a goldmine for anyone trying to delve into the Jooki's system.</p>
+
+    <figure id="attachment_769908" aria-describedby="caption-attachment-769908" style="width: 419px" class="wp-caption alignright"><a href="https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg"><img decoding="async" data-attachment-id="769908" data-permalink="https://hackaday.com/2025/03/30/can-hackers-bring-jooki-back-to-life/jooki_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg" data-orig-size="1388,918" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="jooki_detail" data-image-description="" data-image-caption="<p>The inside of a second-generation Jooki</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg?w=800" class=" wp-image-769908" src="https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg" alt="Inside the Jooki" width="419" height="277" srcset="https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg 1388w, https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg?resize=250,165 250w, https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg?resize=400,265 400w, https://hackaday.com/wp-content/uploads/2025/03/jooki_detail.jpg?resize=800,529 800w" sizes="(max-width: 419px) 100vw, 419px" /></a><figcaption id="caption-attachment-769908" class="wp-caption-text">The inside of a second-generation Jooki</figcaption></figure>
+
+    <p>But the vulnerabilities don't stop there. The Jooki also runs a "heartbeat" script, regularly attempting to connect with the now-defunct server.  Normally, the server would respond with a standard HTTP <code>200 OK</code> status.  However, in what seems like a makeshift secondary OTA update mechanism, any commands sent back instead of the <code>200 OK</code> are executed as root.  This presents another significant security risk.</p>
+
+    <h2>Root Access and Potential Implications</h2>
+
+    <p>For those familiar with Linux, gaining root access is like holding the master key.  With root privileges, setting up an SSH server and obtaining an interactive login is relatively simple.  Both the <code>/ll</code> endpoint and the heartbeat script's vulnerability offer pathways to achieve this.  [nuit] highlights a concerning implication:  anyone who acquires the Jooki domain name could potentially gain remote root access to every Jooki speaker still in use.</p>
+
+    <h2>The Path to Resurrection</h2>
+
+    <p>Gaining root access to the Jooki is surprisingly easy.  The current challenge lies in leveraging this access to restore the devices to their intended functionality.  Recent community projects have demonstrated the possibility of creating new firmware and self-hosted backends for abandoned smart devices, such as the Tidbyt <a href="https://hackaday.com/2025/03/29/open-source-framework-aims-to-keep-tidbyt-afloat/">mentioned here</a>.  Hopefully, a similar community effort will soon emerge for the Jooki, allowing these charming children's audio players to sing and tell stories once more.</p>
+
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/03/30/can-hackers-bring-jooki-back-to-life/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

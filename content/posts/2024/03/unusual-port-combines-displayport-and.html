@@ -1,0 +1,26 @@
+---
+title: "Unusual Port Combines DisplayPort and HDMI"
+date: 2024-03-12T16:33:00+05:30
+lastmod: 2024-03-12T16:33:47+05:30
+url: "/2024/03/unusual-port-combines-displayport-and.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?w=800"
+snippet: "Everyone knows you can’t plug an HDMI cable into a DisplayPort… port, and yet a recent…"
+summary_text: "Everyone knows you can’t plug an HDMI cable into a DisplayPort… port, and yet a recent video from [Jon Bringus] challenges that seemingly ob..."
+description: ""
+blogger_id: "post-2297289686187734558"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="368" src="https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg 1354w, https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?resize=250,115 250w, https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?resize=400,184 400w, https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?resize=800,368 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="667231" data-permalink="https://hackaday.com/2024/03/12/unusual-port-combines-displayport-and-hdmi/dp_hdmi_hybrid_connector/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg" data-orig-size="1354,623" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="dp_hdmi_hybrid_connector" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/dp_hdmi_hybrid_connector.jpg?w=800" /></div><p>Everyone knows you can’t plug an HDMI cable into a DisplayPort… port, and yet a <a href="https://www.youtube.com/watch?v=rZpHizpZSPQ" target="_blank">recent video from [Jon Bringus] challenges that seemingly obvious assumption</a>. The hardware in question is a variant of the 2013-era Xi3 X7A mini PC, code-named ‘Piston’ and also known as a <a href="https://www.polygon.com/2013/1/7/3849284/piston-valve-steam-box-xi3" target="_blank">‘Steambox’</a>, from back when that was still something that Valve was working on. Although the physical format here is definitely quaint, it might be implementing <a href="https://en.wikipedia.org/wiki/DisplayPort?useskin=vector#DisplayPort_Dual-Mode_(DP++)" target="_blank">DisplayPort Dual-Mode</a> (DP++), which was introduced around the same time.</p>
+<p>With DP++ the DP port can detect when a DVI or HDMI adapter is connected and then transmit DVI/HDMI TMDS signals rather than DP signals. Since DP and HDMI/DVI use a different signaling scheme, normally an active adapter would be required. One disadvantage of DP++ is that the HDMI signal will be limited to e.g. 1920×1080 @ 120 Hz and 4K only at 30 Hz.</p>
+<p>Normally a DP++ port is marked as such, and requires an adapter that works with the DP++ port. What Xi3 did in this case to make regular DP and HDMI connectors work seems to be somewhat of a mystery, with any information on this type of port being rather scarce. [Jon] thinks he <a href="https://www.mouser.com/ProductDetail/Rego-Electronics/845-002-217CRL?qs=Znm5pLBrcAJJY6Wkw0u8yA%3D%3D" target="_blank">may have found the part itself listed on Mouser</a>, but isn’t completely sure.</p>
+<p>Feel free to leave your thoughts and any information you have on this oddity in the comments.</p>
+<p><span id="more-667170"></span></p>
+<p><iframe title="A DisplayPort Port That You Can Plug HDMI Into" width="800" height="450" src="https://www.youtube.com/embed/rZpHizpZSPQ?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p>
+<p>Thanks to [Keith Olson] for the tip.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/12/unusual-port-combines-displayport-and-hdmi/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

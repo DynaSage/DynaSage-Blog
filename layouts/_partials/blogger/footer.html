@@ -1,0 +1,65 @@
+{{- /* The blog's footer: the same on every page (one shared, cached file). Style: static/css/m3.css. */ -}}
+{{- $names := partialCached "orderedlabels" . "orderedlabels" -}}
+{{- /* Explore: these labels, in this order (one that no longer exists is left out) */ -}}
+{{- $short := intersect (slice "Deals" "Apple" "Android" "Gaming" "Linux" "Security" "Robotics") $names -}}
+<footer class='footbar'><div class='foot-in'>
+<div class='foot'>
+<div class='foot-main'>
+<div class='foot-about'>
+<a class='foot-brand notranslate' translate='no' href='{{ site.Home.Permalink }}'><img alt='' height='30' loading='lazy' src='/brand/roundsmall.png' width='30'/><span>DynaSage.</span></a>
+<p>{{ site.Data.settings.description | default site.Params.description }}</p>
+<ul class='foot-social rounded-social-buttons'>
+<li><a class='social-button facebook' aria-label='Facebook' href='https://www.facebook.com/utsanjan' rel='noopener' target='_blank' title='Facebook'><svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i7f464085'></use></svg></a></li>
+<li><a class='social-button instagram' aria-label='Instagram' href='https://www.instagram.com/utsanjan' rel='noopener' target='_blank' title='Instagram'><svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i01278b3f'></use></svg></a></li>
+<li><a class='social-button twitter' aria-label='Twitter' href='https://x.com/utsanjan' rel='noopener' target='_blank' title='Twitter'><svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i271a2971'></use></svg></a></li>
+<li><a class='social-button youtube' aria-label='Youtube' href='https://www.youtube.com/@dynasage' rel='noopener' target='_blank' title='Youtube'><svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ia70f8714'></use></svg></a></li>
+<li><a class='social-button blogger' aria-label='Subscribe to this blog' href='https://follow.it/dynasage-feed?leanpub' rel='noopener' target='_blank' title='Subscribe to this blog'><svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i83c62eb2'></use></svg></a></li>
+</ul>
+</div>
+<nav class='foot-links' aria-label='Footer'>
+<div><h2>Company</h2><ul>
+<li><a href='https://www.dynasage.com/'>About</a></li>
+<li><a href='https://www.dynasage.com/#contact'>Book a call</a></li>
+<li><a href='{{ "/p/contacts.html" | absURL }}'>Socials</a></li>
+</ul>
+<h2>Legal</h2><ul>
+<li><a href='{{ "/p/disclaimer.html" | absURL }}'>Disclaimer</a></li>
+<li><a href='{{ "/p/privacypolicy.html" | absURL }}'>Policies</a></li>
+</ul></div>
+<div><h2>Explore</h2><ul>
+{{- range $short }}
+<li><a href='{{ partial "labelurl" . }}'>{{ . }}</a></li>
+{{- end }}
+</ul></div>
+</nav>
+</div>
+<div class='foot-news'>
+<h2 id='foot-news'>Sign up for our newsletter</h2>
+<p>Subscribe to our newsletter for the latest news, exclusive offers, and expert tips delivered to your inbox. Join our community and stay informed on everything important!</p>
+<form action='https://api.follow.it/subscription-form/UTJvTFJqOEMrNmk4eVFyYjFJVlJNVEZWYWdBOHRGRFoyMEp3eDBUNHVxU2FxYUtVbGwzcHBGRHU3MXpMQy9hdUl0SmlzN0NnTUJvTG13Vkpya1BEeGpHRFY3VmF2VUdsVHNscFp2T3V3OUFNME1Bbi80SHFvWHJodmtxaFBmRzh8YzY4SkVWZzkvRmFiOWVGanFob2pNV2NwdnBmVXc1dVVaKzhZb25EeWhJQT0=/8' aria-labelledby='foot-news' method='post' target='_blank'>
+<label><svg viewBox='-80 -80 960 960' aria-hidden='true'><use href='/icons.svg?v=2f2acc90#m-mail'></use></svg><input aria-label='Email address' autocomplete='email' name='email' placeholder='Email Address' required='required' type='email'/></label>
+<button class='button' type='submit'>Subscribe</button>
+</form>
+<p class='foot-note'>You can also <a href='https://follow.it/dynasage-feed?leanpub' rel='noopener' target='_blank'>subscribe on follow.it</a>.</p>
+</div>
+</div>
+<div class='credit'>
+<p class='credit-content'>Copyright &#169; 2015 - <span class='foot-year'>{{ now.Year }}</span> &#183; <a href='https://github.com/DynaSage'>DynaSage</a> &#183; All Rights Reserved</p>
+</div>
+</div><script>(function(f){
+var y=f.querySelector('.foot-year'),p=f.querySelector('.foot-about p'),k=f.querySelector('.foot-links'),n=f.querySelector('.foot-news'),b=f.querySelector('.foot-in');
+y.textContent=new Date().getFullYear();
+/* the links stand in the middle between the end of the text (its longest line) and the card, however the text wraps */
+function middle(){
+k.style.transform='';
+var c=n.getBoundingClientRect(),l=k.getBoundingClientRect(),r=document.createRange(),e=0;
+if(c.left<l.right)return;
+r.selectNodeContents(p);[].forEach.call(r.getClientRects(),function(x){if(x.width)e=Math.max(e,x.right)});
+var d=((c.left-l.right)-(l.left-e))/2;
+if(Math.abs(d)>.5)k.style.transform='translateX('+d.toFixed(1)+'px)';
+}
+middle();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(middle);
+if(window.ResizeObserver){var o=new ResizeObserver(middle);o.observe(b);o.observe(p)}else addEventListener('resize',middle);
+})(document.currentScript.parentNode)</script>
+</footer>

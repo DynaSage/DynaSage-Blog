@@ -1,0 +1,23 @@
+---
+title: "USB Dongle Brings Python-Controlled GPIO to the Desktop"
+date: 2024-06-06T10:33:00+05:30
+lastmod: 2024-06-06T10:33:34+05:30
+url: "/2024/06/usb-dongle-brings-python-controlled.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?w=800"
+snippet: "Microcontroller dev boards are wonderfully useful items, in testament to which most of…"
+summary_text: "Microcontroller dev boards are wonderfully useful items, in testament to which most of us maintain an ample collection of the things. But dr..."
+description: ""
+blogger_id: "post-8722642818704316593"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683546" data-permalink="https://hackaday.com/2024/06/05/usb-dongle-brings-python-controlled-gpio-to-the-desktop/usbgpio/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"1.8","credit":"","camera":"SM-S136DL","caption":"","created_timestamp":"1717520420","copyright":"","focal_length":"4","iso":"500","shutter_speed":"0.049996","title":"","orientation":"1"}" data-image-title="usbgpio" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/usbgpio.jpg?w=800" /></div><p>Microcontroller dev boards are wonderfully useful items, in testament to which most of us maintain an ample collection of the things. But dragging one out to do a simple job can be a pain, what with making sure you have the whole toolchain set up to support the device, not to mention the inevitable need to solder or desolder header pins. Wouldn’t it be nice if there was a simple plug-and-play way to add a few bits of GPIO to your desktop or laptop machine?</p>
+<p>[Nick Bild] thinks so, and came up with <a href="https://hackaday.io/project/196434-add-python-programmable-gpio-pins-to-any-computer" target="_blank">the USBgpio</a>. The hardware in the dongle is pretty much what you’d expect — an Arduino Nano 33 IoT. Yes, you could just bust out a Nano and do this yourself, but [Nick] has done all the heavy lifting already. Eleven of the Nano’s IO pins plus 3.3V and ground are broken out to header pins that stick out of the 3D-printed enclosure, and the dongle is powered over the USB cable. [Nick] also built a Python library for the USBgpio, making it easy to whip up a quick program. You just import the library, define the serial port and baud rate, and the library takes care of the rest. The video below shows a quick blinkenlight test app.</p>
+<p>Earth-shattering stuff? Perhaps not; [Nick] admits as much by noting the performance doesn’t really dazzle. But that’s hardly the point of the project, and if you need a couple of pins of IO on the desktop for a quick tactical project or some early-stage prototyping, USBgpio could be your friend. <span id="more-683510"></span></p>
+<p><iframe title="Add Python programmable GPIO pins to any computer with USBgpio" width="800" height="450" src="https://www.youtube.com/embed/I5nCYR48eAI?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/05/usb-dongle-brings-python-controlled-gpio-to-the-desktop/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

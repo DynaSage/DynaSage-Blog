@@ -1,0 +1,39 @@
+{{- /* Equivalent of Blogger's data:view.* for the current page. Returns a dict. */ -}}
+{{- $layout := .Layout -}}
+{{- $isPost := and .IsPage (eq .Section "posts") -}}
+{{- $isStatic := and .IsPage (eq .Section "p") -}}
+{{- $isLabel := eq $layout "label" -}}
+{{- $isArchive := eq $layout "archive" -}}
+{{- $isSearch := eq $layout "search" -}}
+{{- $isError := eq .Kind "404" -}}
+{{- $single := or $isPost $isStatic -}}
+{{- $multi := and (not $single) (not $isError) -}}
+{{- $older := "" -}}{{- $newer := "" -}}
+{{- $isHome := false -}}{{- $pag := false -}}
+{{- $permalink := .Permalink -}}
+{{- if $isSearch -}}
+  {{- /* /search lists the newest posts like the home page; "Older" continues at /page/2/ */ -}}
+  {{- if gt (len (partial "listpages" .)) 12 }}{{ $older = "/page/2/" | absURL }}{{ end -}}
+{{- else if $multi -}}
+  {{- /* home: [pagination] pagerSize (Settings -> Max posts shown on main page) */ -}}
+  {{- if .IsHome }}{{ $pag = .Paginate (partial "listpages" .) }}{{ else }}{{ $pag = .Paginate (partial "listpages" .) (site.Params.labelPageSize | default 20) }}{{ end -}}
+  {{- $isHome = and .IsHome (eq $pag.PageNumber 1) -}}
+  {{- with $pag.Next }}{{ $older = .URL | absURL }}{{ end -}}
+  {{- with $pag.Prev }}{{ $newer = .URL | absURL }}{{ end -}}
+  {{- $permalink = $pag.URL | absURL -}}
+{{- else if $isPost -}}
+  {{- /* Hugo: .NextInSection is the next-newer page (default sort is date descending). */ -}}
+  {{- with .NextInSection }}{{ $newer = .Permalink }}{{ end -}}
+  {{- with .PrevInSection }}{{ $older = .Permalink }}{{ end -}}
+{{- end -}}
+{{- $pageName := .Title -}}
+{{- if $isLabel }}{{ $pageName = .Params.label }}{{ end -}}
+{{- $pageTitle := site.Title -}}
+{{- if and $multi (not $isHome) .Title (not .IsHome) }}{{ $pageTitle = printf "%s: %s" site.Title $pageName }}{{ end -}}
+{{- return dict
+  "single" $single "multi" $multi "home" $isHome "post" $isPost "page" $isStatic
+  "label" $isLabel "archive" $isArchive "search" $isSearch "error" $isError
+  "query" "" "pageName" (cond (or .IsHome $isError) "" $pageName) "pageTitle" $pageTitle
+  "permalink" $permalink "older" $older "newer" $newer
+  "noindex" (or (eq .Params.release "noindex") $isError)
+-}}

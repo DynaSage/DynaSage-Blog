@@ -1,0 +1,22 @@
+{{ $p := .p }}{{ $v := .v }}<div class='blog-pager' id='blog-pager'>
+{{ if and $v.home (not $v.older) }}
+<div class='link no-post'>More posts</div>
+{{ end }}
+{{ if $v.newer }}
+<a class='link newer-link' href='{{ $v.newer }}'>
+<svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-chevron-left'></use></svg>
+<span>Newest</span>
+</a>
+{{ end }}
+{{ if not $v.home }}
+<a class='link home-link' href='{{ site.Home.Permalink }}'>
+<svg height='32' viewBox='0 0 800 800' width='32' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-home'></use></svg>
+</a>
+{{ end }}
+{{ if $v.older }}
+<a class='link older-link' href='{{ $v.older }}'>
+<span>Oldest</span>
+<svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-chevron-right'></use></svg>
+</a>
+{{ end }}
+</div>

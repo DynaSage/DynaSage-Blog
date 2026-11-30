@@ -1,0 +1,27 @@
+---
+title: "T1 is a RISC-V Cray"
+date: 2025-02-07T06:21:00+05:30
+lastmod: 2025-02-07T06:21:37+05:30
+url: "/2025/02/t1-is-risc-v-cray.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/chip0.png?w=800"
+snippet: "The crux of most supercomputers is the ability to operate on many pieces of data at onc…"
+summary_text: "The crux of most supercomputers is the ability to operate on many pieces of data at once — something video cards are good at, too. Enter T1 ..."
+description: ""
+blogger_id: "post-6769321359872143672"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="533" src="https://hackaday.com/wp-content/uploads/2025/02/chip0.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/02/chip0.png 800w, https://hackaday.com/wp-content/uploads/2025/02/chip0.png?resize=250,167 250w, https://hackaday.com/wp-content/uploads/2025/02/chip0.png?resize=400,267 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="757860" data-permalink="https://hackaday.com/2025/02/06/t1-is-a-risc-v-cray/chip0/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/chip0.png" data-orig-size="800,533" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="chip0" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/chip0.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/chip0.png?w=800" /></div><p>The crux of most supercomputers is the ability to operate on many pieces of data at once — something video cards are good at, too. Enter <a href="https://github.com/chipsalliance/t1" target="_blank">T1</a> (short for Torrent-1), a RISC-V vector inspired by the Cray X1 vector machine.</p>
+<p>T1 has support for features, including lanes and chaining. The chip contains a version of the Rocket Core for scalar operations, but there’s no official support for using it. The project claims you could easily replace that core with any other RISC-V CPU IP.</p>
+<p><span id="more-757856"></span></p>
+<p>By focusing on parallelism instead of out of order execution, the design gets to skip branch prediction, register renaming, and similar problems.</p>
+<p>There is an emulator if you want to experiment. You can even grab a docker image for easy installation. This doesn’t look like something you could pick up in an hour, so prepare to spend some time. Everything is bare-metal, too, so leave your favorite development tools at home.</p>
+<p>The project uses <a href="https://hackaday.com/2019/10/28/chisel-away-at-fpga-development/">Chisel</a>, which we’ve covered before. The build system seems very complex, but based on Nix Flakes, so it should be understandable.</p>
+<p>If your high-performance RISC-V dreams are more <a href="https://hackaday.com/2025/01/03/high-performance-risc-v/">conventional</a>, there’s work going on in that area, too.</p>
+<p>Title graphic from <a href="https://www.freepik.com" target="_blank">Freepik</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/02/06/t1-is-a-risc-v-cray/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

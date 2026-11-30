@@ -1,0 +1,26 @@
+---
+title: "Misconceptions About Loops, or: Static Code Analysis is Hard"
+date: 2024-07-10T07:32:00+05:30
+lastmod: 2024-07-10T07:32:15+05:30
+url: "/2024/07/misconceptions-about-loops-or-static.html"
+labels: ["Apps"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?w=800"
+snippet: "Control flow merges can create multiple loop entry edges (Credit: Martin Brand, et al.,…"
+summary_text: "Control flow merges can create multiple loop entry edges (Credit: Martin Brand, et al., SOAP 2024) \" data-medium-file=\"https://hackaday.com/..."
+description: ""
+blogger_id: "post-1511045730765573611"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="405" src="https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg 1123w, https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?resize=250,126 250w, https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?resize=400,202 400w, https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?resize=800,405 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="695847" data-permalink="https://hackaday.com/2024/07/09/misconceptions-about-loops-or-static-code-analysis-is-hard/control_flow_merges_figure_3_martin_brand_et_al_2024/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg" data-orig-size="1123,568" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="control_flow_merges_figure_3_martin_brand_et_al_2024" data-image-description="" data-image-caption="<p>Control flow merges can create multiple loop entry<br />
+edges (Credit: Martin Brand, et al., SOAP 2024)</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/control_flow_merges_figure_3_martin_brand_et_al_2024.jpg?w=800" /></div><p>When thinking about loops in programming languages, they often get simplified down to a conditions section and a body, but this belies the dizzying complexity that emerges when considering loop edge cases within the context of static analysis. A paper titled <a href="https://dl.acm.org/doi/10.1145/3652588.3663324" target="_blank">Misconceptions about Loops in C</a> by [Martin Brain] and colleagues as presented to <a href="https://dl.acm.org/doi/proceedings/10.1145/3652588" target="_blank"><em>SOAP 2024</em></a> conference goes through a whole list of false assumptions when it comes to loops, including for languages other than C. Perhaps most interesting is the conclusion that these ‘edge cases’ are in fact a lot more common than generally assumed, courtesy of how creative languages and their users can be when writing their code, with or without dragging in the meta-language of C’s preprocessor.</p>
+<p>Assumptions like loop equivalence can fall apart when considering the CFG ( control flow graph) interpretation versus a parse tree one where the former may e.g. merge loops. There are also doozies like assuming that the loop body will always exist, that the first instruction(s) in a loop are always the entry point, and the horrors of estimating loop exits in the context of labels, inlined functions and more. Some languages have specific loop control flow features that differ from C (e.g. Python’s <code>for/else</code> and Ada’s <code>loop</code>), all of which affect a static analysis.</p>
+<p>Ultimately, writing a good static analysis tool is hard, and there are plenty of cases where it’s likely to trip up and give an invalid result. A language which avoids ambiguity (e.g. Ada) helps immensely here, but for other languages it helps to write your code as straightforward as possible to give the static analysis tool a fighting chance, or just get really good at recognizing confused static analysis tool noises.</p>
+<p>(Heading image: Control flow merges can create multiple loop entry<br />
+edges (Credit: Martin Brand, et al., SOAP 2024) )</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/09/misconceptions-about-loops-or-static-code-analysis-is-hard/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

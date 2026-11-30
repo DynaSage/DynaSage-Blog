@@ -1,0 +1,9 @@
+{{- /* Settings -> Adult content: a warning before the blog is shown (once per browser session). */ -}}
+<div id='adult-warning' role='dialog' aria-modal='true' aria-labelledby='adult-title'>
+<div class='adult-box'>
+<h2 id='adult-title'>Content Warning</h2>
+<p>This blog may contain content only suitable for adults. Do you want to continue?</p>
+<div><a class='button outline' href='https://www.google.com/'>No, take me back</a><button class='button' type='button' onclick="try{sessionStorage.setItem('adult-ok','1')}catch(e){};document.getElementById('adult-warning').remove()">I understand and wish to continue</button></div>
+</div>
+</div>
+<script>try{if(sessionStorage.getItem('adult-ok'))document.getElementById('adult-warning').remove()}catch(e){}</script>

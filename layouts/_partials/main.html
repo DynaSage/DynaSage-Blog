@@ -1,0 +1,36 @@
+{{- /* <main>: sections main-carousel, main-widget (Blog00 + post widgets), add-widget */ -}}
+{{- $p := .p -}}{{- $v := .v -}}
+{{- if $v.home }}
+{{ partial "layout-section" (dict "id" "main-carousel" "p" $p "v" $v) }}
+{{- end }}
+<!-- Widget utama -->
+<div class='section' id='main-widget'>
+{{- if $v.multi }}{{ partial "main-gadgets" (dict "p" $p "v" $v "after" false) }}{{ end -}}
+<div class='widget Blog' data-version='2' id='Blog00'>
+{{- if $v.multi }}
+{{ partial "title-widget" . }}
+{{- end }}
+<div class='blog-posts hfeed container'>
+{{- if $v.single }}
+{{ partial "blogger/post" (dict "p" $p "v" $v) }}
+{{- else if $v.search }}
+{{- range first 12 (partial "listpages" $p) }}
+{{ partial "blogger/post" (dict "p" . "v" $v) }}
+{{- end }}
+{{- else }}
+{{- range $p.Paginator.Pages }}
+{{ partial "blogger/post" (dict "p" . "v" $v) }}
+{{- end }}
+{{- end }}
+</div>
+{{ partial "blogger/pager" (dict "p" $p "v" $v) }}
+</div>
+{{- if $v.multi }}{{ partial "main-gadgets" (dict "p" $p "v" $v "after" true) }}{{ end }}
+{{- if $v.post }}
+{{ partial "shared" (dict "name" "post-widgets" "html" (partialCached "post-widgets" . "post-widgets")) }}
+{{- end }}
+</div>
+{{- if $v.multi }}
+<!-- Widget slot tambahan -->
+{{ partial "layout-section" (dict "id" "add-widget" "p" $p "v" $v) }}
+{{- end }}

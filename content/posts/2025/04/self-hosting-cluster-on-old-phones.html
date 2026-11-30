@@ -1,0 +1,81 @@
+---
+title: "Self-Hosting a Cluster on Old Phones"
+date: 2025-04-10T02:32:00+05:30
+lastmod: 2025-04-10T02:32:56+05:30
+url: "/2025/04/self-hosting-cluster-on-old-phones.html"
+labels: ["DIY Hacks", "Linux", "Raspberry Pi"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?w=800"
+snippet: "Breathing New Life into Old Smartphones: Building a Home Kubernetes Cluster Breathing N…"
+summary_text: "Breathing New Life into Old Smartphones: Building a Home Kubernetes Cluster Breathing New Life into Old Smartphones: Building a Home Kuberne..."
+description: ""
+blogger_id: "post-8423335542903946255"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breathing New Life into Old Smartphones: Building a Home Kubernetes Cluster</title>
+  <meta name="description" content="Learn how to transform your old smartphones into a powerful Kubernetes cluster using postmarketOS. This guide provides a step-by-step approach to repurposing old devices and maximizing their computing potential.">
+</head>
+<body>
+
+  <h1>Breathing New Life into Old Smartphones: Building a Home Kubernetes Cluster</h1>
+
+  <img width="800" height="553" src="https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?w=800" class="attachment-large size-large wp-post-image" alt="A cluster of old smartphones repurposed for Kubernetes." style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg 1157w, https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?resize=250,173 250w, https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?resize=400,277 400w, https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?resize=800,553 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="771008" data-permalink="https://hackaday.com/2025/04/09/self-hosting-a-cluster-on-old-phones/k3s-phone-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg" data-orig-size="1157,800" data-comments-opened="1" data-image-meta="{"aperture":"7.1","credit":"","camera":"ILCE-7RM4","caption":"","created_timestamp":"1732319472","copyright":"","focal_length":"105","iso":"1250","shutter_speed":"0.04","title":"","orientation":"1"}" data-image-title="k3s-phone-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/k3s-phone-main.jpg?w=800" />
+
+
+  <p>Our smartphones are incredibly powerful computers, offering broadband connectivity virtually anywhere.  This power is often taken for granted, leading many of us to discard old phones into drawers, even though their capabilities were once considered cutting-edge.  However, these seemingly obsolete devices can be given a new lease on life.  This post explores how you can repurpose old smartphones to create a powerful computing cluster.</p>
+
+  <h2>Turning Old Phones into a Kubernetes Cluster</h2>
+
+  <p>Denys, a resourceful tech enthusiast, has demonstrated how to transform old smartphones into a functional computing cluster. <a href="https://blog.denv.it/posts/pmos-k3s-cluster/" target="_blank">His project showcases the use of several old phones working together as a unified computing resource</a>. He uses this cluster to run various self-hosted services, proving the potential of this innovative approach.</p>
+
+  <p>The biggest hurdle to repurposing smartphones lies in the manufacturer's restrictions.  Many phones have locked bootloaders, preventing users from installing alternative operating systems.  This project requires a phone with an unlockable bootloader, enabling the installation of postmarketOS, a Linux distribution specifically designed for smartphones.  Once postmarketOS is installed, the phone functions like a miniature computer, accessible via SSH and capable of running Kubernetes, the orchestration platform for managing containerized applications in a cluster.</p>
+
+
+  <h2>Cost-Effective Computing Power</h2>
+
+  <p>Denys highlights the cost-effectiveness of using old smartphones compared to purchasing a Raspberry Pi for similar tasks.  Often, older phones possess more processing power than a Raspberry Pi, providing a performance advantage at a fraction of the cost. <a href="https://hackaday.com/2023/04/27/using-an-old-smartphone-in-place-of-a-raspberry-pi/">This isn't a new idea, and others have explored similar repurposing projects</a>.  His detailed guide provides a comprehensive walkthrough for setting up your own smartphone cluster, making it an excellent resource for anyone looking to give their old devices a new purpose. Even phones with broken screens or other physical damage can be used as long as the core computing components are functional.</p>
+
+  <h2>Detailed Steps for Setting up Your Cluster</h2>
+
+  <p>While Denys' guide provides comprehensive details, here's a simplified overview of the process:</p>
+
+  <ol>
+    <li><strong>Identify suitable phones:</strong> Ensure your old smartphones have unlockable bootloaders and are compatible with postmarketOS. Check the postmarketOS device list for compatibility.</li>
+    <li><strong>Unlock the bootloader:</strong> This process varies depending on the phone manufacturer and model.  Research the specific instructions for your device.</li>
+    <li><strong>Install postmarketOS:</strong> Follow the postmarketOS installation guide for your specific phone model. This typically involves flashing the operating system image onto the device.</li>
+    <li><strong>Enable SSH access:</strong> Configure SSH on each phone within postmarketOS, allowing remote access for management and control.</li>
+    <li><strong>Install Kubernetes (k3s):</strong>  Choose a lightweight Kubernetes distribution like k3s, optimized for resource-constrained devices. Install and configure k3s on each phone.</li>
+    <li><strong>Configure the cluster:</strong> Set up one phone as the master node and the others as worker nodes.  Configure networking between the phones to allow them to communicate.</li>
+    <li><strong>Deploy your applications:</strong>  Once your cluster is running, you can deploy containerized applications and services.  Manage your applications using standard Kubernetes tools like kubectl.</li>
+  </ol>
+
+
+  <h2>Benefits of a Smartphone Cluster</h2>
+
+  <p>Repurposing old smartphones into a Kubernetes cluster offers several benefits:</p>
+
+  <ul>
+    <li><strong>Cost-effective:</strong>  Utilizes existing hardware, avoiding the need to purchase new devices like Raspberry Pis.</li>
+    <li><strong>Environmentally friendly:</strong>  Extends the lifespan of old devices, reducing electronic waste.</li>
+    <li><strong>Educational:</strong> Provides a hands-on learning experience with Kubernetes and Linux.</li>
+    <li><strong>Powerful:</strong>  Combines the processing power of multiple devices to create a surprisingly capable computing cluster.</li>
+    <li><strong>Versatile:</strong>  Can be used for various tasks, including self-hosting web services, running experiments, and learning about distributed systems.</li>
+  </ul>
+
+  <h2>Conclusion</h2>
+
+  <p>Transforming old smartphones into a Kubernetes cluster is a rewarding project that combines resourcefulness, technical learning, and environmental consciousness.  By following Denys' guide and utilizing the readily available resources online, you can unlock the hidden potential of your old devices and contribute to a more sustainable approach to technology. Thanks to [mastro Gippo] for the tip!</p>
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/09/self-hosting-a-cluster-on-old-phones/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

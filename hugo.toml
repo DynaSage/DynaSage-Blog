@@ -1,0 +1,91 @@
+baseURL = "https://blog.dynasage.com/"
+title = "DynaSage."
+locale = "en"
+timeZone = "Asia/Kolkata"
+disablePathToLower = true
+enableRobotsTXT = false          # static/robots.txt is the blog's original custom robots.txt
+buildFuture = false              # posts dated in the future are "scheduled": published by the nightly build
+buildDrafts = false
+summaryLength = 70
+# Theme partials insert the original Blogger <script>/<style> blocks verbatim from snippets/
+ignoreFiles = ["\\.DS_Store$"]
+
+disableKinds = ["RSS"]
+
+[taxonomies]
+  label = "labels"
+
+[pagination]
+  pagerSize = 12                 # Blogger setting: 12 posts on the main page
+  path = "page"
+  disableAliases = true         # no /page/1/ redirect files (saves ~3,300 files)
+
+[params]
+  description = "Stay updated with the DynaSage Tech Blog! Discover cutting-edge news, insightful software reviews, and cybersecurity updates, all expertly curated."
+  homeTitle = "DynaSage - Tech Blog"
+  author = "Utsanjan Maity"
+  authorProfile = "https://www.blogger.com/profile/03218979949364483809"
+  labelPageSize = 20             # Blogger label/search/archive pages show 20 posts
+  adsenseClient = "ca-pub-5705447777471986"
+  disqusShortname = "dopesatan"
+  goatcounter = "dynasage"       # free analytics: https://dynasage.goatcounter.com (Admin → Stats shows the numbers)
+  # Second free GitHub Pages site (repo DynaSage/media) for the search index and uploaded
+  # images, so they do not count against this site's 1 GB limit. See README "Media site".
+  mediaBase = "https://dynasage.github.io/media/"
+
+[security]
+  allowContent = ['text/html', 'text/markdown']
+  [security.funcs]
+    getenv = ['^HUGO_', '^CI$']
+
+[outputs]
+  home = ["HTML", "Atom", "RSSFeed", "Dates", "Labels", "SITEMAP"]
+  page = ["HTML"]
+  section = ["HTML"]
+
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+
+[outputFormats.Atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  isPlainText = false
+  noUgly = true
+
+[outputFormats.Dates]
+  mediaType = "application/json"
+  baseName = "dates"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.Labels]
+  mediaType = "application/json"
+  baseName = "labels"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.RSSFeed]
+  mediaType = "application/rss+xml"
+  baseName = "rss"
+  isPlainText = false
+
+[sitemap]
+  changeFreq = ""
+  priority = -1
+  filename = "sitemap.xml"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Minified output (whitespace/quotes only; <pre> content is kept as is). Needed to keep
+# ~15,000 pages under GitHub Pages' 1 GB site limit.
+[minify]
+  minifyOutput = true
+  # Old post bodies contain inline scripts with syntax errors; leave all JS untouched.
+  disableJS = true
+  [minify.tdewolff.html]
+    keepSpecialComments = true
+    keepDocumentTags = true
+    keepEndTags = true
+    keepDefaultAttrVals = true
+    keepWhitespace = false

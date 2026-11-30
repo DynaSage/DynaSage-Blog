@@ -1,0 +1,22 @@
+---
+title: "MUDLink Is Making UART Data Links More Reliable"
+date: 2024-05-03T14:10:00+05:30
+lastmod: 2024-05-03T14:10:37+05:30
+url: "/2024/05/mudlink-is-making-uart-data-links-more.html"
+labels: ["Apps", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/2024-03-09_loss-labels-e1714391422183.jpg?w=800"
+snippet: "Many of us have used UARTs to spit data from one system or chip to another. Normally, f…"
+summary_text: "Many of us have used UARTs to spit data from one system or chip to another. Normally, for quick and dirty maker projects, this is good enoug..."
+description: ""
+blogger_id: "post-1863310949111542053"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="449" src="https://hackaday.com/wp-content/uploads/2024/04/2024-03-09_loss-labels-e1714391422183.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" data-attachment-id="675613" data-permalink="https://hackaday.com/2024/05/03/mudlink-is-making-uart-data-links-more-reliable/2024-03-09_loss-labels/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/2024-03-09_loss-labels-e1714391422183.jpg" data-orig-size="2535,1424" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="2024-03-09_loss-labels" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/2024-03-09_loss-labels-e1714391422183.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/2024-03-09_loss-labels-e1714391422183.jpg?w=800" /></div><p>Many of us have used UARTs to spit data from one system or chip to another. Normally, for quick and dirty maker projects, this is good enough. However, you’ll always get the odd dropped transmission or glitch that can throw a spanner in the works if you’re not careful. [Jake Read] decided to work on a system that could use UARTs while being far more reliable. <a href="https://ekswhyzee.com/2024/03/09/mudlink.html" target="_blank">Enter MUDLink.</a></p>
+<p>MUDLink is a library that works with an Arduino’s UART port and stacks on a bit of protocol to clean things up. It uses a packetized method of sending data to ensure that transmissions are received reliably as intended by the sender. Packets are framed using a method called Consistent Overhead Byte Stuffing, which is a nice lightweight way of doing so. The system also uses CRC16-CCITT as an error checking mechanism. There’s also an ack-and-retransmit system for ensuring any dropped transmissions are repeated and received successfully.</p>
+<p>If you need reliable UART transmissions without too much overhead, you might want to look at what Jake is doing. <a href="https://hackaday.com/2018/06/14/a-crash-course-on-reliable-communication/">It’s a topic we’ve looked at before, too</a>. Video after the break.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/03/mudlink-is-making-uart-data-links-more-reliable/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

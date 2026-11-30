@@ -1,0 +1,23 @@
+---
+title: "USB PD On CH32V003 Teaches You Everything"
+date: 2024-07-02T23:44:00+05:30
+lastmod: 2024-07-02T23:44:09+05:30
+url: "/2024/07/usb-pd-on-ch32v003-teaches-you.html"
+labels: ["Tutorials"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?w=800"
+snippet: "How do you talk USB Power Delivery (PD)? Grab a PHY? Use a MCU with one built-in? Well,…"
+summary_text: "How do you talk USB Power Delivery (PD)? Grab a PHY? Use a MCU with one built-in? Well, if you’re hardcore enough, you can do it with just a..."
+description: ""
+blogger_id: "post-7171389501127092952"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="A devboard with the CH32V003, with a few resistors and bodges, with a USB-C cable plugged into it, and a programmer plus an extra probe attached." style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="693560" data-permalink="https://hackaday.com/2024/07/02/usb-pd-on-ch32v003-teaches-you-everything/hadimg_ch32v003_pd_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="hadimg_ch32v003_pd_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/hadimg_ch32v003_pd_feat.jpg?w=800" /></div><p>How do you talk USB Power Delivery (PD)? Grab a PHY? Use a MCU with one built-in? Well, if you’re hardcore enough, you can do it with just a few resistors and GPIOs. [eeucalyptus] shows you their <a href="https://eeucalyptus.net/2024-05-13-usb-pd-2.html" target="_blank">implementation of USB-PD on a CH32V003,</a> which has no PD peripheral, building a PD trigger, <a href="https://github.com/eeucalyptus/ch32v003-usbpd" target="_blank">everything is open source,</a> and they walk you through the entire thing including<a href="https://eeucalyptus.net/2023-12-06-usb-pd-1.html" target="_blank"> low-level PD basics,</a> too!</p>
+<p>It helps that CH32V003 is a 32-bit MCU with a good few resources and peripherals, for instance, an internal comparator. Other than that, you don’t need much in terms of hardware resources, but you do need a steady hand — parts of the firmware had to be written in assembly to keep up with PD timing. Want to tinker with the fruit of this research, perhaps, further build upon the code? There’s an example board on GitHub, too!</p>
+<p>Want to try your own luck with this method? There’s a schematic, and logic analyzer captures, and a board to refer to. Again, more than enough information on every single low-level detail! Otherwise, grab <a href="https://hackaday.com/2021/04/21/easy-usb%E2%80%91c-power-for-all-your-devices/">an MCU pre-programmed to talk PD</a>, maybe <a href="https://hackaday.com/2020/10/23/a-plethora-of-power-delivery-potential/">a trigger</a> <a href="https://hackaday.com/2022/07/02/dual-power-supply-in-a-pinch/">board</a> chip, or maybe even a PD PHY and <a href="https://hackaday.com/2023/02/14/all-about-usb-c-talking-low-level-pd/">implement PD communications with it directly</a> – it’s pretty easy!</p>
+<p>We thank [Julianna] for sharing this with us!</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/02/usb-pd-on-ch32v003-teaches-you-everything/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

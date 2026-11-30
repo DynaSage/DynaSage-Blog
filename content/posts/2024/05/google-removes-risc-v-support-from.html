@@ -1,0 +1,22 @@
+---
+title: "Google Removes RISC-V Support From Android"
+date: 2024-05-04T07:31:00+05:30
+lastmod: 2024-05-04T07:31:03+05:30
+url: "/2024/05/google-removes-risc-v-support-from.html"
+labels: ["Android", "Google"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?w=800"
+snippet: "Last year the introduction of RISC-V support to the Android-specific, Linux-derived And…"
+summary_text: "Last year the introduction of RISC-V support to the Android-specific, Linux-derived Android Common Kernel (ACK) made it seem that before lon..."
+description: ""
+blogger_id: "post-6233671133078496574"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg 3000w, https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?resize=400,242 400w, https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?resize=800,484 800w, https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?resize=1536,929 1536w, https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?resize=2048,1239 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="331521" data-permalink="https://hackaday.com/2018/11/15/choosing-cell-modems-the-drama-queen-of-hardware-design/smartphone-3/" data-orig-file="https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg" data-orig-size="3000,1815" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="SmartPhone" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2018/11/smartphone.jpg?w=800" /></div><p>Last year the introduction of  RISC-V support to the Android-specific, Linux-derived Android Common Kernel (ACK) made it seem that before long Android devices might be using SoCs based around the RISC-V ISA, but it would seem that these hopes are now dashed. As <a href="https://www.androidauthority.com/android-drop-risc-v-kernel-3438330/" target="_blank">reported by Android Authority</a>, with a series of recently accepted patches this RISC-V support was stripped again from the ACK. While this doesn’t mean that Android cannot be made to work on RISC-V, any company interested would have to do all of the heavy lifting themselves, which might include Qualcomm with their <a href="https://www.qualcomm.com/news/releases/2023/10/qualcomm-to-bring-risc-v-based-wearable-platform-to--wear-os-by-" target="_blank">recently announced</a> RISC-V-based smartwatch Snapdragon SoC.</p>
+<p>No reason was provided by Google for this change, and the official statement from Google to Android Authority says that Google is not ready to provide a single supported Android Generic Kernel Image (GKI), but that ‘Android will continue to support RISC-V’. This change however, removes RISC-V kernel support from the ACK, and since Google only certifies Android builds which ship with a GKI featuring an ACK, this effectively means that RISC-V is not supported at this point, and likely won’t be for the foreseeable future.</p>
+<p>As <a href="https://news.ycombinator.com/item?id=40206729" target="_blank">discussed</a> on Hacker News, a potential reason might be the very fragmentary nature of the RISC-V ISA, which makes a standard RISC-V kernel very complicated if you want to support more than a (barebones) profile. This is also <a href="https://lists.riscv.org/g/sig-android/topic/105816077" target="_blank">supported</a> by a RISC-V mailing list thread, where ‘expensive maintenance’ is mentioned for why Google doesn’t want to support RISC-V.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/03/google-removes-risc-v-support-from-android/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,25 @@
+---
+title: "IRC Client on Bare Metal"
+date: 2024-04-06T22:30:00+05:30
+lastmod: 2024-04-06T22:30:20+05:30
+url: "/2024/04/irc-client-on-bare-metal.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/uefi.png?w=800"
+snippet: "In the beginning, there was the BIOS, and it was good. A PC’s BIOS knows how to set up…"
+summary_text: "In the beginning, there was the BIOS, and it was good. A PC’s BIOS knows how to set up the different hardware devices, grab a fixed part of ..."
+description: ""
+blogger_id: "post-4355341443459374466"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="451" src="https://hackaday.com/wp-content/uploads/2024/04/uefi.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/04/uefi.png 800w, https://hackaday.com/wp-content/uploads/2024/04/uefi.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/04/uefi.png?resize=400,226 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="672971" data-permalink="https://hackaday.com/2024/04/06/irc-client-on-bare-metal/uefi-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/uefi.png" data-orig-size="800,451" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="uefi" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/uefi.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/uefi.png?w=800" /></div><p>In the beginning, there was the BIOS, and it was good. A PC’s BIOS knows how to set up the different hardware devices, grab a fixed part of a hard drive, load it, and run it. That’s all you need. While it might be all you <em>need</em>, it isn’t everything people <em>want</em>, so a consortium developed UEFI, which can do all the things a normal BIOS can’t. Among other things, UEFI can load code for the operating system over the network instead of from the hard drive.</p>
+<p>In true hacker fashion, [Phillip Tennen] thought, “Does it have to be an operating system?” The answer, of course, is no. It could be <a href="https://axleos.com/an-irc-client-in-your-motherboard/" target="_blank">an IRC client</a>. He chose Rust to implement everything. While UEFI does provide a network stack, it isn’t very easy to use, apparently. It also provides support for a mouse. [Phillip] ported his GUI toolkit library over, and then the rest is just building an IRC client.</p>
+<p>The client isn’t the easiest to use because, after all, this is a lark. Why would you want to do this? On the other hand, we can think of reasons we might want to take control of a UEFI motherboard and use it for something. If you want to do that, this project is a great template to jump-start your endeavors.</p>
+<p>We’ve looked at <a href="https://hackaday.com/2023/01/19/linux-fu-uefi-booting/">the UEFI system a few times</a>. Or, you can use it to play <em><a href="https://hackaday.com/2022/06/12/doom-in-your-bios-more-likely-than-you-think/">DOOM</a></em>.</p>
+<p><span id="more-672968"></span></p>
+<p><iframe title="UEFIRC Demo" width="640" height="480" src="https://www.youtube.com/embed/Fb6I5j608QA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/06/irc-client-on-bare-metal/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

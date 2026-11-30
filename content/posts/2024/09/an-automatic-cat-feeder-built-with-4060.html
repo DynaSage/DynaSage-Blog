@@ -1,0 +1,28 @@
+---
+title: "An Automatic Cat Feeder Built With A 4060 Binary Counter"
+date: 2024-09-07T01:52:00+05:30
+lastmod: 2024-09-07T01:52:02+05:30
+url: "/2024/09/an-automatic-cat-feeder-built-with-4060.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?w=800"
+snippet: "We’ve seen a great many cat feeders over the years. Some rely on the Internet of Things…"
+summary_text: "We’ve seen a great many cat feeders over the years. Some rely on the Internet of Things, and some rely on fancy microcontrollers. [Larry Coo..."
+description: ""
+blogger_id: "post-7960949719860936193"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png 1920w, https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="705741" data-permalink="https://hackaday.com/2024/09/06/an-automatic-cat-feeder-built-with-a-4060-binary-counter/homemade-automatic-dry-cat-food-feeder-0-29-screenshot/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png" data-orig-size="1920,1080" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="Homemade automatic dry cat food feeder 0-29 screenshot" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/Homemade-automatic-dry-cat-food-feeder-0-29-screenshot.png?w=800" tabindex="0" role="button" /></div><p>We’ve seen a great many cat feeders over the years. Some rely on the Internet of Things, and some rely on fancy microcontrollers. [Larry Cook], on the other hand, <a href="https://www.youtube.com/watch?v=PT58t5Y_sG4" target="_blank">built his using a simple 4060 binary counter chip.</a></p>
+<p>The feeder is built out of old plywood, and the whole thing runs off an old 12-volt DC wall wart and a lead-acid battery to keep it going in a power outage. The dry cat food is stored in hopper above a drum, with the drum  rotated by a 12-volt DC gearmotor. The gearmotor is activated on a schedule—either every 4 hours, or every 5.5 hours, depending on setting. There’s then a four-digit 7-segment display for counting the total number of feedings.</p>
+<p>The manner of operation is simple. The 4060 binary counter slowly counts up to 8,196 on a 1.11 Hz or 0.83 Hz clock, for four hour or 5.5 hour operation respectively. When it hits that threshold, it fires the gear motor. The gear motor then rotates the drum for one revolution, dumping a preset amount of food. At the end of a revolution, it triggers a hall sensor which resets the circuit.</p>
+<p>The best thing about this design? It’s been in service for <em>ten years. </em><a href="https://www.youtube.com/watch?v=rK-8faJf2jY" target="_blank">[Larry’s] original video</a> is a big contrast to his latest one, but it shows the same feeder doing the same job, all this time.</p>
+<p><a href="https://hackaday.com/2021/04/19/smart-pet-feeder-is-well-engineered/">We love a good cat feeder</a>, and it’s great to see one built with simple old-school parts, too. Video after the break.</p>
+<p><span id="more-705704"></span></p>
+<p><iframe title="Homemade automatic dry cat food feeder" width="800" height="450" src="https://www.youtube.com/embed/PT58t5Y_sG4?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p><iframe title="Homemade automatic cat feeder" width="640" height="480" src="https://www.youtube.com/embed/rK-8faJf2jY?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>[Thanks to Cprossu for the tip!]</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/06/an-automatic-cat-feeder-built-with-a-4060-binary-counter/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,25 @@
+---
+title: "PicoROM, A DIP-32 8-Bit ROM Emulator"
+date: 2024-11-06T10:41:00+05:30
+lastmod: 2024-11-06T10:41:06+05:30
+url: "/2024/11/picorom-dip-32-8-bit-rom-emulator.html"
+labels: ["Retro Computing"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png?w=800"
+snippet: "https://github.com/wickerwaka/PicoROM \" data-image-caption=\"\" data-medium-file=\"https:/…"
+summary_text: "https://github.com/wickerwaka/PicoROM \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-content/uploads/2024/11/picorom_32-f..."
+description: ""
+blogger_id: "post-6179624865454020188"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png 800w, https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732165" data-permalink="https://hackaday.com/2024/11/05/picorom-a-dip-32-8-bit-rom-emulator/picorom_32-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="picorom_32-featured" data-image-description="<p>https://github.com/wickerwaka/PicoROM</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/picorom_32-featured.png?w=800" tabindex="0" role="button" /></div><p>As we all know, when developing software for any platform or simply hacking a bit of code to probe how something works, the ability to deploy code rapidly is a huge help. [Martin Donlon], aka [wickerwaka], is well known in retro gaming and arcade hardware reverse engineering circles and had the usual issues figuring out how an arcade CPU board worked while developing a MiSTer core. Some interesting ASICs needed quite a bit of poking, and changing the contents of socketed ERPOMs is a labour-intensive process. The solution was <a href="https://github.com/wickerwaka/PicoROM" target="_blank">PicoROM</a>, a nicely designed ROM emulator in a handy DIP-32 form factor.</p>
+<p>As the title suggests, PicoROM is based on the Raspberry Pi RP2040. It emulates an 8-bit ROM up to 2MBits in size with speeds up to 100ns. Since it uses the RP2040, USB connectivity is simple, enabling rapid uploading of new images to one (or more) PicoROMs in mere seconds. A vertically orientated USB-C connector allows multiple PicoROMs to be cabled to the host without interfering with neighbouring hardware. The firmware running on core 1 passes data from the internal 264K SRAM, using the PIO block as a bus interface to the target. A neat firmware feature is the addition of a mechanism to use a ROM region as a bidirectional control channel, which the software running on the target can use to communicate back to the host computer. This allows remote triggering of actions and the reporting of responses. Responses which may not be physically observable externally. [Martin] is using this feature extensively to help probe the functionality of some special function chips on the target boards, which is still a slow process but helped massively by reducing that critical software iteration time. The PCB was designed with KiCAD. The project files foe which can be found <a href="https://github.com/wickerwaka/PicoROM/tree/main/hardware" target="_blank">here</a>.</p>
+<p>This isn’t the first time we’ve seen the RP2040 used for ROM emulation; <a href="https://hackaday.com/2021/09/02/pi-pico-emulates-rom-for-speedy-retro-hacking/">here’s a pile of wires that does the same job</a>. It just isn’t as pretty. Of course, if you really must use EPROMs, then <a href="https://hackaday.com/2024/04/20/relatively-universal-rom-programmer-makes-retro-tech-hacking-accessible/">you could give this sweet programmer a look over</a>.</p>
+<p><span id="more-732164"></span></p>
+<p><iframe loading="lazy" title="Rapid Iteration with PicoROM" width="800" height="450" src="https://www.youtube.com/embed/G78r54mkmSM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/05/picorom-a-dip-32-8-bit-rom-emulator/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

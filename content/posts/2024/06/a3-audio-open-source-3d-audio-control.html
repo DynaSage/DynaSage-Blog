@@ -1,0 +1,24 @@
+---
+title: "A3 Audio: The Open Source 3D Audio Control System"
+date: 2024-06-07T13:54:00+05:30
+lastmod: 2024-06-07T13:54:09+05:30
+url: "/2024/06/a3-audio-open-source-3d-audio-control.html"
+labels: ["Audio", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?w=800"
+snippet: "https://a3-audio.com/index.html \" data-image-caption=\"\" data-medium-file=\"https://hacka…"
+summary_text: "https://a3-audio.com/index.html \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diag..."
+description: ""
+blogger_id: "post-207361194554943382"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png 1238w, https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683695" data-permalink="https://hackaday.com/2024/06/07/a3-audio-the-open-source-3d-audio-control-system/a3-connecting-diagram-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png" data-orig-size="1238,696" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="a3-connecting-diagram-featured" data-image-description="<p>https://a3-audio.com/index.html</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/a3-connecting-diagram-featured.png?w=800" /></div><p>Sometimes, startups fail due to technical problems or a lack of interest from potential investors and fail to gain development traction. This latter case appears to be the issue befalling <a href="https://hackaday.io/project/195204-a3-audio" target="_blank">A<sup>3</sup> Audio</a>. So, the developers have done the next best thing, made the project open source, and are actively looking for more people to pitch in. So what is it? The project is centered around the idea of spatial audio or 3D audio. The system allows ‘audio motion’ to be captured, mixed and replayed, all the while synchronized to the music. At least that’s as much as we can figure out from the documentation!</p>
+<p>The system is made up of three main pieces of hardware. The first part is the core (or server), which is essentially a Linux PC running an OSC (<a href="https://opensoundcontrol.stanford.edu/index.html" target="_blank">Open Sound Control</a>) server. The second part is a ‘motion sampler’, which inputs motion into the server. Lastly, there is a Mixer, which communicates using the OSC protocol (over Ethernet) to allow pre-mixing of spatial samples and deployment of samples onto the audio outputs. In addition to its core duties, the ‘core’ also manages effects and speaker handling.</p>
+<p>The <a href="https://a3-audio.com/a3-doc/user/a3motion.html" target="_blank">motion module</a> is based around a Raspberry Pi 4 and a Teensy microcontroller, with a 7-inch touchscreen display for user input and oodles of NeoPixels for blinky feedback on the button matrix. The <a href="https://a3-audio.com/a3-doc/user/a3mix.html" target="_blank">mixer module</a> seems simpler, using just a Teensy for interfacing the UI components.</p>
+<p>We don’t see many 3D audio projects, but this neat implementation of a <a href="https://hackaday.com/2023/07/04/3d-audio-imaging-with-a-phased-array-microphone/">beam-forming microphone phased array</a> sure looks interesting.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/07/a3-audio-the-open-source-3d-audio-control-system/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

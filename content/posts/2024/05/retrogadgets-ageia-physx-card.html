@@ -1,0 +1,34 @@
+---
+title: "Retrogadgets: The Ageia PhysX Card"
+date: 2024-05-07T00:52:00+05:30
+lastmod: 2024-05-07T00:52:24+05:30
+url: "/2024/05/retrogadgets-ageia-physx-card.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/05/ppu.png?w=800"
+snippet: "Old computers meant for big jobs often had an external unit to crunch data in specific…"
+summary_text: "Old computers meant for big jobs often had an external unit to crunch data in specific ways. A computer doing weather prediction, for exampl..."
+description: ""
+blogger_id: "post-5331335472689509943"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="417" src="https://hackaday.com/wp-content/uploads/2024/05/ppu.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/05/ppu.png 800w, https://hackaday.com/wp-content/uploads/2024/05/ppu.png?resize=250,130 250w, https://hackaday.com/wp-content/uploads/2024/05/ppu.png?resize=400,209 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="676094" data-permalink="https://hackaday.com/2024/05/06/retrogadgets-the-ageia-physx-card/ppu/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/05/ppu.png" data-orig-size="800,417" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ppu" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/05/ppu.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/05/ppu.png?w=800" /></div><p>Old computers meant for big jobs often had an external unit to crunch data in specific ways. A computer doing weather prediction, for example, might have an SIMD (single instruction multiple data) vector unit that could multiply a bunch of numbers by a constant in one swoop. These days, there are many computers crunching physics equations so you can play your favorite high-end computer game. Instead of vector processors, we have video cards. These cards have many processing units that can execute “kernels” or small programs on large groups of data at once.</p>
+<h2>Awkward Years</h2>
+<p>However, there was that awkward in-between stage when personal computers needed fast physics simulation, but it wasn’t feasible to put array processing and video graphics on the same board. Around 2006, a company called Ageia produced the PhysX card, which promised to give PCs the ability to do sophisticated physics simulations without relying on a video card.</p>
+<p>Keep in mind that when this was built, multi-core CPUs were an expensive oddity and games were struggling to manage everything they needed to with limited memory and compute resources. The PhysX card was a “PPU” or Physics Processor Unit and used the PCI bus. Like many companies, Ageia made the chips and expected other companies — notably Asus — to make the actual board you’d plug into your computer.</p>
+<p><span id="more-676076"></span></p>
+<h2>The Technology</h2>
+<p>The chip had 125 million transistors on a 0.13 micron process. With 128 megabytes of 733 MHz GDDR3 memory, the board needed an extra power connector that could draw 20 watts. The price was around $300. Quite a bit for a card that did absolutely nothing without specialized software.</p>
+<p>There was a physics engine, NovodeX, that could handle game physics for developers using either the chip or a software stack, so we presume that’s what most gamemakers would use.</p>
+<p>Of course, today, a 20 watt GPU with an extra power connector isn’t enough to make you look up from your screen. But times were different then. According to contemporary reports, the chip has a two terabit per second memory bandwidth. Watch the demo vide below. It won’t knock your socks off, but for a computer system nearly twenty years ago, it was pretty good.</p>
+<p><iframe loading="lazy" title="AGEIA PhysX demos (60 fps)" width="800" height="450" src="https://www.youtube.com/embed/BD_hAc__PyA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<h2>Aftermath</h2>
+<p>So what happened? Well, the company caused quite a stir, although it isn’t clear how many people ponied up to get better performance on a handful of games. The boards were a thing for only about two years. Ultimately, though, NVidia would buy Ageia and adapt its technology to run on NVidia hardware, and so some part of it lives on today as software, and you might find some games that still boast extra PhysX features.</p>
+<p>If you want to see a direct comparison of before and after hardware acceleration, check out the video below. Don’t forget to note the frame rates in the bottom right corner.</p>
+<p><iframe loading="lazy" title="Ageia PhysX RealityMark Side-by-Side" width="800" height="450" src="https://www.youtube.com/embed/UQtjY-Q2BB8?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>These days, you are more likely to get heavy processing via CUDA or OpenCL. While <a href="https://hackaday.com/2021/07/22/what-kind-of-gpu-are-you/">GPU architectures vary</a>, they will all outperform this early entry into hardware acceleration.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/06/retrogadgets-the-ageia-physx-card/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

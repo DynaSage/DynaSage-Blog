@@ -1,0 +1,22 @@
+---
+title: "A Guide To Running Your First Docker Container"
+date: 2024-06-10T14:44:00+05:30
+lastmod: 2024-06-10T14:44:49+05:30
+url: "/2024/06/a-guide-to-running-your-first-docker.html"
+labels: ["Apps", "DIY Hacks", "Tutorials"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?w=800"
+snippet: "While most of us have likely spun up a virtual machine (VM) for one reason or another,…"
+summary_text: "While most of us have likely spun up a virtual machine (VM) for one reason or another, venturing into the world of containerization with sof..."
+description: ""
+blogger_id: "post-1766337918870954504"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="469" src="https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/docker-main.png 1024w, https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?resize=250,146 250w, https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?resize=400,234 400w, https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?resize=800,469 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="687232" data-permalink="https://hackaday.com/2024/06/10/a-guide-to-running-your-first-docker-container/docker-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/docker-main.png" data-orig-size="1024,600" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="docker-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/docker-main.png?w=800" /></div><p>While most of us have likely spun up a virtual machine (VM) for one reason or another, venturing into the world of containerization with software like Docker is a little trickier. While the tools Docker provides are powerful, maintain many of the benefits of virtualization, and don’t use as many system resources as a VM, it can be harder to get the hang of setting up and maintaining containers than it generally is to run a few virtual machines. If you’ve been hesitant to try it out, <a href="https://nerdyarticles.com/docker-101/" target="_blank">this guide to getting a Docker container up and running is worth a look</a>.</p>
+<p>The guide goes over the basics of how Docker works to share system resources between containers, including some discussion on the difference between images and containers, where containers can store files on the host system, and how they use networking resources. From there the guide touches on installing Docker within a Debian Linux system. But where it really shines is demonstrating how to use Docker Compose to configure a container and get it running. Docker Compose is a file that configures a number of containers and their options, making it easy to deploy those containers to other machines fairly straightforward, and understanding it is key to making your experience learning Docker a smooth one.</p>
+<p>While the guide goes through setting up a self-hosted document management program called Paperless, it’s pretty easy to expand this to other services you might want to host on your own as well. For example, the <a href="https://hackaday.com/2018/04/14/visualizing-blocked-ads-with-the-pi-sense-hat/">DNS-level ad-blocking software Pi-Hole</a> which is generally run on a Raspberry Pi can be containerized and run on a computer or server you might already have in your home, freeing up your Pi to do other things. And although it’s a little more involved you can always build your own containers too <a href="https://hackaday.com/2018/09/05/intro-to-docker-why-and-how-to-use-containers-on-any-system/">as our own [Ben James] discussed back in 2018</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/10/a-guide-to-running-your-first-docker-container/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

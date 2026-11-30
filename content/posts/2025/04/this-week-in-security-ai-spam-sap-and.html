@@ -1,0 +1,76 @@
+---
+title: "This Week in Security: AI Spam, SAP, and Ivanti"
+date: 2025-04-11T21:02:00+05:30
+lastmod: 2025-04-11T21:02:24+05:30
+url: "/2025/04/this-week-in-security-ai-spam-sap-and.html"
+labels: ["Artificial Intelligence", "DIY Hacks", "Security"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg?w=800"
+snippet: "Cybersecurity News Roundup: AI Spam, SSRF Attacks, and More Cybersecurity News Roundup:…"
+summary_text: "Cybersecurity News Roundup: AI Spam, SSRF Attacks, and More Cybersecurity News Roundup: AI Spam, SSRF Attacks, and More The Rise of AI-Power..."
+description: ""
+blogger_id: "post-1406144901285096004"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity News Roundup: AI Spam, SSRF Attacks, and More</title>
+    <meta name="description" content="A roundup of recent cybersecurity news, including AI-powered spam, SSRF attacks on AWS, SAP vulnerabilities, and more.">
+</head>
+<body>
+
+    <h1>Cybersecurity News Roundup: AI Spam, SSRF Attacks, and More</h1>
+
+    <div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg 800w, https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg?resize=400,242 400w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="188080" data-permalink="https://hackaday.com/2016/01/26/the-dark-arts-meet-the-lulzsec-hackers/darkarts/" data-orig-file="https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg" data-orig-size="800,484" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="DarkArts" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2016/01/darkarts.jpg?w=800" /></div>
+
+
+    <h2>The Rise of AI-Powered Spam</h2>
+    <p>Artificial intelligence (AI) is constantly finding new applications, and unfortunately, one of them is generating spam.  A new Python-based tool called AkiraBot is leveraging Large Language Models (LLMs) to create unique spam messages that bypass traditional spam filters.  These messages are difficult to detect because they don't follow the predictable patterns of typical spam.</p>
+
+    <p>AkiraBot employs several techniques to mimic legitimate browser behavior and avoid triggering CAPTCHAs, those annoying puzzles designed to differentiate humans from bots.  It also routes its traffic through a proxy service to mask its origin and make it appear as though the spam is coming from multiple locations.  Reports indicate that AkiraBot has successfully spammed over 80,000 websites out of 400,000 attempted targets. <a href="https://arstechnica.com/security/2025/04/openais-gpt-helps-spammers-send-blast-of-80000-messages-that-bypassed-filters/" target="_blank">Learn more about AI-generated spam.</a>  <a href="https://www.sentinelone.com/labs/akirabot-ai-powered-bot-bypasses-captchas-spams-websites-at-scale/" target="_blank">Dive deeper into AkiraBot's techniques.</a></p>
+
+
+    <h2>SSRF Attacks Targeting AWS EC2 Instances</h2>
+    <p>A recent surge in Server-Side Request Forgery (SSRF) attacks targeting Amazon EC2 instances has security professionals concerned.  These attacks exploit a vulnerability in how some websites handle URL requests, allowing attackers to access internal resources. The attacker sends a request containing a specific URL pointing to the EC2 Instance Metadata Service (IMDSv1) at the IP address 169.254.169.254.</p>
+
+    <p>This service, in its first version, lacks authentication, meaning a successful SSRF attack can expose sensitive information, including AWS credentials.  <a href="https://www.bleepingcomputer.com/news/security/hackers-target-ssrf-bugs-in-ec2-hosted-sites-to-steal-aws-credentials/" target="_blank">Read more about the attacks.</a>  <a href="https://www.f5.com/labs/articles/threat-intelligence/campaign-targets-amazon-ec2-instance-metadata-via-ssrf" target="_blank">F5 Labs provides further details.</a> The good news is that upgrading to IMDSv2, which includes robust authentication, effectively mitigates this risk.</p>
+
+
+    <h2>Vulnerable Setuid Binaries Found in SAP Linux Images</h2>
+    <p>Security researchers at Anvil Secure have discovered vulnerabilities in setuid binaries within SAP's Linux images, like SAP HANA Express.  Setuid allows less-privileged users to execute specific commands requiring higher privileges, like sending network packets with the <code>ping</code> command.  However, poorly implemented setuid binaries can be exploited for privilege escalation, allowing attackers to gain root access.</p>
+
+    <p>Two specific binaries, <code>icmbnd</code> and <code>hostexecstart</code>, were found to be vulnerable.  <code>icmbnd</code>, used for debugging, allows specifying an output file.  By manipulating this output location, attackers can modify system files, including the <code>/etc/passwd</code> file, granting themselves root access. <a href="https://www.anvilsecure.com/blog/one-bug-wasnt-enough-escalating-twice-through-saps-setuid-landscape.html" target="_blank">Read the full report by Tao Sauvage.</a></p>
+
+    <p><code>hostexecstart</code>, responsible for managing the SAP Host Agent, is vulnerable to a similar attack using symbolic links and manipulated SAR archives.  By crafting a malicious archive and exploiting a symbolic link to the <code>/etc/passwd</code> file, attackers can overwrite its contents and gain root privileges.</p>
+
+
+    <h2>Google's Approach to End-to-End Encryption for Gmail</h2>
+    <p>Google is introducing easier end-to-end encryption for business Gmail accounts.  However, it's not the traditional asymmetric encryption method.  Instead, it uses a Key Access Control List (KACL).  When a user wants to send an encrypted message, they request a symmetric key from the KACL server. The message is encrypted with this key, and the recipient requests the same key from the server for decryption.</p>
+
+    <p>While this approach prevents Google from directly accessing the decryption key, it does place trust in the KACL server operator. <a href="https://arstechnica.com/security/2025/04/are-new-google-e2ee-emails-really-end-to-end-encrypted-kinda-but-not-really/" target="_blank">Learn more about Google's E2EE implementation.</a> This method simplifies encrypted communication, but it's important to understand that it relies on a third party for key management.</p>
+
+
+    <h2>Active Exploitation of Ivanti Connect Secure Vulnerability</h2>
+    <p>Mandiant has reported active exploitation of a zero-day vulnerability in Ivanti Connect Secure devices.  This buffer overflow vulnerability, patched in February, was initially believed to only cause denial-of-service issues. However, a group known as UNC5221 (also identified as Silk Typhoon by Microsoft) found a way to achieve Remote Code Execution (RCE), deploying malware on vulnerable systems.</p>
+
+    <p><a href="https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-exploiting-critical-ivanti-vulnerability/" target="_blank">Read Google's announcement.</a>  watchTowr researchers identified the vulnerable code within the HTTP header handling, specifically related to the <code>X-Forwarded-For</code> header. <a href="https://labs.watchtowr.com/is-the-sofistication-in-the-room-with-us-x-forwarded-for-and-ivanti-connect-secure-cve-2025-22457/" target="_blank">Explore watchTowr's analysis.</a>  By manipulating this header, attackers can trigger a crash and potentially execute arbitrary code.  The exact mechanism for achieving RCE is still under investigation.</p>
+
+
+    <h2>Bits and Bytes: More Security News</h2>
+    <p>A recently disclosed authentication bypass vulnerability in the Ottokit WordPress plugin affects approximately 100,000 websites. <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-wordpress-plugin-auth-bypass-hours-after-disclosure/" target="_blank">Learn more.</a> Attackers can exploit this flaw by sending requests with an empty authorization header.  Exploitation attempts were observed within hours of the patch release.</p>
+
+    <p>Legacy Calix Gigacenter devices are vulnerable to remote code execution due to improper input sanitization in the TR-069 service.  <a href="https://ssd-disclosure.com/ssd-advisory-calix-pre-auth-rce/" target="_blank">Read the advisory.</a>  Attackers can execute commands by sending specially crafted telnet requests.</p>
+
+    <p>The Langflow AI workflow tool had a remote exploit vulnerability that allowed bypassing authentication.  <a href="https://www.horizon3.ai/attack-research/disclosures/unsafe-at-any-speed-abusing-python-exec-for-unauth-rce-in-langflow-ai/" target="_blank">Read more about the Langflow vulnerability.</a>  This issue, fixed in version 1.3.0, allowed unauthorized Python code execution.  Users are urged to update immediately and avoid exposing Langflow to the internet.</p>
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/11/this-week-in-security-ai-spam-sap-and-ivanti/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

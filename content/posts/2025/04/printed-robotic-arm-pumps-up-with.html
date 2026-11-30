@@ -1,0 +1,71 @@
+---
+title: "Printed Robotic Arm Pumps Up With Brushless Motors"
+date: 2025-04-08T15:36:00+05:30
+lastmod: 2025-07-06T16:44:43+05:30
+url: "/2025/04/printed-robotic-arm-pumps-up-with.html"
+labels: ["DIY Hacks", "Robotics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?w=800"
+snippet: "Building a Powerful 3D-Printed Robotic Arm: The dARM Project Building a Powerful 3D-Pri…"
+summary_text: "Building a Powerful 3D-Printed Robotic Arm: The dARM Project Building a Powerful 3D-Printed Robotic Arm: The dARM Project Jesse Darr recentl..."
+description: ""
+blogger_id: "post-6624182850671737660"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Powerful 3D-Printed Robotic Arm: The dARM Project</title>
+    <meta name="description" content="Learn about the dARM project, a DIY 6DOF robotic arm built with 3D-printed parts and brushless motors.  This powerful and capable arm pushes the boundaries of DIY robotics.">
+</head>
+<body>
+
+    <h1>Building a Powerful 3D-Printed Robotic Arm: The dARM Project</h1>
+
+    <div>
+        <img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="The dARM robotic arm" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?resize=800,450 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="770816" data-permalink="https://hackaday.com/2025/04/08/printed-robotic-arm-pumps-up-with-brushless-motors/darm_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="darm_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/darm_feat.jpg?w=800" />
+    </div>
+
+
+    <p>Jesse Darr recently shared their impressive "dynamic Arm for Robotic Mischief" (dARM) project. This 3D-printed robotic arm boasts six degrees of freedom (6DOF), offering a level of strength and dexterity rarely seen in DIY robotic arms.</p>
+
+    <h2>Powering the dARM: Brushless Motors</h2>
+
+    <p><img decoding="async" data-attachment-id="770815" data-permalink="https://hackaday.com/2025/04/08/printed-robotic-arm-pumps-up-with-brushless-motors/darm_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg" data-orig-size="822,1348" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="darm_detail" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg?w=244" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg?w=381" class="alignright wp-image-770815" src="https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg?w=381" alt="Close-up detail of the dARM arm" width="300" height="493" srcset="https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg 822w, https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg?resize=152,250 152w, https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg?resize=244,400 244w, https://hackaday.com/wp-content/uploads/2025/04/darm_detail.jpg?resize=381,625 381w" sizes="(max-width: 300px) 100vw, 300px" /></a>
+    The key to dARM's power lies in its use of brushless DC (BLDC) motors, controlled by ODrive S1 controllers, instead of traditional servos.  This approach, inspired by robotics experts James Bruton and Skyentific, offers significant advantages in terms of performance and control.  Regular Hackaday readers might recognize these names as pioneers in using BLDC motors for robotics projects.  Their work demonstrated the power and versatility of this motor type, influencing Jesse Darr's design choices for the dARM project.
+    </p>
+
+    <h2>Controlling the Arm: A Networked Approach</h2>
+
+    <p>Eight ODrive controllers govern the dARM's movements.  These controllers communicate with each other over a CAN bus network, which is then connected to a Raspberry Pi 4B computer via an RS485 CAN Hat.  This networked setup simplifies wiring and maintenance, as the controllers are daisy-chained together using standard twisted pair wire. This modular approach makes the arm easier to assemble and modify.</p>
+
+    <h2>Motor Selection and Lifting Capacity</h2>
+
+    <p>The dARM utilizes three different types of BLDC motors, strategically placed to optimize performance.  Three powerful Eaglepower 8308 motors serve as the primary actuators, while two GB36-2 motors are located in the forearm. A GM5208-24 motor powers the gripper. This combination of motors and gearboxes gives the dARM impressive lifting capabilities, allowing it to lift approximately 5 pounds (2.2 kilograms) when fully extended horizontally.</p>
+
+    <h2>Building Your Own dARM: Documentation and Resources</h2>
+
+    <p>The dARM project is well-documented, offering resources for anyone interested in building their own.  The documentation includes assembly instructions for the 3D-printed components, a comprehensive Bill of Materials listing all necessary parts, and guidance on setting up the software environment on the Raspberry Pi.  While not a complete step-by-step guide, the available information is substantial and caters to those serious about replicating the project. You can find the project's GitHub repository <a href="https://github.com/JesseDarr/dARM" target="_blank">here</a>.</p>
+
+
+    <h2>Exploring Other Robotic Arm Projects</h2>
+
+    <p>If you're new to robotics and looking for a less complex starting point, several other <a href="https://hackaday.com/2024/10/24/mini-robotic-arm-lets-you-start-your-own-mini-assembly-line/">simpler robotic arm projects</a> are available. These offer a gentler introduction to the world of robotic arm construction.</p>
+
+
+    <h2>dARM in Action</h2>
+
+    <p>
+        <iframe title="dARM animation" width="800" height="450" src="https://www.youtube.com/embed/Pv4tDsQZbRw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </p>
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/08/printed-robotic-arm-pumps-up-with-brushless-motors/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

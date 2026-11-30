@@ -1,0 +1,25 @@
+---
+title: "Generator Control Panel Unlocked with Reverse Engineering Heroics"
+date: 2024-03-11T21:08:00+05:30
+lastmod: 2024-03-11T21:08:37+05:30
+url: "/2024/03/generator-control-panel-unlocked-with.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?w=800"
+snippet: "Scoring an interesting bit of old gear on the second-hand market is always a bit of a t…"
+summary_text: "Scoring an interesting bit of old gear on the second-hand market is always a bit of a thrill — right up to the point where you realize the p..."
+description: ""
+blogger_id: "post-5314217886180481387"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png 1920w, https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="668420" data-permalink="https://hackaday.com/2024/03/11/generator-control-panel-unlocked-with-reverse-engineering-heroics/generator_hack/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png" data-orig-size="1920,1080" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="generator_hack" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/generator_hack.png?w=800" /></div><p>Scoring an interesting bit of old gear on the second-hand market is always a bit of a thrill — right up to the point where you realize the previous owner set some kind of security code on it. Then it becomes a whole big thing to figure out, to the point of blunting the dopamine hit you got from the original purchase.</p>
+<p>Fear not, though, because there’s dopamine aplenty if you can copy what [Buy it Fix it] did to <a href="https://www.youtube.com/watch?v=mPSJNyyvnKE" target="_blank">decode the PIN on a used generator control panel</a>. The panel appears to be from a marine generator, and while it powered up fine, the menu used to change the generator’s configuration options is locked by a four-digit PIN. The manufacturer will reset it, but that requires sending it back and paying a fee, probably considerable given the industrial nature of the gear.</p>
+<p>Instead of paying up, [Buy it Fix it] decided to look for a memory chip that might store the PIN. He identified a likely suspect, a 24LC08B 8-Kb serial EEPROM, and popped it off to read its contents. Nothing was immediately obvious, but blanking the chip and reinstalling it cleared the PIN, so he at least knew it was stored on the chip. Many rounds of soldering and desoldering the chip followed, blanking out small sections of memory each time until the PIN was located. The video below edits out a lot of the rework, but gives the overall gist of the hack.</p>
+<p>To be honest, we’re not sure if the amount of work [Buy it Fix it] put into this was less than taking a couple of hours to punch in PINs and brute-force it. Then again, if he hadn’t done the reverse engineering he wouldn’t have stumbled upon where the generator parameters like running time and power figures were stored. And it’s not really his style, either; we’ve seen him perform similar heroics on everything from <a href="https://hackaday.com/2024/02/03/fixing-a-tractor-dashboard-from-over-10000-miles-away/">tractors</a> to <a href="https://hackaday.com/2022/10/20/decompiling-software-to-fix-an-old-solar-inverter/">solar inverters</a>, after all.</p>
+<p><span id="more-668415"></span></p>
+<p><iframe title="Deep Sea Generator Control Panel - PIN Code | Can I figure it out?" width="800" height="450" src="https://www.youtube.com/embed/mPSJNyyvnKE?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/11/generator-control-panel-unlocked-with-reverse-engineering-heroics/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

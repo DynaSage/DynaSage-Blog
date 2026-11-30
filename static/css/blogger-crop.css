@@ -1,0 +1,8 @@
+/* Thumbnail crop, replacing what Blogger did on its servers.
+   On Blogger every thumbnail was served through Google's image proxy with a crop instruction
+   (e.g. ...=w400-h211-p-k-no-nu: "400x211, cropped"), so each image already had the exact shape
+   of its box and the theme CSS (.widget .post-thumb: centered, max-height:100%) never left gaps.
+   Those proxy URLs are per-image tokens that can't be regenerated, so images here load from
+   their original URL in their own shape. object-fit:cover reproduces the same centered crop in
+   the browser: the image fills the box without stretching. */
+.widget .post-thumb{width:100%;height:100%;max-height:none;object-fit:cover}

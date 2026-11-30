@@ -1,0 +1,155 @@
+{{- /* One gadget from data/layout.json. The original theme's gadgets keep their exact theme
+     markup (blogger/widget-<ID> partials and the dedicated blocks below); gadgets added in
+     Admin -> Layout use Blogger's default gadget markup. Returns "" when the gadget does not
+     appear on this kind of page (as the theme's conditions decide). */ -}}
+{{- $w := .w -}}{{- $p := .p -}}{{- $v := .v -}}
+{{- $ctx := dict "p" $p "v" $v -}}
+{{- $title := $w.title | default "" -}}
+{{- $raw := printf "widget-%s" $w.id -}}
+{{- $own := printf "_partials/blogger/widget-%s.html" $w.id -}}
+{{- if eq $w.type "Profile" -}}
+{{- if $v.home }}
+<div class='widget Profile' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content individual'>
+{{ partial "blogger/profile" (merge $ctx (dict "about" (ne $w.settings.showaboutme false))) }}
+</div>
+</div>
+{{- end }}
+{{- else if eq $w.type "PopularPosts" -}}
+{{- /* nothing to list (e.g. its only post is the one being read): no empty gadget */ -}}
+{{- if and (or $v.home $v.post) (where (partialCached "popular" $p "popular") "Permalink" "ne" $v.permalink) }}
+<div class='widget PopularPosts' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+{{ partial "blogger/popular" (merge $ctx (dict "s" $w.settings)) }}
+</div>
+{{- end }}
+{{- else if eq $w.type "Label" -}}
+{{- if not $v.single }}
+<div class='widget Label' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+{{ partialCached "blogger/labels" $ctx "labels" }}
+</div>
+{{- end }}
+{{- else if eq $w.type "FeaturedPost" -}}
+{{- if $v.home }}{{ partial "blogger/widget-FeaturedPost00" (dict "w" $w "p" $p) }}{{ end -}}
+{{- else if eq $w.type "Translate" }}
+<div class='widget Translate' data-version='2' id='{{ $w.id }}'>
+{{ partialCached "blogger/translate" $ctx "translate" }}
+</div>
+{{- else if eq $w.type "BlogSearch" }}
+<div class='widget BlogSearch' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+<form action='/search' method='get'><input aria-label='Search this blog' autocomplete='off' name='q' placeholder='Search this blog' type='text'/><input type='submit' value='Search'/></form>
+</div>
+</div>
+{{- else if eq $w.type "BlogArchive" }}
+<div class='widget BlogArchive' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+{{ partialCached "archive-list" $p "archive-list" }}
+</div>
+</div>
+{{- else if eq $w.type "PageList" }}
+<div class='widget PageList' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+<ul>
+{{- range sort (where site.RegularPages "Section" "p") "Title" }}
+<li><a href='{{ .Permalink }}'>{{ trim .Title " " }}</a></li>
+{{- end }}
+</ul>
+</div>
+</div>
+{{- else if eq $w.type "Subscribe" }}
+<div class='widget Subscribe' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+<ul>
+<li><a href='{{ site.Data.settings.feedRedirect | default (print site.Home.Permalink "feeds/posts/default") }}' target='_blank'>Posts (Atom)</a></li>
+<li><a href='{{ site.Home.Permalink }}rss.xml' target='_blank'>Posts (RSS)</a></li>
+</ul>
+</div>
+</div>
+{{- else if eq $w.id "HTML002" -}}
+{{- if $v.home -}}
+<div class='widget HTML' data-version='2' id='HTML002'>
+{{ partial "blogger/widget-HTML002" $ctx }}
+</div>
+{{- end -}}
+{{- else if and (eq $w.type "HTML") (templates.Exists $own) }}
+<div class='widget HTML' data-version='2' id='{{ $w.id }}'>
+{{ partialCached (printf "blogger/widget-%s" $w.id) $ctx $w.id }}
+</div>
+{{- else if or (eq $w.type "HTML") (eq $w.type "Text") }}
+<div class='widget {{ $w.type }}' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+{{ partialCached "raw" $raw $raw }}
+</div>
+</div>
+{{- else if eq $w.type "Image" }}
+<div class='widget Image' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+{{- $img := printf "<img alt='%s' src='%s' loading='lazy'/>" ($title | htmlEscape) ($w.settings.imageUrl | default "" | htmlEscape) }}
+{{- with $w.settings.link }}<a href='{{ . }}'>{{ $img | safeHTML }}</a>{{ else }}{{ $img | safeHTML }}{{ end }}
+{{- with $w.settings.caption }}
+<br/>
+<span class='caption'>{{ . }}</span>
+{{- end }}
+</div>
+</div>
+{{- else if or (eq $w.type "LinkList") (eq $w.type "TextList") }}
+<div class='widget {{ $w.type }}' data-version='2' id='{{ $w.id }}'>
+{{- with $title }}
+<h3 class='title'>
+{{ . }}
+</h3>
+{{- end }}
+<div class='widget-content'>
+<ul>
+{{- range $w.settings.items }}
+<li>{{ if .url }}<a href='{{ .url }}'>{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</li>
+{{- end }}
+</ul>
+</div>
+</div>
+{{- end -}}

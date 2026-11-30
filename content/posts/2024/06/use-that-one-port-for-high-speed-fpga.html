@@ -1,0 +1,22 @@
+---
+title: "Use That One Port For High-Speed FPGA Data Export"
+date: 2024-06-02T19:28:00+05:30
+lastmod: 2024-06-02T19:28:13+05:30
+url: "/2024/06/use-that-one-port-for-high-speed-fpga.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?w=800"
+snippet: "There’s a good few options for exporting data out of FPGAs, like Ethernet, USB2, or USB…"
+summary_text: "There’s a good few options for exporting data out of FPGAs, like Ethernet, USB2, or USB3. Many FPGAs have a HDMI (or rather, sparkling DVI) ..."
+description: ""
+blogger_id: "post-582942538810689742"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="434" src="https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg 943w, https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?resize=250,135 250w, https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?resize=400,217 400w, https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?resize=800,434 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="682334" data-permalink="https://hackaday.com/2024/06/01/use-that-one-port-for-high-speed-fpga-data-export/hsdaoh_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg" data-orig-size="943,511" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hsdaoh_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/hsdaoh_feat.jpg?w=800" /></div><p>There’s a good few options for exporting data out of FPGAs, like Ethernet, USB2, or USB3. Many FPGAs have a HDMI (or rather, sparkling DVI) port as well, and [Steve Markgraf] brings us <a href="https://github.com/steve-m/hsdaoh" target="_blank">the hsdaoh project</a> — High-Speed Data Acquisition Over HDMI, using USB3 capture cards based on the Macrosilicon MS2130 chipset to get the data from the FPGA right to your PC.</p>
+<p><a href="https://github.com/steve-m/hsdaoh-fpga" target="_blank">Current FPGA-side implementation</a> is designed for Sipeed Tang chips and the GOWIN toolchain, but it should be portable to an open-source toolchain in the future. Make sure you’re using a USB3 capture card with a MS2130 chipset, load the test code into your FPGA, run <a href="https://github.com/steve-m/hsdaoh" target="_blank">the userspace capture side</a>, and you’re ready to add this interface to your FPGA project! It’s well worth it, too – during testing, [Steve] has got data transfer speeds up to 180 MB/s, without the USB3 complexity.</p>
+<p>As a test, [Steve] shows us an RX-only SDR project using this interface, with respectable amounts of bandwidth. The presentation goes a fair bit into the low-level details of the protocol, from HDMI fundamentals, to manipulating the MS2130 registers in a way that disables all video conversion; do <a href="https://media.ccc.de/v/osmodevcon2024-200-low-cost-high-speed-data-acquisition-over-hdmi" target="_blank">watch the recording</a>, or at least <a href="https://people.osmocom.org/steve-m/hsdaoh_slides/rendered/osmodevcon2024_hsdaoh.pdf" target="_blank">skim the slides!</a> Oh, and if you don’t own a capture card yet, <a href="https://hackaday.com/2020/12/21/heavy-raspberry-pi-user-keep-an-hdmi-to-usb-capture-device-around/">you really should,</a> as it makes for a wonderful Raspberry Pi hacking companion in times of need.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/01/use-that-one-port-for-high-speed-fpga-data-export/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

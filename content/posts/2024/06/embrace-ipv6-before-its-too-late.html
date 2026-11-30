@@ -1,0 +1,26 @@
+---
+title: "Embrace IPv6 before its too late?"
+date: 2024-06-09T07:34:00+05:30
+lastmod: 2024-06-09T07:34:36+05:30
+url: "/2024/06/embrace-ipv6-before-its-too-late.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg?w=800"
+snippet: "Many hackers have familiar sayings in their heads, such as “If it ain’t broke, don’t fi…"
+summary_text: "Many hackers have familiar sayings in their heads, such as “If it ain’t broke, don’t fix it” and KISS (Keep it simple, stupid). Those of us ..."
+description: ""
+blogger_id: "post-2111361835495287941"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="687134" data-permalink="https://hackaday.com/2024/06/08/embrace-ipv6-before-its-too-late/network-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="network-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/network-featured.jpg?w=800" /></div><p>Many hackers have familiar sayings in their heads, such as “If it ain’t broke, don’t fix it” and KISS (Keep it simple, stupid). Those of us who have been in the field for some time have habits that are hard to break. When it comes to personal networks, simplicity is key, and the idea of transitioning from IPv4 to IPv6 addresses seems crazy. However, with the increasing number of ‘smart’ devices, streaming media gadgets, and personal phones, finding IPv4 space for our IoT experiments is becoming difficult. Is it <a href="https://gist.github.com/timothyham/dd003dbad5614b425a8325ec820fd785" target="_blank">time to consider embracing IPv6</a>?</p>
+<p>The linked GitHub Gist by [timothyham] summarizes the essential concepts for home network admins to understand before making changes. The first major point is that IPv6 has a vastly larger address space than IPv4, eliminating the need to find spare IPv4 addresses. IPv6 assigns multiple addresses to the same interface. The 128-bit addresses are split into a 64-bit prefix assigned by your ISP and a 64-bit interface identifier. Using SLAAC (Stateless Address Autoconfiguration), clients can manage their own addresses. You don’t have to use SLAAC, but it will make life easier. The suffix typically remains static, allowing integration with a local DNS server.</p>
+<p><span id="more-683836"></span></p>
+<p>Another major concept concerns routing. IPv6 uses RA (Router Advertisement) instead of DHCP for address assignment. Local clients receive a globally routable prefix, meaning each device can communicate directly over the Internet without needing an intermediate WAN IP address like in the IPv4 system. However, a stateful firewall is still necessary for security.</p>
+<p>Finally, we will assign <em>another</em> address to the local clients that need to communicate with each other; this is the ULA (Unique local address), which is the address given to your internal devices, such as printers, media servers, and your pile of IoT gadgets. You can grab a ULA prefix from a website such as <a href="https://www.unique-local-ipv6.com" target="_blank">this one</a>, to generate a unique locally routable IPv6 prefix, then assign this to your clients and let them autoconfigure the suffix part. This new ULA is assigned to your local DNS server. So, it’s a lot of work, but with IPv4 running on borrowed time, we might be forced to switch eventually, and it’s better to have a head start, eh?</p>
+<p>Need convincing that there really is an IPv4 addressing problem? Well, this side of the pond, <a href="https://hackaday.com/2019/11/29/thats-it-no-more-european-ipv4-addresses/">we ran out already</a>. In case this is all too serious for you, we discovered a hack from a few years ago that seriously abuses the IPv6 address space. Go <a href="https://hackaday.com/2018/12/24/ipv6-christmas-display-uses-75-internets-worth-of-addresses/">check this out</a>!</p>
+<p>Header: Raysonho @ Open Grid Scheduler / Grid Engine, <a href="https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg" target="_blank">CC0</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/08/embrace-ipv6-before-its-too-late/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

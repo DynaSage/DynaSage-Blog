@@ -1,0 +1,22 @@
+---
+title: "Automating 3D Printer Support Hardware"
+date: 2024-06-07T04:38:00+05:30
+lastmod: 2024-06-07T04:38:53+05:30
+url: "/2024/06/automating-3d-printer-support-hardware.html"
+labels: ["3D Printing", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?w=800"
+snippet: "While 3D printers have evolved over the past two decades from novelties to powerful pro…"
+summary_text: "While 3D printers have evolved over the past two decades from novelties to powerful prototyping tools, the amount of support systems have ad..."
+description: ""
+blogger_id: "post-6455009348951199748"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="600" src="https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg 1200w, https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?resize=250,188 250w, https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?resize=400,300 400w, https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?resize=800,600 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683738" data-permalink="https://hackaday.com/2024/06/06/automating-3d-printer-support-hardware/3d-printer-main-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg" data-orig-size="1200,900" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="3d-printer-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/3d-printer-main.jpg?w=800" /></div><p>While 3D printers have evolved over the past two decades from novelties to powerful prototyping tools, the amount of support systems have advanced tremendously as well. From rudimentary software that required extensive manual input and offered limited design capabilities, there’s now user-friendly interfaces with more features than you could shake a stick at. Hardware support has become refined as well with plenty of options including lighting, ventilation, filament recycling, and tool changers. It’s possible to automate some of these subsystems as well <a href="https://www.instructables.com/Smart-Relay-Control-Box-Automate-Your-3D-Printer-E/" target="_blank">like [Caelestis Workshop] has done with this relay control box</a>.</p>
+<p>This build specifically focuses on automating or remotely controlling the power, enclosure lighting, and the ventilation system of [Caelestis Workshop]’s 3D printer but was specifically designed to be scalable and support adding other features quickly. A large power supply is housed inside of a 3D printed enclosure along with a Raspberry Pi. The Pi controls four relays which are used to control these various pieces hardware along with the 3D printer. That’s not the only thing the Pi is responsible for, though. It’s also configured to run Octoprint, a piece of open-source software that adds web interfaces for 3D printers and allows their operation to be monitored and controlled remotely too.</p>
+<p>With this setup properly configured, [Caelestis Workshop] can access their printer from essentially any PC, monitor their prints, and ensure that ventilation is running. Streamlining the print process is key to reducing the frustration of any 3D printer setup, and this build will go a long way to achieving a more stress-free environment. In case you missed it, <a href="https://hackaday.com/2024/04/10/floss-weekly-episode-778-octoprint-people-are-amazing-at-breaking-things/">we recently hosed a FLOSS Weekly episode talking about Octoprint itself</a> which is worth a listen especially if you haven’t tried this piece of software out yet.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/06/automating-3d-printer-support-hardware/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

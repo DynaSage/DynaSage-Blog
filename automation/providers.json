@@ -1,0 +1,30 @@
+{
+ "checked": "2026-11-29T14:12:43.854926+00:00",
+ "results": {
+  "gemini": {
+   "ok": true,
+   "model": "gemini-2.5-flash",
+   "message": "Works"
+  },
+  "gemini#2": {
+   "ok": true,
+   "model": "gemini-2.5-flash",
+   "message": "Works"
+  },
+  "gemini#3": {
+   "ok": true,
+   "model": "gemini-2.5-flash",
+   "message": "Works"
+  },
+  "gemini#4": {
+   "ok": true,
+   "model": "gemini-2.5-flash",
+   "message": "Works"
+  },
+  "gemini#5": {
+   "ok": true,
+   "model": "gemini-2.5-flash",
+   "message": "Works"
+  }
+ }
+}

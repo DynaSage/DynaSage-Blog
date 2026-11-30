@@ -1,0 +1,9 @@
+{{- /* Menu (asideIner) widget body; same on every page. */ -}}
+{{- $on := true -}}{{- range site.Data.layout.sections }}{{ range .widgets }}{{ if eq .id "HTML00" }}{{ $on = .visible }}{{ end }}{{ end }}{{ end -}}
+{{- if $on -}}
+<div class='section' id='nav-widget'><div class='widget HTML' data-version='2' id='HTML00'>
+{{ partialCached "blogger/nav" (dict "p" . "v" (dict)) "nav" }}
+</div></div>
+{{- else -}}
+<div class='no-items section' id='nav-widget'></div>
+{{- end }}

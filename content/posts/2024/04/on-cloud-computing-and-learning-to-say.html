@@ -1,0 +1,23 @@
+---
+title: "On Cloud Computing And Learning to Say No"
+date: 2024-04-09T21:02:00+05:30
+lastmod: 2024-04-09T21:02:38+05:30
+url: "/2024/04/on-cloud-computing-and-learning-to-say.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?w=800"
+snippet: "Do you really need that cloud hosting package? If you’re just running a website — no ma…"
+summary_text: "Do you really need that cloud hosting package? If you’re just running a website — no matter whether large or very large — you probably don’t..."
+description: ""
+blogger_id: "post-8155011654677379531"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="251" src="https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg 3519w, https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?resize=250,78 250w, https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?resize=400,125 400w, https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?resize=800,251 800w, https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?resize=1536,481 1536w, https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?resize=2048,641 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="191640" data-permalink="https://hackaday.com/computersaretakingover-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg" data-orig-size="3519,1102" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="ComputersAreTakingOver" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2016/02/computersaretakingover.jpg?w=800" /></div><p>Do you really need that cloud hosting package? If you’re just running a website — no matter whether large or very large — you probably don’t and should settle for basic hosting. <a href="https://thmsmlr.com/cheap-infra" target="_blank">This is the point that [Thomas Millar] argues</a>, taking the reader through an example of a big site like Business Insider, and their realistic bandwidth needs.</p>
+<p>From a few stories on Business Insider the HTML itself comes down to about 75 kB compressed, so for their approximately 200 million visitors a month they’d churn through 30 TB of bandwidth for the HTML assuming two articles read per visitor.</p>
+<p>This comes down to 11 MB/s of HTML, which can be generated dynamically even with slow interpreted languages, or as [Thomas] says would allow for the world’s websites to be hosted on a system featuring single 192 core AMD Zen 5-based server CPU. So what’s the added value here? The reduction in latency and of course increased redundancy from having the site served from 2-3 locations around the globe. Rather than falling in the trap of ‘edge cloud hosting’ and the latency of inter-datacenter calls, databases should be ideally located on the same physical hardware and synchronized between datacenters.</p>
+<p>In this scenario [Thomas] also sees no need for Docker, scaling solutions and virtualization, massively cutting down on costs and complexity. For those among us who run large websites (in the cloud or not), do you agree or disagree with this notion? Feel free to touch off in the comments.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/09/on-cloud-computing-and-learning-to-say-no/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

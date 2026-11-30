@@ -1,0 +1,25 @@
+# build output
+/public/
+/resources/_gen/
+/node_modules/
+.hugo_build.lock
+url-verification.json
+__pycache__/
+*.py[cod]
+
+# Google Takeout: private data (followers, profile e-mail, photo albums) and a 126 MB feed
+# file that exceeds GitHub's 100 MB limit. Keep a private copy; the content is already in content/.
+/legacy/blogger/
+
+# generated reference pieces of the Blogger theme (python tools/theme_extract.py)
+/tools/theme-pieces/
+
+# local test builds (see README, "Run locally")
+/site-test/
+
+# screenshots used to rebuild the admin (local only)
+/#ss/
+static/admin/stats.json
+
+# macOS
+.DS_Store

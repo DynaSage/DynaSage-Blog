@@ -1,0 +1,25 @@
+---
+title: "Get Your Glitch on With a PicoEMP and a 3D Printer"
+date: 2024-08-03T16:55:00+05:30
+lastmod: 2024-08-03T16:55:33+05:30
+url: "/2024/08/get-your-glitch-on-with-picoemp-and-3d.html"
+labels: ["3D Printing", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?w=800"
+snippet: "We’re not sure what [Aaron Christophel] calls his automated chip glitching setup built…"
+summary_text: "We’re not sure what [Aaron Christophel] calls his automated chip glitching setup built from a 3D printer, but we’re going to go ahead and du..."
+description: ""
+blogger_id: "post-8661709595887106217"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png 1573w, https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699080" data-permalink="https://hackaday.com/2024/08/03/get-your-glitch-on-with-a-picoemp-and-a-3d-printer/glitch_o_matic/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png" data-orig-size="1573,885" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="glitch_o_matic" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/glitch_o_matic.png?w=800" tabindex="0" role="button" /></div><p>We’re not sure what [Aaron Christophel] calls <a href="https://youtu.be/tcqLgjmzUzM" target="_blank">his automated chip glitching setup built from a 3D printer</a>, but we’re going to go ahead and dub it the “Glitch-o-Matic 9000.” Has a nice ring to it.</p>
+<p>Of course, this isn’t a commercial product, or even a rig that’s necessarily intended for repeated use. It’s more of a tactical build, which is still pretty cool if you ask us. It started with a proof-of-concept exploration, summarized in <a href="https://youtu.be/q9o9sKY2hk8" target="_blank">the first video below</a>. That’s where [Aaron] assembled and tested the major pieces, which included <a href="https://hackaday.com/2022/01/15/glitch-your-way-to-reverse-engineering-glory-with-the-picoemp/">a PicoEMP</a>, the bit that actually generates the high-voltage pulses intended to scramble a running microcontroller temporarily, along with <a href="https://hackaday.com/2015/02/27/chipwhisperer-hits-kickstarter/">a ChipWhisperer</a> and an oscilloscope.</p>
+<p>The trouble with the POC setup was that glitching the target chip, an LPC2388 microcontroller, involved manually scanning the business end of the PicoEMP over the package. That’s a tedious and error-prone process, which is perfect for automation. In <a href="https://youtu.be/tcqLgjmzUzM" target="_blank">the second video below</a>, [Aaron] has affixed the PicoEMP to his 3D printer, giving him three-axis control of the tip position. That let him build up a heat map of potential spots to glitch, which eventually led to a successful fault injection attack and a clean firmware dump.</p>
+<p>It’s worth noting that the whole reason [Aaron] had to resort to such extreme measures in the first place was the resilience of the target chip against power supply-induced glitching attacks. You might not need to build something like the Glitch-o-Matic, but it’s good to keep in mind in case you run up against such a hard target.<span id="more-699001"></span></p>
+<p><iframe title="EM Fault Injection POC of the NXP LPC2388 via PicoEMP" width="800" height="450" src="https://www.youtube.com/embed/q9o9sKY2hk8?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p><iframe title="EM Fault Injection : Successful glitching the NXP LPC2388" width="800" height="450" src="https://www.youtube.com/embed/tcqLgjmzUzM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/03/get-your-glitch-on-with-a-picoemp-and-a-3d-printer/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

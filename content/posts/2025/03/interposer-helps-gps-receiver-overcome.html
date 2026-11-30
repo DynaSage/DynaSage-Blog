@@ -1,0 +1,22 @@
+---
+title: "Interposer Helps GPS Receiver Overcome Its Age"
+date: 2025-03-05T02:41:00+05:30
+lastmod: 2025-03-05T02:41:34+05:30
+url: "/2025/03/interposer-helps-gps-receiver-overcome.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?w=800"
+snippet: "We return to [Tom Verbeure] hacking on Symmetricom GPS receivers. This time, the proble…"
+summary_text: "We return to [Tom Verbeure] hacking on Symmetricom GPS receivers. This time, the problem’s more complicated, but the solution remains the sa..."
+description: ""
+blogger_id: "post-8923819948083201605"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="766204" data-permalink="https://hackaday.com/2025/03/04/interposer-helps-gps-receiver-overcome-its-age/hadimg_gps_interposer_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"1.5","credit":"","camera":"iPhone 14","caption":"","created_timestamp":"1723983386","copyright":"","focal_length":"5.7","iso":"125","shutter_speed":"0.011904761904762","title":"","orientation":"1"}" data-image-title="hadimg_gps_interposer_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_gps_interposer_feat.jpg?w=800" /></div><p>We return to [Tom Verbeure] <a href="https://tomverbeure.github.io/2024/08/18/Fixing-the-Symmetricom-S200-GPS-Week-Number-Rollover-Problem.html" target="_blank">hacking on Symmetricom GPS receivers</a>. This time, the problem’s more complicated, but the solution remains the same – hardware hacking. If you recall, the previous frontier was <a href="https://hackaday.com/2024/04/03/make-a-gps-antenna-compatible-with-same-manufacturers-receiver/">active antenna voltage compatibility</a> – now, it’s rollover. See, the GPS receiver chip has its internal rollover date set to 18th of September 2022. We’ve passed this date a while back, but the receiver’s firmware isn’t new enough to know how to handle this. What to do? Build an interposer, of course.</p>
+<p>You can bring the by sending some extra init commands to the GPS chipset during bootup, and, firmware hacking just wasn’t the route. An RP2040 board, a custom PCB, a few semi-bespoke connectors, and a few zero-ohm resistors was all it took to make this work. From there, a MITM firmware wakes up, sends the extra commands during power-on, and passes all the other traffic right through – the system suspects nothing.</p>
+<p>Everything is open-source, as we could expect. The problem’s been solved, and, as a bonus, this implant gives a workaround path for any future bugs we might encounter as far as GPS chipset-to-receiver comms are concerned. Now, the revived S200 serves [Tom] in his hacking journeys, and we’re reminded that interposers remain a viable way to work around firmware bugs. Also, if the firmware (or the CPU) is way too old to work with, an interposer is a great first step to <a href="https://hackaday.com/2022/07/11/old-cnc-brain-swapped-with-an-arduino/">removing it out of the equation completely</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/04/interposer-helps-gps-receiver-overcome-its-age/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

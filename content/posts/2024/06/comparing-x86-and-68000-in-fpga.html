@@ -1,0 +1,27 @@
+---
+title: "Comparing x86 and 68000 in an FPGA"
+date: 2024-06-07T21:09:00+05:30
+lastmod: 2024-06-07T21:09:09+05:30
+url: "/2024/06/comparing-x86-and-68000-in-fpga.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?w=800"
+snippet: "https://www.mikekohn.net/micro/pics/misc/micro_x86_68k.jpeg \" data-image-caption=\"\" dat…"
+summary_text: "https://www.mikekohn.net/micro/pics/misc/micro_x86_68k.jpeg \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-content/upload..."
+description: ""
+blogger_id: "post-8014779068021702795"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png 1280w, https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683659" data-permalink="https://hackaday.com/2024/06/07/comparing-x86-and-68000-in-an-fpga/micro_x86_68k-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="micro_x86_68k-featured" data-image-description="<p>https://www.mikekohn.net/micro/pics/misc/micro_x86_68k.jpeg</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/micro_x86_68k-featured.png?w=800" /></div><p>[Michael Kohn] started programming on the Motorola 68000 architecture and then, for work reasons, moved over to the Intel x86 and was not exactly pleased by the latter chip’s perceived shortcomings. In the ’80s, the 68000 was a very popular chip, powering everything from personal computers to arcade machines, and looking at its architecture and ease of programming, you can see why this was.</p>
+<p>Fast-forward a few years, and [Mikael] decided to <a href="https://www.mikekohn.net/micro/micro_x86_68000_fpga.php" target="_blank">implement both cores in an FPGA to compare real applications</a>, you know, <em>for science</em>. As an extra bonus, [Mike] also compares the performance of a minimal RISC-V implementation on the same hardware, taken from an <a href="https://www.mikekohn.net/micro/riscv_fpga.php" target="_blank">earlier RISC-V project</a> (which you should also check out !)</p>
+<p>Utilizing their <a href="https://www.mikekohn.net/micro/java_grinder.php" target="_blank">‘Java Grinder’ application</a> (also pretty awesome, especially the retro console support), a simple Mandelbrot fractal generator was used as a non-trivial workload to produce binaries for each architecture, and the result was timed. Unsurprisingly, for CISC architectures, the 68000 and x86 code sizes were practically identical and significantly smaller than the equivalent RISC-V. Still, looking at the execution times, the 68000 beat the x86 hands down, with the newer RISC-V speeding along to take pole position. [Mike] admits that these implementations are minimal, with no pipelining, so they could be sped up a little.</p>
+<p>Also, it’s not a totally fair race. As you’ll note from the RISC-V implementation, there was a custom RISC-V instruction implemented to perform the Mandelbrot generator’s iterator. This computes the complex operation Z = Z<sup>2</sup> + C, which, as fellow fractal nerds will know, is where a Mandelbrot generator spends nearly all the compute time. We suspect that’s the real reason RISC-V came out on top.</p>
+<p>If actual hardware is more your cup of tea, you could <a href="https://hackaday.com/2021/07/30/build-a-barebones-68000/">build a minimal 68k system pretty easily</a>, provided you can find the chips. The current ubiquitous x86 architecture, <a href="https://hackaday.com/2024/03/21/why-x86-needs-to-die/">as odd as it started out</a>, is here to stay for the foreseeable future, so you’d just better get <a href="https://hackaday.com/2023/06/18/learning-x86_64-assembly-by-building-a-gui-from-scratch/">comfortable with it</a>!</p>
+<p><span id="more-672457"></span></p>
+<p><iframe title="x86 and 68000 in an FPGA" width="800" height="450" src="https://www.youtube.com/embed/JLka21lp1x0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/07/comparing-x86-and-68000-in-an-fpga/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

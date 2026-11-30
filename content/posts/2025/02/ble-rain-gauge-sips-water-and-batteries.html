@@ -1,0 +1,24 @@
+---
+title: "BLE Rain Gauge Sips Water and Batteries"
+date: 2025-02-03T17:39:00+05:30
+lastmod: 2025-02-03T17:39:41+05:30
+url: "/2025/02/ble-rain-gauge-sips-water-and-batteries.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/rain.png?w=800"
+snippet: "It isn’t that hard to make an electronic rain gauge if you have a steady source of powe…"
+summary_text: "It isn’t that hard to make an electronic rain gauge if you have a steady source of power or you don’t mind changing batteries often. But [Ma..."
+description: ""
+blogger_id: "post-3911187416214072262"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="459" src="https://hackaday.com/wp-content/uploads/2025/02/rain.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/02/rain.png 800w, https://hackaday.com/wp-content/uploads/2025/02/rain.png?resize=250,143 250w, https://hackaday.com/wp-content/uploads/2025/02/rain.png?resize=400,230 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="757377" data-permalink="https://hackaday.com/2025/02/03/ble-rain-gauge-sips-water-and-batteries/rain-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/rain.png" data-orig-size="800,459" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="rain" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/rain.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/rain.png?w=800" /></div><p>It isn’t that hard to make an electronic rain gauge if you have a steady source of power or you don’t mind changing batteries often. But [Matthew Ford] offers a third option: <a href="https://www.forward.com.au/pfod/HomeAutomation/BLE_RainGauge/index.html" target="_blank">a simple device with a Bluetooth Low Energy (BLE) module that can get a few years of a pair of AA batteries</a>.</p>
+<p>The approach has several advantages. Batteries make the device self-contained, and changing them infrequently is an obvious win. In addition, the BLE allows the device to be wireless and send data directly to an Android device. Thanks to a WH-SP-RG rain gauge, there’s not much to that part. The smart part is an nRF52832 module and some minor parts. The phone side uses an off-the-shelf Android app.</p>
+<p>In a project like this, it is critical to have timers that really put the CPU to sleep. [Matthew] had to modify the Arduino libraries to allow the lp_timer objects to make it to an hour. Without the modifications, the timer can only reach 8.5 minutes. Sure, you could stack them, but that means taking a power hit multiple times an hour which would affect battery life.</p>
+<p>Not the most complex project, but more complexity would mean lower battery life, so — as they say — less is more. We couldn’t help but think that with rechargeable batteries and a small solar panel, this could last a very long time.</p>
+<p>LoRa, of course, is <a href="https://hackaday.com/2024/12/26/a-lora-rain-gauge-from-the-ground-up/">another choice</a>. You can make <a href="https://hackaday.com/2023/05/30/diy-3d-printed-rain-gauge-connects-to-home-assistant/">3D print a tipping bucket device</a>, too.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/02/03/ble-rain-gauge-sips-water-and-batteries/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

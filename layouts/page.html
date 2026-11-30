@@ -1,0 +1,4 @@
+{{ define "main" }}{{ partial "main" . }}{{ end }}
+{{ define "scripts" }}{{ with .p }}{{ if eq .Section "posts" -}}
+<span data-pagefind-meta='date:{{ .Date.Format "January 02, 2006" }}' hidden='hidden'></span><span data-pagefind-meta='isodate:{{ .Date.Format "2006-01-02T15:04:05-07:00" }}' hidden='hidden'></span><span data-pagefind-meta='labels:{{ delimit .Params.labels "|" }}' hidden='hidden'></span><span data-pagefind-meta='image:{{ .Params.image }}' hidden='hidden'></span>
+{{- end }}{{ end }}{{ end }}

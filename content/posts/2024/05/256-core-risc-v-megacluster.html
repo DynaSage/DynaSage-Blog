@@ -1,0 +1,25 @@
+---
+title: "256-Core RISC-V Megacluster"
+date: 2024-05-07T21:22:00+05:30
+lastmod: 2024-05-07T21:22:32+05:30
+url: "/2024/05/256-core-risc-v-megacluster.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?w=800"
+snippet: "Supercomputers are always an impressive sight to behold, but also completely unobtainab…"
+summary_text: "Supercomputers are always an impressive sight to behold, but also completely unobtainable for the ordinary person. But what if that wasn’t t..."
+description: ""
+blogger_id: "post-2809871402677633423"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="281" src="https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png 1293w, https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?resize=250,88 250w, https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?resize=400,140 400w, https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?resize=800,281 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="676803" data-permalink="https://hackaday.com/2024/05/07/256-core-risc-v-megacluster/screenshot-from-2024-05-06-21-55-12/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png" data-orig-size="1293,454" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="Screenshot from 2024-05-06 21-55-12" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/05/Screenshot-from-2024-05-06-21-55-12.png?w=800" /></div><p>Supercomputers are always an impressive sight to behold, but also completely unobtainable for the ordinary person. But what if that wasn’t the case? [bitluni] shows us how it’s done with his <a href="https://www.youtube.com/watch?v=lh93FayWHqw" target="_blank">256-core RISC-V megacluster</a>.</p>
+<p>While the CH32V family of microcontrollers it’s based on aren’t nearly as powerful as what you’d traditionally find in a supercomputer, [bitluni] does use them to demonstrate a property of supercomputers: many, many cores doing the same task in parallel.</p>
+<p><a href="https://hackaday.com/2023/04/19/risc-v-supercluster-for-very-low-cost/">To recap our previous coverage</a>, a single “supercluster” is made from 16 CH32V003 microcontrollers connected to each other with an 8-bit bus, with an LED on each and the remaining pins to an I/O expander. The megacluster is in turn made from 16 of these superclusters, which are put in pairs on 8 “blades” with a CH32V203 per square as a bridge between the supercluster and the main 8-bit bus of the megacluster, controlled by one last CH32V203.</p>
+<p>[bitluni] goes into detail about designing PCBs that break KiCad, managing an overcrowded bus with 16 participants, culminating in a mesmerizing showcase of blinking LEDs showing that RC oscillators aren’t all that accurate.</p>
+<p><span id="more-676796"></span></p>
+<p><iframe title="My DIY 256-Core RISC-V" width="800" height="450" src="https://www.youtube.com/embed/lh93FayWHqw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/07/256-core-risc-v-megacluster/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

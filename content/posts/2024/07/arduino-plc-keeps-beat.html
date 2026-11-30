@@ -1,0 +1,24 @@
+---
+title: "Arduino PLC Keeps the Beat"
+date: 2024-07-06T22:37:00+05:30
+lastmod: 2024-07-06T22:37:10+05:30
+url: "/2024/07/arduino-plc-keeps-beat.html"
+labels: ["Audio", "DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?w=800"
+snippet: "For most of our prototype, hobby, or one-off electronics projects it’s perfectly fine t…"
+summary_text: "For most of our prototype, hobby, or one-off electronics projects it’s perfectly fine to use a development platform like an Arduino Uno or s..."
+description: ""
+blogger_id: "post-8771037921409198774"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="571" src="https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png 1120w, https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?resize=250,179 250w, https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?resize=400,286 400w, https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?resize=800,571 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="695450" data-permalink="https://hackaday.com/2024/07/06/arduino-plc-keeps-the-beat/plc-drum-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png" data-orig-size="1120,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="plc-drum-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/plc-drum-main.png?w=800" /></div><p>For most of our prototype, hobby, or one-off electronics projects it’s perfectly fine to use a development platform like an Arduino Uno or something to that effect. They’re both easy to program and easy to wire up to projects without breaking the bank. But if you step into an industrial setting where reliability is paramount even in places that are noisy, vibrating all the time, hot, or otherwise unpleasant for electronics, you’ll want to reach for a programmable logic controller (PLC) that are much more robust. There is actually a PLC from Arduino, and if you want to dip your toes into the PLC world then <a href="https://www.youtube.com/watch?v=Ok2tLkR7pcM" target="_blank">take a look at this drum kit based on the Arduino Opta</a>.</p>
+<p>With the PLC at the core of the build, it’s on to making the drumming mechanisms themselves. For that, project creator [JC Audio] is using a series of solenoids attached to camera mounts with a custom 3D printed part that allows for quick assembly and disassembly so he can get the positioning of each drum sound just right. The high hat is taken care of by the noise of an internal solenoid, with the other drums striking various real drums and other solid objects in his shops. The solenoids themselves are driven by a solid-state relay expansion module to ensure there’s enough power</p>
+<p>While the build doesn’t sit inside a factory and run for years at a time, a musician’s stage is certainly a rough enough environment that we might reach for a PLC over a standard development board for its benefits. The code for this project is available as well at <a href="https://github.com/JeremySCook/arduino-experiments/blob/main/opta/relay-sequencer.ino" target="_blank">the project’s GitHub page</a> for those looking for a more advanced timekeeper to play along with their music practice, and for more details on why you might choose a PLC for your project <a href="https://hackaday.com/2017/07/17/plc-vs-arduino-show-down/">take a look at this Arduino vs PLC showdown from a few years ago</a>.</p>
+<p><span id="more-695445"></span></p>
+<p><iframe title="Robot Drum Machine With Arduino Opta PLC Solid-State Expansion Module [D1608S]" width="800" height="450" src="https://www.youtube.com/embed/Ok2tLkR7pcM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/06/arduino-plc-keeps-the-beat/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

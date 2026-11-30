@@ -1,0 +1,9 @@
+{{- /* Gadgets of the main-widget section around the list of posts, before (or after) Blog Posts as in
+     Layout. Post pages show theirs under the post (post-widgets.html); the theme's own ad, article
+     and comment gadgets are for posts only. */ -}}
+{{- $p := .p -}}{{- $v := .v -}}{{- $after := .after -}}{{- $seen := false -}}
+{{- range site.Data.layout.sections }}{{ if eq .id "main-widget" }}
+{{- range .widgets -}}
+{{- if eq .type "Blog" }}{{ $seen = true }}{{ else if and .visible (eq $seen $after) (not (in (slice "HTML2" "HTML3" "HTML4") .id)) }}{{ partial "layout-widget" (dict "w" . "p" $p "v" $v) }}{{ end -}}
+{{- end -}}
+{{- end }}{{ end -}}

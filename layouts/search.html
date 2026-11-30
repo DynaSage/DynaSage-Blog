@@ -1,0 +1,45 @@
+{{ define "main" }}{{ partial "main" . }}{{ end }}
+{{ define "scripts" -}}
+{{- /* One search result, in the theme's list-item markup (filled by /js/search.js) */ -}}
+<template id='search-result-template' data-media='{{ site.Params.mediaBase }}'>
+<article class='hentry'>
+<div class='post-thumbnail'>
+<a href='__URL__' title='__TITLE__'>
+<img class='post-thumb lazy' alt='__TITLE__' referrerpolicy='no-referrer' onerror="this.onerror=null;this.src='https://picsum.photos/640/338'" data-src='__IMAGE__' src='data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='/>
+</a>
+</div>
+<div class='post-content'>
+<div class='post-headline'>
+<div class='post-label'>
+__LABELS__
+</div>
+<h2 class='post-title'>
+<a data-text='__TITLE__' href='__URL__' rel='bookmark'>__TITLE__</a>
+</h2>
+<div class='post-snippet'>
+__SNIPPET__
+</div>
+<div class='post-info'>
+<div class='post-header'>
+<div class='post-author'>
+<span class='post-authorName fn' data-text='By'>
+<a href='{{ site.Params.authorProfile }}' rel='author nofollow noreferrer' target='_blank'>{{ site.Params.author }}</a>
+</span>
+</div>
+<div class='post-published'>
+<div class='post-timestamp'>
+<span class='publish' data-text='On'>
+<time class='published' datetime='__ISODATE__'>__DATE__</time>
+</span>
+</div>
+</div>
+</div>
+<div class='post-comment'>
+</div>
+</div>
+</div>
+</div>
+</article>
+</template>
+<script src='/js/search.js'></script>
+{{- end }}

@@ -1,0 +1,37 @@
+---
+title: "Security Researchers Delve Into Major Vulnerability Patched in iOS 16.3 and macOS 13.2"
+date: 2023-02-22T01:24:00+05:30
+lastmod: 2023-02-22T01:24:26+05:30
+url: "/2023/02/security-researchers-delve-into-major.html"
+labels: ["Apple", "Mac", "Science"]
+author: "Utsanjan Maity"
+image: "https://images.macrumors.com/article-new/2022/12/iOS-16.3-Feature.jpg"
+snippet: "With almost every iOS and macOS update, Apple includes a host of security improvements…"
+summary_text: "With almost every iOS and macOS update, Apple includes a host of security improvements to address major vulnerabilities. iOS 16.3 and macOS ..."
+description: ""
+blogger_id: "post-2532975896981123561"
+comments: true
+comment_count: 0
+release: published
+---
+With almost every iOS and macOS update, Apple includes a host of security improvements to address major vulnerabilities. iOS 16.3 and <a href="https://www.macrumors.com/roundup/macos-13/">macOS Ventura</a> 13.2, released back in January, were no exception. Both updates included fixes for a long list of issues, including two that were highlighted today in a report from Trellix.<br />
+<br />
+<img src="https://images.macrumors.com/article-new/2022/12/iOS-16.3-Feature.jpg" alt="" width="2500" height="1406" class="aligncenter size-full wp-image-877309" /><br />
+Trellix Advanced Research Center discovered a new class of <a href="https://www.trellix.com/en-us/about/newsroom/stories/research/trellix-advanced-research-center-discovers-a-new-privilege-escalation-bug-class-on-macos-and-ios.html">privilege execution bugs</a> within iOS and macOS, which could be exploited to delve into an <a href="https://www.macrumors.com/guide/iphone/">iPhone</a> or Mac user's messages, location data, photos, call history, and more.<br />
+<br />
+In a <a href="https://www.trellix.com/en-us/about/newsroom/stories/research/trellix-advanced-research-center-discovers-a-new-privilege-escalation-bug-class-on-macos-and-ios.html">blog post</a> highlighting how the bug was found, Trellix explains how mitigations that Apple introduced for the <a href="https://www.macrumors.com/2021/09/13/ios-14-8-zero-click-exploit-pegasus/">FORCEDENTRY zero-click exploit</a> in September 2021 could by bypassed, allowing for a "huge range of potential vulnerabilities."<br />
+<br />
+Trellix found its first vulnerability in the coreduetd process, which could be used to give an attacker access to a person's calendar, address book, and photos. Vulnerabilities in OSLogService and NSPredicate were able to be exploited to achieve code execution within Springboard, providing attackers access to the camera, microphone, call history, and more.<br />
+<br />
+Data about these vulnerabilities was relayed to Apple, and the company fixed the exploits in <a href="https://support.apple.com/en-us/HT213606">iOS 16.3</a> and <a href="https://support.apple.com/en-us/HT213605">macOS 13.2 Ventura</a>. Security support documents for both updates were refreshed yesterday to reflect the addition of the patches.<br />
+<br />
+Trellix is credited with two vulnerabilities (CVE-2023-23530 and CVE-2023-23531) that Apple patched with improved memory handling. Trellix said that it thanks Apple for working quickly to fix the issues.<br />
+This article, "<a href="https://www.macrumors.com/2023/02/21/ios-16-3-security-vulnerability-overview/">Security Researchers Delve Into Major Vulnerability Patched in iOS 16.3 and macOS 13.2</a>" first appeared on <a href="https://www.macrumors.com">MacRumors.com</a><br />
+<br />
+<a href="https://forums.macrumors.com/threads/security-researchers-delve-into-major-vulnerability-patched-in-ios-16-3-and-macos-13-2.2381552/">Discuss this article</a> in our forums<br />
+<br />
+<br />
+<br />
+from <a href="https://www.macrumors.com/2023/02/21/ios-16-3-security-vulnerability-overview/">MacRumors</a><br />
+-via <a href="https://blog.dynasage.com">DynaSage</a>
+

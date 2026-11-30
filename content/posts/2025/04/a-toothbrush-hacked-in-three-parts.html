@@ -1,0 +1,71 @@
+---
+title: "A Toothbrush Hacked, in Three Parts"
+date: 2025-04-02T19:35:00+05:30
+lastmod: 2025-04-02T19:35:43+05:30
+url: "/2025/04/a-toothbrush-hacked-in-three-parts.html"
+labels: ["DIY Hacks", "Security"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?w=800"
+snippet: "Hacking an Electric Toothbrush: A Fun Introduction to Hardware Hacking Hacking an Elect…"
+summary_text: "Hacking an Electric Toothbrush: A Fun Introduction to Hardware Hacking Hacking an Electric Toothbrush: A Fun Introduction to Hardware Hackin..."
+description: ""
+blogger_id: "post-4360765022332532595"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking an Electric Toothbrush: A Fun Introduction to Hardware Hacking</title>
+    <meta name="description" content="Learn the basics of hardware hacking with this entertaining three-part series on modifying a cheap electric toothbrush. Follow along as the author uses a Raspberry Pi and OpenOCD to explore the device's firmware and even change the display images!">
+    <meta name="keywords" content="hardware hacking, toothbrush, Raspberry Pi, OpenOCD, firmware, reverse engineering, SPI flash, microcontroller, debugging, electronics">
+</head>
+<body>
+
+    <h1>Hacking an Electric Toothbrush: A Fun Introduction to Hardware Hacking</h1>
+
+    <img width="800" height="500" src="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Hacked Electric Toothbrush" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?resize=250,156 250w, https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?resize=400,250 400w, https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?resize=800,500 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="770197" data-permalink="https://hackaday.com/2025/04/02/a-toothbrush-hacked-in-three-parts/baudbrush_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg" data-orig-size="1280,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="baudbrush_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_feat.jpg?w=800" />
+
+
+    <p>The future is here!  How else can you explain someone hacking a cheap electric toothbrush?  That's exactly what [wrongbaud] has done, documenting the process in a fascinating three-part series.</p>
+
+    <p>This isn't about creating a desperately needed toothbrush upgrade. Instead, [wrongbaud] uses the project as a fun and practical way to teach hardware hacking concepts. Using a Raspberry Pi as their primary tool, they demonstrate the steps involved in reverse engineering a simple electronic device, making it easier for others to follow along and learn.</p>
+
+    <figure id="attachment_770196" aria-describedby="caption-attachment-770196" style="width: 329px" class="wp-caption alignright">
+        <a href="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg" target="_blank">
+            <img loading="lazy" decoding="async" data-attachment-id="770196" data-permalink="https://hackaday.com/2025/04/02/a-toothbrush-hacked-in-three-parts/baudbrush_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg" data-orig-size="939,974" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="baudbrush_detail" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg?w=386" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg?w=603" class="wp-image-770196 " src="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg?w=386" alt="Modified SPI Flash Chip Data" width="329" height="342" srcset="https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg 939w, https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg?resize=241,250 241w, https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg?resize=386,400 386w, https://hackaday.com/wp-content/uploads/2025/04/baudbrush_detail.jpg?resize=603,625 603w" sizes="auto, (max-width: 329px) 100vw, 329px" />
+        </a>
+        <figcaption id="caption-attachment-770196" class="wp-caption-text">Modified image data on the SPI flash chip.</figcaption>
+    </figure>
+
+
+    <h2>Part 1: Setting Up and Exploring the Hardware</h2>
+
+    <p>The first installment covers setting up the Raspberry Pi and the OpenOCD software, which is used for debugging embedded systems.  After cracking open the toothbrush, [wrongbaud] identifies key components on the circuit board, quickly locating a debug serial port – a crucial discovery for later stages of the hack.</p>
+
+    <p>The next target is the SPI flash memory chip. This chip stores the images displayed on the toothbrush's fancy high-resolution color screen.  By carefully analyzing the chip's data, [wrongbaud] figures out how the images are stored. This allows them to create new graphics and upload them to the toothbrush, effectively changing the images displayed on the screen.</p>
+
+
+    <h2>Part 2:  Modifying the Toothbrush's Display</h2>
+
+    <p>Displaying a custom logo on the toothbrush is already a significant achievement.  However, [wrongbaud] takes it further in the next part of the series. They delve into extracting the toothbrush's firmware – the software that controls its behavior – from the microcontroller.</p>
+
+
+    <h2>Part 3:  Extracting and Modifying the Firmware</h2>
+
+    <p>This stage involves using OpenOCD to carefully extract the firmware.  [wrongbaud] explains how to analyze the extracted code, modify it, and then upload the altered firmware back onto the toothbrush.  Using the debug serial port discovered earlier, they confirm the modified code is working as intended.  This demonstrates a deeper level of hardware hacking, going beyond simply changing display images to altering the device's core functionality.</p>
+
+
+    <h2>Further Hardware Hacking Adventures</h2>
+
+    <p>If you enjoyed this toothbrush hacking adventure, you'll definitely want to check out [wrongbaud]'s other projects. See what they've accomplished with <a href="https://hackaday.com/2024/05/12/jtag-hacking-an-ssd-with-a-pi-a-primer/">hacking an SSD</a> and <a href="https://hackaday.com/2020/02/11/xbox-controller-provides-intro-to-swd-hacking/">even an Xbox controller</a>.  These projects provide even more examples of using a Raspberry Pi and similar tools to explore and modify hardware.</p>
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/02/a-toothbrush-hacked-in-three-parts/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

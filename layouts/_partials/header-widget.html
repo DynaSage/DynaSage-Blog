@@ -1,0 +1,28 @@
+{{- /* Blogger Header widget (Header00): title only, no image (useImage=false, imagePlacement=BEHIND) */ -}}
+{{- $v := .v -}}
+{{- $w := dict -}}{{- range site.Data.layout.sections }}{{ range .widgets }}{{ if eq .type "Header" }}{{ $w = . }}{{ end }}{{ end }}{{ end -}}
+{{- $s := $w.settings | default dict -}}
+{{- $img := and $s.useImage $s.imageUrl -}}
+{{- $place := $s.imagePlacement | default "BEHIND" -}}
+{{- if eq $w.visible false -}}
+<div class='no-items section' id='header-widget'></div>
+{{- else -}}
+<div class='section' id='header-widget'><div class='widget Header' data-version='2' id='Header00'{{ if and $img (eq $place "BEHIND") }} style="background:url('{{ $img }}') center/cover no-repeat"{{ end }}>
+{{- if and $img (ne $place "BEHIND") }}
+<div class='header-inner'>
+<a href='{{ site.Home.Permalink }}' title='{{ site.Title }}'><img alt='{{ site.Title }}' src='{{ $img }}' title='{{ site.Title }}'{{ if $s.shrinkToFit }} style='max-width:100%;height:auto;object-fit:scale-down'{{ end }}/></a>
+</div>
+{{- else }}
+<div class='header-inner'>
+{{- if $v.single }}
+<h2><a data-text='{{ site.Title }}' href='{{ site.Home.Permalink }}' title='{{ site.Title }}'>{{ site.Title }}</a></h2>
+{{- else if $v.home }}
+<h1 data-text='{{ site.Title }}'>{{ site.Title }}</h1>
+{{- else }}
+<h1><a data-text='{{ site.Title }}' href='{{ site.Home.Permalink }}' title='{{ site.Title }}'>{{ site.Title }}</a></h1>
+{{- end }}
+</div>
+{{- end }}
+<div class='description hidden'>{{ site.Data.settings.description | default site.Title }}</div>
+</div></div>
+{{- end -}}

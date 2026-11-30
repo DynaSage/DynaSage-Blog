@@ -1,0 +1,23 @@
+---
+title: "Smartwatch Snitches on Itself and Enables Reverse Engineering"
+date: 2024-07-04T14:31:00+05:30
+lastmod: 2024-07-04T14:31:10+05:30
+url: "/2024/07/smartwatch-snitches-on-itself-and.html"
+labels: ["DIY Hacks", "Wearables"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?w=800"
+snippet: "If something has a “smart” in its name, you know that it’s talking to someone else, and…"
+summary_text: "If something has a “smart” in its name, you know that it’s talking to someone else, and the topic of conversation is probably you. You may o..."
+description: ""
+blogger_id: "post-1515865005668363951"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="452" src="https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png 844w, https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?resize=400,226 400w, https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?resize=800,452 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="695167" data-permalink="https://hackaday.com/2024/07/04/smartwatch-snitches-on-itself-and-enables-reverse-engineering/smartwatch-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png" data-orig-size="844,477" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="smartwatch" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/smartwatch.png?w=800" /></div><p>If something has a “smart” in its name, you know that it’s talking to someone else, and the topic of conversation is probably you. You may or may not like that, but that’s part of the deal when you buy these things. But with some smarts of your own, you might be able to <a href="https://medium.com/csg-govtech/reverse-engineering-a-smartwatch-a7cec52b29c8" target="_blank">make that widget talk to you rather than about you</a>.</p>
+<p>Such an opportunity presented itself to [Benjamen Lim] when a bunch of brand X smartwatches came his way. Without any documentation to guide him, [Benjamen] started with an inspection, which revealed a screen of debug info that included a mysterious IP address and port. Tearing one of the watches apart — a significant advantage to having multiple units to work with — revealed little other than an nRF52832 microcontroller along with WiFi and cellular chips. But the luckiest find was JTAG pins connected to pads on the watch face that mate with its charging cradle. That meant talking to the chip was only a spliced USB cable away.</p>
+<p>Once he could connect to the watch, [Benjamen] was able to dump the firmware and fire up Ghidra. He decided to focus on the IP address the watch seemed fixated on, reasoning that it might be the address of an update server, and that patching the firmware with a different address could be handy. He couldn’t find the IP as a string in the firmware, but he did manage to find a <code>sprintf</code>-like format string for IP addresses, which led him to a likely memory location. Sure enough, the IP and port were right there, so he wrote a script to change the address to a server he had the keys for and flashed the watch.</p>
+<p>So the score stands at [Benjamen] 1, smartwatch 0. It’s not clear what the goal of all this was, but we’d love to see if he comes up with something cool for these widgets. Even if there’s nothing else, it was a cool lesson in reverse engineering.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/04/smartwatch-snitches-on-itself-and-enables-reverse-engineering/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

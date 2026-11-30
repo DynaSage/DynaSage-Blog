@@ -1,0 +1,24 @@
+---
+title: "Oscillator Needs Fine-Tuning"
+date: 2024-11-03T22:42:00+05:30
+lastmod: 2024-11-03T22:42:38+05:30
+url: "/2024/11/oscillator-needs-fine-tuning.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?w=800"
+snippet: "Since their invention more than a century ago, crystal oscillators have been foundation…"
+summary_text: "Since their invention more than a century ago, crystal oscillators have been foundational to electronic design. They allow for precise timek..."
+description: ""
+blogger_id: "post-7563637478766053433"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="493" src="https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/11/txco-main.png 1113w, https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?resize=250,154 250w, https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?resize=400,247 400w, https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?resize=800,493 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732667" data-permalink="https://hackaday.com/2024/11/03/oscillator-needs-fine-tuning/txco-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/txco-main.png" data-orig-size="1113,686" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="txco-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/txco-main.png?w=800" tabindex="0" role="button" /></div><p>Since their invention more than a century ago, crystal oscillators have been foundational to electronic design. They allow for precise timekeeping for the clocks in computers as well as on our wrists, and can do it extremely accurately and inexpensively to boot. They aren’t without their downsides though; a quartz watch might lose or gain a few seconds a month due to variations in temperature and other non-ideal environmental situations, but for working in the world of high-frequency circuits this error is unacceptable. For that you might reach for something like an oven oscillator, a circuit with a temperature controlled chamber able to keep incredibly precise time.</p>
+<p>[IMSAI Guy] <a href="https://www.youtube.com/watch?v=owS_Fgyy8Do" target="_blank">found this 10 MHz oven oscillator</a> on a site selling bulk electronics at bargain basement prices. But as is unsurprising for anyone who’s used a site like this to get cheap circuits, it didn’t quite hit its advertised frequency of 10.000000 MHz. The circuit design is capable of this amount of accuracy and precision, though, thanks to some cleverly-designed voltage dividers and filtering. One of those voltage dividers allows a potentiometer to control a very narrow range of output frequencies, and from the factory it was outputting between 9.999981 and 9.9999996 MHz. To get it to actually output a 10 MHz wave with eight significant digits of accuracy, a pull-up resistor on the voltage divider needed to be swapped out.</p>
+<p>While this was a fairly simple fix, one might wonder how an off-the-shelf component like this would miss the mark in such an obvious way but still go into production. But that’s one of life’s great mysteries and also the fun of sourcing components like this. In this case, the oven oscillator was less than $10. <a href="https://hackaday.com/2017/11/22/fail-of-the-week-cheap-chips-cause-chaos/">But these circuits aren’t always as good of a deal as they seem</a>.</p>
+<p><span id="more-732662"></span></p>
+<p><iframe title="#2035 10.000000 MHz Oven Oscillator Board" width="800" height="450" src="https://www.youtube.com/embed/owS_Fgyy8Do?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/03/oscillator-needs-fine-tuning/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

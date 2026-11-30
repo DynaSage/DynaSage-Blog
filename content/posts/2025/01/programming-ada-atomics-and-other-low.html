@@ -1,0 +1,67 @@
+---
+title: "Programming Ada: Atomics and Other Low-Level Details"
+date: 2025-01-03T06:31:00+05:30
+lastmod: 2025-01-03T06:31:29+05:30
+url: "/2025/01/programming-ada-atomics-and-other-low.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=800"
+snippet: "Especially within the world of multi-threaded programming does atomic access become a c…"
+summary_text: "Especially within the world of multi-threaded programming does atomic access become a crucial topic, as multiple execution contexts may seek..."
+description: ""
+blogger_id: "post-3835249675168108134"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg 3000w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=400,242 400w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=800,484 800w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=1536,929 1536w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=2048,1239 2048w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="375786" data-permalink="https://hackaday.com/2019/09/10/why-ada-is-the-language-you-want-to-be-programming-your-systems-with/programmingsystem/" data-orig-file="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg" data-orig-size="3000,1815" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ProgrammingSystem" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=800" /></div><p>Especially within the world of multi-threaded programming does atomic access become a crucial topic, as multiple execution contexts may seek to access the same memory locations at the same time. Yet the exact meaning of the word ‘atomic’ is also essential here, as there is in fact not just a single meaning of the word within the world of computer science. One type of atomic access refers merely to whether a single value can be written or read atomically (e.g. reading or writing a 32-bit integer on a 32-bit system versus a 16-bit system), whereas atomic operations are a whole other kettle of atomic fish.</p>
+<p>Until quite recently very few programming languages offered direct support for the latter, whereas the former has been generally something that either Just Worked<img src="https://s.w.org/images/core/emoji/15.0.3/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /> if you know the platform you are on, or could often be checked fairly trivially using the programming language’s platform support headers. For C and C++ atomic operations didn’t become supported by the language itself until C11 and C++11 respectively, previously requiring built-in functions provided by the toolchain (e.g. GCC intrinsics).</p>
+<p>In the case of Ada there has been a reluctance among the language designers to add support for atomic operations to the language, with the (GNU) toolchain offering the same intrinsics as a fallback. With the <a href="https://docs.adacore.com/live/wave/arm22/html/arm22/arm22-C-6-5.html" target="_blank">Ada 2022 standard</a> there is now direct support in the <code>System.Atomic_Operations</code> library, however.</p>
+<p><span id="more-728598"></span></p>
+<h2>Defining Atomic Operations</h2>
+<p>As mentioned earlier, the basic act of reading or writing can be atomic based on the underlying architecture. For example, if you are reading a 32-bit value on a fully 32-bit system (i.e. 32-bit registers and data bus), then this should complete in a single operation. In this case the 32-bit value read cannot suddenly have 8 or 16-bits on the end that were written during said reading action. Ergo it’s guaranteed to be atomic on this particular hardware platform. For Ada you can use the <a href="https://en.wikibooks.org/wiki/Ada_Programming/Pragmas/Atomic:3" target="_blank"><code>Atomic</code> pragma</a> to enforce this type of access. E.g.:</p>
+<pre>A : Unsigned_32 with Atomic;
+A := 0;
+
+A := A + 1;
+-- This generates:
+804969f:    a1 04 95 05 08          mov    0x8059504,%eax
+80496a4:    40                      inc    %eax
+80496a5:    a3 04 95 05 08          mov    %eax,0x8059504</pre>
+<p>Now imagine performing a more complex operation, such as incrementing the value (a counter) even as another thread tries to use this value in a comparison. Although the first thread’s act of reading is atomic and writing the modified value back is atomic, this set of operations is not, resulting in a data race. There’s now a chance that the second thread will read the value before it is updated by the first, possibly causing the second thread to miss the update and requiring repeated polling. What if you could guarantee that this set of atomic operations was itself atomic?</p>
+<p>The traditional way to accomplish this is through mutual exclusion mechanisms such as the common concept of mutexes. These do however come with a fair amount of overhead <a href="https://preshing.com/20111118/locks-arent-slow-lock-contention-is/" target="_blank">when contended</a> due to the management of the (implementation-defined) mutex structures, the management of which uses the same atomic operations which we could directly use as well. As an example there are <a href="https://www.felixcloutier.com/x86/xadd" target="_blank">LOCK XADD</a> (atomic fetch and add) and <a href="https://www.felixcloutier.com/x86/cmpxchg" target="_blank">LOCK CMPXCHG</a> (atomic compare and exchange) in the x86 ISA which a mutex implementation is likely to use, but which we’d like to use for a counter and comparison function in our own code too.</p>
+<h2>Reasons To Avoid</h2>
+<p>Obviously, having two or more threads compete for the same resources is generally speaking not a great idea and could indicate a flaw in the application’s architecture, especially in how it may break modularity. Within Ada an advocated approach has been to use <a href="https://learn.adacore.com/courses/intro-to-ada/chapters/tasking.html#entries" target="_blank">protected objects and barriers within entries</a>, which provides language-level synchronization between tasks. A barrier is defined using the <code>when</code> keyword, followed by the condition that has to evaluate to <code>true</code> before execution can continue.</p>
+<p>From a more low-level programming perspective as inspired by C code and kin, the use of directly shared resources makes more sense, and can be argued to have performance benefits. This contrasts with the philosophy behind Ada, which argues that neither safety nor ease of maintenance should ever be sacrificed in the name of performance. Even so, if one can prove that it is in fact safe and does not invite a maintenance nightmare, it could be worth supporting.</p>
+<p>One might even argue that since people are <a href="https://www.adacore.com/gems/gem-99-reference-counting-in-ada-part-2-task-safety" target="_blank">going to use this feature anyway</a> – with toolchain intrinsics if they have to – one may as well provide a standard library version. This is something that could be immensely helpful to newcomers as well, <a href="https://hackaday.com/2024/08/01/programming-ada-implementing-the-lock-free-ring-buffer/">as evidenced by my recent attempt</a> to port a lock-free ring buffer (LFRB) from C++ to Ada and running into the atomic operations details head-first.</p>
+<h2>Fixing A Lock-Free Ring Buffer</h2>
+<p>In my original Ada port of the LFRB I had naively taken the variables that were adorned with the <code>std::atomic</code> STL feature and replaced that with the <code>with Atomic;</code> pragma, blissfully unaware of this being actually an improvement over the ‘everything is implementation dependent and/or undefined behavior’  elements in C++ (and C). Since I insisted on making it a straight port without a major redesign, it would seem that here I need to <a href="http://www.ada-auth.org/standards/22over/html/Ov22-6-5.html" target="_blank">use this new Ada 2022 library</a>.</p>
+<p>Since the code uses both atomic operations on Boolean and Integer types we need the following two packages:</p>
+<pre>with System.Atomic_Operations.Integer_Arithmetic;
+with System.Atomic_Operations.Exchange;</pre>
+<p>These generic packages of course also need to have a specific package defined for our use:</p>
+<pre>type Atomic_Integer is new Integer with Atomic;
+package IAO is new System.Atomic_Operations.Integer_Arithmetic(Atomic_Integer);
+
+type Atomic_Boolean is new Boolean with Atomic;
+package BAO is new System.Atomic_Operations.Exchange(Atomic_Boolean);</pre>
+<p>These new types are defined as being capable of atomic read and write operations, which is a prerequisite for more complex atomic operations and thus featured in the package instantiation. Using these types is required to perform atomic operations on our target variables, which are declared as follows:</p>
+<pre>dataRequestPending : aliased Atomic_Boolean;
+unread             : aliased Atomic_Integer;</pre>
+<p>The <code><a href="https://en.wikibooks.org/wiki/Ada_Programming/Keywords/aliased" target="_blank">aliased</a></code> keyword here means that the variable has to be in memory (i.e. have a memory address) and not just in a register, allowing it to be the target of an access (pointer) type.</p>
+<p>When we want to perform an atomic operation on our variables, we use the package which we instantiated previously, e.g.:</p>
+<pre>IAO.Atomic_Subtract(unread, len);
+IAO.Atomic_Add(free, len);</pre>
+<p>The first of which will subtract the value of <code>len</code> from <code>unread</code> followed by the second line which will add the same value to <code>free</code>.  We can see that we are now getting memory barriers in the generated assembly, e.g.:</p>
+<pre>lock add DWORD PTR [rsp+4], eax #,, _10</pre>
+<p>Which is the atomic addition operation for the x86 ISA, confirming that we are now indeed performing proper atomic operations. Similarly, for booleans we can perform atomic operations such as assigning a new value and returning the previous value:</p>
+<pre>while BAO.Atomic_Exchange(dataRequestPending, false) loop
+    null;
+end loop;</pre>
+<h2>Atomic Differences</h2>
+<p>I must express my gratitude to the commentators to the previous LFRB Ada article who pointed out these differences between <code>atomic</code> in C++ (and C) and Ada. Along with their feedback there are also tools such as the <a href="https://godbolt.org/" target="_blank">Godbolt Compiler Explorer</a> site where it’s quite easy to drop in some C++ and Ada code for comparison between the generated assembly, even across a range of ISAs. Since I did not consult any of these previously consider this article my mea culpa for getting things so terribly wrong earlier.</p>
+<p>Correspondingly, before passing off the above explanation as the absolute truth, I will preface it by saying that it is my best interpretation of The Correct Way<img src="https://s.w.org/images/core/emoji/15.0.3/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /> in the absence of significant amounts of example code or discussions. Currently I’m adapting the LFRB code as described as above and will update the corresponding GitHub project once I feel relatively confident that I can dodge writing a second apology article.</p>
+<p>For corrections and feedback, feel free to sound off in the comments.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/01/02/programming-ada-atomics-and-other-low-level-details/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

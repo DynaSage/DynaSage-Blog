@@ -1,0 +1,24 @@
+---
+title: "Reducing Seams In FDM Prints With Scarf Joint Seams"
+date: 2024-03-11T16:38:00+05:30
+lastmod: 2024-03-11T16:38:37+05:30
+url: "/2024/03/reducing-seams-in-fdm-prints-with-scarf.html"
+labels: ["3D Printing", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?w=800"
+snippet: "One unavoidable aspect of FDM 3D printing is that each layer consists out of one or mor…"
+summary_text: "One unavoidable aspect of FDM 3D printing is that each layer consists out of one or more lines that have a beginning and an end. Where these..."
+description: ""
+blogger_id: "post-5879330367941828262"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="374" src="https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg 1230w, https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?resize=250,117 250w, https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?resize=400,187 400w, https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?resize=800,374 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="666715" data-permalink="https://hackaday.com/2024/03/11/reducing-seams-in-fdm-prints-with-scarf-joint-seams/scarf_joint_fdm_theory/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg" data-orig-size="1230,575" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="scarf_joint_FDM_theory" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/scarf_joint_FDM_theory.jpg?w=800" /></div><p>One unavoidable aspect of FDM 3D printing is that each layer consists out of one or more lines that have a beginning and an end. Where these join up, a seam is formed, which can be very noticeable if the same joint exists on successive layers. Taking a hint from woodworking, a possible solution is now being worked on that involves scarf joints. This research is covered by [Michael Laws] in a <a href="https://www.youtube.com/watch?v=vl0FT339jfc" target="_blank">recent <em>Teaching Tech</em> video</a> on YouTube, where he also details his own printing attempts with a <a href="https://www.printables.com/model/784633-scarf-seam-test-model" target="_blank">custom 3D model</a>, and a <a href="https://www.printables.com/model/783313-better-seams-an-orca-slicer-guide-to-using-scarf-s" target="_blank">guide by [psiberfunk/Adam L]</a>.</p>
+<p>The idea for a scarf joint was pitched practically simultaneously by <a href="https://github.com/prusa3d/PrusaSlicer/issues/11948" target="_blank">[vgdh]</a> on the PrusaSlicer GitHub, and <a href="https://github.com/SoftFever/OrcaSlicer/pull/3839" target="_blank">[Noisyfox]</a> on the OrcaSlicer GitHub. The basic idea follows the woodworking and metalworking version of a <a href="https://en.wikipedia.org/wiki/Scarf_joint?useskin=vector" target="_blank">scarf joint</a>, with the overlap between two discrete parts across two heavily tapered ends. As with the woodworking version, the FDM scarf joint is not a silver bullet, and with the under development OrcaSlicer builds a lot of the parameters are still being tweaked to optimize the result.</p>
+<p>If it can be made to work, it could mean that scarf joints will soon be coming to an OrcaSlicer and PrusaSlicer release near you. Theoretically it should mean faster prints than with randomized seams as fewer print head adjustments are needed, and it may provide a smoother result. Definitely an interesting development that we hope to see come to fruition.</p>
+<p><span id="more-666048"></span></p>
+<p><iframe title="Eliminate seams in your 3D prints with scarf joint seams - An exciting development!" width="800" height="450" src="https://www.youtube.com/embed/vl0FT339jfc?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/11/reducing-seams-in-fdm-prints-with-scarf-joint-seams/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

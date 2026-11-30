@@ -1,0 +1,23 @@
+---
+title: "Pairing A New Remote To A Cheap RC Car"
+date: 2024-03-09T05:38:00+05:30
+lastmod: 2024-03-09T05:38:37+05:30
+url: "/2024/03/pairing-new-remote-to-cheap-rc-car.html"
+labels: ["Automotive", "DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?w=800"
+snippet: "The cheap little RC cars are abundant anywhere you are, and if you’ve ever disassembled…"
+summary_text: "The cheap little RC cars are abundant anywhere you are, and if you’ve ever disassembled one, you are familiar with how the PCB looks. A sing..."
+description: ""
+blogger_id: "post-2992175905466203494"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?w=800" class="attachment-large size-large wp-post-image" alt="Phenolic board from an RC car - a well-known sight for a hacker" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg 1280w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="665840" data-permalink="https://hackaday.com/2024/03/08/pairing-a-new-remote-to-a-cheap-rc-car/hadimg_rc_car_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_rc_car_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_rc_car_feat.jpeg?w=800" /></div><p>The cheap little RC cars are abundant anywhere you are, and if you’ve ever disassembled one, you are familiar with how the PCB looks. A single-sided phenolic paper PCB with a mystery chip driving a bunch of through-hole transistors, a sprinkle of through-hole capacitors, and a few supporting components for the wire antenna. It might not feel reusable, but [Chris Jones] begs to differ, with <a href="https://twitter.com/mjtech01/status/1762451150068937070" target="_blank">a Twitter thread</a> showing us how he’s paired a scrap board from one RC car with a remote control from another, all to help a little family project.</p>
+<p>These mystery ICs turn out to be RC-car-on-a-chip modules, and Chris lucked out in that his IC has a detailed datasheet available, complete with code pulse examples for different commands. The datasheet for the chip in the remote control is nowhere to be found, though, so we have to dig deeper. How about scoping the RF output? Turns out the supported codes between the two ICs are basically identical! The scrap board wouldn’t move any motors though, so it was time to narrow down the issue.</p>
+<p>The RC car board has a 128KHz oscillator, and scoping that has shown the issue – it was producing 217KHz for some reason. It turned out that the oscillator’s load resistor was 100 kiloohms instead of recommended 200k, and switching that put it back on course. We would assume that, wherever the original remote control for that car is, it is similarly mis-tuned, or otherwise the RC car could never have worked.</p>
+<p>Through sheer luck and tactical application of an oscilloscope, the RC car moves again, paired to a remote it was never meant to be, and the family project moves forward. Got a RC car, but no remote? Perhaps <a href="https://hackaday.com/2022/04/30/hacking-toy-rc-cars-with-the-hackrf-one/">a HackRF can help.</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/08/pairing-a-new-remote-to-a-cheap-rc-car/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

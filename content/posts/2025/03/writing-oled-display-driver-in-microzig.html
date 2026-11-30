@@ -1,0 +1,21 @@
+---
+title: "Writing an OLED Display Driver in MicroZig"
+date: 2025-03-09T05:39:00+05:30
+lastmod: 2025-03-09T05:39:51+05:30
+url: "/2025/03/writing-oled-display-driver-in-microzig.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?w=800"
+snippet: "Although most people would use C, C++ or MicroPython for programming microcontrollers,…"
+summary_text: "Although most people would use C, C++ or MicroPython for programming microcontrollers, there are a few more obscure options out there as wel..."
+description: ""
+blogger_id: "post-5468477141306410774"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="214" src="https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg 995w, https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?resize=250,67 250w, https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?resize=400,107 400w, https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?resize=800,214 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="766927" data-permalink="https://hackaday.com/2025/03/08/writing-an-oled-display-driver-in-microzig/microzig_logo/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg" data-orig-size="995,266" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="microzig_logo" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/microzig_logo.jpg?w=800" /></div><p>Although most people would use C, C++ or MicroPython for programming microcontrollers, there are a few more obscure options out there as well, with MicroZig being one of them. Recently [Andrew Conlin] <a href="https://andrewconl.in/blog/2024/microzig-display-driver/" target="_blank">wrote about how to use MicroZig</a> with the Raspberry Pi RP2040 MCU, showing the process of writing an SSD1306 OLED display driver and running it. Although <a href="https://github.com/ZigEmbeddedGroup/microzig" target="_blank">MicroZig</a> has since <a href="https://github.com/ZigEmbeddedGroup/microzig/blob/main/drivers/display/ssd1306.zig" target="_blank">published</a> a built-in version, the blog post gives a good impression of what developing with MicroZig is like.</p>
+<p><a href="https://en.wikipedia.org/wiki/Zig_(programming_language)" target="_blank">Zig</a> is a programming language which seeks to improve on the C language, adding memory safety, safe pointers (via option types), while keeping as much as possible of what makes C so useful for low-level development intact. The MicroZig project customizes Zig for use in embedded projects,  targeting platforms including the Raspberry Pi MCUs and STM32.  During [Andrew]’s usage of MicroZig it was less the language or supplied tooling that tripped him up, and more just the convoluted initialization of the SSD1306 controller, which is probably a good sign. The resulting project code can be found on his <a href="https://github.com/andrwcnln/picozig" target="_blank">GitHub page</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/08/writing-an-oled-display-driver-in-microzig/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

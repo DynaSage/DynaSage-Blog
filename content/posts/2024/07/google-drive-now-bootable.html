@@ -1,0 +1,22 @@
+---
+title: "Google Drive Now Bootable"
+date: 2024-07-03T07:59:00+05:30
+lastmod: 2024-07-03T07:59:22+05:30
+url: "/2024/07/google-drive-now-bootable.html"
+labels: ["DIY Hacks", "Google", "Linux"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?w=737"
+snippet: "USB drives are incredibly useful, both storing files for transport between different co…"
+summary_text: "USB drives are incredibly useful, both storing files for transport between different computers and for creating bootable drives that let us ..."
+description: ""
+blogger_id: "post-4517406793563390598"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="737" height="625" src="https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?w=737" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png 943w, https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?resize=250,212 250w, https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?resize=400,339 400w, https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?resize=737,625 737w" sizes="(max-width: 737px) 100vw, 737px" data-attachment-id="694189" data-permalink="https://hackaday.com/2024/07/02/google-drive-now-bootable/gdrive-fastfetch-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png" data-orig-size="943,800" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="gdrive-fastfetch-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/gdrive-fastfetch-main.png?w=737" /></div><p>USB drives are incredibly useful, both storing files for transport between different computers and for creating bootable drives that let us use or install other operating systems on our computers. While online file storage systems like Dropbox and Google Drive have taken over a large percentage of the former task from USB drives, they have not been able to act as bootable media, ensuring that each of us have a few jump drives lying around. That might not be the case anymore, though, as <a href="https://ersei.net/en/blog/fuse-root" target="_blank">this guide is the first we know of to be able to use Google Drive to boot to a Linux system</a>.</p>
+<p>Unlike the tried-and-true jump drive methods, however, this process is not straightforward at all. It relies on two keys, the first of which is <code>FUSE</code> which allows a filesystem to be created in userspace. The second is exploiting a step in boot process of Linux systems where the kernel unpacks a temporary filesystem, called <code>initramfs</code>, in order to load the real filesystem. Normally a user doesn’t interact much with this step, but that doesn’t mean it’s impossible. A tool called <code>dracut</code> allows using an existing Linux installation to build a custom <code>initramfs</code> and in this case, the custom <code>initramfs</code> is built to include the proper support for both networking and <code>FUSE</code>.</p>
+<p>The proof of concept in this demonstration originally ran in a container, using an existing project called <code>google-drive-ocamlfuse</code> to interact with Google Drive itself. From there, after sorting out some issues with root access, networking, malfunctioning symlinks, and various timeouts on the (perhaps predictably) slow system, the whole contraption was moved over to a laptop so it could be tested on real hardware. Everything runs, and although the original creator of this behemoth admits it is a bit “silly” they note that there may be some real-world use cases for something like this. We still won’t expect everyone to throw out their jump drives anytime soon, though. If you’re not feeling like your Linux skills are up to the challenge of something like this, we’d recommend you start with <a href="https://hackaday.com/tag/linux-fu/">our own [Al Williams]’s Linux Fu series</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/02/google-drive-now-bootable/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

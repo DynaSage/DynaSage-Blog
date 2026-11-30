@@ -1,0 +1,23 @@
+---
+title: "Multiply Your Multimeter with Relays and USB"
+date: 2024-04-02T21:03:00+05:30
+lastmod: 2024-04-02T21:03:19+05:30
+url: "/2024/04/multiply-your-multimeter-with-relays.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?w=800"
+snippet: "Multimeters are a bit like potato chips: you can’t have just one. But they’re a lot mor…"
+summary_text: "Multimeters are a bit like potato chips: you can’t have just one. But they’re a lot more expensive than potato chips, especially the good on..."
+description: ""
+blogger_id: "post-1278617912219606642"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png 2048w, https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="672247" data-permalink="https://hackaday.com/2024/04/02/multiply-your-multimeter-with-relays-and-usb/relay_mux/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png" data-orig-size="2048,1152" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="relay_mux" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/03/relay_mux.png?w=800" /></div><p>Multimeters are a bit like potato chips: you can’t have just one. But they’re a lot more expensive than potato chips, especially the good ones, and while it’s tempting to just go get another one when you need to make multiple measurements, sometimes it’s not practical. That’s why something like <a href="http://essentialscrap.com/relaymux/index.html" target="_blank">this 2×4 relay-based multiplexer</a> might be a handy addition to your bench</p>
+<p>In this age of electronics plenty, you’d think that a simple USB relay board would be easy enough to lay hands on. But [Petteri Aimonen] had enough trouble finding a decent one that it became easier to just roll one up from scratch. His goal was to switch both the positive and negative test leads from up to four instruments to a common set of outputs, and to have two independent switching banks, for those times when four-lead measurements are needed. The choice of relay was important; [Petteri] settled on a Panasonic DPDT signal relay with low wetting current contacts and a low-current coil. The coils are driven by a TBD62783A 8-channel driver chip, while an STM32 takes care of USB duties.</p>
+<p>The mechanical design of this multiplexer is just as slick as the electrical. [Petteri] designed the PCB to act as the cover for a standard Hammond project box, so all the traces and SMD components are mounted on the back. That just leaves the forest of banana-plug binding posts on the front, along with a couple of pushbuttons for manual input switching and nicely silkscreened labels. The multiplexer is controlled over USB using the SCPI protocol, which happily includes an instrument class for signal switchers.</p>
+<p>We think the fit and finish on this one is fantastic, as is usual with one of [Petteri]’s builds. You’ll probably recall <a href="https://hackaday.com/2020/03/10/the-best-voltage-and-current-reference-this-side-of-a-test-lab/">his calibrated current reference</a> or <a href="https://hackaday.com/2021/08/25/this-modular-differential-probe-shows-great-attention-to-detail/">his snazzy differential probe</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/02/multiply-your-multimeter-with-relays-and-usb/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

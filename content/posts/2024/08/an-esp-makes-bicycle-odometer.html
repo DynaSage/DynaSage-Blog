@@ -1,0 +1,22 @@
+---
+title: "An ESP Makes A Bicycle Odometer"
+date: 2024-08-07T21:31:00+05:30
+lastmod: 2024-08-07T21:31:58+05:30
+url: "/2024/08/an-esp-makes-bicycle-odometer.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg?w=800"
+snippet: "If you’d like to measure the speed of your cycling then it’s easy enough to buy a cycle…"
+summary_text: "If you’d like to measure the speed of your cycling then it’s easy enough to buy a cycle computer, but as [Clovis Fritzen] has done it’s also..."
+description: ""
+blogger_id: "post-7392899099728484292"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699536" data-permalink="https://hackaday.com/2024/08/07/an-esp-makes-a-bicycle-odometer/bike-speedo-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="bike-speedo-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/bike-speedo-featured.jpg?w=800" tabindex="0" role="button" /></div><p>If you’d like to measure the speed of your cycling then it’s easy enough to buy a cycle computer, but as [Clovis Fritzen] has done <a href="https://fritzenlab.net/bicycle-odometer-with-esp-12/" target="_blank">it’s also an option to build one</a>. The result of his work is a smart PCB on which the speed is indicated with a row of LEDs.</p>
+<p>The sensor is a straightforward affair, a reed switch with a magnet on a wheel, which is sensed by an ESP8266. The six LEDs are charlieplexeed over three lines. To keep the supply voltage correct for the ESP from the uncertain state of a lithium battery, a small buck-boost module is used. Sadly the code doesn’t seem to make the speed available via the wireless part of the processor, but we’re guessing that a bit of extra software work could fix that.</p>
+<p>The result when put in a box on the handlebars, is a smart but simple instrument that would aid any bike. <a href="https://hackaday.com/2017/03/09/arduino-geometry-bicycle-speedometer/">It’s by no means the first one we’ve brought you</a> and we doubt it will be the last.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/07/an-esp-makes-a-bicycle-odometer/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

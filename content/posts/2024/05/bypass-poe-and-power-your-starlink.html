@@ -1,0 +1,22 @@
+---
+title: "Bypass PoE And Power Your Starlink Terminal Directly"
+date: 2024-05-03T08:10:00+05:30
+lastmod: 2024-05-03T08:10:01+05:30
+url: "/2024/05/bypass-poe-and-power-your-starlink.html"
+labels: ["Tutorials"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?w=800"
+snippet: "Sometimes, you will want to power a device in a way it wasn’t designed for, and you mig…"
+summary_text: "Sometimes, you will want to power a device in a way it wasn’t designed for, and you might find that the device in question is way too tailor..."
+description: ""
+blogger_id: "post-4217108100028274653"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Starlink terminal being injected with 12V from an external PSU" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="675872" data-permalink="https://hackaday.com/2024/05/02/bypass-poe-and-power-your-starlink-terminal-directly/hadimg_starlink_poe_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"14","credit":"Kutkov Oleg","camera":"Canon EOS 600D","caption":"","created_timestamp":"1686102205","copyright":"","focal_length":"29","iso":"3200","shutter_speed":"0.02","title":"","orientation":"1"}" data-image-title="hadimg_starlink_poe_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/hadimg_starlink_poe_feat.jpg?w=800" /></div><p>Sometimes, you will want to power a device in a way it wasn’t designed for, and you might find that the device in question is way too tailored to the original power source. Today, [Oleg Kutkov] is here to <a href="https://olegkutkov.me/2023/06/09/how-to-power-starlink-terminal-from-12v-without-poe-injector-and-dc-dc-converters/" target="_blank">give us a master class</a> on excising unnecessary power conversion out of your devices, with the Starlink terminal as an example. This device can only be officially powered from 48V PoE, but can technically work from about 12V – and, turns out, many people want to mount a Starlink terminal to their cars.</p>
+<p>[Oleg] shows us the power circuit of the Starlink terminal, explaining which component is responsible for what, and gives us a block diagram. Then, he shows you the 12V rail that all internal components actually draw power from, and where to feed power into it. Plus, he warns you about possible caveats, like having to disable the builtin 12V regulator to prevent it from backfeeding-induced damage. If you’re looking to modify a similar device, this tutorial gives you heaps of insight on what you might need on your foray.</p>
+<p>Thinking to modify your own Starlink terminal, perhaps, and wondering about the power consumption? [Oleg] has current consumption graphs for you, collected with a data logger for Uni-T UT800 <a href="https://olegkutkov.me/2022/07/18/data-logger-for-uni-t-ut800-multimeters/" target="_blank">of his own design,</a> providing detailed figures on just how much energy you ought to supply to power the terminal from 12V, and where to (not) get it. After all, even a seemingly suitable power supply <a href="https://hackaday.com/2022/05/31/junk-i-bought-my-psu-just-wont-do/">might not do.</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/02/bypass-poe-and-power-your-starlink-terminal-directly/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

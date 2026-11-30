@@ -1,0 +1,25 @@
+---
+title: "Accelerate your large builds locally with distcc"
+date: 2024-03-05T13:01:00+05:30
+lastmod: 2024-03-05T13:01:50+05:30
+url: "/2024/03/accelerate-your-large-builds-locally_5.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png?w=515"
+snippet: "https://www.distcc.org/ \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/…"
+summary_text: "https://www.distcc.org/ \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23..."
+description: ""
+blogger_id: "post-3469405003565154483"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="515" height="252" src="https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png?w=515" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png 515w, https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png?resize=250,122 250w, https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png?resize=400,196 400w" sizes="(max-width: 515px) 100vw, 515px" data-attachment-id="592904" data-permalink="https://hackaday.com/2024/03/04/oc-accelerate-your-large-builds-locally-with-distcc/distccmon-gnome-2003-09-23-01/" data-orig-file="https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png" data-orig-size="515,252" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="distccmon-gnome-2003-09-23-01" data-image-description="<p>https://www.distcc.org/</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2023/06/distccmon-gnome-2003-09-23-01.png?w=515" /></div><p>The motto of Sun Microsystems back in the day was “The Network Is The Computer” which might be kind of relevant when CPUs were slower and single-core affairs, but lately to get a faster compile, you’d simply throw more cores and memory at the problem. The thing is, most of us don’t do huge compilations all that often, we can’t remember the last time we even attempted a Linux kernel build. However if you do find yourself with a sudden need to do so, and have access to a pile of machines hooked to a network, then why not check out <a href="https://www.distcc.org/" target="_blank">distcc: the fast distributed C/C++ Compiler</a>? We’ve seen a few mentions in comments and a HaD links article referencing it, but never explicitly covered the tool. So here we go.</p>
+<p><span id="more-592897"></span></p>
+<p>To call distcc a compiler is a bit misleading, it is a compiler frontend. Each client you have access to runs the distcc daemon process and sits there awaiting instructions. To start a parallel compile, you invoke your normal build command with the ‘pump’ script, enable parallel build mode set the compiler to ‘distcc’ and let the tool do the rest. A really nice feature is that the compiler hosts need not share a filesystem or have synchronised clocks. They can even be different operating systems and CPU architectures, with appropriate cross-compilers in place, so leveraging existing hardware without dedicating it to the task is much easier.</p>
+<p>Distcc compiler support is focussed upon GCC, but does include support LLVM as well. OS support is primarily aimed at Linux but seems to run just fine on various BSD derivatives and even Cygwin on Windows. You can imagine a neat scenario where whilst working on your laptop,  you come home and kick off a new build, for your machine to pick up the other machines in your vicinity and automatically tap into their CPU power. And you only need to set it up once!</p>
+<p>Whilst this is distributed computing for your needs, on your network, we have seen many good uses lately of distributed computing across the whole internet. Like the <a href="https://hackaday.com/2020/03/22/coronavirus-and-foldinghome-more-on-how-your-computer-helps-medical-research/">one about a certain pesky coronavirus.</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/04/oc-accelerate-your-large-builds-locally-with-distcc/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

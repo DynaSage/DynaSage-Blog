@@ -1,0 +1,25 @@
+---
+title: "This Windows Installer Installs Linux"
+date: 2024-05-06T01:42:00+05:30
+lastmod: 2024-05-06T01:42:02+05:30
+url: "/2024/05/this-windows-installer-installs-linux.html"
+labels: ["DIY Hacks", "Linux", "Windows"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg?w=800"
+snippet: "It may be a very long time since some readers have installed a copy of Windows, but it…"
+summary_text: "It may be a very long time since some readers have installed a copy of Windows, but it appears at one point during the installation there’s ..."
+description: ""
+blogger_id: "post-8102190304835031746"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="676256" data-permalink="https://hackaday.com/2024/05/05/this-windows-installer-installs-linux/win-linux-setup-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="win-linux-setup-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/05/win-linux-setup-featured.jpg?w=800" /></div><p>It may be a very long time since some readers have installed a copy of Windows, but it appears at one point during the installation there’s a step that asks you which OS version you would like to install. Normally this is populated by whichever Windows flavours come on the install medium, but [Naman Sood] has other ideas. How about <a href="https://prose.nsood.in/linux-from-windows-installer" target="_blank">a Windows installer with Alpine Linux as one of the choices</a>? Sounds good to us.</p>
+<p>You can see it in action in the video below the break. Indeed Alpine Linux appears as one of the choices, followed by the normal Windows licence accept screen featuring the GPL instead of any MS text. The rest of the installer talks about installing Windows, but we can forgive it not expecting a Linux install instead.</p>
+<p>So, the question we’re all asking is: how is it done? The answer lies in a WIM file, a stock Windows image which the installer unpacks onto your hard drive. The Linux distro needs to be installable onto an NTFS root partition, and to make it installable there’s a trick involving the Windows pre-installation environment.</p>
+<p>This is an amusing hack, but the guide admits it’s fragile and perhaps not the most useful. Even so, the sight of Linux in a Windows installer has to be worth it.</p>
+<p><span id="more-676179"></span></p>
+<p><iframe title="How To Install Linux [Easy Tutorial 2024]" width="800" height="450" src="https://www.youtube.com/embed/mJwueWvZRG8?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/05/this-windows-installer-installs-linux/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

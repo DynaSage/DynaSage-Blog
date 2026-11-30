@@ -1,0 +1,22 @@
+---
+title: "Motherboard Revived With Simplest 1.8V SPI Shifter Ever"
+date: 2024-03-08T05:33:00+05:30
+lastmod: 2024-03-08T05:33:35+05:30
+url: "/2024/03/motherboard-revived-with-simplest-18v.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?w=800"
+snippet: "If you have ever had to fix a modern desktop motherboard, you might have noticed that t…"
+summary_text: "If you have ever had to fix a modern desktop motherboard, you might have noticed that the BIOS (UEFI) SPI flash is 1.8V – which means you ca..."
+description: ""
+blogger_id: "post-5811247283050924090"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Probes connected from a Pi Pico board to the SPI flash chip, with other end of the probes connected tot the level shifter circuit resistors" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="665867" data-permalink="https://hackaday.com/?attachment_id=665867" data-orig-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_mobo_1v8_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/02/hadimg_mobo_1v8_feat.jpg?w=800" /></div><p>If you have ever had to fix a modern desktop motherboard, you might have noticed that the BIOS (UEFI) SPI flash is 1.8V – which means you can no longer use a Raspberry Pi or a CH341 adapter directly, and you’d need to use a 1.8V level shifter of some sort. Now, some of us can wait for a 1.8V level shifter adapter from an online store of your choosing, but [treble] got a “BIOS flash failed” motherboard from Facebook Marketplace, and <a href="https://github.com/bassusteur/aorus-b450-pro-repair/" target="_blank">decided to make it work immediately.</a></p>
+<p>She tells us a story about reviving the motherboard, and there’s one thing she shows that is interesting in particular – a very simple way to level shift 3.3V signals from a <a href="https://hackaday.com/2023/03/06/programming-spi-flash-chips-use-your-pico/">serprog-flashed Pi Pico</a> down to the 1.8V that the flash chip required, something you are guaranteed to be able to build out of the parts in your parts bin, only requiring nine resistors and an NPN transistor. If you ever need to reflash BIOS on a modern motherboard, take note. As for 1.8V rail, she ended up tapping the 1.8V power pin of the SPI chip the motherboard itself to power the chip while programming it.</p>
+<p>In the end, after swapping the two BIOS chips places and fixing a broken trace mishap, the motherboard booted, and works wonderfully to this day, a much-needed upgrade to [treble]’s toolkit that allows her to do RISC-V cross-compiling with ease nowadays. This is not the first time we see people reflash modern boards with 1.8V chips – if you want to learn more, check out <a href="https://hackaday.com/2021/12/26/bios-flashing-journey-writeup-puts-tutorials-to-shame/">this incredibly detailed writeup!</a> Need to do some further debugging? <a href="https://hackaday.com/2023/06/13/bios-post-card-built-using-raspberry-pi-pico/">Use your Pico as a POST card!</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/07/motherboard-revived-with-simplest-1-8v-spi-shifter-ever/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

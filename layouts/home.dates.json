@@ -1,0 +1,1 @@
+{{- $d := slice -}}{{- range partialCached "allposts" . "allposts" }}{{ $d = $d | append .Date.Unix }}{{ end -}}{{- $d | jsonify -}}

@@ -1,0 +1,24 @@
+---
+title: "Writing a RISC-V OS From Scratch"
+date: 2025-01-09T22:27:00+05:30
+lastmod: 2025-01-09T22:27:46+05:30
+url: "/2025/01/writing-risc-v-os-from-scratch.html"
+labels: ["Apps"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/01/os.png?w=800"
+snippet: "If you read Japanese, you might have seen the book “Design and Implementation of Microk…"
+summary_text: "If you read Japanese, you might have seen the book “Design and Implementation of Microkernels” by [Nu Tian Sheng]. An appendix covers how to..."
+description: ""
+blogger_id: "post-5022972407273893895"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="546" src="https://hackaday.com/wp-content/uploads/2025/01/os.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/01/os.png 800w, https://hackaday.com/wp-content/uploads/2025/01/os.png?resize=250,171 250w, https://hackaday.com/wp-content/uploads/2025/01/os.png?resize=400,273 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="752736" data-permalink="https://hackaday.com/2025/01/09/writing-a-risc-v-os-from-scratch/os-6/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/01/os.png" data-orig-size="800,546" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="os" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/01/os.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/01/os.png?w=800" /></div><p>If you read Japanese, you might have seen the book “<em>Design and Implementation of Microkernels</em>” by [Nu Tian Sheng]. An appendix covers how to write your own operating system for RISC-V in about 1,000 lines of code. Don’t speak Japanese? An <a href="https://operating-system-in-1000-lines.vercel.app/en" target="_blank">English version</a> is available free on the Web and on <a href="https://github.com/nuta/operating-system-in-1000-lines" target="_blank">GitHub</a>.</p>
+<p>The author points out that the original Linux kernel wasn’t much bigger (about 8,500 lines). The OS allows for paging, multitasking, a file system, and exception handling. It doesn’t implement interrupt handling, timers, inter-process communication, or handling of multiple processors. But that leaves you with something to do!</p>
+<p>The online book covers everything from booting using OpenSBI to building a command line shell. Honestly, we’d have been happier with some interrupt scheme and any sort of crude way to communicate and synchronize across processes, but the 1,000 line limit is draconian.</p>
+<p>Since the project uses QEMU as an emulation layer, you don’t even need any special hardware to get started. Truthfully, you probably won’t want to use this for a production project, but for getting a detailed understanding of operating systems or RISC-V programming, it is well worth a look.</p>
+<p>If you want something more production-ready, you have <a href="https://hackaday.com/2024/11/13/making-sense-of-real-time-operating-systems-in-2024/">choices</a>. Or, <a href="https://hackaday.com/2024/10/15/antirtos-no-rtos-needed/">stop using an OS at all</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/01/09/writing-a-risc-v-os-from-scratch/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

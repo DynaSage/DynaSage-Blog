@@ -1,0 +1,74 @@
+---
+title: "Ben Eater vs. Microsoft BASIC"
+date: 2025-04-06T16:02:00+05:30
+lastmod: 2025-04-06T16:02:54+05:30
+url: "/2025/04/ben-eater-vs-microsoft-basic.html"
+labels: ["Microsoft", "Retro Computing"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?w=800"
+snippet: "Ben Eater Brings Microsoft BASIC to Life on a Breadboard Computer Ben Eater Brings Micr…"
+summary_text: "Ben Eater Brings Microsoft BASIC to Life on a Breadboard Computer Ben Eater Brings Microsoft BASIC to Life on a Breadboard Computer Ben Eate..."
+description: ""
+blogger_id: "post-947267862233581032"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben Eater Brings Microsoft BASIC to Life on a Breadboard Computer</title>
+    <meta name="description" content="Ben Eater successfully ports 1977 MS BASIC to his 6502 breadboard computer, exploring its inner workings and extending its functionality.  Dive into this fascinating three-part video series.">
+</head>
+<body>
+
+    <h1>Ben Eater Brings Microsoft BASIC to Life on a Breadboard Computer</h1>
+
+    <div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?w=800" class="attachment-large size-large wp-post-image" alt="Ben Eater's Breadboard Computer Running MS BASIC" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg 1920w, https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?resize=1536,864 1536w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="770624" data-permalink="https://hackaday.com/2025/04/05/ben-eater-vs-microsoft-basic/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg" data-orig-size="1920,1080" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/reverse-engineering-microsoft-basic-avvkgwr-sfq-webm-shot0001.jpg?w=800" /></div>
+
+    <p>Ben Eater, known for his breadboard 6502 computer project, has achieved another impressive feat: running Microsoft BASIC on this homemade system. This remarkable accomplishment is documented in a captivating three-part video series.</p>
+
+    <h2>Bringing 1977 BASIC to the Modern Breadboard</h2>
+
+    <p>The first video focuses on the initial challenge of getting the 1977 version of MS BASIC operational on the 6502 breadboard computer. Ben Eater delves into the intricacies of how MS BASIC adapts to different computer architectures, effectively defining his own custom architecture along the way. This video provides a detailed look into the inner workings of this early version of BASIC.</p>
+    <p><a href="https://www.youtube.com/watch?v=XlbPnihCM0E" target="_blank">Watch the first video: Getting BASIC Up and Running</a></p>
+
+
+
+    <h2>Connecting BASIC to the LCD Display</h2>
+
+    <p>With BASIC functioning, the next two videos tackle the task of integrating it with the breadboard's peripherals, specifically an LCD display.  Initially, Ben uses the familiar POKE command, a staple for BASIC programmers, to send data to the LCD. However, this method proves too slow. To overcome this limitation, he develops a custom <code>LCDPRINT</code> command written in assembly language, significantly boosting performance.</p>
+    <p><a href="https://www.youtube.com/watch?v=gOwi2p1pzVM" target="_blank">Watch the second video: Hacking Microsoft BASIC</a></p>
+
+
+    <h2>Diving Deep into String Parsing</h2>
+
+    <p>The final hurdle involves enabling the <code>LCDPRINT</code> command to handle strings, such as <code>LCDPRINT “Hello world”</code>.  This seemingly simple task leads Ben down a fascinating rabbit hole into the inner workings of MS BASIC.  He explores how the language parses strings, handles evaluations, and manages memory. This deep dive provides valuable insights for anyone interested in understanding the underlying mechanisms of MS BASIC.  The video showcases the use of <code>wozmon</code>, a powerful tool for low-level debugging and exploration.</p>
+    <p><a href="https://www.youtube.com/watch?v=aVVKgwr_SfQ" target="_blank">Watch the third video: Reverse Engineering Microsoft BASIC</a></p>
+
+
+    <h2>A Learning Experience for Everyone</h2>
+
+    <p>Throughout the series, Ben Eater delivers his signature clear and accessible explanations, breaking down complex concepts into digestible segments.  Whether you're a seasoned programmer or just starting your coding journey, this video series offers a captivating look at the intricacies of retro computing and software development.  The project, inspired by Bill Gates' recent discussion of Altair BASIC, showcases a direct descendant of that foundational language.</p>
+
+
+    <p>Thanks to Mark Stevens for bringing this project to our attention!</p>
+
+    <h2>The Videos</h2>
+
+
+    <p><iframe loading="lazy" title="Running MSBASIC on my breadboard 6502 computer" width="800" height="450" src="https://www.youtube.com/embed/XlbPnihCM0E?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+
+    <p><iframe loading="lazy" title="Hacking Microsoft BASIC" width="800" height="450" src="https://www.youtube.com/embed/gOwi2p1pzVM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+
+    <p><iframe loading="lazy" title="Reverse engineering Microsoft BASIC" width="800" height="450" src="https://www.youtube.com/embed/aVVKgwr_SfQ?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/05/ben-eater-vs-microsoft-basic/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

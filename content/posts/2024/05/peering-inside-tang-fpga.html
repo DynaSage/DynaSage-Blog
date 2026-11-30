@@ -1,0 +1,26 @@
+---
+title: "Peering Inside the Tang FPGA"
+date: 2024-05-07T07:37:00+05:30
+lastmod: 2024-05-07T07:37:25+05:30
+url: "/2024/05/peering-inside-tang-fpga.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/05/fpga.png?w=800"
+snippet: "[Greg] has been working with the Tang Nano 9K FPGA board. He wanted to use the Gowin An…"
+summary_text: "[Greg] has been working with the Tang Nano 9K FPGA board. He wanted to use the Gowin Analysis Oscilloscope (GAO) to build an internal monito..."
+description: ""
+blogger_id: "post-5762344587815778129"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/05/fpga.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/05/fpga.png 800w, https://hackaday.com/wp-content/uploads/2024/05/fpga.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/05/fpga.png?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="676273" data-permalink="https://hackaday.com/2024/05/06/peering-inside-the-tang-fpga/fpga-38/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/05/fpga.png" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="fpga" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/05/fpga.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/05/fpga.png?w=800" /></div><p>[Greg] has been working with the Tang Nano 9K FPGA board. He wanted to use the Gowin Analysis Oscilloscope (GAO) to build an internal monitor into the device for probing internal points. The problem is that the documentation is a bit lacking, so he made a video <a href="https://www.youtube.com/watch?v=j7pyvmNUNWc" target="_blank">showing how to make it work</a> to help us all out.</p>
+<p>The idea for this isn’t unique, although for some vendors, getting this capability requires you to buy a license or the free versions are limited. We were disappointed, as was [Greg], that he had to run Windows to get the software to work.</p>
+<p><span id="more-676270"></span></p>
+<p>The software seems capable, although we were interested in how much of the chip’s resources the integrated logic analyzer uses. We know from experience that being able to have a bird’s eye view of the signals inside the FPGA greatly simplifies debugging.</p>
+<p>The Tang boards contain GWIN-1 FPGAs with different gate counts. We assume this software will work with any of the devices, regardless of the size. We’d love to know how to make this work on Linux, even if it takes a VM or WINE. In addition, the program has a number of options and features that either don’t work or aren’t clear what they are supposed to do. If you have any insight on any of this, be sure to share it with [Greg] and the rest of us.</p>
+<p>We’ve rolled <a href="https://hackaday.com/2018/10/12/logic-analyzers-for-fpgas-a-verilog-odyssey/">our own version of this</a> that is portable. We’ve looked at this <a href="https://hackaday.com/2019/11/03/the-5-fpga/">FPGA before</a> and it is dirt cheap.</p>
+<p><iframe title="Gowin Analysis Oscilloscope on the Tang Nano 9K FPGA Board" width="800" height="450" src="https://www.youtube.com/embed/j7pyvmNUNWc?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/06/peering-inside-the-tang-fpga/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

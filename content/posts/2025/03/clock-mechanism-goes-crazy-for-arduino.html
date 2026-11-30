@@ -1,0 +1,26 @@
+---
+title: "Clock Mechanism Goes Crazy for Arduino"
+date: 2025-03-10T07:45:00+05:30
+lastmod: 2025-03-10T07:45:28+05:30
+url: "/2025/03/clock-mechanism-goes-crazy-for-arduino.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/03/clock.png?w=800"
+snippet: "You’ve doubtless seen those ubiquitous clock modules, especially when setting clocks fo…"
+summary_text: "You’ve doubtless seen those ubiquitous clock modules, especially when setting clocks for daylight savings time. You know the ones: a single ..."
+description: ""
+blogger_id: "post-5151261810015539922"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="600" src="https://hackaday.com/wp-content/uploads/2025/03/clock.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/03/clock.png 800w, https://hackaday.com/wp-content/uploads/2025/03/clock.png?resize=250,188 250w, https://hackaday.com/wp-content/uploads/2025/03/clock.png?resize=400,300 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="767002" data-permalink="https://hackaday.com/2025/03/09/clock-mechanism-goes-crazy-for-arduino/clock-75/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/03/clock.png" data-orig-size="800,600" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="clock" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/03/clock.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/03/clock.png?w=800" /></div><p>You’ve doubtless seen those ubiquitous clock modules, especially when setting clocks for daylight savings time. You know the ones: a single AA battery, a wheel to set the time, and two or three hands to show the time. They are cheap and work well enough. But [Playful Technology] wanted to <a href="https://www.youtube.com/watch?v=v142dbmIYq0" target="_blank">control the hands with an Arduino directly</a> and, in the process, he shows us how these modules work.</p>
+<p>If you’ve never studied the inside of these clock modules, you may be surprised about how they actually work. A crystal oscillator pulses a relatively large electromagnet. A small plastic gear has a magnetic ring and sits near the electromagnet.</p>
+<p>Each time the polarity of the electromagnet flips, the ring turns 180 degrees to face the opposite magnetic pole to the electromagnet. This turns the attached gear which is meshed with other gears to divide the rotation rate down to once per 24 hours, once per hour, and once per minute. Pretty clever.</p>
+<p>That makes it easy to control the hands. You simply detach the electromagnet from the rest of the circuit and control it yourself. The module he used had a mechanical limitation that prevents the hands from moving well at more than about 100 times normal speed.</p>
+<p>We wondered how he made the hands reverse and, apparently, there is a way to get the drive gear to move in reverse, but it isn’t always reliable. Of course, you could also replace the drive mechanism with something like an RC servo or other motor and it sounds like he has done this and plans to show it off in another video.</p>
+<p>We’ve seen the <a href="https://hackaday.com/2023/07/21/turning-a-quartz-clock-module-into-a-time-reference/">opposite trick</a> before, too. If you really want an easy-to-control analog clock, <a href="https://hackaday.com/2024/03/01/educational-arduino-clock-uses-analog-meters-for-display/">try this one</a><span id="more-767000"></span></p>
+<p><iframe title="How to Create a Crazy Analog Clock!" width="800" height="450" src="https://www.youtube.com/embed/v142dbmIYq0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/09/clock-mechanism-goes-crazy-for-arduino/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,6 @@
+{{- /* Posts grouped by "2006" and "2006/01", computed once per build. */ -}}
+{{- $posts := partialCached "allposts" . "allposts" -}}
+{{- $m := dict -}}
+{{- range $posts.GroupByDate "2006" }}{{ $m = merge $m (dict .Key .Pages) }}{{ end -}}
+{{- range $posts.GroupByDate "2006/01" }}{{ $m = merge $m (dict .Key .Pages) }}{{ end -}}
+{{- return $m -}}

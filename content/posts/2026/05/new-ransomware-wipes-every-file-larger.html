@@ -1,0 +1,176 @@
+---
+title: "New ransomware wipes every file larger than 128 KB"
+date: 2026-05-06T12:42:09+05:30
+lastmod: 2026-05-06T12:42:09+05:30
+url: "/2026/05/new-ransomware-wipes-every-file-larger.html"
+labels: ["Security"]
+author: "Utsanjan Maity"
+image: "https://helios-i.mashable.com/imagery/articles/05L1ASnNonNAe9PkFrMvaRd/hero-image.jpg"
+snippet: "VECT 2.0: The Broken Ransomware That Destroys Files Instead of Locking Them In the ever…"
+summary_text: "VECT 2.0: The Broken Ransomware That Destroys Files Instead of Locking Them In the ever-evolving world of cybercrime, new threats emerge con..."
+description: ""
+blogger_id: "post-4468957974423651987"
+comments: true
+comment_count: 0
+release: published
+---
+<body>
+    <img src="https://helios-i.mashable.com/imagery/articles/05L1ASnNonNAe9PkFrMvaRd/hero-image.jpg" alt="Phishing Cyber Security Ransomware Fingerprint Email Encrypted Technology">
+
+    <h1>VECT 2.0: The Broken Ransomware That Destroys Files Instead of Locking Them</h1>
+
+    <p>In the ever-evolving world of cybercrime, new threats emerge constantly, each designed to exploit vulnerabilities and extort money from victims. However, a recently discovered ransomware strain, dubbed VECT 2.0, presents a peculiar and particularly cruel twist: it's so poorly coded that it accidentally destroys the very files it's supposed to hold for ransom. For organizations and individuals who fall victim to this digital menace, paying the ransom becomes utterly futile, as the attackers themselves cannot recover the data.</p>
+
+    <p>This alarming discovery was brought to light by cybersecurity experts at <a href="https://research.checkpoint.com/2026/vect-ransomware-by-design-wiper-by-accident/" target="_blank" data-ga-click="1" data-ga-label="$text" data-ga-item="text-link" data-ga-module="content_body">Check Point Research</a>. Their detailed findings, published recently, exposed the severe dangers of VECT 2.0, a Ransomware-as-a-Service (RaaS) operation that made its debut on a Russian-language cybercrime forum in 2025. What makes VECT 2.0 stand out, not just for its malicious intent but for its sheer incompetence, is a critical programming flaw that turns it into a data-destroying "wiper" rather than a data-locking "encryptor."</p>
+
+    <h2>Understanding Ransomware: A Digital Extortion Scheme</h2>
+
+    <p>Before diving deeper into the specifics of VECT 2.0's catastrophic flaw, it's helpful to understand what ransomware is and how it typically operates. Ransomware is a type of malicious software that blocks access to a computer system or encrypts its files until a sum of money (the "ransom") is paid. It's a highly profitable form of cybercrime that has plagued businesses, government agencies, and individuals worldwide for years.</p>
+
+    <p>The process usually unfolds like this:</p>
+    <ol>
+        <li>  <b>Infection:</b> The ransomware typically infiltrates a system through various methods, such as phishing emails (where victims are tricked into opening malicious attachments or clicking dangerous links), exploiting software vulnerabilities, or via compromised websites.</li>
+        <li>  <b>Encryption:</b> Once inside, the ransomware quickly spreads and encrypts important files, making them unreadable and inaccessible to the user. This encryption uses complex mathematical algorithms, transforming readable data into scrambled code.</li>
+        <li>  <b>Ransom Demand:</b> After encryption, the attacker displays a ransom note, usually on the victim's screen or in a text file. This note explains what has happened, demands a payment (often in cryptocurrency like Bitcoin to ensure anonymity), and provides instructions on how to pay and how to receive the decryption key.</li>
+        <li>  <b>Decryption (or Not):</b> If the victim pays the ransom, the attackers are supposed to provide a decryption key or tool that restores access to the encrypted files. However, there's no guarantee that attackers will honor their word, and many victims find that even after paying, their files remain locked or partially recovered.</li>
+    </ol>
+    <p>The core promise of traditional ransomware, albeit a malicious one, is that your data is not destroyed, merely held hostage. With the right key, it can be unlocked. This promise, however, is entirely broken by VECT 2.0.</p>
+
+    <h2>VECT 2.0's Fatal Flaw: Destruction, Not Encryption</h2>
+
+    <p>The most shocking revelation from Check Point Research is that VECT 2.0 contains a fundamental coding error that prevents it from performing its intended function. Instead of securely encrypting files that can later be decrypted, it permanently destroys any file exceeding a certain size. This threshold is incredibly small: just 128 kilobytes.</p>
+
+    <p>To put that into perspective, 128 kilobytes is smaller than many common digital items. A typical email attachment, a medium-sized image, most database entries, nearly all documents (Word, Excel, PDF), and certainly any backup files or virtual machine disks will easily surpass this size limit. This means that virtually every file of any significant value to a victim is not merely locked away but irreversibly wiped from existence.</p>
+
+    <h3>The "Cryptographic Nonce" Mishap</h3>
+
+    <p>To understand the technical blunder, we need to briefly touch upon how encryption works. When ransomware scrambles a file, it uses an encryption key. For the decryption to work, it also often needs to save a unique piece of data known as a <a href="https://www.okta.com/identity-101/nonce/" target="_blank" data-ga-click="1" data-ga-label="$text" data-ga-item="text-link" data-ga-module="content_body">cryptographic nonce</a>. A "nonce" (number used once) is a random or pseudo-random number generated for cryptographic communication. It's like a secret code or a specific parameter that, when combined with the encryption key, allows the data to be unscrambled correctly. Without the correct nonce, even if you have the key, decryption might fail or result in corrupted data.</p>
+
+    <p>VECT 2.0's critical error lies in how it handles these nonces for larger files. For files exceeding the 128 KB limit, the malware is programmed to generate four of these unique cryptographic nonces. However, due to a severe programming mistake, it fails to store each nonce separately. Instead, it continuously overwrites the previous nonce with the new one in the same storage location. Imagine trying to write four different secret combinations on a single sticky note, but each time you write a new one, you erase the old one. By the time you're done, only the very last combination remains, and the first three are lost forever.</p>
+
+    <p>This is precisely what happens with VECT 2.0. By the time the encryption process for a large file is completed, three of the four crucial nonces are gone, irrevocably replaced by the last one. As a result, the scrambled data for that file cannot be properly unscrambled. It becomes permanently unreadable – not just for the victim, but also for security researchers trying to help, and critically, even for the attackers themselves. They literally throw away the keys to the very data they are trying to hold hostage.</p>
+
+    <h2>The Tragic Irony: Paying for Nothing</h2>
+
+    <p>The implications of this flaw are profound and devastating for victims. In a typical ransomware attack, there's always the dreadful dilemma: should you pay the ransom? While cybersecurity experts almost universally advise against paying ransoms (as it fuels the criminal enterprise and doesn't guarantee data recovery), for some organizations facing critical data loss, it's a desperate last resort. With VECT 2.0, however, that agonizing decision is made moot. Paying the ransom is utterly pointless.</p>
+
+    <p>The attackers, even if they wanted to, cannot provide a working decryption key because they themselves have destroyed the necessary components to recover the data. The data is not encrypted; it's wiped. This transforms VECT 2.0 from a ransomware threat into a pure data destruction tool, a "wiper" masquerading as an encryptor.</p>
+
+    <div class="flex mx-auto mt-8 w-full max-w-3xl font-sans text-lg leading-normal md:text-xl md:leading-7">
+        <span class="font-bold text-primary-400">SEE ALSO:</span>
+        <a href="https://mashable.com/article/iran-linked-hackers-cyberattack-stryker" class="flex items-center text-secondary-300">
+            <span class="ml-1">Iran-linked hackers launch cyberattack against U.S. medtech company Stryker</span>
+            <svg class="ml-1 w-4 h-4 font-normal fill-current"><use href="https://mashable.com/images/icons/spritemap.svg#sprite-arrow-right-thin"></use></svg>
+        </a>
+    </div>
+
+    <h2>Amateur Hour: A Closer Look at VECT 2.0's Incompetence</h2>
+
+    <p>The nonce mishap isn't the only sign of VECT 2.0's shoddy craftsmanship. Check Point's analysis uncovered a litany of other amateur mistakes and unimplemented features within the malware's code. These included:</p>
+    <ul>
+        <li>  <b>Non-Functional Features:</b> Advertised capabilities and settings that were simply broken or never fully implemented.</li>
+        <li>  <b>Unused Evasion Tools:</b> Security evasion tools that were built into the malware but never activated, meaning they lay dormant and useless.</li>
+        <li>  <b>Self-Cancelling Obfuscation:</b> An attempt at "obfuscation" &mdash; a technique to make the code harder for security researchers to understand &mdash; that accidentally canceled itself out. This made the code *easier* to read, providing researchers with a clearer view of its inner workings and flaws.</li>
+    </ul>
+    <p>These findings paint a picture of a poorly developed piece of malware, likely created by inexperienced developers who lack a deep understanding of secure coding practices or even basic operational security.</p>
+
+    <h2>Ransomware-as-a-Service (RaaS): Lowering the Bar for Cybercrime</h2>
+
+    <p>While VECT 2.0 might be technically incompetent, its potential reach is a cause for significant concern. This is largely due to its nature as a Ransomware-as-a-Service (RaaS) operation. RaaS is a business model where ransomware developers create the malicious software and then lease it out to affiliates (other cybercriminals) who carry out the attacks. The developers typically receive a percentage of each successful ransom payment.</p>
+
+    <p>This model significantly lowers the barrier to entry for cybercrime. Individuals or groups without advanced coding skills can simply buy or subscribe to a ready-made ransomware kit and launch attacks. VECT 2.0 further amplified this by partnering with BreachForums, one of the internet's largest hacking communities. This partnership granted every registered user on the platform free access to the VECT 2.0 ransomware toolkit.</p>
+
+    <p>Even though Check Point has characterized these attacks as "novice work," arming a vast community of potential attackers with a destructive, even if broken, weapon is incredibly dangerous. The sheer volume of potential deployments increases the risk of innocent victims being affected, regardless of the malware's technical sophistication.</p>
+
+    <h2>Why Even "Broken" Ransomware Poses a Serious Threat</h2>
+
+    <p>The story of VECT 2.0 serves as a stark reminder that even poorly designed cyber weapons can cause immense damage. Here's why:</p>
+    <ul>
+        <li>  <b>Widespread Distribution:</b> The RaaS model and free access to toolkits mean that many inexperienced actors can deploy it. The more widely deployed, the higher the chance of successful infections.</li>
+        <li>  <b>Unpredictable Outcomes:</b> Unlike well-engineered ransomware where data recovery (after payment or with a security solution) is sometimes possible, VECT 2.0's unpredictable destruction adds another layer of chaos and despair for victims.</li>
+        <li>  <b>Resource Drain:</b> Even if the attackers don't profit, organizations still have to spend significant time, money, and resources to recover from an attack, reconstruct data, and bolster their defenses.</li>
+        <li>  <b>Reputational Damage:</b> A successful cyberattack, regardless of the attacker's skill level, can severely damage an organization's reputation and customer trust.</li>
+    </ul>
+
+    <h2>Protecting Your Digital Assets: Essential Cybersecurity Measures</h2>
+
+    <p>The discovery of VECT 2.0 reinforces the critical importance of robust cybersecurity practices. Since even "broken" malware can be incredibly destructive, prevention and preparedness are your best defenses. Here's a comprehensive guide to protecting yourself and your organization:</p>
+
+    <h3>1. Implement a Robust Backup Strategy</h3>
+    <p>This is arguably the single most important defense against ransomware, especially against destructive variants like VECT 2.0. Your backup strategy should include:</p>
+    <ul>
+        <li>  <b>3-2-1 Rule:</b> Have at least three copies of your data, stored on two different media types, with one copy offsite (or offline).</li>
+        <li>  <b>Offline/Immutable Backups:</b> Ensure that at least one set of backups is completely disconnected from your network (air-gapped) or stored in an immutable format that cannot be altered or encrypted by malware. This is your last line of defense.</li>
+        <li>  <b>Regular Testing:</b> Regularly test your backups to ensure they are recoverable and contain all critical data. A backup is only as good as its ability to be restored.</li>
+    </ul>
+
+    <h3>2. Educate Your Employees</h3>
+    <p>Human error is a leading cause of ransomware infections. Comprehensive cybersecurity awareness training for all employees is essential:</p>
+    <ul>
+        <li>  <b>Phishing Recognition:</b> Teach employees how to identify and report suspicious emails, links, and attachments. Conduct simulated phishing campaigns to reinforce learning.</li>
+        <li>  <b>Strong Passwords & Multi-Factor Authentication (MFA):</b> Enforce the use of strong, unique passwords and implement MFA on all accounts, especially for critical systems and cloud services.</li>
+        <li>  <b>Safe Browsing Habits:</b> Instruct employees on safe internet usage, avoiding suspicious websites and downloads.</li>
+    </ul>
+
+    <h3>3. Keep Software Updated (Patch Management)</h3>
+    <p>Cybercriminals frequently exploit known vulnerabilities in operating systems and applications. Regular patching is vital:</p>
+    <ul>
+        <li>  <b>Automated Updates:</b> Enable automatic updates where possible for operating systems and critical software.</li>
+        <li>  <b>Prioritize Patches:</b> Establish a system to prioritize and apply security patches, especially for known critical vulnerabilities.</li>
+    </ul>
+
+    <h3>4. Use Endpoint Protection (Antivirus/EDR)</h3>
+    <p>Install and maintain reputable antivirus software or more advanced Endpoint Detection and Response (EDR) solutions on all devices. These tools can detect and block malicious activity, including ransomware:</p>
+    <ul>
+        <li>  <b>Real-time Protection:</b> Ensure real-time scanning is active.</li>
+        <li>  <b>Regular Scans:</b> Schedule regular full system scans.</li>
+        <li>  <b>Advanced Threat Detection:</b> EDR solutions offer more sophisticated behavioral analysis to catch new and evolving threats.</li>
+    </ul>
+
+    <h3>5. Implement Network Segmentation</h3>
+    <p>Dividing your network into smaller, isolated segments can limit the spread of ransomware if an infection occurs. If one segment is compromised, the ransomware cannot easily jump to others, containing the damage.</p>
+
+    <h3>6. Control Access and Permissions</h3>
+    <p>Adopt the principle of least privilege, meaning users and applications should only have the minimum level of access necessary to perform their functions. This limits the damage a compromised account can inflict.</p>
+
+    <h3>7. Web and Email Filtering</h3>
+    <p>Utilize web and email filtering solutions to block malicious websites, phishing attempts, and suspicious attachments before they reach your users.</p>
+
+    <h3>8. Prepare an Incident Response Plan</h3>
+    <p>Even with the best defenses, an attack can still happen. Having a well-defined incident response plan is crucial:</p>
+    <ul>
+        <li>  <b>Containment:</b> Steps to isolate affected systems.</li>
+        <li>  <b>Eradication:</b> Procedures for removing the malware.</li>
+        <li>  <b>Recovery:</b> How to restore data and systems from backups.</li>
+        <li>  <b>Post-Incident Review:</b> Learning from the incident to improve future defenses.</li>
+    </ul>
+
+    <h2>If You're Hit: What to Do When Disaster Strikes</h2>
+
+    <p>Discovering your systems are infected with ransomware is a harrowing experience. Here’s a general guide on immediate steps, especially relevant when facing a destructive threat like VECT 2.0:</p>
+
+    <ol>
+        <li>  <b>Isolate Infected Systems:</b> Immediately disconnect any infected devices from the network to prevent the ransomware from spreading further. This means pulling network cables or disabling Wi-Fi.</li>
+        <li>  <b>Do NOT Pay the Ransom:</b> With VECT 2.0, paying the ransom is completely useless as your files are destroyed, not encrypted. In general, security experts advise against paying as it funds cybercrime and doesn't guarantee recovery.</li>
+        <li>  <b>Report the Incident:</b> Contact relevant authorities (e.g., FBI, CISA, local police cybercrime unit) and your cybersecurity incident response team or IT professionals.</li>
+        <li>  <b>Engage Experts:</b> If your organization lacks in-house cybersecurity expertise, immediately bring in external cybersecurity firms specializing in incident response and forensic analysis.</li>
+        <li>  <b>Restore from Backups:</b> Your primary goal will be to restore your systems and data from your clean, verified backups. This highlights why robust, offline backups are so critical.</li>
+        <li>  <b>Perform Forensic Analysis:</b> Understand how the infection occurred to patch vulnerabilities and prevent future attacks.</li>
+        <li>  <b>Communicate:</b> Inform relevant stakeholders (employees, customers, regulators) if data breaches or service disruptions have occurred, following legal and ethical guidelines.</li>
+    </ol>
+
+    <h2>The Ever-Evolving Battlefield of Cyber Threats</h2>
+
+    <p>The emergence of VECT 2.0 is a stark reminder of the dynamic nature of cyber threats. While some attackers operate with sophisticated tools and techniques, others, like the creators of VECT 2.0, may produce flawed but still highly destructive malware. The democratization of cybercrime through models like RaaS ensures that even amateurish efforts can have widespread and devastating consequences.</p>
+
+    <p>The cybersecurity landscape is a continuous arms race. Attackers constantly seek new vulnerabilities and methods, while defenders strive to build stronger, more resilient systems. Staying informed about new threats, maintaining vigilance, and investing in robust security measures are not just best practices; they are essential for survival in the digital age.</p>
+
+    <h2>Conclusion: Vigilance and Preparedness are Key</h2>
+
+    <p>VECT 2.0 is a unique and unfortunate chapter in the history of ransomware. It's a prime example of a cyber weapon that fails in its malicious intent to extort, yet succeeds tragically in its accidental capacity to destroy. For victims, it offers no hope of recovery through ransom payment, cementing the fact that prevention and recovery strategies are paramount.</p>
+
+    <p>Organizations and individuals must double down on their cybersecurity efforts. Strong, regularly tested backups, comprehensive employee training, up-to-date software, and proactive threat detection are not optional but fundamental requirements. In a world where even poorly coded threats can cause irreparable damage, our best defense lies in unwavering vigilance and meticulous preparedness.</p>
+</body><br>
+<br>
+from <a href="https://mashable.com/article/new-ransomware-wipes-every-file-larger-than-128kb">Mashable</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

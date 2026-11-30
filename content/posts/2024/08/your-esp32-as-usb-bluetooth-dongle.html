@@ -1,0 +1,22 @@
+---
+title: "Your ESP32 As A USB Bluetooth Dongle"
+date: 2024-08-04T22:40:00+05:30
+lastmod: 2024-08-04T22:40:33+05:30
+url: "/2024/08/your-esp32-as-usb-bluetooth-dongle.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg?w=800"
+snippet: "Using Bluetooth on a desktop computer is now such a seamless process; it’s something bu…"
+summary_text: "Using Bluetooth on a desktop computer is now such a seamless process; it’s something built-in and just works. Behind that ubiquity is a prot..."
+description: ""
+blogger_id: "post-2234301100509337341"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="487753" data-permalink="https://hackaday.com/2021/07/21/its-linux-but-on-an-esp32/esp32-linux-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="esp32-linux-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2021/07/esp32-linux-featured.jpg?w=800" tabindex="0" role="button" /></div><p>Using Bluetooth on a desktop computer is now such a seamless process; it’s something built-in and just <em>works</em>. Behind that ubiquity is a protocol layer called HCI, or Host Controller Interface, a set of commands allowing a host computer to talk to a Bluetooth interface.  That interface doesn’t have to be special, and [Dakhnod] is here to show us that <a href="https://github.com/dakhnod/ESP32-Bluetooth-USB-dongle" target="_blank">it can be done with an ESP32 microcontroller through its USB interface</a>.</p>
+<p>The linked repository doesn’t tell us which of the ESP32 variants it works with, but since not all of them have a USB peripheral we’re guessing one of the newer variety. It works with Linux computers, and we’re told it should work with Windows too if a HCI driver is present. We might ask ourselves why such a project is necessary given the ubiquity of Bluetooth interfaces, but for us it’s provided the impetus to read up on <a href="https://www.amd.e-technik.uni-rostock.de/ma/gol/lectures/wirlec/bluetooth_info/hci.html" target="_blank">how it all works</a>.</p>
+<p>We can’t find anyone else in our archive who’s made a Bluetooth dongle in this way, but we’ve certainly seen sniffing of HCI commands <a href="https://hackaday.com/2021/05/02/soundbar-bested-by-virtual-android-bluetooth-sniffer/">to reverse engineer a speaker’s communications</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/04/your-esp32-as-a-usb-bluetooth-dongle/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

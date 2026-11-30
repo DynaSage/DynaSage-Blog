@@ -1,0 +1,9 @@
+{{ define "error" }}
+<!-- Halaman Error 404-->
+<section class='error-container'>
+<div class='error-content'>
+<script src='https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js'></script>
+<h3><span><div class='error-svg'><lottie-player autoplay='true' background='transparent' loop='true' speed='1' src='https://assets4.lottiefiles.com/packages/lf20_eeiizama.json' style='width: 300px; height: 300px;'></lottie-player></div></span></h3>{{ with site.Data.settings.custom404 }}{{ . | safeHTML }}{{ else }}<p>Requested page can't be found.<br>Why don't you browse around?</p>{{ end }}<a class='button' href='{{ site.Home.Permalink }}'>Back to home</a>
+</div></section>
+<script src='/js/redirects.js'></script>
+{{ end }}

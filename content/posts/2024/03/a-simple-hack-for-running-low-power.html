@@ -1,0 +1,22 @@
+---
+title: "A Simple Hack For Running Low-Power Gear From a USB Battery Pack"
+date: 2024-03-05T22:42:00+05:30
+lastmod: 2024-03-05T22:42:58+05:30
+url: "/2024/03/a-simple-hack-for-running-low-power.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?w=800"
+snippet: "We’ve all been there. You’ve cooked up some little microcontroller project, but you nee…"
+summary_text: "We’ve all been there. You’ve cooked up some little microcontroller project, but you need to unhook it from your dev PC and go mobile. There’..."
+description: ""
+blogger_id: "post-6908741763575858571"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="449" src="https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg 1073w, https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?resize=250,140 250w, https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?resize=400,224 400w, https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?resize=800,449 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="665709" data-permalink="https://hackaday.com/2024/03/05/a-simple-hack-for-running-low-power-gear-from-a-usb-battery-pack/current-with100_92a346/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg" data-orig-size="1073,602" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="current-with100_92a346" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/02/current-with100_92a346-e1709203004172.jpg?w=800" /></div><p>We’ve all been there. You’ve cooked up some little microcontroller project, but you need to unhook it from your dev PC and go mobile. There’s just one problem — you haven’t worked up a battery solution yet. “No problem!” you exclaim. “I’ll just use a USB battery pack!” But the current draw is too low, and the pack won’t stay on. “Blast!” you exclaim, because you’ve been watching too much <em>Family Guy</em> or something.</p>
+<p>[PatH] had this very problem recently, <a href="http://www.whiskeytangohotel.com/2024/02/usb-jump-battery-hack-for-meshtastic.html" target="_blank">when trying to work with Meshtastic running on a RAKwireless WisBlock Base Board.</a> You’re supposed to hook up your own rechargeable LiPo battery, but [PatH] was in a hurry. Instead, a USB battery pack was pressed into service, but it kept shutting down. The simple trick was to just add a 100-ohm resistor across the device’s battery terminals. That took the current draw from just 15 mA up to 53 mA, which was enough to keep portable USB power banks interested in staying switched on.</p>
+<p>It’s an easy hack for an oddball problem, and it just might get you out of a bind one day. If you’ve got any nifty tricks like this up your sleeve, don’t hesitate to <a href="http://hackaday.com/submit-a-tip">let us know!</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/03/05/a-simple-hack-for-running-low-power-gear-from-a-usb-battery-pack/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

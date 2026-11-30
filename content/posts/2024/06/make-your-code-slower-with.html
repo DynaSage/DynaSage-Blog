@@ -1,0 +1,32 @@
+---
+title: "Make Your Code Slower With Multithreading"
+date: 2024-06-08T07:54:00+05:30
+lastmod: 2024-06-08T07:54:26+05:30
+url: "/2024/06/make-your-code-slower-with.html"
+labels: ["Apps", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?w=800"
+snippet: "https://chatgpt.com/c/7c89fd59-2018-4958-9e8d-214daaa84f99 \" data-image-caption=\"\" data…"
+summary_text: "https://chatgpt.com/c/7c89fd59-2018-4958-9e8d-214daaa84f99 \" data-image-caption=\"\" data-medium-file=\"https://hackaday.com/wp-content/uploads..."
+description: ""
+blogger_id: "post-3117565771445376032"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png 1792w, https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="683855" data-permalink="https://hackaday.com/2024/06/07/make-your-code-slower-with-multithreading/dall-e-abstract-multithreading/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png" data-orig-size="1792,1008" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="DALL-E-abstract-multithreading" data-image-description="<p>https://chatgpt.com/c/7c89fd59-2018-4958-9e8d-214daaa84f99</p>
+" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/DALL-E-abstract-multithreading.png?w=800" /></div><p>With the performance of modern CPU <em>cores</em> plateauing recently, the main performance gains are with multiple cores and multithreaded applications. Typically, a fast GPU is only so mind-bogglingly quick because thousands of cores operate in parallel on the same set of tasks. So, it would seem prudent for our applications to try to code in a multithreaded fashion to take advantage of this parallelism. Or so it would seem, but as [Marc Brooker] illustrates, <a href="https://brooker.co.za/blog/2014/12/06/random.html" target="_blank">it’s not as simple as one would assume</a>, and it’s very easy to end up with far worse overall performance and no easy way to fix it.</p>
+<p>[Marc] was rerunning an old experiment to calculate the expected number of birthdays in a shared group of people using brute force. The experiment was essentially a tight loop running a pseudorandom number generator, the standard libc rand() function. [Marc] profiled the code for single-thread and multithreaded versions and noted the runtime dramatically increased beyond two threads. Something fishy was going on. Running perf, [Marc] noted that there were significant L1 cache misses, but the real killer for performance was the increase in expensive context switches.  Perf indicated that for four threads, the was an overhead of nearly 50% servicing spin locks. There were no locks in the code, so after more perf magic, the syscalls taking all the time were identified.  Something in there was using a <a href="https://en.wikipedia.org/wiki/Futex" target="_blank">futex</a> (or fast userspace mutex) a whole lot.</p>
+<p><span id="more-683842"></span></p>
+<p>After delving into the glibc source code, a comment said it all:</p>
+<p><code>/* POSIX.1c requires that there is mutual exclusion for the `rand' and<br />
+`srand' functions to prevent concurrent calls from modifying common<br />
+data.  */</code></p>
+<pre class="highlight"><code>__libc_lock_lock (lock);
+ (void) __random_r (&unsafe_state, &retval);
+ __libc_lock_unlock (lock);</code></pre>
+<p>By replacing the call to rand() with random_r(), the program’s performance with four threads improved dramatically. The runtime was reduced to a theoretical quarter of the single-thread version. As Marc summarizes, multi-threaded programming is not always as straightforward as one might think. While performance can be significantly worse in some cases, improvements are possible. However, this is not guaranteed to be the case in every situation.</p>
+<p>The art of debugging and profiling code is complex, so here’s how to use <a href="https://hackaday.com/2020/04/29/using-valgrind-to-track-down-known-and-unknown-bugs-in-your-code/">Valgrind to look for problems</a> you might not even know about. Even the humble Linux pipe needs to be <a href="https://hackaday.com/2022/06/03/optimizing-linux-pipes/">thought out to get decent performance</a>. What a surprise!<code></code></p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/07/make-your-code-slower-with-multithreading/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

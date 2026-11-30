@@ -1,0 +1,41 @@
+{{- $s := partial "label-settings" . -}}
+{{- $names := partialCached "orderedlabels" . "orderedlabels" -}}
+{{- $cloud := eq $s.display "CLOUD" -}}{{- $freq := ne $s.showFreqNumbers false -}}
+{{- $max := 1 -}}{{- range $names }}{{ $max = math.Max $max (index hugo.Data.labels .).c }}{{ end -}}
+<div class='widget-content {{ if $cloud }}cloud{{ else }}list{{ end }}-label' data-freq='{{ $freq }}' data-max='{{ $max }}'>
+{{- define "_partials/label-link" }}{{ $l := index hugo.Data.labels .n }}<a class='label-name' href='{{ partial "labelurl" .n }}'>
+<span class='label-title'>{{ .n }}</span>
+{{ if .freq }}<span class='label-count'>{{ $l.c }}</span>
+{{ end }}{{ if not .cloud }}<svg class='label-icon' viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-bookmark'></use></svg>
+{{ end }}</a>{{ end }}
+{{- if $cloud }}
+{{- range first 4 $names }}
+<span class='label-size label-size-{{ partial "label-size" (dict "c" (index hugo.Data.labels .).c "max" $max) }}'>{{ partial "label-link" (dict "n" . "freq" $freq "cloud" true) }}</span>
+{{- end }}
+{{- else }}
+<ul>
+{{- range first 4 $names }}
+<li>
+{{ partial "label-link" (dict "n" . "freq" $freq "cloud" false) }}
+</li>
+{{- end }}
+{{- end }}
+{{- if gt (len $names) 4 }}
+{{ if $cloud }}<div class='label-show'>{{ else }}<li class='label-show'>{{ end }}
+<input class='label-input hidden' id='offall-label' type='checkbox'/>
+<div class='label-all'>
+{{- if not $cloud }}
+<ul>
+</ul>
+{{- end }}
+</div>
+<label class='label-more' data-hide='Show less' data-show='Show more' for='offall-label'>
+<span>+{{ sub (len $names) 4 }} more</span>
+<svg viewBox='0 0 560 560'><use href='/icons.svg?v=2f2acc90#m-keyboard-arrow-down'></use></svg>
+</label>
+{{ if $cloud }}</div>{{ else }}</li>{{ end }}
+{{- end }}
+{{- if not $cloud }}
+</ul>
+{{- end }}
+</div>

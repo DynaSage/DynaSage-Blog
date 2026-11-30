@@ -1,0 +1,22 @@
+---
+title: "Easily Build This IMU Array Sandbox"
+date: 2024-10-02T19:58:00+05:30
+lastmod: 2024-10-02T19:58:35+05:30
+url: "/2024/10/easily-build-this-imu-array-sandbox.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?w=800"
+snippet: "These days we’re used to our devices containing an inertial measurement unit (IMU) that…"
+summary_text: "These days we’re used to our devices containing an inertial measurement unit (IMU) that lets it know its position relative to the Earth. The..."
+description: ""
+blogger_id: "post-9068695200623256948"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="500" src="https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?resize=250,156 250w, https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?resize=400,250 400w, https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?resize=800,500 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="725409" data-permalink="https://hackaday.com/2024/10/02/easily-build-this-imu-array-sandbox/hadimg_imu_array_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg" data-orig-size="1280,800" data-comments-opened="1" data-image-meta="{"aperture":"8","credit":"","camera":"ILCE-7RM4","caption":"","created_timestamp":"1727802764","copyright":"","focal_length":"105","iso":"3200","shutter_speed":"0.003125","title":"","orientation":"0"}" data-image-title="hadimg_imu_array_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/hadimg_imu_array_feat.jpg?w=800" tabindex="0" role="button" /></div><p>These days we’re used to our devices containing an inertial measurement unit (IMU) that lets it know its position relative to the Earth. They’re mechanical devices at heart, and so they’re not infallible, with a few well-known failure modes — but we can try and help it. One way that’s getting some attention is to put many MEMS IMUs on a single PCB, connect it to an FPGA, then process their data all together to make for a more sensitive IMU or filter out drift. Want to join in? <a href="https://github.com/will127534/IMU_Array" target="_blank">Here’s an open source implementation from [will127534].</a></p>
+<p>With 32 individual ICM-42688-P SPI-connected IMUs and the beloved ICE40 chip at the center of the board, this PCB is a powerful platform to help you jump onto the new direction of the IMU research world. There’s example Verilog code that tests the board’s workings, and you can pair it with a Pi Pico running MicroPython to test out its raw capabilities. After that, the stage is yours.</p>
+<p>The board is cheap to order online, easy to assemble yourself if you must, or have JLCPCB assemble it — just solder some capacitors on the backside afterwards. There’s a breakout, but it’s mostly for tests. This board is very much designed to be a module in a bigger system, [will] mentions that he’s building a <a href="https://en.wikipedia.org/wiki/Geophone" target="_blank">geophone.</a> Clever array-based hacks are en vogue, it would feel – here’s <a href="https://hackaday.com/2024/08/01/programming-tiny-blinkenlight-projects-with-light/">a LED array from [mitxela]</a> that <a href="https://hackaday.com/2024/07/23/you-can-use-leds-as-sensors-too/">uses LEDs as sensors.</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/02/easily-build-this-imu-array-sandbox/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

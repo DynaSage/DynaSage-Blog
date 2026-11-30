@@ -1,0 +1,24 @@
+---
+title: "What is SystemVerilog, Really?"
+date: 2024-08-10T13:43:00+05:30
+lastmod: 2024-08-10T13:43:40+05:30
+url: "/2024/08/what-is-systemverilog-really.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/fpga.png?w=800"
+snippet: "[Mark] starts a post from a bit ago with: “… maybe you have also heard that SystemVeril…"
+summary_text: "[Mark] starts a post from a bit ago with: “… maybe you have also heard that SystemVerilog is simply an extension of Verilog, focused on test..."
+description: ""
+blogger_id: "post-7197441207320065469"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="600" src="https://hackaday.com/wp-content/uploads/2024/08/fpga.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/fpga.png 800w, https://hackaday.com/wp-content/uploads/2024/08/fpga.png?resize=250,188 250w, https://hackaday.com/wp-content/uploads/2024/08/fpga.png?resize=400,300 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699897" data-permalink="https://hackaday.com/2024/08/10/what-is-systemverilog-really/fpga-39/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/fpga.png" data-orig-size="800,600" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="fpga" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/fpga.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/fpga.png?w=800" tabindex="0" role="button" /></div><p>[Mark] starts a post from a bit ago with: “… maybe you have also heard that SystemVerilog is simply an extension of Verilog, focused on testing and verification.” This is both true and false, depending on how you look at it. [Mark] then <a href="https://fpgacoding.com/sussing-out-systemverilog-vs-verilog/" target="_blank">explains what the differences are</a>. It’s a good read if you are Verilog fluent, but just dip your toe into SystemVerilog.</p>
+<p>Part of the confusion is that until 2009, there were two different things: Verilog and SystemVerilog. However, the SystemVerilog 2009 specification incorporates both languages, so modern Verilog is SystemVerilog and vice versa.</p>
+<p><span id="more-699896"></span></p>
+<p>While many new features are aimed at verification, there is something for everyone. For example, [Mark] explains how you can replace instances of <code>reg</code> and <code>wire</code> with the <code>logic</code> data type. SystemVerilog will figure out if you need a reg or a wire on its own.</p>
+<p>In addition, some common idioms are now part of the standard, which can make defining always blocks easier. So if you are using FPGAs and Verilog, are you using SystemVerilog? We don’t see much of it in incoming projects, but we do see it <a href="https://hackaday.com/2016/01/20/a-linear-time-sorting-algorithm-for-fpgas/">occasionally</a>. Of course, pundits tell us that soon we <a href="https://hackaday.com/2020/09/04/im-sorry-dave-you-shouldnt-write-verilog/">won’t even have to write Verilog</a> thanks to — what else? — AI. We remain skeptical.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/10/what-is-systemverilog-really/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

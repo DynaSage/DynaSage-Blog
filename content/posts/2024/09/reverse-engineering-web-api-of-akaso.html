@@ -1,0 +1,25 @@
+---
+title: "Reverse Engineering The Web API of an Akaso EK7000 Action Camera"
+date: 2024-09-08T22:38:00+05:30
+lastmod: 2024-09-08T22:38:19+05:30
+url: "/2024/09/reverse-engineering-web-api-of-akaso.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?w=800"
+snippet: "Recently, [Richard Audette] bought an Akaso EK7000 action camera for his daughter’s no-…"
+summary_text: "Recently, [Richard Audette] bought an Akaso EK7000 action camera for his daughter’s no-smartphones-allowed summer camp, which meant that aft..."
+description: ""
+blogger_id: "post-4340443964926019217"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="230" src="https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png 1376w, https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?resize=250,72 250w, https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?resize=400,115 400w, https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?resize=800,230 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="706065" data-permalink="https://hackaday.com/2024/09/08/reverse-engineering-the-web-api-of-an-akaso-ek7000-action-camera/akaso_featured_image/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png" data-orig-size="1376,395" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="akaso_featured_image" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/akaso_featured_image.png?w=800" tabindex="0" role="button" /></div><p>Recently, [Richard Audette] bought an Akaso EK7000 action camera for his daughter’s no-smartphones-allowed summer camp, which meant that after his daughter returned from said camp, he was <a href="https://www.hotelexistence.ca/reverse-engineer-akaso-ek7000/" target="_blank">free to tinker</a> with this new toy. Although he was not interested in peeling open the camera to ogle its innards, [Richard] was very much into using the WiFi-based remote control without being forced into using the ‘Akaso Go’ smartphone app. To do this, he had to figure out the details of what the Android app does so that it could be replicated. He provided a fake camera WiFi hotspot for the app in order to learn its secrets.</p>
+<p>Normally, the camera creates a WiFi hotspot with a specific SSID (<code><span class="line"><span class="cl">iCam-AKASO_C_1e96</span></span></code>) and password (<code><span class="line"><span class="cl">1234567890</span></span></code>) which the Android app connects to before contacting the camera’s IP address at <code>192.72.1.1</code>. The app then shows a live view and allows you to copy over snapshots and videos. Initially, [Richard] tried to decompile the Android app using <a href="https://github.com/skylot/jadx" target="_blank">JADX</a>, but the decompiled code contained so many URLs that it was hard to make heads or tails of it. In addition, the app supports many different Akaso camera models, making it harder to focus on the part for this particular camera.</p>
+<p><span id="more-706060"></span></p>
+<p>No worries! A Raspberry Pi SBC provided a fake camera WiFi hotspot. A simple application records HTTP requests from the app and provides responses. This was easier than setting up a man-in-the-middle attack, although — since the traffic isn’t encrypted — this was a possibility.</p>
+<p>Ultimately, this allowed [Richard] to determine the relevant URLs to retrieve photos and videos, while the RTSP live stream URL was discovered from the decompiled Akasa Go app. Using the fake WiFi camera setup, the parameters to set the stream resolution and FPS were then determined, giving [Richard] full remote control over the camera without the need to use the mobile app.</p>
+<p>We’ve seen a lot of camera <a href="https://hackaday.com/2024/05/30/fixing-a-cameras-wifi-connectivity-with-ghidra/">WiFi reverse engineering</a>. WiFi hotspots are handy for hacking. They also are handy <a href="https://hackaday.com/2023/02/22/linux-fu-sharing-your-single-wifi/">in hotel rooms</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/08/reverse-engineering-the-web-api-of-an-akaso-ek7000-action-camera/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

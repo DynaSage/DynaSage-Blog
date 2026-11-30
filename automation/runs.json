@@ -1,0 +1,58 @@
+[
+ {
+  "started": "2026-11-30T13:54:01.157149+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
+  "started": "2026-11-30T02:44:49.566869+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
+  "started": "2026-11-29T20:38:37.857696+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
+  "started": "2026-11-29T12:05:37.593564+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
+  "started": "2026-11-29T02:12:05.926817+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
+  "started": "2026-11-28T20:14:16.228533+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
+  "started": "2026-11-28T11:55:35.348794+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ }
+]

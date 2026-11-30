@@ -1,0 +1,22 @@
+---
+title: "12VHPWR Watchdog Protects You From Nvidia Fires"
+date: 2025-03-03T23:03:00+05:30
+lastmod: 2025-03-03T23:03:56+05:30
+url: "/2025/03/12vhpwr-watchdog-protects-you-from.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?w=800"
+snippet: "The 12VHPWR connector is a hot topic once again – Nvidia has really let us down on this…"
+summary_text: "The 12VHPWR connector is a hot topic once again – Nvidia has really let us down on this one. New 5080 and 500 GPUs come with this connector,..."
+description: ""
+blogger_id: "post-8066419489168486649"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="A plugged-in 12VHPWR cable, with two thermistors inserted into the connector shell, monitoring for heat" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="766146" data-permalink="https://hackaday.com/2025/03/03/12vhpwr-watchdog-protects-you-from-nvidia-fires/hadimg_12vhpwr_watchdog_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_12vhpwr_watchdog_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_12vhpwr_watchdog_feat.jpg?w=800" /></div><p>The 12VHPWR connector is a hot topic once again – Nvidia has really let us down on this one. New 5080 and 500 GPUs come with this connector, and they’re once again fire-prone. Well, what if you’re stuck with a newly-built 5080, unwilling to give it up, still hoping to play the newest games or run LLMs locally? [Timo Birnschein] has <a href="https://hackaday.io/project/202533-12vhpwr-watchdog-to-save-nvidia-gpus" target="_blank">a simple watchdog solution for you</a>, and it’s super easy to build.</p>
+<p>All it takes is an Arduino, three resistors, and three thermistors. Place the thermistors onto the connector’s problematic spots, <a href="https://github.com/McNugget6750/12VHPWR-Saver" target="_blank">download the companion software from GitHub</a>, and plug the Arduino into your PC. If a temperature anomaly is detected, like one of the thermistors approaching 100C, the Arduino will simply shut down your PC. The software also includes a tray icon, temperature graphing, and stability features.  All is open-source — breadboard it, flash it. You can even add more thermistors to the mix if you’d like!</p>
+<p>This hack certainly doesn’t just help protect you from Nvidia’s latest creation – it can help you watch over any sort of potentially hot mod, and it’s very easy to build. Want to watch over connectors on your 3D printer? Build one of these! <a href="https://hackaday.com/2025/02/24/the-importance-of-current-balancing-with-multi-wire-power-inputs/">We’ve seen 12VHPWR have plenty of problems</a> <a href="https://hackaday.com/2022/10/28/nvidia-power-cables-are-melting-this-may-be-why/">in the past</a> on Nvidia’s cards – it looks like there are <a href="https://hackaday.com/2025/02/23/does-the-12vhpwr-connector-really-wear-out-after-30-mating-cycles/">quite a few lessons</a> Nvidia is yet to learn.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/03/12vhpwr-watchdog-protects-you-from-nvidia-fires/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

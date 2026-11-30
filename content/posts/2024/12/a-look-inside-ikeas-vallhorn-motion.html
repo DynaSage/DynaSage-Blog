@@ -1,0 +1,23 @@
+---
+title: "A Look inside IKEA’s Vallhorn Motion Sensor Teardown"
+date: 2024-12-08T08:30:00+05:30
+lastmod: 2024-12-08T08:30:40+05:30
+url: "/2024/12/a-look-inside-ikeas-vallhorn-motion.html"
+labels: ["DIY Hacks", "Smart Home"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg?w=800"
+snippet: "A good source of hackable home automation parts has come for a while in the form of ine…"
+summary_text: "A good source of hackable home automation parts has come for a while in the form of inexpensive modules offered by large retailers such as L..."
+description: ""
+blogger_id: "post-3768321468550213329"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="736938" data-permalink="https://hackaday.com/2024/12/07/a-look-inside-ikeas-vallhorn-motion-sensor-teardown/ikea-sensor-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ikea-sensor-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/12/ikea-sensor-featured.jpg?w=800" /></div><p>A good source of hackable home automation parts has come for a while in the form of inexpensive modules offered by large retailers such as Lidl, or IKEA. They’re readily available and easy to play with, they work with open source hubs, so what’s not to like! As an example, [Circuit Valley] has <a href="https://www.youtube.com/watch?v=Z-XqmBRw9r8" target="_blank">an IKEA Vallhorn motion sensor for a teardown</a>, it’s as you might expect, a passive infrared sensor (PIR) sensor coupled with a Zigbee interface.</p>
+<p>Inside the ultrasonic welded case is a small PCB and a Fresnel lens on the inside of the top cover, and a small PCB for the electronics. We applaud the use of a Swiss Army knife can opener as a spudger. The interesting part comes in identifying the individual components: the Silicon Labs EFR32MG21 SoC is easy enough, but another mystery 8-pin chip is more elusive. The part number suggests an Analog Devices op-amp for signal conditioning the PIR output, but the pinout seems not to support it and from here we think it’s too expensive a part for a budget item like this.</p>
+<p>There’s a handy header for talking to the SoC, which we’d love to report is open and ready to be hacked, but we’re not getting too optimistic. Even if not hackable though, we’re guessing many of you find uses for these things.<span id="more-736934"></span></p>
+<p><iframe title="Ikea Vallhorn PIR Zigbee Motion Sensor Teardown" width="800" height="450" src="https://www.youtube.com/embed/Z-XqmBRw9r8?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/12/07/a-look-inside-ikeas-vallhorn-motion-sensor-teardown/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

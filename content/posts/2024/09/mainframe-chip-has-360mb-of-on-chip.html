@@ -1,0 +1,25 @@
+---
+title: "Mainframe Chip has 360MB of on-Chip Cache"
+date: 2024-09-09T10:34:00+05:30
+lastmod: 2024-09-09T10:34:01+05:30
+url: "/2024/09/mainframe-chip-has-360mb-of-on-chip.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png?w=768"
+snippet: "It is hard to imagine what a mainframe or supercomputer can do when we all have what am…"
+summary_text: "It is hard to imagine what a mainframe or supercomputer can do when we all have what amounts to supercomputers on our desks. But if you look..."
+description: ""
+blogger_id: "post-6856848067271755404"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="768" height="250" src="https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png?w=768" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png 768w, https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png?resize=250,81 250w, https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png?resize=400,130 400w" sizes="(max-width: 768px) 100vw, 768px" data-attachment-id="706110" data-permalink="https://hackaday.com/2024/09/08/mainframe-chip-has-360mb-of-on-chip-cache/ibm_e94bed/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png" data-orig-size="768,250" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ibm_e94bed" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/ibm_e94bed.png?w=768" tabindex="0" role="button" /></div><p>It is hard to imagine what a mainframe or supercomputer can do when we all have what amounts to supercomputers on our desks. But if you look at something like <a href="https://chipsandcheese.com/2024/09/08/telum-ii-at-hot-chips-2024-mainframe-with-a-unique-caching-strategy/" target="_blank">IBM’s mainframe Telum chip</a>, you’ll get some ideas. The Telum II has “only” eight cores, but they run at 5.5 GHz. Unimpressed? It also has 360 MB of on-chip cache and I/O and AI accelerators. A mainframe might use 32 of these chips, by the way.</p>
+<p>[Clamchowder] explains in the post how the cache has a unique architecture. There are actually ten 36 MB L2 caches on the chip. There are eight caches, one for each core, plus one for the I/O accelerator, and another one that is uncommitted.</p>
+<p>A typical CPU will have a shared L3 cache, but with so much L2 cache, IBM went a different direction. As [Clamchowder] explains, the chip reuses the L2 capacity to form a virtual L3 cache. Each cache has a saturation metric and when one cache gets full, some of its data goes to a less saturated cache block.</p>
+<p>Remember the uncommitted cache block? It always has the lowest saturation metric so, typically, unless the same data happens to be in another cache, it gets moved to the spare block.</p>
+<p>There’s more to it than that — read the original post for more details. You’ll even read speculation about how IBM managed a virtual L4 cache, across CPUs.</p>
+<p><a href="https://hackaday.com/2018/01/15/spectre-and-meltdown-how-cache-works/">Cache has been a security bane</a> lately on desktop CPUs. But done right, it is <a href="https://hackaday.com/2019/06/23/caching-in-on-program-performance/">good for performance</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/08/mainframe-chip-has-360mb-of-on-chip-cache/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,68 @@
+# Staged release of the archive (admin → Staged release, or Actions → Staged release → Run workflow).
+name: Staged release
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "published | noindex | hidden"
+        required: true
+        default: published
+      from:
+        description: "Posts dated from (ISO, optional)"
+        default: ""
+      to:
+        description: "Posts dated until (ISO, optional)"
+        default: ""
+      label:
+        description: "Only posts with this label (optional)"
+        default: ""
+      list:
+        description: "File in the repo with one URL per line (optional)"
+        default: ""
+      limit:
+        description: "Maximum posts, newest first (0 = all)"
+        default: "0"
+      dry_run:
+        description: "Only report"
+        default: "true"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Change release status
+        env:
+          IN_ACTION: ${{ inputs.action }}
+          IN_FROM: ${{ inputs.from }}
+          IN_TO: ${{ inputs.to }}
+          IN_LABEL: ${{ inputs.label }}
+          IN_LIST: ${{ inputs.list }}
+          IN_LIMIT: ${{ inputs.limit }}
+          IN_DRY: ${{ inputs.dry_run }}
+        run: |
+          args=(--action "$IN_ACTION" --limit "${IN_LIMIT:-0}")
+          [ -n "$IN_FROM" ] && args+=(--from "$IN_FROM")
+          [ -n "$IN_TO" ] && args+=(--to "$IN_TO")
+          [ -n "$IN_LABEL" ] && args+=(--label "$IN_LABEL")
+          [ -n "$IN_LIST" ] && args+=(--list "$IN_LIST")
+          [ "$IN_DRY" = "true" ] && args+=(--dry-run)
+          python3 tools/release.py "${args[@]}"
+      - name: Commit
+        if: inputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_ACTION: ${{ inputs.action }}
+        run: |
+          git config user.name "dynasage-admin"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/posts
+          git diff --cached --quiet && exit 0
+          git commit -m "release: $IN_ACTION (staged release)"
+          git push
+          gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

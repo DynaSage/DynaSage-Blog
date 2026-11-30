@@ -1,0 +1,1 @@
+{{- /* Is there a visible gadget of this type in Layout? */ -}}{{- $t := . -}}{{- $r := false -}}{{- range site.Data.layout.sections }}{{ range .widgets }}{{ if and (eq .type $t) .visible }}{{ $r = true }}{{ end }}{{ end }}{{ end -}}{{- return $r -}}

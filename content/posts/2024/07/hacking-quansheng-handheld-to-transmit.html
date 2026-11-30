@@ -1,0 +1,24 @@
+---
+title: "Hacking a Quansheng Handheld To Transmit Digital Modes"
+date: 2024-07-06T00:32:00+05:30
+lastmod: 2024-07-06T00:32:05+05:30
+url: "/2024/07/hacking-quansheng-handheld-to-transmit.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?w=800"
+snippet: "Have you ever thought about getting into digital modes on the ham bands? As it turns ou…"
+summary_text: "Have you ever thought about getting into digital modes on the ham bands? As it turns out, you can get involved using the affordable and popu..."
+description: ""
+blogger_id: "post-7497177006534300335"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="449" src="https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?resize=250,140 250w, https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?resize=400,224 400w, https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?resize=800,449 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="695277" data-permalink="https://hackaday.com/2024/07/05/hacking-a-quansheng-handheld-to-transmit-digital-modes/grrq-awawaay43w/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg" data-orig-size="1280,718" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="GRrq-AWawAAY43w" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/GRrq-AWawAAY43w-e1720161214277.jpg?w=800" /></div><p>Have you ever thought about getting into digital modes on the ham bands? As it turns out, you can get involved using the affordable and popular Quansheng UV-K6 — if you’re game to modify it, that is. It’s perfectly achievable <a href="https://github.com/mobilinkd/uv-k6-digital-mod" target="_blank">using the custom Mobilinkd firmware,</a> the brainchild of one [Rob Riggs].</p>
+<p>In order to efficiently transmit digital modes, it’s necessary to make some hardware changes as well. Low frequencies must be allowed to pass in through the MIC input, and to pass out through the audio output. These are normally filtered out for efficient transmission of speech, but these filters mess up digital transmissions something fierce.  This is achieved by messing about with some capacitors and bodge wires. Then, one can flash the firmware using a programming cable.</p>
+<p>With the mods achieved, the UV-K6 can be used for transmitting in various digital modes, like M17 4-FSK. The firmware has several benefits, not least of which is cutting turnaround time. This is the time the radio takes to switch between transmitting and receiving, and slashing it is a big boost for achieving efficient digital communication. While the stock firmware has an excruciating slow turnaround of 378 ms, the Mobilinkd firmware takes just 79 ms.</p>
+<p>Further gains may be possible in future, too. Bypassing the audio amplifier could be particularly fruitful, as it’s largely in the way of the digital signal stream.</p>
+<p>Quansheng’s radios are <a href="https://hackaday.com/2023/07/06/inexpensive-ham-radio-gets-upgrades-thanks-to-a-trojan/">popular targets for modification,</a> and are well documented <a href="https://hackaday.com/2013/03/22/writing-new-firmware-for-a-handheld-radio/">at this point.</a></p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/05/hacking-a-quansheng-handheld-to-transmit-digital-modes/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

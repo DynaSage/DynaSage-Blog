@@ -1,0 +1,23 @@
+---
+title: "Hardware-in-the-Loop Continuous Integration"
+date: 2024-11-07T00:40:00+05:30
+lastmod: 2024-11-07T00:40:55+05:30
+url: "/2024/11/hardware-in-loop-continuous-integration.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?w=800"
+snippet: "How can you tell if your software is doing what it’s supposed to? Write some tests and…"
+summary_text: "How can you tell if your software is doing what it’s supposed to? Write some tests and run them every time you change anything. But what if ..."
+description: ""
+blogger_id: "post-7799152953477140261"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="600" src="https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg 1920w, https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?resize=250,188 250w, https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?resize=400,300 400w, https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?resize=800,600 800w, https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?resize=1536,1152 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732971" data-permalink="https://hackaday.com/2024/11/06/hardware-in-the-loop-continuous-integration/attachment/7980371730734569022/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg" data-orig-size="1920,1440" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="7980371730734569022" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/7980371730734569022.jpg?w=800" tabindex="0" role="button" /></div><p>How can you tell if your software is doing what it’s supposed to? Write some tests and run them every time you change anything. But what if you’re making hardware? [<span class="identity-card" data-id="66833">deqing] has your back with the <a href="https://hackaday.io/project/199117-automatic-hardware-test-with-github-intergration" target="_blank">Automatic Hardware Testing rig.</a> And just as you’d expect in the software-only world, you can fire off the system every time you update the firmware in your GitHub.</span></p>
+<p>A Raspberry Pi compiles the firmware in question and flashes the device under test. The cool part is the custom rig that simulates button presses and reads the resulting values out. No actual LEDs are blinked, but the test rig looks for voltages on the appropriate pins, and a test passes when the timing is between 0.95 and 1.05 seconds for the highs and lows. Firing this entire procedure off at every git check-in ensures that all the example code is working.</p>
+<p>So far, we can only see how the test rig would work with easily simulated peripherals. If your real application involved speaking to a DAC over I2C, for instance, you’d probably want to integrate that into the test rig, but the principle would be the same.</p>
+<p>Are any of you doing this kind of mock-up hardware testing on your projects? Is sounds like it could catch bad mistakes before they got out of the house.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/06/hardware-in-the-loop-continuous-integration/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

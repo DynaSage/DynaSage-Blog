@@ -1,0 +1,278 @@
+{
+ "_comment": "Gadget arrangement, edited in Admin -> Layout. HTML/JavaScript gadget content: snippets/widget-<id>.html",
+ "typeNames": {
+  "Header": "Page Header",
+  "HTML": "HTML/JavaScript",
+  "FeaturedPost": "Featured Post",
+  "Blog": "Blog Posts",
+  "Profile": "Profile",
+  "PopularPosts": "Popular Posts",
+  "Label": "Labels",
+  "Translate": "Translate",
+  "BlogSearch": "Blog Search",
+  "BlogArchive": "Blog Archive",
+  "Image": "Image",
+  "LinkList": "Link List",
+  "Text": "Text",
+  "TextList": "List",
+  "PageList": "Pages",
+  "Stats": "Blog's stats",
+  "ContactForm": "Contact Form",
+  "Followers": "Followers",
+  "Feed": "Feed",
+  "Subscribe": "Subscription Links",
+  "Attribution": "Attribution",
+  "ReportAbuse": "Report Abuse",
+  "Wikipedia": "Wikipedia",
+  "BlogList": "Blog List",
+  "AdSense": "AdSense"
+ },
+ "sections": [
+  {
+   "id": "header-widget",
+   "showaddelement": false,
+   "maxwidgets": 1,
+   "widgets": [
+    {
+     "id": "Header00",
+     "type": "Header",
+     "title": "DynaSage. (Header)",
+     "visible": true,
+     "locked": true,
+     "settings": {
+      "displayHeight": 0,
+      "sectionWidth": 150,
+      "useImage": false,
+      "shrinkToFit": false,
+      "imagePlacement": "BEHIND",
+      "displayWidth": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "large-ads",
+   "showaddelement": true,
+   "maxwidgets": 1,
+   "widgets": [
+    {
+     "id": "HTML001",
+     "type": "HTML",
+     "title": "Iklan Billboard",
+     "visible": false,
+     "locked": true,
+     "settings": {}
+    }
+   ]
+  },
+  {
+   "id": "main-carousel",
+   "showaddelement": true,
+   "maxwidgets": 3,
+   "widgets": [
+    {
+     "id": "HTML002",
+     "type": "HTML",
+     "title": "Carousel",
+     "visible": true,
+     "locked": true,
+     "settings": {}
+    }
+   ]
+  },
+  {
+   "id": "main-widget",
+   "showaddelement": true,
+   "maxwidgets": null,
+   "widgets": [
+    {
+     "id": "FeaturedPost00",
+     "type": "FeaturedPost",
+     "title": "Pinned Post",
+     "visible": false,
+     "locked": false,
+     "settings": {
+      "showSnippet": true,
+      "showPostTitle": true,
+      "postId": "2506826384155327853",
+      "post": "/posts/2025/08/apple-announces-american-manufacturing",
+      "showFirstImage": true,
+      "useMostRecentPost": false
+     }
+    },
+    {
+     "id": "Blog00",
+     "type": "Blog",
+     "title": "Blog Posts",
+     "visible": true,
+     "locked": true,
+     "settings": {
+      "showDateHeader": false,
+      "commentLabel": "Comment",
+      "showShareButtons": true,
+      "showCommentLink": false,
+      "showAuthor": true,
+      "style.unittype": "TextAndImage",
+      "timestampLabel": "On",
+      "showAuthorProfile": true,
+      "style.layout": "1x1",
+      "showLabels": true,
+      "showLocation": false,
+      "showTimestamp": true,
+      "postsPerAd": 1,
+      "showBacklinks": false,
+      "showInlineAds": false,
+      "showReactions": false
+     }
+    },
+    {
+     "id": "HTML4",
+     "type": "HTML",
+     "title": "InFeed Ads",
+     "visible": false,
+     "locked": true,
+     "settings": {}
+    },
+    {
+     "id": "HTML6",
+     "type": "HTML",
+     "title": "Disqus for DynaSage",
+     "visible": false,
+     "locked": false,
+     "settings": {}
+    },
+    {
+     "id": "HTML2",
+     "type": "HTML",
+     "title": "Article Header Ads",
+     "visible": false,
+     "locked": true,
+     "settings": {}
+    },
+    {
+     "id": "HTML3",
+     "type": "HTML",
+     "title": "Article Footer",
+     "visible": true,
+     "locked": true,
+     "settings": {}
+    }
+   ]
+  },
+  {
+   "id": "add-widget",
+   "showaddelement": true,
+   "maxwidgets": 3,
+   "widgets": [
+    {
+     "id": "HTML005",
+     "type": "HTML",
+     "title": "",
+     "visible": false,
+     "locked": true,
+     "settings": {}
+    }
+   ]
+  },
+  {
+   "id": "sidebar-widget",
+   "showaddelement": true,
+   "maxwidgets": null,
+   "widgets": [
+    {
+     "id": "Profile00",
+     "type": "Profile",
+     "title": "",
+     "visible": true,
+     "locked": false,
+     "settings": {
+      "showaboutme": true,
+      "showlocation": false
+     }
+    },
+    {
+     "id": "HTML5",
+     "type": "HTML",
+     "title": "",
+     "visible": true,
+     "locked": false,
+     "settings": {}
+    },
+    {
+     "id": "PopularPosts00",
+     "type": "PopularPosts",
+     "title": "Popular Posts",
+     "visible": true,
+     "locked": false,
+     "settings": {
+      "numItemsToShow": 4,
+      "showThumbnails": false,
+      "showSnippets": true,
+      "timeRange": "LAST_MONTH"
+     }
+    },
+    {
+     "id": "Label00",
+     "type": "Label",
+     "title": "Labels",
+     "visible": true,
+     "locked": false,
+     "settings": {
+      "sorting": "ALPHA",
+      "display": "LIST",
+      "showType": "ALL",
+      "showFreqNumbers": true
+     }
+    },
+    {
+     "id": "Translate1",
+     "type": "Translate",
+     "title": "",
+     "visible": true,
+     "locked": false,
+     "settings": {
+      "displayMode": "SIMPLE"
+     }
+    },
+    {
+     "id": "HTML1",
+     "type": "HTML",
+     "title": "",
+     "visible": false,
+     "locked": false,
+     "settings": {}
+    }
+   ]
+  },
+  {
+   "id": "sidebar-sticky",
+   "showaddelement": true,
+   "maxwidgets": null,
+   "widgets": [
+    {
+     "id": "HTML004",
+     "type": "HTML",
+     "title": "Sidebar Ads",
+     "visible": false,
+     "locked": true,
+     "settings": {}
+    }
+   ]
+  },
+  {
+   "id": "nav-widget",
+   "showaddelement": false,
+   "maxwidgets": null,
+   "widgets": [
+    {
+     "id": "HTML00",
+     "type": "HTML",
+     "title": "Menu Navigasi",
+     "visible": true,
+     "locked": true,
+     "settings": {}
+    }
+   ]
+  }
+ ]
+}

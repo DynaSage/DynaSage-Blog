@@ -1,0 +1,315 @@
+/* Stats, Comments, Earnings, Theme, Reading List, Automation (+ staged release). */
+'use strict';
+
+/* ====================================================================== Stats (GoatCounter numbers, fetched hourly by the deploy) */
+function postCountsHTML(idx) {
+  const posts = idx.filter(x => x.k === 'post'), c = s => posts.filter(x => x.s === s).length;
+  const byMonth = {}; posts.filter(x => x.s === 'published').forEach(x => { const k = (x.d || '').slice(0, 7); if (k) byMonth[k] = (byMonth[k] || 0) + 1; });
+  const months = Object.keys(byMonth).sort().slice(-12), max = Math.max(1, ...months.map(m => byMonth[m]));
+  const ml = m => MON[+m.slice(5) - 1] + (m.slice(5) === '01' ? ' ' + m.slice(0, 4) : '');
+  return `<div class="card"><h3>Posts</h3><div class="kgrid">${[['Published', c('published')], ['Drafts', c('draft')], ['Scheduled', c('scheduled')], ['Hidden', c('hidden')], ['Trash', c('trash')], ['Pages', idx.filter(x => x.k === 'page' && x.s !== 'trash').length]]
+      .map(k => `<div class="k"><span>${k[0]}</span><b>${k[1].toLocaleString()}</b></div>`).join('')}</div>
+    <div style="color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:22px">Published per month</div>
+    <div class="chart" style="height:150px">${months.map(m => `<div title="${ml(m)}: ${byMonth[m]} posts"><i style="height:${Math.max(2, Math.round(byMonth[m] / max * 140))}px"></i></div>`).join('')}</div>
+    <div class="chart-x">${months.map(m => `<span>${ml(m)}</span>`).join('')}</div></div>`;
+}
+async function statsView() {
+  loading();
+  const [stats, idx] = await Promise.all([loadStats(), loadIndex()]);
+  const range = view.srange || '30';
+  const RANGES = [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days']];
+  if (!stats) {
+    shell(`<div class="pg"><h1>Stats</h1><div class="card"><h3>Views</h3><p style="color:var(--text2);font-size:15px;line-height:23px;margin:0">Visitor numbers come from GoatCounter and appear after the next site build once the
+      <b>GOATCOUNTER_API_KEY</b> secret is set (GitHub → repository → Settings → Secrets and variables → Actions). The site rebuilds every hour.</p></div>${postCountsHTML(idx)}</div>`);
+    return;
+  }
+  const R0 = stats.ranges[range] || {};
+  const daily = R0.daily || [], sum = a => a.reduce((n, x) => n + x, 0);
+  const fmt = d => { const x = new Date(d + 'T00:00'); return MON[x.getMonth()] + ' ' + x.getDate(); };
+  const num = n => (n || 0).toLocaleString();
+  const mins = Math.max(0, Math.round((Date.now() - new Date(stats.updated)) / 60000));
+  const ago = mins < 60 ? `${mins} min ago` : mins < 2880 ? `${Math.round(mins / 60)} h ago` : `${Math.round(mins / 1440)} days ago`;
+  const byUrl = {}; idx.forEach(x => { byUrl[x.u] = x; });
+  const posts = Object.entries(stats.views || {}).filter(([u]) => byUrl[u]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+  /* headline numbers */
+  const n = daily.map(d => d.n), last = n[n.length - 1] || 0, best = daily.reduce((m, d) => d.n > m.n ? d : m, { n: 0 });
+  const prev = R0.previous || 0, diff = prev ? Math.round((R0.total - prev) / prev * 100) : null;
+  const avg = daily.length ? (R0.total || 0) / daily.length : 0;
+  const kpis = [['Views', num(R0.total), diff === null ? '' : `<em class="${diff < 0 ? 'down' : 'up'}" title="${num(prev)} views in the ${range} days before">${ic(diff < 0 ? 'expand_more' : 'expand_less')}${num(Math.abs(diff))}%</em>`],
+    ['Today', num(last)], ['Yesterday', num(n[n.length - 2])], ['Daily average', avg >= 10 ? num(Math.round(avg)) : avg.toFixed(1).replace(/\.0$/, '')],
+    ['Best day', num(best.n), best.day ? `<em>${esc(fmt(best.day))}</em>` : '']];
+
+  const chart = (vals, label, h, cls) => { const m = Math.max(1, ...vals); return `<div class="chart${cls ? ' ' + cls : ''}" style="height:${h}px">${vals.map((v, i) => `<div title="${esc(label(i))}: ${num(v)} view${v === 1 ? '' : 's'}"><i style="height:${v ? Math.max(2, Math.round(v / m * (h - 10))) : 0}px"></i></div>`).join('')}</div>`; };
+  const every = Math.ceil(daily.length / 8);
+  const hr = h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+  const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], week = WD.map(() => 0);
+  daily.forEach(d => { week[(new Date(d.day + 'T00:00').getDay() + 6) % 7] += d.n; });
+
+  /* a ranked card: share bar, count and %, and rows that open to show their details */
+  const rank = (title, icon, items, o = {}) => {
+    items = items || [];
+    const total = sum(items.map(r => r.count)) + (o.more || 0), top = Math.max(1, ...items.map(r => r.count));
+    const line = (r, cell) => `<span class="rk-n">${cell(r)}</span><b>${num(r.count)}</b>${o.share === false ? '' : `<span class="rk-p">${total ? Math.round(r.count / total * 100) : 0}%</span>`}`;
+    const cell = o.cell || (r => esc(r.name || '(unknown)'));
+    const row = r => {
+      const bar = `<i style="width:${Math.max(1, Math.round(r.count / top * 100))}%"></i>`;
+      if (!r.sub || !r.sub.length) return `<div class="rk">${bar}${line(r, cell)}<span class="rk-x"></span></div>`;
+      const sc = o.subCell || (s => esc(s.name || '(unknown)'));
+      return `<details><summary class="rk">${bar}${line(r, cell)}<span class="rk-x">${ic('expand_more')}</span></summary><div class="rk-sub">${o.subTitle ? `<small>${o.subTitle}</small>` : ''}${r.sub.map(s => `<div><span>${sc(s)}</span><b>${num(s.count)}</b></div>`).join('')}</div></details>`;
+    };
+    return `<div class="card rank"><h3>${ic(icon)}${title}</h3>${items.length ? items.map(row).join('') + (o.more ? `<div class="rk rest"><span class="rk-n">Others</span><b>${num(o.more)}</b><span class="rk-p">${Math.round(o.more / total * 100)}%</span><span class="rk-x"></span></div>` : '') : `<p class="rk-none">${o.none || 'No data yet.'}</p>`}</div>`;
+  };
+  const more = R0.more || {};
+  const pageName = path => { const x = byUrl[path.split('?')[0]]; return x ? x.t : path === '/' ? 'Home page' : path; };
+  const pageLink = (path, title) => `<a href="${SITE}${esc(path)}" target="_blank" title="${esc(path)}">${esc(title || pageName(path))}</a>`;
+  const direct = s => esc(s.name || 'Direct or unknown');
+
+  shell(`<div class="pg">
+    <div class="pghead"><h1>Stats</h1><span class="selm" id="srange">${RANGES.find(r => r[0] === range)[1]}${ic('arrow_drop_down')}</span></div>
+    <div class="card"><div class="kgrid">${kpis.map(k => `<div class="k"><span>${k[0]}</span><b>${k[1]}${k[2] || ''}</b></div>`).join('')}</div>
+      ${chart(n, i => fmt(daily[i].day), 180)}
+      <div class="chart-x">${daily.map((d, i) => `<span>${i % every === 0 ? esc(fmt(d.day)) : ''}</span>`).join('')}</div></div>
+    <div class="sgrid">
+      ${(R0.hours || []).length === 24 ? `<div class="card"><h3>${ic('schedule')}Time of day</h3>${chart(R0.hours, i => hr(i) + ' to ' + hr((i + 1) % 24), 120, 'sm')}<div class="chart-x">${R0.hours.map((_, i) => `<span>${i % 6 === 0 ? hr(i) : ''}</span>`).join('')}</div>${stats.hoursZone ? `<p class="rk-note">${esc(stats.hoursZone.replace(/_/g, ' '))} time</p>` : ''}</div>` : ''}
+      <div class="card"><h3>${ic('bar_chart')}Day of the week</h3>${chart(week, i => WD[i], 120, 'sm')}<div class="chart-x mid">${WD.map(d => `<span>${d}</span>`).join('')}</div></div>
+      ${rank('Pages', 'article', R0.hits, { share: false, cell: r => pageLink(r.path, (byUrl[r.path] || {}).t || r.title), subTitle: 'Where visitors came from', subCell: direct })}
+      ${rank('Posts (all time)', 'trending_up', posts.map(([u, c]) => ({ u, count: c })), { share: false, cell: r => `<a href="#edit/${encodeURIComponent(byUrl[r.u].f)}">${esc(byUrl[r.u].t)}</a>` })}
+      ${rank('Traffic sources', 'link', R0.refs, { more: more.refs, cell: direct, subTitle: 'Pages it led to', subCell: s => pageLink(s.name) })}
+      ${rank('Campaigns', 'rocket_launch', R0.campaigns, { more: more.campaigns, subTitle: 'Sources', subCell: direct, none: 'No data yet. Visits from links that end in <code>?utm_campaign=name</code> appear here.' })}
+      ${rank('Locations', 'public', R0.locs, { more: more.locs, subTitle: 'Regions' })}
+      ${rank('Languages', 'language', R0.languages, { more: more.languages })}
+      ${rank('Browsers', 'web', R0.browsers, { more: more.browsers, subTitle: 'Versions' })}
+      ${rank('Operating systems', 'apps', R0.systems, { more: more.systems, subTitle: 'Versions' })}
+      ${rank('Devices', 'devices', R0.sizes, { subTitle: 'Screen widths', subCell: s => esc(s.name.replace(/[↔︎]/g, '').trim()) })}
+      ${rank('Events', 'bookmark', R0.events, { share: false, none: 'No data yet. Clicks tracked with GoatCounter events appear here.' })}
+    </div>
+    ${postCountsHTML(idx)}
+    <p style="color:var(--muted);font-size:13px">Updated ${ago} · from <a href="https://${esc(stats.site)}.goatcounter.com" target="_blank">GoatCounter</a></p></div>`);
+  $('#srange').onclick = e => menu(e.currentTarget, RANGES.map(r => ({ label: r[1], value: r[0], on: r[0] === range })), v => { view.srange = v; statsView(); }, { alignRight: true });
+}
+
+/* ====================================================================== Earnings (AdSense) */
+async function earningsView() {
+  loading();
+  const h = await getFile('hugo.toml');
+  const client = tomlGet(h.text, 'adsenseClient', 'params') || '';
+  shell(`<div class="pg"><h1>Earnings</h1>
+    <div class="set in"><section class="scard"><h3>AdSense</h3>
+        <div class="sr static"><div class="txt"><div class="k">Account</div><div class="v">${client ? esc(client.replace(/^ca-/, '')) : 'Not connected'}</div></div></div>
+        <div class="sr" id="adEdit"><div class="txt"><div class="k">AdSense publisher ID</div><div class="v">${esc(client || 'Add your publisher ID')}</div></div></div>
+        <div class="sr static"><div class="txt"><div class="k">Auto ads</div><div class="v">${client ? 'On: the theme loads AdSense auto ads on every page, as on Blogger. Clear the publisher ID to turn them off.' : 'Off: add your publisher ID to turn them on.'}</div></div></div>
+        <div class="sr" id="adGo"><div class="txt"><div class="k lnk">Go to AdSense</div></div></div></section></div></div>`);
+  $('#adGo').onclick = () => window.open('https://adsense.google.com/', '_blank');
+  $('#adEdit').onclick = async () => {
+    const v = await textDialog('AdSense publisher ID', client, { ph: 'ca-pub-0000000000000000', validate: x => x && !/^ca-pub-\d+$/.test(x.trim()) ? 'The ID looks like ca-pub-0000000000000000' : '' });
+    if (v == null) return;
+    try { await commit([{ path: 'hugo.toml', text: tomlSet(h.text, 'adsenseClient', v.trim(), 'params') }], 'Earnings: AdSense publisher ID'); snack('Saved'); earningsView(); } catch (e) { snack('Could not save: ' + e.message); }
+  };
+}
+
+/* ====================================================================== Theme */
+const THEME_FILES = [['Skin (CSS)', 'static/css/skin.css'], ['Custom CSS (Theme designer → Add CSS)', 'static/css/custom.css'], ['Head', 'layouts/_partials/head.html'], ['Page skeleton', 'layouts/baseof.html'],
+  ['Header', 'layouts/_partials/blogger/header.html'], ['Post', 'layouts/_partials/blogger/post.html'], ['Sidebar', 'layouts/_partials/sidebar.html'], ['Menu', 'layouts/_partials/blogger/nav.html'], ['404 page', 'layouts/404.html'], ['Site configuration', 'hugo.toml']];
+async function themeView() {
+  const sub = (location.hash.split('/')[1] || '');
+  if (sub === 'edit') return themeEditHTML();
+  if (sub === 'customize') return themeDesigner();
+  shell(`<div class="pg" style="max-width:1100px"><h1>My theme</h1>
+    <div class="theme-card">
+      <div class="theme-prev"><iframe src="/" title="Blog preview" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="theme-prev m"><iframe src="/" title="Mobile preview" loading="lazy" tabindex="-1"></iframe></div>
+      <div style="min-width:220px"><div style="font-size:20px;margin-bottom:6px">Median UI</div><div style="color:var(--muted);margin-bottom:24px">Customized Blogger theme · dark mode</div>
+        <div class="custbtn"><span id="custBtn">Customize</span><span id="custDd">${ic('arrow_drop_down')}</span></div></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:32px">Other themes from the Blogger gallery are not available here: this blog's theme is the original one, converted for its new hosting.</p></div>`);
+  $('#custBtn').onclick = () => { location.hash = 'theme/customize'; };
+  $('#custDd').onclick = e => menu(e.currentTarget, [{ label: 'Backup', icon: 'cloud_upload', value: 'backup' }, { label: 'Restore', icon: 'refresh', value: 'restore' }, { label: 'Edit HTML', icon: 'code', value: 'edit' }, { label: 'Mobile settings', icon: 'settings', value: 'mobile' }], v => {
+    if (v === 'edit') location.hash = 'theme/edit';
+    if (v === 'mobile') (async () => {
+      const S = await loadSettings(true), cur = S.mobileTheme === 'desktop' ? 'desktop' : 'mobile';
+      const pick = await choiceDialog('Mobile settings', [['mobile', 'Mobile'], ['desktop', 'Desktop']], cur, 'The layout readers see on phones. Mobile adapts to the screen. Desktop shows the full desktop layout zoomed out, so its text is small.');
+      if (!pick || pick === cur) return;
+      try { await saveSettings({ mobileTheme: pick }, 'Theme: mobile settings ' + pick); snack('Saved'); } catch (e) { snack('Could not save: ' + e.message, 8000); }
+    })();
+    if (v === 'backup') window.open(`https://github.com/${cfg.owner}/${cfg.repo}/raw/${cfg.branch}/legacy/blogfiles/theme-layouts.xml`, '_blank');
+    if (v === 'restore') infoDialog('Restore', 'The original Blogger theme file is kept at <code>legacy/blogfiles/theme-layouts.xml</code>. The blog\'s templates were made from it (the scripts are in <code>legacy/archive/blogger-import-tools/</code>); earlier versions of every theme file are in the repository history on GitHub.');
+  }, { width: 220 });
+}
+async function themeDesigner() {
+  loading();
+  const S = await loadSettings(true);
+  const custom = await getFile('static/css/custom.css');
+  const accent = S.themeAccent || '#1abc9c';
+  shell(`<div class="pg"><h1><a href="#theme" style="color:var(--muted)">Theme</a> › Customize</h1>
+    <div class="card"><h3>Accent color</h3><div style="display:flex;gap:16px;align-items:center"><input type="color" id="tdAccent" value="${esc(accent)}" style="width:56px;height:40px;border:0;background:none;padding:0;cursor:pointer"><span style="color:var(--muted)">Links, buttons and highlights. The theme's original color is #1abc9c.</span></div></div>
+    <div class="card"><h3>Advanced › Add CSS</h3>${mfHTML('tdCss', '', custom ? custom.text : '', { textarea: true, rows: 8, cls: 'mono', ph: '/* CSS added after the theme */' })}</div>
+    <button class="fbtn" id="tdSave">${ic('save')}Save</button></div>`);
+  wireFields($('#main'));
+  $('#tdSave').onclick = async () => {
+    const nc = $('#tdAccent').value.toLowerCase(), css = $('#tdCss').value;
+    const changes = [];
+    if (nc !== accent.toLowerCase()) { // the accent as #hex (the theme also has the near-identical #19bc9b) and inside rgba()
+      const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+      const hexes = [accent].concat(/^#1[a9]bc9[bc]$/i.test(accent) ? ['#1abc9c', '#19bc9b'] : []);
+      for (const path of ['skin', 'theme-extra', 'm3', 'read-aloud', 'w-html002-1', 'w-html5-1'].map(x => `static/css/${x}.css`)) {
+        const f = await getFile(path); if (!f) continue;
+        let t = f.text;
+        hexes.forEach(h => { t = t.replace(new RegExp(h, 'gi'), nc).replace(new RegExp('rgba\\(\\s*' + rgb(h).join('\\s*,\\s*') + '\\s*,', 'g'), `rgba(${rgb(nc).join(',')},`); });
+        if (t !== f.text) changes.push({ path, text: t });
+      }
+    }
+    if (css !== (custom ? custom.text : '')) changes.push(css.trim() ? { path: 'static/css/custom.css', text: css } : { path: 'static/css/custom.css', delete: true });
+    if (!changes.length) return snack('No changes');
+    try { await saveSettings({ themeAccent: nc }, 'Theme designer: ' + changes.map(c => c.path).join(', '), changes); snack('Saved'); } catch (e) { snack('Could not save: ' + e.message, 8000); }
+  };
+}
+async function themeEditHTML() {
+  const fi = view.tfile || 0;
+  loading();
+  const f = await getFile(THEME_FILES[fi][1]);
+  shell(`<div class="ed" style="height:calc(100vh - 60px)"><div class="etb">
+      <span class="selm" id="tfSel">${esc(THEME_FILES[fi][0])}${ic('arrow_drop_down')}</span><span style="color:var(--muted);font-size:13px;margin-left:8px">${esc(THEME_FILES[fi][1])}</span>
+      <span style="flex:1"></span><button class="ib" id="tfFmt" title="Search">${ic('search')}</button><button class="fbtn" id="tfSave" style="margin-left:8px">${ic('save')}Save</button></div>
+    <div class="findbar" id="findbar" hidden><input id="fq" placeholder="Find"><button class="tbtn" id="fnext">Next</button><button class="ib" id="fclose">${ic('close')}</button></div>
+    <div class="ed-scroll"><div class="code" id="code"><div class="hl" id="hl"></div><textarea id="htmlbox" spellcheck="false"></textarea></div></div></div>`);
+  const ta = $('#htmlbox'), hl = $('#hl'); ta.value = f ? f.text : '';
+  const draw = () => { const lines = ['']; for (const [cls, t] of hlTokens(ta.value)) t.split('\n').forEach((p, i) => { if (i) lines.push(''); if (p) lines[lines.length - 1] += cls ? `<span class="${cls}">${esc(p)}</span>` : esc(p); });
+    hl.innerHTML = lines.map((l, i) => `<div class="l" data-n="${i + 1}">${l || '​'}</div>`).join(''); };
+  draw(); let raf = 0; ta.oninput = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  const orig = ta.value;
+  leaveGuard = async () => ta.value === orig || confirmBox('Discard your changes to this file?', 'Discard');
+  $('#tfSel').onclick = e => menu(e.currentTarget, THEME_FILES.map((t, i) => ({ label: t[0], value: i, on: i === fi })), async v => { if (ta.value !== orig && !await confirmBox('Discard your changes to this file?', 'Discard')) return; leaveGuard = null; view.tfile = v; themeEditHTML(); }, { width: 320 });
+  $('#tfFmt').onclick = () => { $('#findbar').hidden = false; $('#fq').focus(); };
+  const findNext = () => { const q = $('#fq').value.toLowerCase(); if (!q) return; let i = ta.value.toLowerCase().indexOf(q, ta.selectionEnd); if (i < 0) i = ta.value.toLowerCase().indexOf(q); if (i < 0) return snack('No results');
+    ta.focus(); ta.setSelectionRange(i, i + q.length); const ln = ta.value.slice(0, i).split('\n').length; const el = $(`.l[data-n="${ln}"]`, hl); if (el) el.scrollIntoView({ block: 'center' }); };
+  $('#fnext').onclick = findNext; $('#fq').onkeydown = e => { if (e.key === 'Enter') findNext(); }; $('#fclose').onclick = () => { $('#findbar').hidden = true; };
+  $('#tfSave').onclick = async () => {
+    if (ta.value === orig) return snack('No changes');
+    try { await commit([{ path: THEME_FILES[fi][1], text: ta.value }], 'Theme: edit ' + THEME_FILES[fi][1]); leaveGuard = null; snack('Saved. If a template has an error the blog will not rebuild; you will see a message.', 6000); themeEditHTML(); }
+    catch (e) { snack('Could not save: ' + e.message, 8000); }
+  };
+}
+
+/* ====================================================================== Reading List */
+async function readingView() {
+  loading();
+  const S = await loadSettings(true);
+  const list = S.readingList || [];
+  shell(`<div class="pg"><div class="pghead"><h1>Reading List</h1><button class="mbtn ico" id="rlAdd">${ic('add')}Add</button></div>
+    ${list.length ? list.map((b, i) => `<div class="crow"><span class="avatar" style="width:40px;height:40px;background:var(--accent)">${esc((b.name || b.url)[0].toUpperCase())}</span><div class="cb2"><div class="who"><a href="${esc(b.url)}" target="_blank">${esc(b.name || b.url)}</a></div><div class="meta">${esc(b.url)}</div></div><button class="ib" data-rm="${i}" title="Unfollow">${ic('close')}</button></div>`).join('')
+      : `<div class="empty">Blogs you follow will appear here.<br><br><button class="mbtn ico" id="rlAdd2">${ic('add')}Add a blog</button></div>`}</div>`);
+  const add = async () => {
+    let v = null;
+    const ok = await dialog({ title: 'Add a blog to follow', body: mfHTML('rlu', 'Blog address', '', { type: 'url', ph: 'https://' }) + mfHTML('rln', 'Name (optional)', ''), actions: [{ label: 'Cancel', value: false }, { label: 'Follow', value: true, acc: true, check: sc => { v = { url: $('#rlu', sc).value.trim(), name: $('#rln', sc).value.trim() }; return /^https?:\/\//.test(v.url); } }], onOpen: wireFields });
+    if (!ok) return; await saveSettings({ readingList: list.concat([v]) }, 'Reading list: follow ' + v.url); snack('Following'); readingView();
+  };
+  $('#rlAdd').onclick = add; if ($('#rlAdd2')) $('#rlAdd2').onclick = add;
+  $$('[data-rm]').forEach(b => b.onclick = async () => { list.splice(+b.dataset.rm, 1); await saveSettings({ readingList: list }, 'Reading list: unfollow'); readingView(); });
+}
+
+/* ====================================================================== Automation (the one addition to Blogger) + staged release */
+async function automationView() {
+  loading();
+  const [conf, runsF, ai, runs, idx] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
+    gh(`${R()}/actions/workflows/automation.yml/runs?per_page=10`).catch(() => ({ workflow_runs: [] })), loadIndex()]);
+  const c = conf ? JSON.parse(conf.text) : { feeds: [] };
+  const log = runsF ? JSON.parse(runsF.text) : [];
+  const queue = idx.filter(x => x.a && x.s === 'draft');
+  shell(`<div class="pg">
+    <h1>Automation</h1>
+    <div class="set in"><section class="scard"><h3>Settings</h3>
+      <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">Fetch the feeds below on a schedule and write posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
+      <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
+      <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
+      <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
+      ${aiCard(c, ai)}
+      <div class="sr" data-a="config"><div class="txt"><div class="k">All automation settings</div><div class="v">automation/config.json</div></div></div>
+      <div class="sr" data-a="run"><div class="txt"><div class="k lnk">Run now</div></div></div>
+    </section></div>
+    <hr class="sep">
+    <div class="pghead sub"><h3>Review queue <span>(${queue.length})</span></h3>
+      ${queue.length ? `<button class="mbtn" id="qAll">Select all</button><button class="mbtn" id="qApprove">Approve selected</button><button class="mbtn" id="qReject" style="color:var(--danger)">Reject selected</button>` : ''}</div>
+    ${queue.slice(0, 100).map(x => `<div class="crow" style="align-items:center"><label class="radio pick"><input type="checkbox" class="qsel" data-f="${esc(x.f)}"></label><div class="cb2"><div class="who"><a href="#edit/${encodeURIComponent(x.f)}">${esc(x.t)}</a></div><div class="meta">${esc(shortDate(x.d))} · ${esc((x.l || []).join(', '))}</div></div>
+      <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}
+    <hr class="sep">
+    <div class="pghead sub"><h3>Feeds</h3></div>
+    ${c.feeds.map((f, i) => `<div class="crow feed"><div class="cb2"><div class="who">${esc(f.name)}</div><div class="meta" style="overflow-wrap:anywhere">${esc(f.url)}</div>${(f.labels || []).length ? `<div class="meta">Labels: ${esc(f.labels.join(', '))}</div>` : ''}<div class="meta">${f.reuse_allowed ? 'Source allows republishing' : '<span style="color:var(--warn)">Source does not allow republishing: short summaries with commentary and a link only</span>'}</div></div>
+      <div class="cacts">${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fedit="${i}" title="Edit">${ic('edit')}</button><button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div></div>`).join('')}
+    ${addBtn('fadd', 'Add feed')}
+    <hr class="sep">
+    <div class="pghead sub"><h3>Recent runs</h3></div>
+    <table class="list"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
+      ${log.slice(0, 15).map(r => `<tr><td>${esc(new Date(r.started).toLocaleString())}</td><td>${esc(r.result)}</td><td>${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td>${esc((r.errors || []).slice(0, 3).join('; '))}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+    <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
+    <hr class="sep">
+    <div class="pghead sub" id="release"><h3>Staged release</h3></div>
+    <p class="dtxt">Publish, no-index or hide many posts at once. A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</p>
+    <div style="max-width:520px">
+      ${ctlHTML('raction', 'Action', '<select id="raction"><option value="published">Publish (indexed)</option><option value="noindex">Publish with no-index</option><option value="hidden">Hide</option></select>')}
+      ${ctlHTML('rfrom', 'Posts dated from (optional)', '<input type="datetime-local" id="rfrom">')}
+      ${ctlHTML('rto', 'Posts dated until (optional)', '<input type="datetime-local" id="rto">')}
+      ${mfHTML('rlabel', 'Only posts with this label (optional)', '')}${mfHTML('rlist', 'Only addresses listed in a repository file (optional)', '', { ph: 'automation/release-list.txt' })}
+      ${mfHTML('rlimit', 'Maximum number of posts (newest first, 0 = no limit)', '0', { type: 'number' })}
+      <div class="mrow"><span class="lbl">Dry run (only report what would change)</span>${swHTML('rdry', true)}</div>
+      <button class="fbtn" id="rgo" style="margin-top:12px">${ic('rocket_launch')}Run</button></div></div>`);
+  wireFields($('#main'));
+  const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
+  aiWire(c, ai, saveConf);
+  $('#a-enabled').onchange = e => { c.enabled = e.target.checked; saveConf(c.enabled ? 'turn on' : 'turn off'); };
+  $$('[data-a]').forEach(r => r.onclick = async e => {
+    if (e.target.closest('.sw')) return;
+    const a = r.dataset.a;
+    if (a === 'enabled') { $('#a-enabled').checked = !$('#a-enabled').checked; $('#a-enabled').onchange({ target: $('#a-enabled') }); }
+    if (a === 'mode') { const v = await choiceDialog('New posts', [['review', 'Save as drafts for review'], ['publish', 'Publish automatically']], c.mode || 'review'); if (v) { c.mode = v; saveConf('mode ' + v); } }
+    if (a === 'cap') { const v = await textDialog('Posts per day (maximum)', String(c.daily_cap), { type: 'number' }); if (v != null && parseInt(v, 10) >= 0) { c.daily_cap = parseInt(v, 10); saveConf('daily cap ' + v); } }
+    if (a === 'prompt') { const k = 'prompt' in c ? 'prompt' : 'rewrite_prompt'; const v = await textDialog('Rewrite prompt', c[k] || '', { textarea: true, rows: 10, wide: true }); if (v != null) { c[k] = v; saveConf('rewrite prompt'); } }
+    if (a === 'config') { const v = await textDialog('automation/config.json', JSON.stringify(c, null, 2), { textarea: true, rows: 16, mono: true, wide: true, intro: 'The AI keys are GitHub secrets, never stored here.', validate: x => { try { JSON.parse(x); return ''; } catch (err) { return 'Invalid JSON: ' + err.message; } } });
+      if (v != null) { try { await commit([{ path: 'automation/config.json', text: v.replace(/\s*$/, '\n') }], 'Automation: settings'); snack('Saved'); automationView(); } catch (err) { snack('Could not save: ' + err.message); } } }
+    if (a === 'run') { try { await dispatch('automation.yml'); snack('Automation started'); } catch (err) { snack(err.message, 8000, null, 'error'); } }
+  });
+  c.feeds.forEach((f, i) => { $('#feed-' + i).onchange = e => { f.enabled = e.target.checked; saveConf((f.enabled ? 'enable' : 'disable') + ' feed ' + f.name); }; });
+  $$('[data-fdel]').forEach(b => b.onclick = async () => { if (await confirmBox('Remove this feed?', 'Remove')) { c.feeds.splice(+b.dataset.fdel, 1); saveConf('remove feed'); } });
+  /* one dialog for adding and editing a feed: name, address, labels, republishing */
+  const feedDialog = async f => {
+    let v = null;
+    const ok = await dialog({ title: f ? 'Edit feed' : 'Add feed',
+      body: mfHTML('fn', 'Name', f ? f.name : '') + mfHTML('fu', 'Feed URL', f ? f.url : '', { type: 'url', ph: 'https://example.com/feed' })
+        + mfHTML('fl', 'Labels (separate by commas)', f ? (f.labels || []).join(', ') : '', { hint: 'Added to every post from this feed, along with the default labels.' })
+        + `<div class="mrow"><span class="lbl">Source allows republishing</span>${swHTML('fr', f ? !!f.reuse_allowed : false)}</div>`,
+      actions: [{ label: 'Cancel', value: false }, { label: f ? 'Save' : 'Add', value: true, acc: true, check: sc => {
+        v = { name: $('#fn', sc).value.trim(), url: $('#fu', sc).value.trim(), labels: $('#fl', sc).value.split(',').map(s => s.trim()).filter(Boolean), reuse: $('#fr', sc).checked };
+        if (!/^https?:\/\//.test(v.url)) { snack('Enter a feed URL'); return false; }
+        if (c.feeds.some(x => x !== f && x.url === v.url)) { snack('That feed is already in the list'); return false; }
+        return true; } }], onOpen: wireFields });
+    return ok ? v : null;
+  };
+  const noReuseNote = () => snack('This source does not allow republishing: posts will be short summaries with commentary and a link.', 6000);
+  $('#fadd').onclick = async () => {
+    const v = await feedDialog(null); if (!v) return;
+    c.feeds.push({ name: v.name || new URL(v.url).hostname, url: v.url, enabled: true, reuse_allowed: v.reuse, labels: v.labels });
+    if (!v.reuse) noReuseNote();
+    saveConf('add feed ' + v.url);
+  };
+  $$('[data-fedit]').forEach(b => b.onclick = async () => {
+    const f = c.feeds[+b.dataset.fedit];
+    const v = await feedDialog(f); if (!v) return;
+    if (f.reuse_allowed && !v.reuse) noReuseNote();
+    Object.assign(f, { name: v.name || new URL(v.url).hostname, url: v.url, reuse_allowed: v.reuse, labels: v.labels });
+    saveConf('edit feed ' + f.name);
+  });
+  $$('[data-q]').forEach(b => b.onclick = () => postAction(b.dataset.q, [b.dataset.f], 'post').then(() => automationView()));
+  const qsel = () => $$('.qsel:checked').map(x => x.dataset.f);
+  if ($('#qAll')) {
+    $('#qAll').onclick = () => { const all = $$('.qsel'); const on = all.some(x => !x.checked); all.forEach(x => { x.checked = on; }); $('#qAll').textContent = on ? 'Select none' : 'Select all'; };
+    $('#qApprove').onclick = () => { const f = qsel(); if (!f.length) return snack('Select posts first'); postAction('publish', f, 'post').then(() => automationView()); };
+    $('#qReject').onclick = () => { const f = qsel(); if (!f.length) return snack('Select posts first'); postAction('purge', f, 'post').then(() => automationView()); };
+  }
+  $('#rgo').onclick = async () => {
+    const v = id => $(id).value.trim();
+    try {
+      await dispatch('release.yml', { action: v('#raction'), from: v('#rfrom') ? istISO(fromLocalInput(v('#rfrom'))) : '', to: v('#rto') ? istISO(fromLocalInput(v('#rto'))) : '', label: v('#rlabel'), list: v('#rlist'), limit: v('#rlimit') || '0', dry_run: String($('#rdry').checked) });
+      snack('Started. Results appear in the Actions run summary.', 6000);
+    } catch (e) { snack('Could not start: ' + e.message); }
+  };
+}

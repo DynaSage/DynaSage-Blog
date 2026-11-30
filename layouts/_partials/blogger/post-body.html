@@ -1,0 +1,34 @@
+{{- /* The post's HTML. Two things are added to its images:
+       - these hosts refuse images requested with another site's referrer;
+       - the first image is marked as the cover (full width, see m3.css) when it is wide enough: not a
+         small or portrait one. Without width/height attributes that is checked when it loads. */ -}}
+{{- $html := replaceRE `<img(\s[^>]*?(?:androidheadlines|droid-life)\.com)` `<img referrerpolicy=no-referrer$1` .RawContent -}}
+{{- /* leftovers of the sources that have no place inside a post: a page's own shell and styles, and blank lines */ -}}
+{{- $html = replaceRE `(?is)<style\b[^>]*>.*?</style>|<title\b[^>]*>.*?</title>|<!doctype[^>]*>|</?(?:html|head|body)(?:\s[^>]*)?>|<meta\s[^>]*>` "" $html -}}
+{{- $html = replaceRE `\[gallery ids=[^\]]*\]` "" $html -}}
+{{- $html = replaceRE `(?i)<p(?:\s[^>]*)?>(?:\s|&nbsp;|<br\s*/?>)*</p>` "" $html -}}
+{{- $html = replaceRE `(?i)(</(?:p|h[1-6]|ul|ol|figure|table|blockquote|div)>)\s*(?:<br\s*/?>\s*)+(<(?:p|h[1-6]|ul|ol|figure|table|blockquote|div)[\s>])` "$1\n$2" $html -}}
+{{- $html = replaceRE `(?i)(?:<br\s*/?>\s*){3,}` "<br><br>" $html -}}
+{{- /* icons stay in their line, small images may stand side by side (m3.css) */ -}}
+{{- $html = replaceRE `(?i)<img(\s(?:[^>]*?\s)?width=["']?[1-9]?\d["'\s>])` `<img data-icon$1` $html -}}
+{{- $html = replaceRE `(?i)<img(\s(?:[^>]*?\s)?width=["']?(?:[12]\d\d|3[0-4]\d)["'\s>])` `<img data-mid$1` $html -}}
+{{- range findRE `(?i)<img\s[^>]*>` $html 1 -}}
+{{- $img := . -}}
+{{- $w := 0 -}}{{- range findRESubmatch `(?i)\swidth\s*=\s*["']?(\d+)(%?)` $img 1 }}{{ if not (index . 2) }}{{ $w = int (strings.TrimLeft "0" (index . 1)) }}{{ end }}{{ end -}}
+{{- $h := 0 -}}{{- range findRESubmatch `(?i)\sheight\s*=\s*["']?(\d+)(%?)` $img 1 }}{{ if not (index . 2) }}{{ $h = int (strings.TrimLeft "0" (index . 1)) }}{{ end }}{{ end -}}
+{{- $cover := and (or (eq $w 0) (ge $w 480)) (or (eq $h 0) (eq $w 0) (le $h (mul $w 1.1))) -}}
+{{- if $cover -}}
+{{- $new := replaceRE `(?i)^<img\s` `<img data-cover ` $img -}}
+{{- /* let the browser pick a file wide enough for the full width */ -}}
+{{- $new = replaceRE `(?i)\ssizes\s*=\s*("[^"]*"|'[^']*')` ` sizes="(max-width: 800px) 100vw, 800px"` $new -}}
+{{- if or (eq $w 0) (eq $h 0) -}}
+{{- $new = replaceRE `^<img data-cover ` `<img data-cover onload="if(this.naturalWidth&lt;480||this.naturalHeight&gt;this.naturalWidth*1.1)this.removeAttribute('data-cover')" ` $new -}}
+{{- end -}}
+{{- $html = replace $html $img $new 1 -}}
+{{- end -}}
+{{- end -}}
+{{- if site.Data.settings.lazyLoad -}}
+{{- /* Settings -> Lazy load images: every image that does not say otherwise, except the cover */ -}}
+{{- $html = replaceRE `(?i)<img (referrerpolicy=no-referrer )?((?:[^>]*\s)?src=)` `<img loading=lazy $1$2` (replaceRE `(?i)\sloading\s*=\s*["']?(?:lazy|eager|auto)["']?` "" $html) -}}
+{{- end -}}
+{{- $html | safeHTML -}}

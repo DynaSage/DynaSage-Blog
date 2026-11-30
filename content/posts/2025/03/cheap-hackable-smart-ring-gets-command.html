@@ -1,0 +1,22 @@
+---
+title: "Cheap Hackable Smart Ring Gets a Command Line Client"
+date: 2025-03-04T17:57:00+05:30
+lastmod: 2025-03-04T17:57:54+05:30
+url: "/2025/03/cheap-hackable-smart-ring-gets-command.html"
+labels: ["DIY Hacks", "Wearables"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?w=800"
+snippet: "Last year, we’ve featured a super cheap smart ring – BLE, accelerometer, heart sensor,…"
+summary_text: "Last year, we’ve featured a super cheap smart ring – BLE, accelerometer, heart sensor, and a battery, all in a tiny package that fits on you..."
+description: ""
+blogger_id: "post-9784563785857963"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png 1280w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="766202" data-permalink="https://hackaday.com/2025/03/04/cheap-hackable-smart-ring-gets-a-command-line-client/hadimg_ring_python_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_ring_python_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/hadimg_ring_python_feat.png?w=800" /></div><p>Last year, we’ve featured a super cheap smart ring – BLE, accelerometer, heart sensor, and a battery, all in a tiny package that fits on your finger. Back when we covered it, we expected either reverse-engineering of stock firmware, or development of a custom firmware outright. Now, you might be overjoyed to learn that [Wesley Ellis] <a href="https://tahnok.github.io/colmi_r02_client/colmi_r02_client.html" target="_blank">has written a Python client</a> for the ring’s stock firmware.</p>
+<p>Thanks to lack of any encryption whatsoever, you can simply collect the data from your ring, no pairing necessary, and<a href="https://github.com/tahnok/colmi_r02_client" target="_blank"> [Wesley]’s work</a> takes care of the tricky bits. So, if you want to start collecting data from this ring right now, integrate it into anything you want, such as your smart home or exoskeleton project, this client is enough. A few firmware secrets remain – for instance, the specific way that the ring keep track of day phases, or SPO2 intricacies. But there’s certainly enough here for you to get started with.</p>
+<p>This program will work as long as your ring uses the QRing app – should be easy to check right in the store listing. Want to pick up the mantle and crack open the few remaining secrets? Everything is open-source, and there’s <a href="https://tahnok.github.io/colmi_r02_client/colmi_r02_client.html#communication-protocol-details" target="_blank">a notepad</a> that follows the OG reverse-engineering journey, too. If you need a reminder on what this ring is cool for, here’s <a href="https://hackaday.com/2024/06/16/new-part-day-a-hackable-smart-ring/">our original article on it.</a></p><br>
+<br>
+from <a href="https://hackaday.com/2025/03/04/cheap-hackable-smart-ring-gets-a-command-line-client/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

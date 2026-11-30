@@ -1,0 +1,9 @@
+{{- /* Blog Archive gadget: years, with their months (open: the newest year). */ -}}
+{{- range $i, $y := (partialCached "allposts" . "allposts").GroupByDate "2006" }}
+<details{{ if eq $i 0 }} open{{ end }}><summary><a href='/{{ .Key }}/'>{{ .Key }}</a> <span class='label-count'>{{ len .Pages }}</span></summary>
+<ul>
+{{- range .Pages.GroupByDate "2006/01" }}
+<li><a href='/{{ .Key }}/'>{{ (index .Pages 0).Date.Format "January" }}</a> <span class='label-count'>{{ len .Pages }}</span></li>
+{{- end }}
+</ul></details>
+{{- end }}

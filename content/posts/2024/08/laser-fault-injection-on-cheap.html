@@ -1,0 +1,27 @@
+---
+title: "Laser Fault Injection on the Cheap"
+date: 2024-08-10T07:43:00+05:30
+lastmod: 2024-08-10T07:43:42+05:30
+url: "/2024/08/laser-fault-injection-on-cheap.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/LFI.png?w=800"
+snippet: "One can only imagine the wonders held within the crypto labs of organizations like the…"
+summary_text: "One can only imagine the wonders held within the crypto labs of organizations like the CIA or NSA. Therein must be machines of such sophisti..."
+description: ""
+blogger_id: "post-4909660480532765641"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/08/LFI.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/LFI.png 1147w, https://hackaday.com/wp-content/uploads/2024/08/LFI.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/08/LFI.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/08/LFI.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699863" data-permalink="https://hackaday.com/2024/08/09/laser-fault-injection-on-the-cheap/lfi/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/LFI.png" data-orig-size="1147,645" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="LFI" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/LFI.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/LFI.png?w=800" tabindex="0" role="button" /></div><p>One can only imagine the wonders held within the crypto labs of organizations like the CIA or NSA. Therein must be machines of such sophistication that no electronic device could resist their attempts to defeat whatever security is baked into their silicon. Machines such as these no doubt bear price tags that only a no-questions-asked budget could support, making their techniques firmly out of reach of even the most ambitious home gamer.</p>
+<p>That might be changing, though, with <a href="https://blog.fraktal.fi/laser-fault-injection-for-the-masses-1860afde5a26" target="_blank">this $500 DIY laser fault injection setup</a>. It comes to us from Finnish cybersecurity group [Fraktal], who have started a series of blog posts detailing how they built their open-source reverse-engineering rig. LFI is similar to other “glitching” attacks we’ve covered before, such as <a href="https://hackaday.com/2024/08/03/get-your-glitch-on-with-a-picoemp-and-a-3d-printer/">EMP fault injection</a>, except that a laser shining directly on a silicon die is used to disrupt its operation rather than a burst of electromagnetic energy.</p>
+<p>Since LFI requires shining the laser very precisely on nanometer-scale elements of a bare silicon die, nanopositioning is the biggest challenge. Rather than moving the device under attack, the [Fraktal] rig uses a modified laser galvanometer to scan an IR laser over the device. The galvo and the optical components are all easily available online, and they’ve started <a href="https://github.com/fraktalcyber/lfi-rig" target="_blank">a repo</a> to document the modifications needed and the code to tire everything together.</p>
+<p>Of course, this technique requires the die in the device under study to be exposed, but [Fraktal] has made that pretty approachable too. They include instructions for milling away the epoxy from the lead-frame side of a chip, which is safer for the delicate structures etched into the top of the die. The laser can then shine directly through the die from the bottom. For “flip-chip” packages like BGAs, the same milling technique would be done from the top of the package. Either way, we can imagine a small CNC mill making the process safer and quicker, even though they seem to have done pretty well with a Dremel.</p>
+<p>This looks like a fantastic reverse engineering tool, and we’re really looking forward to the rest of the story.<br />
+<span id="more-699854"></span></p>
+<p><iframe title="Laser fault injection rig running" width="800" height="450" src="https://www.youtube.com/embed/4ts3wNRt18g?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>Thanks to [gnud] for the heads up on this one.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/09/laser-fault-injection-on-the-cheap/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,28 @@
+---
+title: "How Hot is That Soldering Iron?"
+date: 2024-09-08T14:23:00+05:30
+lastmod: 2024-09-08T14:23:18+05:30
+url: "/2024/09/how-hot-is-that-soldering-iron.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/lite.png?w=800"
+snippet: "It is common these days to have a soldering iron where you can set the temperature usin…"
+summary_text: "It is common these days to have a soldering iron where you can set the temperature using some sort of digital control. But how accurate is i..."
+description: ""
+blogger_id: "post-1165274326496577965"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/09/lite.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/09/lite.png 800w, https://hackaday.com/wp-content/uploads/2024/09/lite.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/09/lite.png?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="705914" data-permalink="https://hackaday.com/2024/09/07/how-hot-is-that-soldering-iron/lite/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/lite.png" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="lite" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/lite.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/lite.png?w=800" tabindex="0" role="button" /></div><p>It is common these days to have a soldering iron where you can set the temperature using some sort of digital control. But how accurate is it? Probably pretty accurate, but [TheHWCave] picked up a vintage instrument on eBay that was made to <a href="https://www.youtube.com/watch?v=p0MMBTacfw0" target="_blank">read soldering iron temperature</a>. You can see the video below, which includes an underwhelming teardown.</p>
+<p>The device is a J thermocouple and a decidedly vintage analog meter. What’s inside? Nearly nothing. So why did the meter not read correctly? And where is the cold junction compensation?</p>
+<p><span id="more-705913"></span></p>
+<p>The probe seemed okay when used with a modern meter. However, driving the meter directly showed a problem. It seemed like something was wrong with the meter’s movement.</p>
+<p>Pulling the meter out revealed a handwritten label identifying the meter as having a full-scale deflection of just over 27 millivolts and using a 0.5 ohm external resistor. Unsurprisingly, the old meter had some issues with the thermocouple.</p>
+<p>Pulling the meter showed that the compensation was actually inside the meter casing. The meter’s problem was due to these extra components: an NTC thermistor and a custom wire-wound resistor. Changing the resistor fixed the box. This time, he put the two components outside the meter housing in the vast space of the nearly empty case.</p>
+<p>Today, we take measuring temperature for granted. Only the cheapest meters lack temperture measurement and you can use other techniques like IR sensors, too. But this was an interesting look at how it was done “back in the day” and an interesting repair, too.</p>
+<p><a href="https://hackaday.com/2021/12/29/build-your-own-high-temp-oven-thermometer/">Thermocouples</a> are an old standby for measuring high temperatures. With modern tech, it is pretty simple to <a href="https://hackaday.com/2018/03/15/a-compensated-thermocouple-amp-ready-for-arduino/">compensate</a> them.</p>
+<p><iframe loading="lazy" title="159 - Hot topic! Measuring soldering iron temperature" width="800" height="450" src="https://www.youtube.com/embed/p0MMBTacfw0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/07/how-hot-is-that-soldering-iron/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

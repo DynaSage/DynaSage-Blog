@@ -1,0 +1,23 @@
+---
+title: "So Much Going On In So Few Components: Dissecting A Microwave Radar  Module"
+date: 2024-07-02T20:43:00+05:30
+lastmod: 2024-07-02T20:43:43+05:30
+url: "/2024/07/so-much-going-on-in-so-few-components.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg?w=800"
+snippet: "In the days before integrated circuits became ubiquitous, providing advanced functional…"
+summary_text: "In the days before integrated circuits became ubiquitous, providing advanced functionality in a single package, designers became adept at ex..."
+description: ""
+blogger_id: "post-8861868687107230976"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="693445" data-permalink="https://hackaday.com/2024/07/01/so-much-going-on-in-so-few-components-dissecting-a-microwave-radar-module/doppler-radar-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="doppler-radar-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/doppler-radar-featured.jpg?w=800" /></div><p>In the days before integrated circuits became ubiquitous, providing advanced functionality in a single package, designers became adept at extracting the maximum use from discrete components. They’d use clever circuits in which a transistor or other active part would fulfill multiple roles at once, and often such circuits would need more than a little know-how to get working. It’s not often in 2024 that we encounter this style of circuit, but here’s [Maurycy] with <a href="https://10maurycy10.github.io/projects/motion_sensor_hacking/" target="_blank">a cheap microwave radar module doing just that</a>.</p>
+<p><span id="more-693438"></span></p>
+<p>On the board is an RF portion with a single transistor, some striplines, and an SOIC chip. Oddly this last part turns out to be an infra-red proximity sensor chip, so what’s going on? Careful analysis of the RF circuit reveals something clever. As expected, it’s a 3.18 GHz oscillator, but how is it functioning as both transmitter <em>and</em> receiver? The answer comes in the form of a resistor and capacitor in the emitter circuit, which causes the transistor to also oscillate at about 20 kHz. The result is that at different times in the 20 kHz period, the transistor is either off, fully oscillating at 3.18GHz and transmitting, or briefly in the not-quite-oscillating state between the two during which it functions as a super-regenerative receiver. This is enough for one device to effectively transmit and receive at the same time with the minimum of parts, there’s no need for a mixer diode as you might expect if it were it a direct conversion receiver. Perhaps in RF terms, it’s not particularly pretty, but we have to admit to being impressed by its simplicity. He goes on to perform a few experiments with the board as a transmitter or as a more conventional radar.</p>
+<p>This isn’t the first such radar module we’ve looked at, <a href="https://hackaday.com/2019/05/31/a-doppler-radar-module-from-first-principles/">here’s one designed from scratch</a>. And we love <a href="https://hackaday.com/2020/07/17/modern-radio-receiver-architecture-from-regenerative-to-direct-conversion/">regens</a>, since they are so simple to <a href="https://hackaday.com/2017/02/01/everyone-should-build-at-least-one-regenerative-radio-receiver/">build</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/01/so-much-going-on-in-so-few-components-dissecting-a-microwave-radar-module/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

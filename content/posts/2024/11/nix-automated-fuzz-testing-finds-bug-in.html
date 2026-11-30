@@ -1,0 +1,23 @@
+---
+title: "Nix + Automated Fuzz Testing Finds Bug in PDF Parser"
+date: 2024-11-09T18:12:00+05:30
+lastmod: 2024-11-09T18:12:34+05:30
+url: "/2024/11/nix-automated-fuzz-testing-finds-bug-in.html"
+labels: ["DIY Hacks", "Security"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp?w=525"
+snippet: "[Michael Lynch]’s adventures in configuring Nix to automate fuzz testing is a lot of th…"
+summary_text: "[Michael Lynch]’s adventures in configuring Nix to automate fuzz testing is a lot of things all rolled into one. It’s not only a primer on f..."
+description: ""
+blogger_id: "post-1591358188499750923"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="525" height="207" src="https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp?w=525" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp 525w, https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp?resize=250,99 250w, https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp?resize=400,158 400w" sizes="(max-width: 525px) 100vw, 525px" data-attachment-id="733737" data-permalink="https://hackaday.com/2024/11/09/nix-automated-fuzz-testing-finds-bug-in-pdf-parser/hfuzz-crash/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp" data-orig-size="525,207" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hfuzz-crash" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/hfuzz-crash-e1731116612949.webp?w=525" tabindex="0" role="button" /></div><p>[Michael Lynch]’s adventures in <a href="https://mtlynch.io/nix-fuzz-testing-1/" target="_blank">configuring Nix to automate fuzz testing</a> is a lot of things all rolled into one. It’s not only a primer on fuzz testing (a method of finding bugs) but it’s also a how-to on automating the setup using Nix (which is a lot of things, including a kind of package manager) as well as useful info on effectively automating software processes.</p>
+<p>[Michael] not only walks through how he got it all up and running in a simplified and usefully-portable way, but he actually found a buffer overflow in <code>pdftotext</code> in the process! (Turns out someone else had reported the same bug a few weeks before he found it, but it demonstrates everything regardless.)</p>
+<p>[Michael] chose fuzz testing because using it to find security vulnerabilities is conceptually simple, actually doing it tends to require setting up a test environment with a complex workflow and a lot of dependencies. The result has a high degree of task specificity, and isn’t very portable or reusable. Nix allowed him to really simplify the process while also making it more adaptable. Be sure to check out <a href="https://mtlynch.io/nix-fuzz-testing-2/" target="_blank">part two</a>, which goes into detail about how exactly one goes from discovering an input that crashes a program to tracking down (and patching) the reason it happened.</p>
+<p>Making fuzz testing easier (and in a sense, cheaper) is something people have been interested in for a long time, even going so far as to see whether <a href="https://hackaday.com/2014/10/18/the-economics-of-fuzz-testing-with-the-intel-edison/">pressing a stack of single-board computers into service as dedicated fuzz testers</a> made economic sense.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/09/nix-automated-fuzz-testing-finds-bug-in-pdf-parser/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,22 @@
+---
+title: "Exercise Wheel Tracker Confirms Suspicions About Cats"
+date: 2024-12-05T14:42:00+05:30
+lastmod: 2024-12-05T14:42:58+05:30
+url: "/2024/12/exercise-wheel-tracker-confirms.html"
+labels: ["DIY Hacks", "Smart Home"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?w=800"
+snippet: "What do cats get up to in the 30 minutes or so a day that they’re awake? Being jerks, a…"
+summary_text: "What do cats get up to in the 30 minutes or so a day that they’re awake? Being jerks, at least in our experience. But like many hackers, [Br..."
+description: ""
+blogger_id: "post-8529047351633648700"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png 1272w, https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="736636" data-permalink="https://hackaday.com/2024/12/05/exercise-wheel-tracker-confirms-suspicions-about-cats/cat_tracker/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png" data-orig-size="1272,716" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="cat_tracker" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/12/cat_tracker.png?w=800" /></div><p>What do cats get up to in the 30 minutes or so a day that they’re awake? Being jerks, at least in our experience. But like many hackers, [Brent] wanted to quantify the activity of his cat, and <a href="https://blog.cetinich.net/content/2024/cat-wheel-tracker/" target="_blank">this instrumented cat exercise wheel</a> was the result.</p>
+<p>To pull this off, [Brent] used what he had on hand, which was an M5Stack ESP32 module, a magnetic reed switch, and of course, the cat exercise wheel [Luna] seemed to be in the habit of using at about 4:00 AM daily. The wheel was adorned with a couple of neodymium magnets to trip the reed switch twice per revolution, with the pulse stream measured on one of the GPIOs. The code does a little debouncing of the switch and calculates the cat’s time and distance stats, uploading the data to <a href="https://opensearch.org/" target="_blank">OpenSearch</a> for analysis and visualization. [Brent] kindly includes the code and the OpenSearch setup in case you want to duplicate this project.</p>
+<p>As for results, they’re pretty consistent with what we’ve seen with <a href="https://hackaday.com/2023/04/02/spy-on-your-cat-to-make-sure-it-gets-its-paws-in/">similar cat-tracking efforts</a>. A histogram of [Luna]’s activity shows that she does indeed hop on the wheel at oh-dark-thirty every day, no doubt in an effort to assassinate [Brent] via sleep deprivation. There’s also another burst of “zoomies” around 6:00 PM. But the rest of the day? Pretty much sleeping.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/12/05/exercise-wheel-tracker-confirms-suspicions-about-cats/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

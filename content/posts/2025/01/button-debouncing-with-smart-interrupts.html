@@ -1,0 +1,23 @@
+---
+title: "Button Debouncing With Smart Interrupts"
+date: 2025-01-04T17:42:00+05:30
+lastmod: 2025-01-04T17:42:20+05:30
+url: "/2025/01/button-debouncing-with-smart-interrupts.html"
+labels: ["Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?w=800"
+snippet: "Button Debounce Teaser \" data-medium-file=\"https://hackaday.com/wp-content/uploads/2025…"
+summary_text: "Button Debounce Teaser \" data-medium-file=\"https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?w=400\" data-large-file=\"https:/..."
+description: ""
+blogger_id: "post-4091802257659193311"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="543" src="https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg 919w, https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?resize=250,170 250w, https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?resize=400,272 400w, https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?resize=800,543 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="752165" data-permalink="https://hackaday.com/2025/01/04/button-debouncing-with-smart-interrupts/button-debounce-teaser/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg" data-orig-size="919,624" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"?????????????????????????????","camera":"","caption":"Button Debounce Teaser","created_timestamp":"0","copyright":"Copyright (c) 2024, TL Price","focal_length":"0","iso":"0","shutter_speed":"0","title":"Button Debounce Teaser","orientation":"0"}" data-image-title="Button Debounce Teaser" data-image-description="" data-image-caption="<p>Button Debounce Teaser</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/01/debounce-main.jpg?w=800" /></div><p>Debouncing button or switch inputs on microcontrollers can be a challenging problem for those first starting to program these devices. Part of the reason for this difficulty is that real-world buttons don’t behave like the idealized textbook components we first learn about, and therefore need special consideration to operate like one would expect. There are simple ways to debounce inputs like adding a delay after a button is pressed, but for more efficient use of computer resources as well as adding some other capabilities to inputs <a href="https://runtimemicro.com/Planning/Smart-Button-Debounce-Fast" target="_blank">you might want to look at this interrupt service routine (ISR) method from [Lee] aka [stockvu]</a>.</p>
+<p>The strategy with this debounce method is not simply to use a single ISR for the button input, but to activate a second timer-based ISR at that time that runs at a certain interval which timestamps any button press and checks the amount of time the button has been active. If it’s under a certain threshold the ISR assumes it’s caused by bounce and blocks the bounce. If the timestamp ages past another longer threshold it knows the button has been released. This method allows on-the-fly adaptation between long button presses and rapid button presses and is capable of debouncing both types.</p>
+<p>For those wanting to try this out, [stockyu] has included some example Arduino code for others to use. It’s an interesting take on a solution for a common problem, and puts very little load on the microcontroller. There are about as many ways to debounce inputs as there are microcontroller platforms, though, <a href="https://hackaday.com/2024/10/14/using-the-555-for-everything/">and you can even use a 555 timer to get this job done</a> which frees up 100% of the microcontroller’s CPU.</p><br>
+<br>
+from <a href="https://hackaday.com/2025/01/04/button-debouncing-with-smart-interrupts/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,24 @@
+---
+title: "Inside a Vintage Oven Controlled Crystal Oscillator"
+date: 2025-02-02T20:04:00+05:30
+lastmod: 2025-02-02T20:04:36+05:30
+url: "/2025/02/inside-vintage-oven-controlled-crystal.html"
+labels: ["DIY Hacks", "Retro Computing"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?w=800"
+snippet: "Crystal oscillators are incredibly useful components, but they come with one little sna…"
+summary_text: "Crystal oscillators are incredibly useful components, but they come with one little snag: their oscillation is temperature-dependent. For ma..."
+description: ""
+blogger_id: "post-8073331301537744634"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="407" src="https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg 1225w, https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?resize=250,127 250w, https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?resize=400,203 400w, https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?resize=800,407 800w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="757264" data-permalink="https://hackaday.com/2025/02/01/inside-a-vintage-oven-controlled-crystal-oscillator/ocxo_insides_kerry_wong_youtube/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg" data-orig-size="1225,623" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ocxo_insides_kerry_wong_youtube" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/02/ocxo_insides_kerry_wong_youtube.jpg?w=800" /></div><p>Crystal oscillators are incredibly useful components, but they come with one little snag: their oscillation is temperature-dependent. For many applications the relatively small deviation is not a problem, but especially for precision instruments this is a deal breaker. Enter the oven controlled crystal oscillator, or OCXO. These do basically what it says on the tin, but what’s inside them? <a href="https://www.youtube.com/watch?v=whAf88QbAQk" target="_blank">[Kerry Wong] took apart</a> a vintage Toyocom TCO-627VC 10 MHz OCXO, revealing a lot more complexity than one might assume.</p>
+<p>Inside the insulated enclosure there is of course the crystal oscillator itself, which has a heating coil wrapped around it. Of note is that other OCXOs that [Kerry] took apart had more insulation, as well as other ways of providing the thermal energy. In this particular unit a thermistor is attached to the crystal’s metal case to measure its temperature and provide feedback to the heating circuit. The ICs on the PCB are hard to identify due to the conformal coating, but at least one appears to be a 74LS00, alongside a 78L05 voltage regulator which reduces the 12V input voltage.</p>
+<p>As an older OCXO it probably is a lot chunkier than newer units, but the basic principle remains the same, with a heating loop that ensures that the crystal inside the unit remains at the same temperature.</p>
+<p><span id="more-757185"></span></p>
+<p><iframe loading="lazy" title="Inside an Oven Controlled Crystal Oscillator (OCXO)" width="800" height="450" src="https://www.youtube.com/embed/whAf88QbAQk?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2025/02/01/inside-a-vintage-oven-controlled-crystal-oscillator/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

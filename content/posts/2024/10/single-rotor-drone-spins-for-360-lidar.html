@@ -1,0 +1,25 @@
+---
+title: "Single Rotor Drone Spins For 360 Lidar Scanning"
+date: 2024-10-05T01:33:00+05:30
+lastmod: 2024-10-05T01:33:20+05:30
+url: "/2024/10/single-rotor-drone-spins-for-360-lidar.html"
+labels: ["DIY Hacks", "Robotics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?w=800"
+snippet: "Multiple motors or servos are the norm for drones to achieve controllable flight, but a…"
+summary_text: "Multiple motors or servos are the norm for drones to achieve controllable flight, but a team from MARS LAB HKU was able to a 360° lidar scan..."
+description: ""
+blogger_id: "post-4262911230041980315"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="282" src="https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/pulsar.png 1917w, https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?resize=250,88 250w, https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?resize=400,141 400w, https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?resize=800,282 800w, https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?resize=1536,542 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="725442" data-permalink="https://hackaday.com/2024/10/04/single-rotor-drone-spins-for-360-lidar-scanning/pulsar/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/pulsar.png" data-orig-size="1917,676" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="pulsar" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/pulsar.png?w=800" tabindex="0" role="button" /></div><p>Multiple motors or servos are the norm for drones to achieve controllable flight, but a team from MARS LAB HKU was able to a <a href="https://www.science.org/doi/10.1126/scirobotics.ade4538#sec-4" target="_blank">360° lidar scanning drone</a> with full control on just a single motor and no additional actuators. Video after the break.</p>
+<p>The key to controllable flight is the <a href="https://hackaday.com/2014/12/16/uav-coaxial-copter-uses-unique-drive-mechanism/">swashplateless propeller</a> design that we’ve seen few times, but it always required a <a href="https://hackaday.com/2020/06/25/building-and-flying-a-helicopter-with-a-virtual-swashplate/">second propeller</a> to counteract self-rotation. In this case the team was able to make that self-rotation work for them to achieve 360° scanning with a single fixed LIDAR sensor. Self-rotation still need to be slowed was successfully done with four stationary vanes. The single rotor also means better efficiency compared to a multi-rotor with similar propeller disk area.</p>
+<p>The LIDAR comprises a full 50% of the drones weight and provides a conical FOV out to a range of 450m. All processing happens onboard the drone, with point cloud data being processed by a LIDAR-inertial odometry framework. This allows the drone to track and plan it’s flight path while also building a 3D map of an unknown environment. This means it would be extremely useful for indoor or undergrounds environments where GPS or other positioning systems are not available.</p>
+<p>All the design files and code for the drone is up on <a href="https://github.com/hku-mars/PULSAR/tree/main" target="_blank">GitHub</a>, and most of the electronic components are off-the-shelf. This means you can build your own, and the expensive lidar sensor is not required to get it flying. This seems like a great platform for further experimentation, and getting usable video from a normal camera would be an interesting challenge.<span id="more-725340"></span></p>
+<p><iframe title="A self-rotating, single-actuated UAV with extended sensor field of view for autonomous navigation" width="800" height="450" src="https://www.youtube.com/embed/lrEJnJrRJsQ?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>&nbsp;</p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/04/single-rotor-drone-spins-for-360-lidar-scanning/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

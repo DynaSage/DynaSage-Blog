@@ -1,0 +1,23 @@
+---
+title: "Giving Your KiCad PCB Repository Pretty Pictures"
+date: 2024-05-05T07:41:00+05:30
+lastmod: 2024-05-05T07:41:29+05:30
+url: "/2024/05/giving-your-kicad-pcb-repository-pretty.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?w=800"
+snippet: "Publishing your boards on GitHub or GitLab is a must, and leads to wonderful outcomes i…"
+summary_text: "Publishing your boards on GitHub or GitLab is a must, and leads to wonderful outcomes in the hacker world. On their own, however, your board..."
+description: ""
+blogger_id: "post-6307469847966491071"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?w=800" class="attachment-large size-large wp-post-image" alt="Screenshot of the GitHub Marketplace action listing, describing the extension" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png 1280w, https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="675932" data-permalink="https://hackaday.com/2024/05/04/giving-your-kicad-pcb-repository-pretty-pictures/had_kicad_picint_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="had_kicad_picint_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/had_kicad_picint_feat.png?w=800" /></div><p>Publishing your boards on GitHub or GitLab is a must, and leads to wonderful outcomes in the hacker world. On their own, however, your board files might have the repo look a bit barren; having a picture or two in the README is the best. Making them yourself takes time – what if you could have it happen automatically? Enter [kicad-render], a <a href="https://github.com/linalinn/kicad-render" target="_blank">GitHub</a>&<a href="https://gitlab.com/linalinn/kicad-render" target="_blank">GitLab</a> integration for rendering your KiCad projects by [linalinn].</p>
+<p>This integration makes your board pictures, top and bottom view, generated on every push into the repo – just embed two image links into your README.md. This integration is made possible thanks to the new option in KiCad 8’s <code>kicad-cli</code> – board image generation, and [linalinn]’s code makes KiCad run on GitHub/GitLab servers.</p>
+<p>For even more bling, you can enable an option to generate a GIF that rotates your board, in the style of <a href="https://mastodon.social/@arturo182/112062074668232493" target="_blank">that one [arturo182] demo</a> – in fact, this integration’s GIF code was borrowed from that script! Got a repository with many boards in one? There’s <a href="https://github.com/CRImier/MyKiCad/pull/5/" target="_blank">an option</a> you could make work for yourself, too.</p>
+<p>All you need to do is to follow a couple of simple steps; [linalinn] has documented both the <a href="https://github.com/linalinn/kicad-render?tab=readme-ov-file" target="_blank">GitHub</a> and <a href="https://gitlab.com/linalinn/kicad-render" target="_blank">GitLab</a> integration. We’ve recently talked about <a href="https://hackaday.com/2024/03/11/share-your-projects-kicad-automations-and-pretty-renders/">KiCad integrations</a> in more detail, if you’re wondering what else your repository could be doing!</p><br>
+<br>
+from <a href="https://hackaday.com/2024/05/04/giving-your-kicad-pcb-repository-pretty-pictures/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

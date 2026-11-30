@@ -1,0 +1,22 @@
+---
+title: "Pi Zero Power Optimization Leaves No Stone Unturned"
+date: 2024-10-03T16:31:00+05:30
+lastmod: 2024-10-03T16:31:58+05:30
+url: "/2024/10/pi-zero-power-optimization-leaves-no.html"
+labels: ["Tutorials"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?w=800"
+snippet: "If you’ve ever designed a battery-powered device with a Pi Zero, you have no doubt look…"
+summary_text: "If you’ve ever designed a battery-powered device with a Pi Zero, you have no doubt looked into decreasing its power consumption. Generic adv..."
+description: ""
+blogger_id: "post-6075205284225548396"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="725405" data-permalink="https://hackaday.com/2024/10/03/pi-zero-power-optimization-leaves-no-stone-unturned/hadimg_pizero_power_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="hadimg_pizero_power_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/hadimg_pizero_power_feat.jpg?w=800" tabindex="0" role="button" /></div><p>If you’ve ever designed a battery-powered device with a Pi Zero, you have no doubt looked into decreasing its power consumption. Generic advice, like disabling the HDMI interface and the onboard LED, is omnipresent, but [Manawyrm] from [Kittenlabs] goes beyond the surface-level, and <a href="https://kittenlabs.de/blog/2024/09/01/extreme-pi-boot-optimization/" target="_blank">gifts us an extensive write-up</a> where every recommendation is backed with measurements. Armed with the Nordic Power Profiler kit and an SD card mux for quick experimentation, she aimed at two factors, boot time and power consumed while booting, and made sure to get all the debug information we could use.</p>
+<p>Thanks to fast experimentation cycles and immediate feedback, we learn plenty of new things about what a Pi Zero does and when, and how we can tame various power-hungry aspects of its behavior. Disabling the GPU or its aspects like HDMI output, tweaking features like HAT and other peripheral probing, and even tactical overclocking during boot – it’s an extensive look at what makes a Pi Zero tick, and no chance for spreading baseless advice or myths.</p>
+<p>All in all, this write-up helps you decrease the boot time from twelve seconds to just three seconds, and slash the power budget of the boot process by 80%. Some recommendations are as simple as config.txt entries, while others require you to recompile the kernel. No matter the amount of effort you can put into power optimization, you’ll certainly find things worth learning while following along, and [Manawyrm]’s effort in building her solar-powered Pi setup will help us all build <a href="https://hackaday.com/2021/11/01/the-pi-zero-2-w-is-the-most-efficient-pi/">better Pi-Zero</a>-powered <a href="https://hackaday.com/2024/04/02/photonpower-zero-for-effortless-solar-pi-zero-projects/">solar devices</a> <a href="https://hackaday.com/2022/08/27/a-raspberry-pi-handheld-computer-you-might-want-to-use/">and</a> <a href="https://hackaday.com/2018/01/15/this-portable-pi-may-not-be-what-you-expect/">handhelds</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/10/03/pi-zero-power-optimization-leaves-no-stone-unturned/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

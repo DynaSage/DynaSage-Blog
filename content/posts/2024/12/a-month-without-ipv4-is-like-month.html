@@ -1,0 +1,29 @@
+---
+title: "A Month Without IPV4 is Like a Month Without…"
+date: 2024-12-04T14:43:00+05:30
+lastmod: 2024-12-04T14:43:02+05:30
+url: "/2024/12/a-month-without-ipv4-is-like-month.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/12/ipv6.png?w=800"
+snippet: "Recently, there was a Mastodon post from [nixCraft] challenging people to drop their NA…"
+summary_text: "Recently, there was a Mastodon post from [nixCraft] challenging people to drop their NAT routers for the month of November and use only IPv6..."
+description: ""
+blogger_id: "post-7055290191249491670"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/12/ipv6.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/12/ipv6.png 800w, https://hackaday.com/wp-content/uploads/2024/12/ipv6.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/12/ipv6.png?resize=400,225 400w" sizes="auto, (max-width: 800px) 100vw, 800px" data-attachment-id="736473" data-permalink="https://hackaday.com/2024/12/03/a-month-without-ipv4-is-like-a-month-without/ipv6/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/12/ipv6.png" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ipv6" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/12/ipv6.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/12/ipv6.png?w=800" /></div><p>Recently, there was a Mastodon post from [nixCraft] challenging people to drop their NAT routers for the month of November and use only IPv6. What would it be like to experience “No NAT November?” [Alex Haydock] decided to <a href="https://blog.infected.systems/posts/2024-12-01-no-nat-november/" target="_blank">find out</a>.</p>
+<p>What did he learn? You’d imagine he’d either wholeheartedly embrace IPv6 or stagger back in and warn everyone not to mess with their configuration. Instead, he recommends you go IPv6 mostly. He notes he is only talking about a home network, not necessarily networks for a big company or an Internet carrier. That’s a different topic.</p>
+<p>IPv6 has been around since 1998, but it has been <a href="https://hackaday.com/2024/10/26/the-glacial-ipv6-transition-raising-questions-on-necessity-and-nat-based-solutions/">slow to catch on</a>. However, OS support seems universal at this point. [Alex] was able to easily switch on IPv6 only using Windows, macOS, and several Linux flavors. He didn’t use any Android devices, but they should be OK. His iOS phones were fine.</p>
+<p><span id="more-736466"></span></p>
+<p>Where he did have problems was with embedded devices like the Nintendo Switch and a Steam Deck — surprising, since the Steam Deck uses Linux. Actually, the Steam device does support IPV6, it just thinks that if it doesn’t have an IPv4 network, the network must be down.</p>
+<p>Some home networking gear also required IPv4 addresses to use their management interfaces. That’s especially funny since the devices clearly know about IPv6. They just don’t serve web pages over their IPv6 address.</p>
+<p>Unfortunately, there are many websites that do not have IPV6 servers. That’s not as rare as you might think and [Alex] points out offenders like GitHub, Reddit, Discord, and Steam. No IPv4, no access to those and many other sites.</p>
+<p>So despite being No NAT November, it was necessary to set up a NAT64 gateway to read IPv4-only websites. However, unlike normal IPv4 NAT (NAT44), you can use a NAT64 gateway anywhere on the network. [Alex’s] ISP hosts a NAT64 and DNS64 instance and that solved his problem.</p>
+<p>The post goes on about other specific cases — if you’ve ever even thought about IPv6, it is worth a read. Switching over? Probably not yet, but as [Alex] points out, with a little work and perseverance, it is possible.</p>
+<p>In addition to our earlier coverage of why <a href="https://hackaday.com/2024/10/26/the-glacial-ipv6-transition-raising-questions-on-necessity-and-nat-based-solutions/">IPv6 isn’t more popular</a>, we’ve also made the arguments about <a href="https://hackaday.com/2024/06/08/embrace-ipv6-before-its-too-late/">why it should be</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/12/03/a-month-without-ipv4-is-like-a-month-without/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

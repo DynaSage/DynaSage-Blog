@@ -1,0 +1,124 @@
+# Build the Hugo site and deploy it to GitHub Pages.
+# Runs on every push to main (every admin-panel save is a commit), every hour (publishes
+# scheduled posts when their time arrives) and on demand.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "docs/**", "automation/state.json", "automation/runs.json", "automation/providers.json"]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: 0.170.1
+  PAGEFIND_VERSION: 1.3.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install Hugo
+        run: |
+          wget -q -O hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i hugo.deb
+
+      - name: Label and archive pages for the current posts
+        run: python3 tools/refresh_content.py
+
+      - name: Traffic stats for the admin (GoatCounter)
+        # Before Hugo: the Popular Posts gadget ranks posts by these views too.
+        # Uses the GOATCOUNTER_API_KEY secret, so the key never reaches the browser or the repo.
+        # The site rebuilds every hour, so Admin -> Stats is at most about an hour old.
+        # Never fails the deploy: without the secret, or if GoatCounter is down, it only warns.
+        env:
+          GOATCOUNTER_API_KEY: ${{ secrets.GOATCOUNTER_API_KEY }}
+        run: python3 tools/goatcounter_stats.py static/admin/stats.json
+
+      - name: Build site
+        run: |
+          start=$(date +%s)
+          hugo --logLevel warn
+          echo "HUGO_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Blogger feed paths and admin index
+        run: |
+          # Blogger served its feed at /feeds/posts/default (no extension)
+          mkdir -p public/feeds/posts
+          cp public/atom.xml public/feeds/posts/default
+          cp public/atom.xml public/feeds/posts/summary
+          python3 tools/build_index.py public
+
+      - name: Search index (Pagefind)
+        # One index for all pages (one old post declares lang=en-us and would get its own).
+        run: npx -y "pagefind@${PAGEFIND_VERSION}" --site public --force-language en
+
+      - name: Publish search index to the media site
+        # The index (~70 MB, growing with every post) is served from the second GitHub Pages
+        # site (repo DynaSage/media, branch "search", replaced on every build so its history
+        # does not grow). Without the MEDIA_DEPLOY_KEY secret, or if the push fails, the index
+        # stays on this site at /pagefind/ and search keeps working from there.
+        env:
+          MEDIA_DEPLOY_KEY: ${{ secrets.MEDIA_DEPLOY_KEY }}
+          MEDIA_REPO: ${{ vars.MEDIA_REPO || 'DynaSage/media' }}
+        run: |
+          if [ -z "$MEDIA_DEPLOY_KEY" ]; then
+            echo "::notice::MEDIA_DEPLOY_KEY is not set: search index stays on this site."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$MEDIA_DEPLOY_KEY" > ~/.ssh/media_key
+          chmod 600 ~/.ssh/media_key
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/media_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          cd public/pagefind
+          git init -q -b search
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Search index for ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          if git push -q --force "git@github.com:${MEDIA_REPO}.git" search; then
+            cd ../..
+            rm -rf public/pagefind
+            echo "Search index published to ${MEDIA_REPO} (branch search)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not push the search index to ${MEDIA_REPO}; keeping it on this site."
+            rm -rf .git
+          fi
+
+      - name: Report size
+        run: |
+          files=$(find public -type f | wc -l)
+          size=$(( $(find public -type f -printf '%s\n' | awk '{s+=$1} END {print s}') / 1000000 ))
+          echo "### Build report" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Hugo build: ${HUGO_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Files: ${files}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Size: ${size} MB (GitHub Pages published-site limit: 1 GB)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -gt 950 ]; then echo "::warning::Site is ${size} MB, close to the 1 GB GitHub Pages limit"; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

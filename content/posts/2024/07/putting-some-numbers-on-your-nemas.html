@@ -1,0 +1,25 @@
+---
+title: "Putting Some Numbers on Your NEMAs"
+date: 2024-07-03T01:39:00+05:30
+lastmod: 2024-07-03T01:39:19+05:30
+url: "/2024/07/putting-some-numbers-on-your-nemas.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?w=800"
+snippet: "It’s official: [Engineer Bo] wins the internet with a video titled “Finding NEMA 17,” w…"
+summary_text: "It’s official: [Engineer Bo] wins the internet with a video titled “Finding NEMA 17,” wherein he builds a dynamometer to find the best stepp..."
+description: ""
+blogger_id: "post-3735486386949067907"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png 1182w, https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="693691" data-permalink="https://hackaday.com/2024/07/02/putting-some-numbers-on-your-nemas/stepper_dyno/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png" data-orig-size="1182,665" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="stepper_dyno" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/stepper_dyno.png?w=800" /></div><p>It’s official: [Engineer Bo] wins the internet with <a href="https://youtu.be/MNTuMiNC2TU" target="_blank">a video titled “Finding NEMA 17,”</a> wherein he builds a dynamometer to find the best stepper motor in the popular NEMA 17 frame size.</p>
+<p>Like a lot of subjective questions, the only correct answer to which stepper is best is, “It depends,” and [Bo] certainly has that in mind while gathering the data needed to construct torque-speed curves for five samples of NEMA 17 motors using his homebrew dyno. The dyno itself is pretty cool, with a bicycle disc brake to provide drag, a load cell to measure braking force, and an optical encoder to measure the rotation of the motor under test. The selected motors represent a cross-section of what’s commonly available today, some of which appear in big-name 3D printers and other common applications.</p>
+<p>[Bo] tested each motor with two different drivers: the TMC2209 silent driver to start with, and because he released the Magic Smoke from those, the higher current TB6600 module. The difference between the two drivers was striking, with lower torque and top speeds for the same settings on each motor using the TB6600, as well as more variability in the data. Motors did better across the board with the TBC6600 at 24 volts, showing improved torque at higher speeds, and slightly higher top speeds. He also tested the effect of microstepping on torque using the TBC6600 and found that using full steps resulted in higher torque across a greater speed range.</p>
+<p>At the end of the day, it seems as if these tests say more about the driver than they do about any of the motors tested. Perhaps the lesson here is to match the motor to the driver in light of what the application will be. Regardless, it’s a nice piece of work, and we really appreciate the dyno design to boot — reminds us of a scaled-down version of <a href="https://hackaday.com/2020/03/02/this-diy-dynamometer-shows-just-what-a-motor-can-do/">the one [Jeremey Fielding] demonstrated</a> a few years back.</p>
+<p><span id="more-693687"></span></p>
+<p><iframe title="Finding the Best NEMA17 Stepper Motor: LDO Motors, STEPPERONLINE and more tested with a dynamometer" width="800" height="450" src="https://www.youtube.com/embed/MNTuMiNC2TU?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/02/putting-some-numbers-on-your-nemas/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

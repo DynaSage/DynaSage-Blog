@@ -1,0 +1,28 @@
+---
+title: "Query Your C Code"
+date: 2024-04-09T14:02:00+05:30
+lastmod: 2024-04-09T14:02:38+05:30
+url: "/2024/04/query-your-c-code.html"
+labels: ["Apps"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/cdb.png?w=800"
+snippet: "If you’ve ever worked on a large project — your own or a group effort — you know it can…"
+summary_text: "If you’ve ever worked on a large project — your own or a group effort — you know it can be difficult to find exactly where you want to be in..."
+description: ""
+blogger_id: "post-4268108607983407048"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="483" src="https://hackaday.com/wp-content/uploads/2024/04/cdb.png?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" loading="lazy" srcset="https://hackaday.com/wp-content/uploads/2024/04/cdb.png 800w, https://hackaday.com/wp-content/uploads/2024/04/cdb.png?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2024/04/cdb.png?resize=400,242 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="673158" data-permalink="https://hackaday.com/2024/04/08/query-your-c-code/cdb/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/cdb.png" data-orig-size="800,483" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="cdb" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/cdb.png?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/cdb.png?w=800" /></div><p>If you’ve ever worked on a large project — your own or a group effort — you know it can be difficult to find exactly where you want to be in the source code. Sure, you can use ctags and most other editors have some way of searching for things. But <a href="https://github.com/AmrDeveloper/ClangQL" target="_blank">ClangQL</a> from [AmrDeveloper] lets you treat your code base like a database.</p>
+<p>Honestly, we’ve often thought about writing something that parses C code and stuffs it into a SQL database. This tool leverages the CLang parser and lets you write queries like:</p>
+<pre>SELECT * FROM functions</pre>
+<p>That may not seem like the best example, but how about:</p>
+<pre>SELECT COUNT(name) FROM functions WHERE return_type="int"</pre>
+<p>That’s a bit more interesting. The functions table provides each function’s name, signature, a count of arguments, a return type, and a flag to indicate methods. We hope the system will grow to let you query on other things, too, like variables, templates, preprocessor defines, and data types. The tool can handle C or C++ and could probably work with other CLang front ends with a little work.</p>
+<p><span id="more-673156"></span></p>
+<p>This would be great for estimating the difficulty of tasks. Imagine asking for how many functions return a float when trying to decide how long it would take to switch to fixed point. We plan to try it on a source tree for the Linux kernel and give it a spin.</p>
+<p>Truthfully, we’ve long been surprised <a href="https://hackaday.com/2021/06/08/linux-fu-databases-are-next-level-file-systems/">databases haven’t taken over as file systems</a> and source code anyway. A lot of what we do in git could be done in a database. And <a href="https://hackaday.com/2017/05/23/stupid-git-tricks/">vice-versa</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/08/query-your-c-code/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

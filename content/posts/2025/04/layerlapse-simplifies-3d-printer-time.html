@@ -1,0 +1,75 @@
+---
+title: "LayerLapse Simplifies 3D Printer Time-lapse Shots"
+date: 2025-04-08T18:04:00+05:30
+lastmod: 2025-04-08T18:04:41+05:30
+url: "/2025/04/layerlapse-simplifies-3d-printer-time.html"
+labels: ["3D Printing", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?w=800"
+snippet: "Effortless 3D Printing Time-lapses with LayerLapse Effortless 3D Printing Time-lapses w…"
+summary_text: "Effortless 3D Printing Time-lapses with LayerLapse Effortless 3D Printing Time-lapses with LayerLapse You've likely seen those mesmerizing t..."
+description: ""
+blogger_id: "post-40266481307136641"
+comments: true
+comment_count: 0
+release: published
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effortless 3D Printing Time-lapses with LayerLapse</title>
+    <meta name="description" content="Learn how to create stunning layer-by-layer time-lapses of your 3D prints with LayerLapse, a simple hardware solution that eliminates the need for complex software setups.">
+</head>
+<body>
+
+    <h1>Effortless 3D Printing Time-lapses with LayerLapse</h1>
+
+    <div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="A finished 3D print with smooth, clean layers" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg 1280w, https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?resize=800,450 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="770827" data-permalink="https://hackaday.com/2025/04/08/layerlapse-simplifies-3d-printer-time-lapse-shots/layerlapse_feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg" data-orig-size="1280,720" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="layerlapse_feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_feat.jpg?w=800" /></div>
+
+
+    <p>You've likely seen those mesmerizing time-lapse videos where a 3D print magically grows layer by layer, without the extruder constantly blocking the view.  While creating these videos requires a bit more effort than simply pointing a camera at your print bed, the captivating results are well worth it.</p>
+
+    <h2>A Simpler Approach to Time-lapses</h2>
+
+    <p>Traditionally, these time-lapses are created using plugins for OctoPrint. While OctoPrint is a powerful tool, setting it up can be a daunting task, especially if your primary goal is just to capture some impressive footage.  That's where LayerLapse comes in.</p>
+
+    <p>Developed by Whopper Printing, <a href="https://github.com/whopperprinting/LayerLapse/" target="_blank">LayerLapse</a> is a compact circuit board designed to simplify the process of creating 3D printing time-lapses. It works by triggering your DSLR or mirrorless camera using a remotely mounted hall effect sensor. This sensor detects the presence of a magnet, signaling the camera to take a picture.</p>
+
+
+    <h2>How LayerLapse Works</h2>
+
+    <figure id="attachment_770825" aria-describedby="caption-attachment-770825" style="width: 400px" class="wp-caption alignright">
+        <a href="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg">
+            <img decoding="async" data-attachment-id="770825" data-permalink="https://hackaday.com/2025/04/08/layerlapse-simplifies-3d-printer-time-lapse-shots/layerlapse_detail/" data-orig-file="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg" data-orig-size="1410,816" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="layerlapse_detail" data-image-description="" data-image-caption="<p>The remote hall effect sensor.</p>
+" data-medium-file="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg?w=800" class="size-medium wp-image-770825" src="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg?w=400" alt="Close-up view of the LayerLapse hall effect sensor" width="400" height="231" srcset="https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg 1410w, https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg?resize=250,145 250w, https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg?resize=400,231 400w, https://hackaday.com/wp-content/uploads/2025/04/layerlapse_detail.jpg?resize=800,463 800w" sizes="(max-width: 400px) 100vw, 400px" />
+        </a>
+        <figcaption id="caption-attachment-770825" class="wp-caption-text">The remote hall effect sensor.</figcaption>
+    </figure>
+
+    <p>The setup is remarkably simple. Attach a small magnet to your 3D printer's extruder. Then, add a few lines of G-code to your print file that instructs the extruder to position itself over the LayerLapse sensor at the end of each layer.  With each pass, the sensor detects the magnet, triggering your camera to snap a photo.  These photos can then be compiled into a time-lapse video.</p>
+
+    <p>LayerLapse also includes an extra GPIO pin, allowing you to trigger other devices synchronized with each layer.  While the most obvious application is triggering a different type of camera, this feature opens up possibilities for creative experimentation.</p>
+
+    <h2>Getting Your Hands on LayerLapse</h2>
+
+    <p>Currently, Whopper Printing offers LayerLapse as a pre-assembled product, with a kit version planned for the future. For the DIY enthusiasts, <a href="https://github.com/whopperprinting/LayerLapse/blob/main/docs/diy-build-guide.md" target="_blank">detailed instructions are available</a> to build your own LayerLapse using your preferred microcontroller.  Regardless of whether you choose to buy or build the hardware, the firmware is open-source and available under the MIT license, allowing you to customize and adapt it to your specific needs.</p>
+
+
+    <h2>Hardware vs. Software Solutions</h2>
+
+    <p>As hardware hackers, we appreciate the standalone nature of LayerLapse. It doesn't require complex software installations or configurations. However, if you already utilize OctoPrint to manage your 3D printer, leveraging one of the existing <a href="https://hackaday.com/2018/07/02/coolest-way-to-watch-3d-printing-lights-camera-octolapse/">OctoPrint time-lapse plugins</a> might be a more streamlined approach. Ultimately, the best solution depends on your existing setup and technical preferences.
+    </p>
+
+    <h2>Conclusion</h2>
+
+    <p>LayerLapse offers a user-friendly and accessible solution for creating captivating 3D printing time-lapses.  Its simple hardware approach eliminates the complexity of software-based solutions, making it an ideal choice for beginners and experienced makers alike. Whether you’re looking to showcase your latest 3D printing creation or simply document the printing process, LayerLapse provides a convenient and effective way to capture stunning time-lapse footage.</p>
+
+
+</body>
+</html>
+<br>
+<br>
+from <a href="https://hackaday.com/2025/04/08/layerlapse-simplifies-3d-printer-time-lapse-shots/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

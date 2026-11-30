@@ -1,0 +1,99 @@
+---
+title: "Programming Ada: Records and Containers for Organized Code"
+date: 2024-06-04T20:00:00+05:30
+lastmod: 2024-06-04T20:00:28+05:30
+url: "/2024/06/programming-ada-records-and-containers.html"
+labels: ["DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=800"
+snippet: "Writing code without having some way to easily organize sets of variables or data would…"
+summary_text: "Writing code without having some way to easily organize sets of variables or data would be a real bother. Even if in the end you could total..."
+description: ""
+blogger_id: "post-7635801601590743813"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="484" src="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg 3000w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=250,151 250w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=400,242 400w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=800,484 800w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=1536,929 1536w, https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?resize=2048,1239 2048w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="375786" data-permalink="https://hackaday.com/2019/09/10/why-ada-is-the-language-you-want-to-be-programming-your-systems-with/programmingsystem/" data-orig-file="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg" data-orig-size="3000,1815" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="ProgrammingSystem" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2019/09/ProgrammingSystem.jpg?w=800" /></div><p>Writing code without having some way to easily organize sets of variables or data would be a real bother. Even if in the end you could totally do all of the shuffling of bits and allocating in memory by yourself, it’s much easier when the programming language abstracts all of that housekeeping away. In Ada you generally use a few standard types, ranging from records (equivalent to structs in C) to a series of containers like vectors and maps. As with any language, there are some subtle details about how all of these work, which is where the usage of these types in the <a href="https://github.com/MayaPosch/Sarge/tree/master" target="_blank">Sarge project</a> will act as an illustrative example.</p>
+<p>In this project’s Ada code, a record is used for information about command line arguments (flag names, values, etc.) with these argument records stored in a vector. In addition, a map is created that links the names of these arguments, using a string as the key, to the index of the corresponding record in the vector. Finally, a second vector is used to store any text fragments that follow the list of arguments provided on the command line. This then provides a number of ways to access the record information, either sequentially in the arguments vector, or by argument (flag) name via the map.</p>
+<p><span id="more-676159"></span></p>
+<h2>Introducing Generics</h2>
+<p>Not unlike the containers provided by the Standard Template Library (STL) of C++, the containers provided by Ada are provided as generics, meaning that they cannot be used directly. Instead we have to create a new package that uses the container generic to formulate a container implementation limited to the types which we intend to use with it. For a start let’s take a look at how to create a <a href="https://en.wikibooks.org/wiki/Ada_Programming/Libraries/Ada.Containers.Vectors?useskin=vector" target="_blank">vector</a>:</p>
+<pre>with Ada.Containers.Vectors;
+use Ada.Containers;
+package arg_vector is new Vectors(Natural, Argument);</pre>
+<p>The standard containers are part of the <code>Ada.Containers</code> package, which we include here before the instantiating of the desired arguments vector, which is indexed using natural numbers (all positive integers, no zero or negative numbers), and with the <code>Argument</code> type as value. This latter type is the custom record, which is defined as follows:</p>
+<pre>type Argument is record
+    arg_short: aliased Unbounded_String;
+    arg_long: aliased Unbounded_String;
+    description: aliased Unbounded_String;
+    hasValue: aliased boolean := False;
+    value: aliased Unbounded_String;
+    parsed: aliased boolean := False;
+end record;</pre>
+<p>Here the <code>aliased</code> keyword means that the variable will have a memory address rather than only exist in a register. This is a self-optimizing feature of Ada that is <a href="https://en.wikibooks.org/wiki/Ada_Programming/Keywords/aliased?useskin=vector" target="_blank">being copied</a> by languages like C and C++ that used to require the inverse action by the programmer in the form of the C & C++ <code>register</code> keyword. For Ada’s <code>aliased</code> keyword, this means that the variable it is associated with can have its access (‘pointer’, in C parlance) taken.</p>
+<p>Moving on, we can now create the two vectors and the one map, starting with the arguments vector using the earlier defined <code>arg_vector</code> package:</p>
+<pre>args : arg_vector.vector;</pre>
+<p>The text arguments vector is created effectively the same way, just with an unbounded string as its value:</p>
+<pre>package tArgVector is new Vectors(Natural, Unbounded_String);
+textArguments: tArgVector.vector;</pre>
+<p>Finally, the map container is created in a similar fashion. Note that for this we are using the <code>Ada.Containers.Indefinite_Ordered_Maps</code> package. Ordered maps <a href="https://learn.adacore.com/courses/intro-to-ada/chapters/standard_library_containers.html#ordered-maps" target="_blank">contrast</a> with hashed maps in that they do not require a hash function, but will use the <code><</code> operator (existing for the type or custom).  These maps provide a look-up time defined as O(log N), which is faster than the O(N) of a vector and the reason why the map is used as an index for the vector here.</p>
+<pre>package argNames_map is new Indefinite_Ordered_Maps(Unbounded_String, Natural);
+argNames: argNames_map.map;</pre>
+<p>With these packages and instances defined and instantiated, we are now ready to fill them with data.</p>
+<h2>Cross Mapping</h2>
+<p>When we define a new argument to look for when parsing command line arguments, we have to perform three operations: first create a new <code>Argument</code> record instance and assign its members the relevant information, secondly we assign this record to the <code>args</code> vector. The record is provided with data via the <code>setArgument</code> procedure:</p>
+<pre>procedure setArgument(arg_short: in Unbounded_String; arg_long: in Unbounded_String; 
+                            desc: in Unbounded_String; hasVal: in boolean);</pre>
+<p>This allows us to create the <code>Argument</code> instance as follows in the initialization section (before <code>begin</code> in the procedure block) as follows:</p>
+<pre>arg: aliased Argument := (arg_short => arg_short, arg_long => arg_long, 
+                          description => desc, hasValue => hasVal, 
+                          value => +"", parsed => False);</pre>
+<p>This <code>Argument</code> record can then be added to the <code>args</code> vector:</p>
+<pre>args.append(arg);</pre>
+<p>Next we have to set up links between the flag names (short and long version) in the map to the relevant index in the argument vector:</p>
+<pre>argNames.include(arg_short, args.Last_Index);
+argNames.include(arg_long, args.Last_Index);</pre>
+<p>This sets the key for the map entry to the short or long version of the flag, and takes the last added (highest) index of the arguments vector for the value. We’re now ready to find and update records.</p>
+<h2>Search And Insert</h2>
+<p>Using the contraption which we just setup is fairly straightforward. If we want to check for example that an argument flag has been defined or not, we can use the arguments vector and the map as follows:</p>
+<pre>flag_it: argNames_map.Cursor;
+flag_it := argNames.find(arg_flag);
+if flag_it = argNames_map.No_Element then
+    return False;
+elsif args(argNames_map.Element(flag_it)).parsed /= True then
+    return False;
+end if;</pre>
+<p>This same method can be used to find a specific record to update the freshly parsed value that we expect to trail certain flags:</p>
+<pre>flag_it: argNames_map.Cursor;
+flag_it := argNames.find(arg_flag);
+args.Reference(argNames_map.Element(flag_it)).value := arg;</pre>
+<p>Using the <code>reference</code> function on the <code>args</code> vector gets us a reference to the element which we can then update, unlike the <code>element</code> function of the package. The requisite index into the arguments vector is obtained by</p>
+<p>We can now easily check that a particular flag has been found by looking up its record in the vector and return the found value, as defined in the <code>getFlag</code> function in the <code>sarge.adb</code> file of Sarge:</p>
+<pre>function getFlag(arg_flag: in Unbounded_String; arg_value: out Unbounded_String) return boolean is
+flag_it: argNames_map.Cursor;
+use argNames_map;
+begin
+    if parsed /= True then
+        return False;
+    end if;
+
+    flag_it := argNames.find(arg_flag);
+    if flag_it = argNames_map.No_Element then
+         return False;
+    elsif args(argNames_map.Element(flag_it)).parsed /= True then
+        return False;
+    end if;
+
+    if args(argNames_map.Element(flag_it)).hasValue = True then
+        arg_value := args(argNames_map.Element(flag_it)).value;
+    end if;
+
+    return True;
+end getFlag;</pre>
+<h2>Other Containers</h2>
+<p>There are of course many more containers than just the two types covered here defined in Ada’s <a href="https://en.wikibooks.org/wiki/Ada_Programming/Libraries?useskin=vector#Predefined_Language_Libraries" target="_blank">Predefined Language Library</a> (PLL). For instance, <a href="https://learn.adacore.com/courses/intro-to-ada/chapters/standard_library_containers.html#sets" target="_blank">sets</a> are effectively like vectors, except that they only allow for unique elements to exist within the container. This is only the beginning of <a href="https://en.wikibooks.org/wiki/Ada_Programming/Libraries/Ada?useskin=vector#A_%E2%80%93_C" target="_blank">the available containers</a>, though, with the Ada 2005 standard defining only the first collection, which got massively extended in the Ada 2012 standard (which we focus on here). These include trees, queues, linked lists and so on. We’ll cover some of these in more detail in upcoming articles.</p>
+<p>Together with the packages, functions and procedures covered earlier in this series, records and containers form the basics of organizing code in Ada. Naturally, Ada also supports more advanced types of modularization and reusability, such as object-oriented programming, which will also be covered in upcoming articles.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/04/programming-ada-records-and-containers-for-organized-code/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

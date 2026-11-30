@@ -1,0 +1,25 @@
+---
+title: "A Spark Gap Transmitter, Characterized"
+date: 2024-04-08T07:45:00+05:30
+lastmod: 2024-04-08T07:45:16+05:30
+url: "/2024/04/a-spark-gap-transmitter-characterized.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg?w=800"
+snippet: "When we think of a spark gap radio transmitter, most of us immediately imagine an early…"
+summary_text: "When we think of a spark gap radio transmitter, most of us immediately imagine an early twentieth century ship’s radio room or similar. Most..."
+description: ""
+blogger_id: "post-3606719504438589455"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg 800w, https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg?resize=400,225 400w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="673086" data-permalink="https://hackaday.com/2024/04/07/a-spark-gap-transmitter-characterized/spark-gap-featured/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg" data-orig-size="800,450" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="spark-gap-featured" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/04/spark-gap-featured.jpg?w=800" /></div><p>When we think of a spark gap radio transmitter, most of us immediately imagine an early twentieth century ship’s radio room or similar. Most of us know these transmitters as the first radio systems, and from there we’ll probably also know that they were phased out when better circuits arrived, because of their wide bandwidth. So it’s rare in 2024 to find anyone <a href="https://baltic-lab.com/2024/04/diy-spark-gap-transmitter/" target="_blank">characterizing a spark gap transmitter</a>, as [Baltic Lab] has.</p>
+<p>The circuit is simple enough, a high voltage passes through an RC network to a spark gap, the other side of which is a tuned circuit. The RC network and the spark gap form a simple low frequency relaxation oscillator, with the C being charged until the spark gap triggers, forcing the subsequent discharge of the capacitor and causing the spark to extinguish and the cycle to repeat. The resulting chain of high voltage pulses repeatedly energizes the tuned circuit, with each pulse causing a damped oscillation at its resonant frequency. The resulting RF signal is a crude AM tone which can be received fairly simply.</p>
+<p>The mathematics behind it all is pretty interesting, revealing both the cause of the bandwidth spread in the low Q factor of the tuned circuit, and the presence of a large spurious frequency spike on an interaction with the capacitor in the RC circuit. It’s all in the video below the break, and we have to admit, it taught us something about radio we didn’t know.</p>
+<p>Meanwhile spark gaps weren’t the only early radio transmitter technology. <a href="https://hackaday.com/2015/06/27/the-alexanderson-transmitter-very-low-frequency-radio-rides-again/">How about an alternator</a>?</p>
+<p><span id="more-673082"></span></p>
+<p><iframe title="DIY: Spark Gap Transmitter (Damped Harmonic Oscillator)" width="800" height="450" src="https://www.youtube.com/embed/XmdbGtGgbU0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/04/07/a-spark-gap-transmitter-characterized/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

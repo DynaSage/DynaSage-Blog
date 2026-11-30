@@ -1,0 +1,25 @@
+---
+title: "Be your own DJ with QN8066 and an Arduino Library"
+date: 2024-08-10T22:43:00+05:30
+lastmod: 2024-08-10T22:43:44+05:30
+url: "/2024/08/be-your-own-dj-with-qn8066-and-arduino.html"
+labels: ["DIY Hacks", "Electronics"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?w=800"
+snippet: "The QN8066 is a fun little FM transmitter chip. It covers the full FM broadcast band an…"
+summary_text: "The QN8066 is a fun little FM transmitter chip. It covers the full FM broadcast band and has built-in DSP. You would find this sort of part ..."
+description: ""
+blogger_id: "post-3633165133499109941"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="495" src="https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg 1500w, https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?resize=250,155 250w, https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?resize=400,248 400w, https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?resize=800,495 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="699886" data-permalink="https://hackaday.com/2024/08/10/be-your-own-dj-with-qn8066-and-an-arduino-library/8066-feat/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg" data-orig-size="1500,929" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="8066-feat" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/08/8066-feat.jpg?w=800" tabindex="0" role="button" /></div><p>The QN8066 is a fun little FM transmitter chip. It covers the full FM broadcast band and has built-in DSP. You would find this sort of part in car cell phone adapters before every vehicle included Bluetooth or an AUX port.  [Ricardo] has created an <a href="https://hackaday.io/project/197221-qn8066-fm-transmitter-arduino-library" target="_blank">Arduino library to bring the QN8066 to the masses</a>.</p>
+<p>The chip is rather easy to use – control is handled with a common I2C interface. All the complex parts – Phase Locked Loop (PLL), RF front end, power management, and audio processing are all hidden inside. [Ricardo’s] library makes it even easier to use. One of the awesome features of the 8066 is the fact that it handles Radio Data System (RDS). RDS is the subcarrier datastream that allows FM stations to inject information like song title and artist into the signal. The data is then displayed on your radio screen.</p>
+<p>You can find the source to<a href="https://github.com/pu2clr/QN8066" target="_blank"> [Ricardo’s] library on GitHub</a>. Using it is as simple as picking it up from the Arduino IDE.</p>
+<p>If you are looking for an RDS-enabled radio to test out your QN8066 design, you wouldn’t do too bad with this <a href="https://hackaday.com/2024/05/23/orange-fm-brings-radio-to-the-gameboy/">Gameboy cartridge receiver</a>.</p>
+<p>Click through the break for a video from [Ricardo] explaining his QN8066 design.<span id="more-699877"></span></p>
+<p><iframe title="QN8066 Arduino Library by PU2CLR - Part 1" width="800" height="450" src="https://www.youtube.com/embed/C69MqLq1cw8?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/08/10/be-your-own-dj-with-qn8066-and-an-arduino-library/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

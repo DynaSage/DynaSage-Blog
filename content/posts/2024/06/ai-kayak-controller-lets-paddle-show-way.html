@@ -1,0 +1,25 @@
+---
+title: "AI Kayak Controller Lets the Paddle Show the Way"
+date: 2024-06-11T08:00:00+05:30
+lastmod: 2024-06-11T08:00:14+05:30
+url: "/2024/06/ai-kayak-controller-lets-paddle-show-way.html"
+labels: ["Artificial Intelligence", "Automotive", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?w=800"
+snippet: "Controlling an e-bike is pretty straightforward. If you want to just let it rip, it’s a…"
+summary_text: "Controlling an e-bike is pretty straightforward. If you want to just let it rip, it’s a no-brainer — or rather, a one-thumber, as a thumb th..."
+description: ""
+blogger_id: "post-2948536417442638345"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="450" src="https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg 2017w, https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?resize=250,141 250w, https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?resize=400,225 400w, https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?resize=800,450 800w, https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?resize=1536,864 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="687373" data-permalink="https://hackaday.com/2024/06/10/ai-kayak-controller-lets-the-paddle-show-the-way/paddle-2/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg" data-orig-size="2017,1135" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="paddle" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/06/paddle.jpg?w=800" /></div><p>Controlling an e-bike is pretty straightforward. If you want to just let it rip, it’s a no-brainer — or rather, a one-thumber, as a thumb throttle is the way to go. Or, if you’re still looking for a bit of the experience of riding a bike, sensing when the pedals are turning and giving the rider a boost with the motor is a good option.</p>
+<p>But what if your e-conveyance is more of the aquatic variety? <a href="https://barenakedembedded.com/kayak-remote-control/" target="_blank">That’s an interface design problem of a different color</a>, as [Braden Sunwold] has discovered with his DIY e-kayak. <a href="https://hackaday.com/2023/12/31/paddling-help-from-electric-assisted-kayak/">We’ve detailed his work on this already</a>, but for a short recap, his goal is to create an electric assist for his inflatable kayak, to give you a boost when you need it without taking away from the experience of kayaking. To that end, he used the motor and propeller from a hydrofoil to provide the needed thrust, while puzzling through the problem of building an unobtrusive yet flexible controller for the motor.</p>
+<p>His answer is to mount an inertial measurement unit (IMU) in a waterproof container that can clamp to the kayak paddle. The controller is battery-powered and uses an nRF link to talk to a Raspberry Pi in the kayak’s waterproof electronics box. The sensor also has an LED ring light to provide feedback to the pilot. The controller is set up to support both a manual mode, which just turns on the motor and turns the kayak into a (low) power boat, and an automatic mode, which detects when the pilot is paddling and provides a little thrust in the desired direction of travel.</p>
+<p>The video below shows the non-trivial amount of effort [Braden] and his project partner [Jordan] put into making the waterproof enclosure for the controller. The clamp is particularly interesting, especially since it has to keep the sensor properly oriented on the paddle. [Braden] is working on a machine-learning method to analyze paddle motions to discern what the pilot is doing and where the kayak goes. Once he has that model built, it should be time to hit the water and see what this thing can do. We’re eager to see the results.<br />
+<span id="more-687369"></span></p>
+<p><iframe title="DIY e-Kayak: Part Three (Paddle Controller Finished!!)" width="800" height="450" src="https://www.youtube.com/embed/ukkI-T8-7-8?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/06/10/ai-kayak-controller-lets-the-paddle-show-the-way/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

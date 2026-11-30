@@ -1,0 +1,25 @@
+---
+title: "Building A Cassette Deck Controller To Save a Locked Out Car Stereo"
+date: 2024-07-10T01:32:00+05:30
+lastmod: 2024-07-10T01:32:12+05:30
+url: "/2024/07/building-cassette-deck-controller-to.html"
+labels: ["Automotive", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?w=800"
+snippet: "Cars have had DRM-like measures for longer than you might think. Go back to the 1990s,…"
+summary_text: "Cars have had DRM-like measures for longer than you might think. Go back to the 1990s, and coded cassette decks were a common way to stop th..."
+description: ""
+blogger_id: "post-828541918948632905"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="448" src="https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg 1785w, https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?resize=250,140 250w, https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?resize=400,224 400w, https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?resize=800,448 800w, https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?resize=1536,861 1536w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="695797" data-permalink="https://hackaday.com/2024/07/09/building-a-cassette-deck-controller-to-save-a-locked-out-car-stereo/dscn8593_b17b7f/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg" data-orig-size="1785,1000" data-comments-opened="1" data-image-meta="{"aperture":"2.8","credit":"","camera":"E3200","caption":"","created_timestamp":"-62169984000","copyright":"","focal_length":"5.8","iso":"50","shutter_speed":"0.033333333333333","title":"","orientation":"1"}" data-image-title="DSCN8593_b17b7f" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/07/DSCN8593_b17b7f-e1720507893207.jpg?w=800" /></div><p>Cars have had DRM-like measures for longer than you might think. Go back to the 1990s, and coded cassette decks were a common way to stop thieves being able to use stolen stereos. Sadly, they became useless if you ever lost the code. [Simon] had found a deck in great condition that was locked out, <a href="https://tempect.de/senil/tapeplay.html" target="_blank">so he set about building his own controller for it. </a></p>
+<p>The build relies on the cassette transport of a car stereo and a VFD display, but everything else was laced together by Simon. It’s a play-only setup, with no record, seeing as its based on an automotive unit. [Simon]’s write up explains how he reverse engineered the transport, figuring out how the motors and position sensors worked to control the playback of a cassette.</p>
+<p>[Simon] used an Atmega microcontroller as the brains of the operation, which reads the buttons of the original deck via an ADC pin to save I/O for other tasks. The chip also drives the VFD display for user feedback, and handles auto reverse too. The latter is thanks to the transport’s inbuilt light barriers, which detect the tape’s current status. On the audio side, [Simon] whipped up his own head amplifier to process the signal from the tape head itself.</p>
+<p>Fundamentally, it’s a basic build, but it does work. <a href="https://hackaday.com/2024/06/21/build-your-own-tape-recorder-player/">We’ve seen other DIY tape decks before, too</a>. There’s something about this format that simply refuses to die. The fans just won’t let Compact Cassette go down without a fight. Video after the break.</p>
+<p><span id="more-695790"></span></p>
+<p><iframe title="Driving a full logic tapedeck and a VFD off an Atmega" width="800" height="450" src="https://www.youtube.com/embed/mDLw054vONI?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/07/09/building-a-cassette-deck-controller-to-save-a-locked-out-car-stereo/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

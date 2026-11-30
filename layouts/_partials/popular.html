@@ -1,0 +1,18 @@
+{{- /* Posts for the Popular Posts gadget, best first; the gadget shows as many as its setting says.
+     1. posts by views (GoatCounter, static/admin/stats.json: fetched by the deploy before Hugo runs);
+     2. the list in data/popular.json; 3. the newest posts. Only published posts. */ -}}
+{{- $all := partialCached "allposts" . "allposts" -}}
+{{- $views := dict -}}
+{{- if os.FileExists "static/admin/stats.json" -}}
+{{- with (readFile "static/admin/stats.json" | transform.Unmarshal).views }}{{ $views = . }}{{ end -}}
+{{- end -}}
+{{- $ranked := slice -}}
+{{- range $i, $p := $all -}}
+{{- with index $views $p.RelPermalink }}{{ $ranked = $ranked | append (dict "p" $p "k" (sub (mul . 100000) $i)) }}{{ end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- if $ranked }}{{ range sort $ranked "k" "desc" }}{{ $out = $out | append .p }}{{ end }}{{ end -}}
+{{- range hugo.Data.popular.posts -}}{{- with site.GetPage . -}}{{- if and (in $all .) (not (in $out .)) }}{{ $out = $out | append . }}{{ end -}}{{- end -}}{{- end -}}
+{{- $out = first 40 $out -}}
+{{- range first 12 $all }}{{ if not (in $out .) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

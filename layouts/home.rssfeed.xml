@@ -1,0 +1,30 @@
+{{- printf "<?xml version='1.0' encoding='UTF-8'?>" | safeHTML }}
+{{- $posts := first 25 (partialCached "allposts" . "allposts") }}
+<rss xmlns:atom='http://www.w3.org/2005/Atom' xmlns:openSearch='http://a9.com/-/spec/opensearchrss/1.0/' xmlns:blogger='http://schemas.google.com/blogger/2008' xmlns:georss='http://www.georss.org/georss' xmlns:gd="http://schemas.google.com/g/2005" xmlns:thr='http://purl.org/syndication/thread/1.0' version='2.0'>
+<channel>
+<atom:id>tag:blogger.com,1999:blog-346164806562578620</atom:id>
+<lastBuildDate>{{ (index $posts 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+<title>{{ site.Title }}</title>
+<description>{{ site.Data.settings.description | default site.Params.description }}</description>
+<link>{{ site.Home.Permalink }}</link>
+<atom:link href='{{ site.Home.Permalink }}rss.xml' rel='self' type='application/rss+xml'/>
+<managingEditor>noreply@blogger.com ({{ site.Params.author }})</managingEditor>
+<generator>Blogger</generator>
+<openSearch:totalResults>{{ len (partialCached "allposts" . "allposts") }}</openSearch:totalResults>
+<openSearch:startIndex>1</openSearch:startIndex>
+<openSearch:itemsPerPage>25</openSearch:itemsPerPage>
+{{- range (cond (eq site.Data.settings.feedBlog "None") slice $posts) }}
+<item>
+<guid isPermaLink='false'>tag:blogger.com,1999:blog-346164806562578620.{{ .Params.blogger_id }}</guid>
+<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+<atom:updated>{{ .Lastmod.Format "2006-01-02T15:04:05.000-07:00" }}</atom:updated>
+{{- range .Params.labels }}<category domain='http://www.blogger.com/atom/ns#'>{{ . }}</category>{{ end }}
+<title>{{ .Title }}</title>
+<description>{{ partial "feed-body" . }}</description>
+<link>{{ .Permalink }}</link>
+<author>noreply@blogger.com ({{ .Params.author }})</author>
+<thr:total>{{ .Params.comment_count | default 0 }}</thr:total>
+</item>
+{{- end }}
+</channel>
+</rss>

@@ -1,0 +1,22 @@
+---
+title: "A Clean Linux Installation For an Android TV Box"
+date: 2024-09-04T02:59:00+05:30
+lastmod: 2024-09-04T02:59:49+05:30
+url: "/2024/09/a-clean-linux-installation-for-android.html"
+labels: ["Android", "DIY Hacks", "Linux"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?w=800"
+snippet: "Although Android technically runs on top of Linux, generally most Android devices abstr…"
+summary_text: "Although Android technically runs on top of Linux, generally most Android devices abstract away the underlying Linux-ness of these machines...."
+description: ""
+blogger_id: "post-6742386369364773797"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="518" src="https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg 927w, https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?resize=250,162 250w, https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?resize=400,259 400w, https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?resize=800,518 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="705488" data-permalink="https://hackaday.com/2024/09/03/a-clean-linux-installation-for-an-android-tv-box/rk3566-main/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg" data-orig-size="927,600" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"1"}" data-image-title="rk3566-main" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/09/rk3566-main.jpg?w=800" tabindex="0" role="button" /></div><p>Although Android technically runs on top of Linux, generally most Android devices abstract away the underlying Linux-ness of these machines. In theory this is a good thing; we wouldn’t necessarily want to live in a world where we have to log in to a command-line interface just to make a phone call. But too much abstraction often needlessly restricts the capabilities of the underlying hardware. [Murray] a.k.a [Green Bug-Eyed Monster] has an Android TV box with just such a problem, as the Android OS included with it allows for watching TV just fine, <a href="https://green.bug-eyed.monster/armbian-on-the-h96-max-v56-android-tv-box/" target="_blank">but with a few tweaks it can run a full Linux installation instead</a>, turning it into a much more versatile machine.</p>
+<p>This specific Android TV box is based on the Rockchip 3566, a popular single-board computer used in a wide array of products. As such it is one of the easier targets for transforming a limited TV machine into a fully capable desktop computer. The first step is to compile an <a href="https://docs.armbian.com/" target="_blank">Armbian</a> image for the machine, in this case using an x86 installation of Ubuntu to cross-compile for the ARM-based machine. With a viable image in hand, there’s an option to either solder on a microSD slot to the included pins on the computer’s PCB or to flash the image directly to the on-board eMMC storage by tricking the machine into thinking that the eMMC is missing. Either option will bring you into a full-fledged Linux environment, with just a few configuration steps to take to get it running like any other computer.</p>
+<p>[Murray] began this process as an alternative to paying the inflated prices of Raspberry Pis over the past few years, and for anyone in a similar predicament any computer with the Rockchip 3566 processor in it could be a potential target for a project like this. You might need to make a few tweaks to the compile options and hardware, but overall the process should be similar. And if you don’t have an RK3566, don’t fret too much. We’ve seen plenty of other Android TV boxes turned into similar devices <a href="https://hackaday.com/2023/06/06/retropie-without-the-pi/">like this one which runs RetroPie instead</a>.</p><br>
+<br>
+from <a href="https://hackaday.com/2024/09/03/a-clean-linux-installation-for-an-android-tv-box/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

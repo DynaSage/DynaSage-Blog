@@ -1,0 +1,24 @@
+---
+title: "Reusing an Old Android Phone For GPIO With External USB Devices"
+date: 2024-11-04T17:40:00+05:30
+lastmod: 2024-11-04T17:40:55+05:30
+url: "/2024/11/reusing-old-android-phone-for-gpio-with.html"
+labels: ["Android", "DIY Hacks"]
+author: "Utsanjan Maity"
+image: "https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?w=800"
+snippet: "Each year millions of old smartphones are either tossed as e-waste or are condemned to…"
+summary_text: "Each year millions of old smartphones are either tossed as e-waste or are condemned to lie unloved in dusty drawers, despite the hardware in..."
+description: ""
+blogger_id: "post-8637483681449390542"
+comments: true
+comment_count: 0
+release: published
+---
+<div><img width="800" height="433" src="https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?w=800" class="attachment-large size-large wp-post-image" alt="" style="margin: 0 auto; margin-bottom: 15px;" decoding="async" srcset="https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg 1444w, https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?resize=250,135 250w, https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?resize=400,217 400w, https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?resize=800,433 800w" sizes="(max-width: 800px) 100vw, 800px" data-attachment-id="732742" data-permalink="https://hackaday.com/2024/11/04/reusing-an-old-android-phone-for-gpio-with-external-usb-devices/reusing_android_phone_external_io_doctor_volt/" data-orig-file="https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg" data-orig-size="1444,782" data-comments-opened="1" data-image-meta="{"aperture":"0","credit":"","camera":"","caption":"","created_timestamp":"0","copyright":"","focal_length":"0","iso":"0","shutter_speed":"0","title":"","orientation":"0"}" data-image-title="reusing_android_phone_external_io_doctor_volt" data-image-description="" data-image-caption="" data-medium-file="https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?w=400" data-large-file="https://hackaday.com/wp-content/uploads/2024/11/reusing_android_phone_external_io_doctor_volt.jpg?w=800" tabindex="0" role="button" /></div><p>Each year millions of old smartphones are either tossed as e-waste or are condemned to lie unloved in dusty drawers, despite the hardware in them usually being still perfectly fine. Reusing these little computers for another purpose once the phone’s manufacturer drops support is made hard by a range of hardware and software (driver) issues. One possible way <a href="https://www.youtube.com/watch?v=iobvVl8jZ5o" target="_blank">to do so is suggested</a> by [Doctor Volt] in a video where a Samsung Galaxy S4 is combined with a USB-connected FT232R board to add external GPIO.</p>
+<p>The idea is pretty simple: the serial adapter is recognized by the existing Android OS and within the standard Android development environment this module can be used. Within this demonstrator it’s merely used to blink some LEDs and react to inputs, but it shows how to reuse one of these phones in a non-destructive manner. Even better is that the phone’s existing sensors and cameras can still be used as normal in this way, too, which opens a whole range of (cheap) DIY projects that can be programmed either in Java/Kotlin or in C or C++ via the Native Development Kit.</p>
+<p>The only wrinkle is that while the phone is connected like this, charging is not possible. For the S4 it’s easy to solve as it has a removable battery, so an external power input was wired in with a dummy battery-sized bit of perfboard. With modern phones without removable batteries simultaneous USB/audio dongle and charging usage via the USB-C connector is claimed to be possible, but this is something to check beforehand.</p>
+<p><span id="more-732739"></span></p>
+<p><iframe title="Forget About Raspberry Pi! Use Your Old Phone Instead. (Really???)" width="800" height="450" src="https://www.youtube.com/embed/iobvVl8jZ5o?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p><br>
+<br>
+from <a href="https://hackaday.com/2024/11/04/reusing-an-old-android-phone-for-gpio-with-external-usb-devices/">Hackaday</a><br>
+-via <a href="https://blog.dynasage.com">DynaSage</a>

@@ -1,0 +1,17 @@
+{{- /*
+  Serve a block of theme markup that is identical on many pages (header, menu, sidebar,
+  post widgets) once, as a cached script, instead of repeating it in all ~15,000 pages.
+
+  Usage: {{ partial "shared" (dict "name" "header" "html" (partial "blogger/header" ...)) }}
+
+  The page gets <script src='/shared/header.<hash>.js'></script>. That script runs while the
+  page is being parsed (it is not async/defer), document.write()s the block at exactly that
+  spot and removes its own <script> element, so the resulting DOM, the order in which theme
+  scripts run and the CSS sibling selectors are the same as with the markup inline.
+  Files are named by a hash of their content: pages with identical blocks share one file;
+  a block that differs (home header vs post header) gets its own file.
+  This is what keeps the site under GitHub Pages' 1 GB limit as posts are added.
+*/ -}}
+{{- $html := .html | string -}}
+{{- $key := md5 $html -}}
+{{- partialCached "shared-file" (dict "name" .name "html" $html "key" $key) .name $key -}}
