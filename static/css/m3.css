@@ -476,3 +476,7 @@ body .footbar.footbar .foot-in .foot-brand.foot-brand>span:not(pre):not(code):no
 .dark-mode .tip{border:1px solid rgba(255,255,255,.12);background:rgba(58,58,61,.68);color:#fefefe}
 .tip.show{opacity:1;transition:opacity .15s var(--m3-ease),transform .12s var(--m3-ease)}
 @media (prefers-reduced-transparency:reduce){.tip{background:#fefefe;-webkit-backdrop-filter:none;backdrop-filter:none}.dark-mode .tip{background:#3a3a3d}}
+
+/* ---- "By" before the author: its blank is part of the text, the minifier removes the one in the markup ---- */
+.Blog article.post .post-info .post-author .post-authorName:before{content:attr(data-text) "\00a0"}
+.Blog article.post .post-info .post-timestamp .publish:before{content:attr(data-text) "\00a0"}
