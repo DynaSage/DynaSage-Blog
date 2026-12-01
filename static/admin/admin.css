@@ -42,6 +42,12 @@ a:hover{text-decoration:underline}
 .ib{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--text2);padding:0;flex:none;transition:background .15s}
 .ib:hover{background:var(--hover2)}
 .ib:disabled{opacity:.38;cursor:default;background:none}
+.modebtn{position:relative}
+.modebtn .mode-icon{position:absolute;transform-box:fill-box;transform-origin:center;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.modebtn .mode-sun{opacity:1}
+.modebtn .mode-moon{opacity:0;transform:rotate(-90deg) scale(.5)}
+.modebtn.light .mode-sun{opacity:0;transform:rotate(90deg) scale(.5)}
+.modebtn.light .mode-moon{opacity:1;transform:none}
 .tb .logo{display:flex;align-items:center;gap:10px;margin-left:6px;flex:none;color:var(--text);text-decoration:none;width:236px}
 .tb .logo{gap:8px}
 .tb .logo:hover{text-decoration:none}

@@ -354,7 +354,8 @@ function watchBuild() {
 function modeIcon() {
   const b = $('#modeBtn'); if (!b) return;
   const light = document.documentElement.classList.contains('light');
-  b.innerHTML = ic(light ? 'dark_mode' : 'light_mode'); b.title = light ? 'Dark mode' : 'Light mode'; b.setAttribute('aria-label', b.title);
+  if (!b.querySelector('.mode-sun')) b.innerHTML = ic('light_mode', 'mode-icon mode-sun') + ic('dark_mode', 'mode-icon mode-moon');
+  b.classList.toggle('light', light); b.title = light ? 'Dark mode' : 'Light mode'; b.setAttribute('aria-label', b.title);
 }
 const NAV = [['posts', 'Posts', 'article'], ['stats', 'Stats', 'bar_chart'], ['comments', 'Comments', 'comment'], ['earnings', 'Earnings', 'attach_money'],
   ['pages', 'Pages', 'filter_none'], ['layout', 'Layout', 'web'], ['theme', 'Theme', 'format_paint'], ['settings', 'Settings', 'settings'], ['reading', 'Reading List', 'bookmark'],
