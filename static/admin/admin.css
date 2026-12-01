@@ -61,6 +61,7 @@ a:hover{text-decoration:underline}
 
 /* ---------- left nav ---------- */
 .ln{position:fixed;top:60px;left:0;bottom:0;width:272px;background:var(--bar);overflow-y:auto;z-index:20;display:flex;flex-direction:column;padding:12px 0 8px;transition:transform .25s var(--ease)}
+.light .ln{box-shadow:0 6px 18px 0 rgba(30,30,30,.035)}
 .ln-public{display:inline-flex;align-items:center;gap:6px;margin:4px 0 0 20px;padding:4px 10px 4px 8px;color:var(--muted);font-size:13px;cursor:pointer;width:max-content;border-radius:var(--pill)}
 .ln-public:hover{background:var(--hover);text-decoration:none}
 .ln-public .mi{width:18px;height:18px}
