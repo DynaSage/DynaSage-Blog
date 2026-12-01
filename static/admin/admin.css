@@ -393,15 +393,17 @@ table.list a{color:var(--text)}table.list a:hover{color:var(--accent)}
 hr.sep{border:0;border-top:1px solid var(--line);margin:26px 0}
 
 /* ---------- sign in ---------- */
-.login{max-width:420px;margin:12vh auto 40px;padding:36px 36px 30px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2)}
+.login-wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:24px 16px}
+.login{width:100%;max-width:420px;margin:auto;padding:36px 36px 30px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2)}
 .login .logo{display:block;width:56px;height:56px;border-radius:100px;margin:0 auto 18px;box-shadow:0 0 8px 0 rgba(125,125,125,.63)}
 .login h1{font:500 24px/32px var(--head);text-align:center;margin:0 0 4px}
 .login p.c{text-align:center;color:var(--muted);margin:0 0 24px;font-size:15px}
 .login .err{color:var(--danger);font-size:14px;margin:0 0 8px;text-align:center}
-.login .fbtn{width:100%;justify-content:center;margin-top:18px}
-.login .alt{display:block;text-align:center;margin-top:18px;font-size:14px;font-weight:500}
-.login .cbl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text2);margin-top:2px;cursor:pointer}
+.login .fbtn{width:100%;height:44px;justify-content:center;margin-top:16px}
+.login .alt{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:6px 12px;border-radius:var(--r-sm);text-align:center;font-size:14px;font-weight:500}
+.login .cbl{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;font-size:14px;line-height:20px;color:var(--text2);margin-top:2px;cursor:pointer}
 .login .cbl input{accent-color:var(--accent);width:16px;height:16px}
+.login .lnote{color:var(--muted);font-size:13px;line-height:19px;margin:16px 0 0}
 
 /* ---------- narrow screens: the menu becomes a drawer ---------- */
 @media (max-width:1100px){
@@ -578,6 +580,16 @@ body.navopen .nav-scrim{animation:fade .25s}
 /* sign in */
 .login{border-radius:var(--r-xl)}
 .login h1{font:400 24px/32px var(--head)}
+@media (max-width:480px){
+  .login-wrap{padding:16px 12px}
+  .login{padding:28px 20px 22px;border-radius:var(--r-lg)}
+  .login .logo{width:48px;height:48px;margin-bottom:14px}
+  .login p.c{margin-bottom:20px}
+}
+@media (max-height:600px){
+  .login-wrap{padding-top:16px;padding-bottom:16px}
+  .login{padding-top:24px;padding-bottom:20px}
+}
 /* motion: M3 emphasized easing */
 .main.enter:not(.still)>*{animation:enter .4s var(--ease-out) both}
 .dlg{animation:dlgIn .3s var(--ease-out)}

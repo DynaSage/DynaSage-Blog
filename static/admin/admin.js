@@ -448,12 +448,12 @@ async function loginView(err, useToken) {
   document.title = 'DynaSage: Sign in';
   const box = useToken ? null : await fetchLoginBox();
   if (box) {
-    $('#app').innerHTML = `<form class="login" id="lform" method="post" action="/admin/"><img class="logo" src="logo.png" alt="DynaSage."><h1>Sign in</h1><p class="c">to continue to DynaSage.</p>
+    $('#app').innerHTML = `<div class="login-wrap"><form class="login" id="lform" method="post" action="/admin/"><img class="logo" src="logo.png" alt="DynaSage."><h1>Sign in</h1><p class="c">to continue to DynaSage.</p>
     ${err ? `<p class="err">${esc(err)}</p>` : ''}
     ${mfHTML('lemail', 'Email', '', { type: 'email' })}${mfHTML('lpw', 'Password', '', { type: 'password' })}
     <label class="cbl"><input type="checkbox" id="lremember"> Keep me signed in on this device</label>
-    <button class="fbtn" id="lgo">Sign in</button>
-    <a href="#" class="alt" id="ltok">Sign in with a GitHub token instead</a></form>`;
+    <button class="fbtn" id="lgo" type="submit">Sign in</button>
+    <a href="#" class="alt" id="ltok">Sign in with a GitHub token instead</a></form></div>`;
     $('#lemail').name = 'email'; $('#lemail').autocomplete = 'username'; $('#lemail').required = true;
     $('#lpw').name = 'password'; $('#lpw').autocomplete = 'current-password'; $('#lpw').required = true;
     wireFields($('#app')); $('#lemail').focus();
@@ -476,17 +476,21 @@ async function loginView(err, useToken) {
     };
     return;
   }
-  $('#app').innerHTML = `<div class="login"><img class="logo" src="logo.png" alt="DynaSage."><h1>Sign in</h1><p class="c">with a GitHub token</p>
+  $('#app').innerHTML = `<div class="login-wrap"><form class="login" id="tform"><img class="logo" src="logo.png" alt="DynaSage."><h1>Sign in</h1><p class="c">with a GitHub token</p>
   ${err ? `<p class="err">${esc(err)}</p>` : ''}
   ${mfHTML('lrepo', 'Repository (owner/name)', cfg.owner + '/' + cfg.repo)}${mfHTML('lbranch', 'Branch', cfg.branch)}
   ${mfHTML('lmedia', 'Image repository (empty = blog repository)', cfg.media || '')}
   ${mfHTML('ltoken', 'GitHub token', '', { type: 'password' })}
   <label class="cbl"><input type="checkbox" id="lremember"> Keep me signed in on this device</label>
-  <button class="fbtn" id="lgo">Sign in</button>
-  <p style="color:var(--muted);font-size:13px;line-height:19px;margin-top:20px">Create a token at github.com → Settings → Developer settings → Personal access tokens with access to this repository.
-  After signing in, set up an email and password under <b>Settings → General → Admin sign-in</b>.</p></div>`;
+  <button class="fbtn" id="lgo" type="submit">Sign in</button>
+  ${useToken ? '<a href="#" class="alt" id="lpwback">Sign in with email and password instead</a>' : ''}
+  <p class="lnote">Create a token at github.com → Settings → Developer settings → Personal access tokens with access to this repository.
+  After signing in, set up an email and password under <b>Settings → General → Admin sign-in</b>.</p></form></div>`;
+  $('#lrepo').required = true; $('#ltoken').required = true;
   wireFields($('#app'));
-  $('#lgo').onclick = async () => {
+  if ($('#lpwback')) $('#lpwback').onclick = e => { e.preventDefault(); loginView(''); };
+  $('#tform').onsubmit = async e => {
+    e.preventDefault();
     const [o, r] = $('#lrepo').value.trim().split('/');
     Object.assign(cfg, { owner: o, repo: r, branch: $('#lbranch').value.trim() || 'main', media: $('#lmedia').value.trim() });
     localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
