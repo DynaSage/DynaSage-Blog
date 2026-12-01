@@ -1,7 +1,7 @@
 {{- /* The blog's footer: the same on every page (one shared, cached file). Style: static/css/m3.css. */ -}}
 {{- $names := partialCached "orderedlabels" . "orderedlabels" -}}
 {{- /* Explore: these labels, in this order (one that no longer exists is left out) */ -}}
-{{- $short := intersect (slice "Deals" "Apple" "Android" "Gaming" "Linux" "Security" "Robotics") $names -}}
+{{- $short := intersect (slice "Deals" "Apple" "Linux" "Android" "Gaming" "Security" "Robotics") $names -}}
 <footer class='footbar'><div class='foot-in'>
 <div class='foot'>
 <div class='foot-main'>
@@ -18,9 +18,9 @@
 </div>
 <nav class='foot-links' aria-label='Footer'>
 <div><h2>Company</h2><ul>
-<li><a href='https://www.dynasage.com/'>About</a></li>
+<li><a href='https://www.dynasage.com'>About</a></li>
+<li><a href='https://www.dynasage.com/#services'>Services</a></li>
 <li><a href='https://www.dynasage.com/#contact'>Book a call</a></li>
-<li><a href='{{ "/p/contacts.html" | absURL }}'>Socials</a></li>
 </ul>
 <h2>Legal</h2><ul>
 <li><a href='{{ "/p/disclaimer.html" | absURL }}'>Disclaimer</a></li>
