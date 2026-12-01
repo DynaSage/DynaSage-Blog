@@ -1,7 +1,7 @@
 {
  "_comment": "Blogger settings (Admin -> Settings). Seeded from the Blogger Takeout settings.csv. Values with a real effect on this site are also written to hugo.toml / static files by the admin.",
  "title": "DynaSage.",
- "description": "Stay updated with the DynaSage Tech Blog! Discover the latest cutting edge news, insightful software reviews, practical tutorials, and cybersecurity updates, all expertly curated daily. Join us on this exciting tech journey together!",
+ "description": "Stay updated with the DynaSage Tech Blog! Discover the latest cutting-edge news, insightful software reviews, practical tutorials, and cybersecurity updates, all expertly curated daily. Join us on this exciting tech journey!",
  "language": "en",
  "adultContent": false,
  "analyticsId": "",
