@@ -1,5 +1,13 @@
 [
  {
+  "started": "2026-12-07T00:20:26.349290+00:00",
+  "result": "disabled",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": []
+ },
+ {
   "started": "2026-12-06T17:57:42.714514+00:00",
   "result": "disabled",
   "created": 0,
