@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "mode": "publish",
   "daily_cap": 5,
   "max_per_run": 2,
