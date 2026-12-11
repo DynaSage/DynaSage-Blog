@@ -95,7 +95,7 @@
     {
       "name": "IGN",
       "url": "https://feeds.feedburner.com/ign/all",
-      "enabled": false,
+      "enabled": true,
       "reuse_allowed": false,
       "labels": [
         "Gaming"
