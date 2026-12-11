@@ -1,3 +1,43 @@
 {
- "processed": {}
+ "processed": {
+  "https://www.macrumors.com/2026/12/11/apple-pay-promo-dominos/": {
+   "day": "2026-12-12",
+   "file": "content/posts/2026/12/apple-pay-domino-s-deal-offers-35.html",
+   "ai": "gemini"
+  },
+  "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/": {
+   "day": "2026-12-12",
+   "file": "content/posts/2026/12/openai-launches-gpt-6-3-astra-as-new.html",
+   "ai": "gemini"
+  }
+ },
+ "usage": {
+  "gemini": {
+   "day": "2026-12-12",
+   "n": 1,
+   "until": 0,
+   "last": 1797032422.2189872
+  },
+  "gemini#2": {
+   "day": "2026-12-12",
+   "n": 1,
+   "until": 0,
+   "last": 1797032424.8323488
+  },
+  "gemini#3": {
+   "day": "2026-12-12",
+   "n": 0,
+   "until": 0
+  },
+  "gemini#4": {
+   "day": "2026-12-12",
+   "n": 0,
+   "until": 0
+  },
+  "gemini#5": {
+   "day": "2026-12-12",
+   "n": 0,
+   "until": 0
+  }
+ }
 }
