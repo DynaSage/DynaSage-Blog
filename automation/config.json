@@ -88,7 +88,7 @@
     {
       "name": "Mashable Tech",
       "url": "https://mashable.com/feeds/rss/tech",
-      "enabled": false,
+      "enabled": true,
       "reuse_allowed": false,
       "labels": []
     },
