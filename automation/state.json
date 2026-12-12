@@ -9,6 +9,16 @@
    "day": "2026-12-12",
    "file": "content/posts/2026/12/openai-launches-gpt-6-3-astra-as-new.html",
    "ai": "gemini"
+  },
+  "https://www.macrumors.com/2026/12/12/top-stories-ios-27-3-next-week/": {
+   "day": "2026-12-12",
+   "file": "content/posts/2026/12/apple-prepares-ios-27-3-release-and.html",
+   "ai": "gemini"
+  },
+  "https://www.macrumors.com/2026/12/11/ios-27-in-gta-vi/": {
+   "day": "2026-12-12",
+   "file": "content/posts/2026/12/modder-runs-ios-27-on-grand-theft-auto.html",
+   "ai": "gemini"
   }
  },
  "usage": {
@@ -26,13 +36,15 @@
   },
   "gemini#3": {
    "day": "2026-12-12",
-   "n": 0,
-   "until": 0
+   "n": 1,
+   "until": 0,
+   "last": 1797087211.05957
   },
   "gemini#4": {
    "day": "2026-12-12",
-   "n": 0,
-   "until": 0
+   "n": 1,
+   "until": 0,
+   "last": 1797087213.423694
   },
   "gemini#5": {
    "day": "2026-12-12",
