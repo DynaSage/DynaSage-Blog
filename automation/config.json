@@ -89,14 +89,16 @@
       "name": "Mashable Tech",
       "url": "https://mashable.com/feeds/rss/tech",
       "enabled": true,
-      "reuse_allowed": false,
-      "labels": []
+      "reuse_allowed": true,
+      "labels": [
+        "Tech"
+      ]
     },
     {
       "name": "IGN",
       "url": "https://feeds.feedburner.com/ign/all",
       "enabled": true,
-      "reuse_allowed": false,
+      "reuse_allowed": true,
       "labels": [
         "Gaming"
       ]
