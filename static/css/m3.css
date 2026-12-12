@@ -16,13 +16,13 @@ body{letter-spacing:.1px}
 h1,h2,h3,h4,h5,h6{letter-spacing:0}
 
 /* ---- top app bar: pill search field ---- */
-.header .searchbar input[type=text]{border-radius:28px!important}
+.header .searchbar input[type=text]{border-radius:10px!important}
 .header .searchbar input[type=text]:focus{box-shadow:0 0 0 2px var(--m3-primary)!important}
 
 /* ---- navigation drawer: rounded active-indicator pills instead of the 2px bar ---- */
 .navigation-menu>li:not(.sosmed):not(.close){padding:0 12px!important}
 .navigation-menu>li:before{display:none!important}
-.navigation-menu>li:not(.sosmed):not(.close)>.link{padding:10px 8px 10px 13px;border-radius:28px;transition:background-color .2s var(--m3-ease),color .2s var(--m3-ease)}
+.navigation-menu>li:not(.sosmed):not(.close)>.link{padding:10px 8px 10px 13px;border-radius:10px;transition:background-color .2s var(--m3-ease),color .2s var(--m3-ease)}
 .navigation-menu>li:not(.sosmed):not(.close)>.link:hover{background-color:var(--m3-state)}
 .navigation-menu>li.break:after{margin:10px 8px 10px 13px!important;width:auto!important}
 /* submenus (Tools): the row's 10px bottom padding moved into the pill above, so the list is drawn
@@ -31,7 +31,7 @@ h1,h2,h3,h4,h5,h6{letter-spacing:0}
    where the theme puts it, and each highlight is as wide as its own label (the list keeps the
    room on the right so the longest one is not clipped) */
 .navigation-menu>li:not(.sosmed):not(.close)>ul{margin:0 0 0 13px;position:relative;top:-10px}
-.navigation-menu>li:not(.sosmed):not(.close)>ul li a{width:max-content;max-width:calc(100% + 32px);box-sizing:border-box;border-radius:20px;padding:8px 12px;margin:-8px 0 -8px -12px;transition:background-color .2s var(--m3-ease)}
+.navigation-menu>li:not(.sosmed):not(.close)>ul li a{width:max-content;max-width:calc(100% + 32px);box-sizing:border-box;border-radius:10px;padding:8px 12px;margin:-8px 0 -8px -12px;transition:background-color .2s var(--m3-ease)}
 .navigation-menu>li:not(.sosmed):not(.close)>ul li a:hover{background-color:var(--m3-state)}
 
 /* ---- cards (M3 shape scale: medium 12 / large 16 / extra-large 28) ---- */
@@ -43,7 +43,7 @@ h1,h2,h3,h4,h5,h6{letter-spacing:0}
 .Blog .comments ol>li>.comment-replies{border-radius:0 0 16px 16px!important}
 
 /* ---- buttons: full-pill M3 buttons, 40dp tall, medium-weight labels ---- */
-.button,.Blog .blog-pager>*,.Blog .post-pagenav>*,.ckWrap .btn,.load-more,.widget input[type=submit],.widget input[type=button],.FollowByEmail .follow-by-email-label{border-radius:20px!important;font-weight:500!important;letter-spacing:.1px;transition:all .2s var(--m3-ease)}
+.button,.Blog .blog-pager>*,.Blog .post-pagenav>*,.ckWrap .btn,.load-more,.widget input[type=submit],.widget input[type=button],.FollowByEmail .follow-by-email-label{border-radius:10px!important;font-weight:500!important;letter-spacing:.1px;transition:all .2s var(--m3-ease)}
 .Blog .blog-pager>*,.load-more{min-height:40px;font-size:13px;padding-left:24px!important;padding-right:24px!important}
 .button:hover,.Blog .blog-pager>*:hover,.load-more:hover,.ckWrap .btn:hover{box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15)}
 
@@ -162,7 +162,7 @@ button.translate-icon.busy{animation:m3-pulse .9s ease-in-out infinite alternate
 .dark-mode .tr-menu p{color:#f28b82}
 @media (prefers-reduced-motion:reduce){.tr-menu,button.translate-icon.busy{animation:none}}
 
-/* ---- Newest / Home / Oldest on posts and pages: same side padding as the article (the theme used the wider container) ---- */
+/* ---- Newer / Home / Older on posts and pages: same side padding as the article (the theme used the wider container) ---- */
 .singleItem .Blog .blog-pager{padding:0 27px;box-sizing:border-box;flex-wrap:nowrap}
 @media (max-width:1100px){.singleItem .Blog .blog-pager{padding:0 12px}}
 @media (min-width:769px) and (max-width:880px){.singleItem .Blog .blog-pager>*{padding-left:10px!important;padding-right:10px!important}}
@@ -265,7 +265,7 @@ button.translate-icon.busy{animation:m3-pulse .9s ease-in-out infinite alternate
 .post-body img{cursor:default}
 .lightbox{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);animation:m3-fade .2s var(--m3-ease)}
 .lightbox img{max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);border-radius:8px;object-fit:contain}
-.lightbox button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background-color .2s,box-shadow .3s}
+.lightbox button{position:absolute;width:48px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background-color .2s,box-shadow .3s}
 .lightbox button:hover{background:rgba(255,255,255,.22);box-shadow:var(--m3-glow)}
 .lb-x{top:16px;right:16px}.lb-p{left:16px;top:calc(50% - 24px)}.lb-n{right:16px;top:calc(50% - 24px)}
 .lightbox.one .lb-p,.lightbox.one .lb-n{display:none}
@@ -392,9 +392,9 @@ button.translate-icon.busy{animation:m3-pulse .9s ease-in-out infinite alternate
 #arlinablock .inner{opacity:1;padding:28px 24px 24px;border-radius:28px;background:#fefefe;color:#48525c;box-shadow:0 10px 30px rgba(30,30,30,.18);animation:m3-rise .4s var(--m3-ease)}
 #arlinablock h2{margin:0 0 6px;font-size:20px;color:#161617;opacity:1}
 #arlinablock p{margin:0 0 18px;font-size:13px}
-#arlinablock button{min-height:40px;padding:8px 24px;border:1px solid #767676;border-radius:20px;background:none;color:#161617;font-size:13px;font-weight:500;box-shadow:none}
-#arlinablock button:hover{border-color:var(--m3-primary);border-radius:20px;background:none;color:#161617;box-shadow:var(--m3-glow)}
-#arlinablock button.active,#arlinablock button:hover.active{border-color:transparent;border-radius:20px;background:var(--m3-primary);color:#fefefe;box-shadow:none}
+#arlinablock button{min-height:40px;padding:8px 24px;border:1px solid #767676;border-radius:10px;background:none;color:#161617;font-size:13px;font-weight:500;box-shadow:none}
+#arlinablock button:hover{border-color:var(--m3-primary);border-radius:10px;background:none;color:#161617;box-shadow:var(--m3-glow)}
+#arlinablock button.active,#arlinablock button:hover.active{border-color:transparent;border-radius:10px;background:var(--m3-primary);color:#fefefe;box-shadow:none}
 #arlinablock .fixblock{border-radius:16px;background:#f7f9f8;color:#48525c;font-size:13px;line-height:1.7;box-shadow:none}
 #arlinablock li{margin-bottom:12px}
 #arlinablock img{max-width:100%;margin-top:6px;border-radius:8px}
@@ -442,7 +442,7 @@ body .footbar.footbar .foot-in .foot-brand.foot-brand>span:not(pre):not(code):no
 .foot-news label svg{position:absolute;top:11px;left:16px;width:18px;height:18px;fill:#48525c;pointer-events:none;transition:fill .2s var(--m3-ease)}
 .dark-mode .foot-news label svg{fill:#989b9f}
 .foot-news label:focus-within svg{fill:var(--m3-primary)}
-.foot-news input{display:block;width:100%;height:40px;box-sizing:border-box;padding:0 18px 0 44px;border:0;border-radius:28px;outline:0;background:rgba(236,239,241,.8);color:#161617;font-size:13px;line-height:20.8px;letter-spacing:.1px;transition:box-shadow .2s var(--m3-ease)}
+.foot-news input{display:block;width:100%;height:40px;box-sizing:border-box;padding:0 18px 0 44px;border:0;border-radius:10px;outline:0;background:rgba(236,239,241,.8);color:#161617;font-size:13px;line-height:20.8px;letter-spacing:.1px;transition:box-shadow .2s var(--m3-ease)}
 .dark-mode .foot-news input{background:#252526;color:#fefefe}
 .foot-news input::placeholder{color:#48525c;opacity:1}.dark-mode .foot-news input::placeholder{color:#989b9f}
 .foot-news input:focus{box-shadow:0 0 0 2px var(--m3-primary)}
@@ -462,7 +462,7 @@ body .footbar.footbar .foot-in .foot-brand.foot-brand>span:not(pre):not(code):no
 /* ---- collapsed menu (computers and tablets): round highlights centered on the icons, the icons and lines centered
    in the bar, and the item's name floating beside the pointer (static/js/theme/tips.js) ---- */
 @media (min-width:641px){
-.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li:not(.close)>.link{display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;margin-left:2px;padding:0;border-radius:50%;transition:background-color .2s var(--m3-ease)}
+.nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li:not(.close)>.link{display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;margin-left:2px;padding:0;border-radius:10px;transition:background-color .2s var(--m3-ease)}
 .nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li:not(.close)>.link svg:not(.name){width:20px;height:20px}
 .nav-menu:checked+.mainWrapper .asideIner .navigation-menu>li.break:after{margin:10px 12px!important}
 .nav-menu:checked+.mainWrapper .asideIner .navigation-menu>.sosmed{padding:11px 14px 21px}

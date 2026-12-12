@@ -367,6 +367,7 @@ function shell(inner, o = {}) {
   window.onscroll = null;
   document.title = 'DynaSage: ' + (TITLES[view.name] || 'Posts');
   const isPages = view.name === 'pages';
+  const lnScroll = ($('#ln') || {}).scrollTop || 0; // the sidebar is rebuilt below; keep where it was scrolled
   $('#app').innerHTML = `
   <header class="tb">
     ${o.editor ? `<button class="ib" id="backBtn" title="Back" aria-label="Back">${ic('arrow_back')}</button>` : `<button class="ib" id="navBtn" title="Main menu" aria-label="Main menu"><span class="hb"><i></i><i></i><i></i></span></button>`}
@@ -390,6 +391,7 @@ function shell(inner, o = {}) {
     <div class="ln-foot"><a href="${SITE}/p/disclaimer.html" target="_blank">Terms of Service</a> · <a href="${SITE}/p/privacypolicy.html" target="_blank">Privacy</a> ·<br><a href="${SITE}/p/disclaimer.html" target="_blank">Content Policy</a></div>
   </nav><div class="nav-scrim" id="navScrim"></div>`}
   <div class="main${o.still ? '' : ' enter'}" id="main">${inner}</div>`;
+  if (lnScroll && $('#ln')) $('#ln').scrollTop = lnScroll; // restore sidebar scroll so it doesn't jump to top on every click
   if ($('#navBtn')) $('#navBtn').onclick = () => {
     if (innerWidth <= 1100) document.body.classList.toggle('navopen');
     else { document.body.classList.toggle('navclosed'); try { localStorage.setItem('dsadmin.navclosed', document.body.classList.contains('navclosed') ? '1' : ''); } catch (e) {} }

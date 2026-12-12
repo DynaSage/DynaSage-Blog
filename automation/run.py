@@ -187,7 +187,7 @@ def write_post(cfg, item, feed, data, now):
     img = ""
     if item.get("image"):
         img = ("<img src=\"%s\" alt=\"%s\" class=\"wp-post-image\" "
-               "style=\"float:right; margin:0 0 10px 10px; max-width:360px; height:auto;\" "
+               "style=\"display:block; width:100%%; height:auto; margin:0 0 16px;\" "
                "loading=\"lazy\" referrerpolicy=\"no-referrer\" />\n"
                % (html.escape(item["image"], quote=True), html.escape(title, quote=True)))
     # Source credit, same visible format the blog always used, plus rel=nofollow.

@@ -39,7 +39,7 @@ a:hover{text-decoration:underline}
 
 /* ---------- top bar ---------- */
 .tb{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:4px;padding:0 15px;background:var(--bar);box-shadow:0 2px 10px 0 rgba(0,0,0,.07);z-index:30}
-.ib{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--text2);padding:0;flex:none;transition:background .15s}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--text2);padding:0;flex:none;transition:background .15s}
 .ib:hover{background:var(--hover2)}
 .ib:disabled{opacity:.38;cursor:default;background:none}
 .modebtn{position:relative}
@@ -245,7 +245,7 @@ body.navclosed .main{margin-left:0}
 .gad .grip{width:14px;flex:none;background:var(--hover);border-right:1px solid var(--line);cursor:grab;display:grid;place-items:center}
 .gad .grip .mi{width:16px;height:16px;color:var(--muted)}
 .gad .gin{flex:1;display:flex;align-items:center;gap:12px;padding:10px 8px 10px 14px;min-width:0}
-.gad .eye{color:var(--muted);cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.gad .eye{color:var(--muted);cursor:pointer;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
 .gad .eye:hover{background:var(--hover2);color:var(--text)}
 .gad .eye .mi{width:20px;height:20px}
 .gad.off{background:var(--surface)}
@@ -271,6 +271,8 @@ body.navclosed .main{margin-left:0}
 .gpick.dis{opacity:.38;cursor:default}.gpick.dis:hover{background:none}
 .gpick .gico{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center}
 .gpick .gico .mi{width:28px;height:28px;fill:#fff}
+.gpick .gico.brand{background:var(--raised)}
+.gpick .gico.brand .mi{width:30px;height:30px;fill:var(--text)}
 .gpick b{display:block;font:500 15px/21px var(--head)}
 .gpick span{display:block;color:var(--muted);font-size:14px;line-height:20px;margin-top:2px}
 .arrange{border:1px solid var(--line2);border-radius:var(--r-sm);margin:8px 0 0;overflow:hidden}
