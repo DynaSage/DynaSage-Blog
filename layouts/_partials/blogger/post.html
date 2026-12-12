@@ -103,7 +103,7 @@
 {{ if and $o.showCommentLink $p.Params.comments (gt (int $p.Params.comment_count) 0) }}
 <div class='comments-bubble'>
 <span>{{ $p.Params.comment_count }}</span>
-<svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-chat-bubble'></use></svg>
+<svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-chat-bubble'></use></svg>
 </div>
 {{ end }}
 {{ if $v.post }}
@@ -112,7 +112,7 @@
 {{ if $v.single }}
 {{ if or (not $v.post) (ne $o.showShareButtons false) }}
 <div class='post-shareIcon'>
-<label for='offshare-check'><svg height='24px' viewBox='0 0 800 800' width='24px' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-share'></use></svg></label>
+<label for='offshare-check'><svg height='24px' viewBox='0 0 800 800' width='24px' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-share'></use></svg></label>
 </div>
 {{ end }}
 {{ if partialCached "has-gadget" "Translate" "Translate" }}
@@ -121,7 +121,7 @@
 </div>
 {{ end }}
 <div class='post-font'>
-<span onclick='changeFont()'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-format-size'></use></svg></span>
+<span onclick='changeFont()'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-format-size'></use></svg></span>
 <div class='post-fontContainer' id='post-font'>
 <ul>
 <li><label for='offfont-check1' onclick='changeFont()'></label></li>
@@ -129,7 +129,7 @@
 <li><label for='offfont-check3' onclick='changeFont()'></label></li>
 <li class='close'>
 <span onclick='changeFont()'>
-<svg viewBox='0 0 960 960' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-close'></use></svg>
+<svg viewBox='0 0 960 960' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-close'></use></svg>
 </span>
 </li>
 </ul>
@@ -170,22 +170,22 @@
 <div class='post-share' data-share='Share'>
 <div class='share-icon facebookThis'>
 <a aria-label='Share button' href='https://www.facebook.com/sharer.php?u={{ $v.permalink }}' rel='nofollow noreferrer' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i7f464085'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#i7f464085'></use></svg>
 </a>
 </div>
 <div class='share-icon twitterThis'>
 <a aria-label='Share button' href='https://twitter.com/share?url={{ $v.permalink }}' rel='nofollow noreferrer' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i271a2971'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#i271a2971'></use></svg>
 </a>
 </div>
 <div class='share-icon whatsappThis'>
 <a aria-label='Share button' href='https://api.whatsapp.com/send?text={{ $v.permalink }}' rel='nofollow noreferrer' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ib1f8e483'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#ib1f8e483'></use></svg>
 </a>
 </div>
 <div class='share-icon shareThis'>
 <label for='offshare-check'>
-<svg viewBox='0 0 512 512'><use href='/icons.svg?v=2f2acc90#i5f8bd42a'></use></svg>
+<svg viewBox='0 0 512 512'><use href='/icons.svg?v=a92ac784#i5f8bd42a'></use></svg>
 </label>
 </div>
 <input class='share-check hidden' id='offshare-check' type='checkbox'/>
@@ -193,49 +193,49 @@
 <ul>
 <li>
 <a href='https://twitter.com/share?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
-<svg class='sh-twitter' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-twitter'></use></svg><span>Twitter</span>
+<svg class='sh-twitter' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-twitter'></use></svg><span>Twitter</span>
 </a>
 </li>
 <li>
 <a href='https://t.me/share/url?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
-<svg class='sh-telegram' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-telegram'></use></svg><span>Telegram</span>
+<svg class='sh-telegram' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-telegram'></use></svg><span>Telegram</span>
 </a>
 </li>
 <li>
 <a data-pin-config='beside' href='https://pinterest.com/pin/create/button/?url={{ $v.permalink }}&media={{ $p.Params.image }}' rel='nofollow noreferrer' target='_blank'>
-<svg class='sh-pinterest' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-pinterest'></use></svg><span>Pinterest</span>
+<svg class='sh-pinterest' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-pinterest'></use></svg><span>Pinterest</span>
 </a>
 </li>
 <li>
 <a href='https://www.linkedin.com/sharing/share-offsite/?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
-<svg class='sh-linkedin' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-linkedin'></use></svg><span>Linkedin</span>
+<svg class='sh-linkedin' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-linkedin'></use></svg><span>Linkedin</span>
 </a>
 </li>
 <li>
 <a href='https://www.tumblr.com/share/link?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
-<svg class='sh-tumblr' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-tumblr'></use></svg><span>Tumblr</span>
+<svg class='sh-tumblr' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-tumblr'></use></svg><span>Tumblr</span>
 </a>
 </li>
 <li>
 <a href='https://timeline.line.me/social-plugin/share?url={{ $v.permalink }}' rel='nofollow noreferrer' target='_blank'>
-<svg class='sh-line' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-line'></use></svg><span>Line</span>
+<svg class='sh-line' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-line'></use></svg><span>Line</span>
 </a>
 </li>
 <li>
 <a href='mailto:?subject={{ $p.Title }}&body={{ $v.permalink }}' target='_blank'>
-<svg class='sh-email' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-email'></use></svg><span>Email</span>
+<svg class='sh-email' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-email'></use></svg><span>Email</span>
 </a>
 </li>
 <li>
 <div onclick='copyFunction()'>
-<svg class='sh-copy' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#share-copy'></use></svg><span>Copy link</span>
+<svg class='sh-copy' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#share-copy'></use></svg><span>Copy link</span>
 </div>
 <input value='{{ $v.permalink }}' id='getlink' readonly='readonly' type='text'/>
 <div class='share-notif' id='share-notif'></div>
 </li>
 <li class='share-close'>
 <label class='close' for='offshare-check'>
-<svg viewBox='0 0 960 960' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-close'></use></svg>
+<svg viewBox='0 0 960 960' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-close'></use></svg>
 </label>
 </li>
 </ul>
@@ -256,35 +256,35 @@
 <li>
 <span class='rounded-social-buttons' title='Facebook'>
 <a class='social-button facebook' aria-label='Facebook' href='https://www.facebook.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i7f464085'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#i7f464085'></use></svg>
 </a>
 </span>
 </li>
 <li>
 <span class='rounded-social-buttons' title='Instagram'>
 <a class='social-button instagram' aria-label='Instagram' href='https://www.instagram.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i01278b3f'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#i01278b3f'></use></svg>
 </a>
 </span>
 </li>
 <li>
 <span class='rounded-social-buttons' title='Twitter'>
 <a class='social-button twitter' aria-label='Twitter' href='https://x.com/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#i271a2971'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#i271a2971'></use></svg>
 </a>
 </span>
 </li>
 <li>
 <span class='rounded-social-buttons' title='YouTube'>
 <a class='social-button youtube' aria-label='YouTube' href='https://www.youtube.com/@dynasage' rel='noreferrer noopener' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ia70f8714'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#ia70f8714'></use></svg>
 </a>
 </span>
 </li>
 <li>
 <span class='rounded-social-buttons' title='LinkedIn'>
 <a class='social-button linkedin' aria-label='LinkedIn' href='https://www.linkedin.com/in/utsanjan' rel='noreferrer noopener' role='button' target='_blank'>
-<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#ifa7cc1a7'></use></svg>
+<svg viewBox='0 0 640 640' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#ifa7cc1a7'></use></svg>
 </a>
 </span>
 </li>
@@ -334,7 +334,7 @@ Post a Comment
 <span class='user' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
 <span itemprop='name'>{{ $cb.author }}</span>
 {{ if eq $cb.author $p.Params.author }}
-<svg class='icon blog-author' viewBox='0 0 800 800'><use href='/icons.svg?v=2f2acc90#m-check-circle-f'></use></svg>
+<svg class='icon blog-author' viewBox='0 0 800 800'><use href='/icons.svg?v=a92ac784#m-check-circle-f'></use></svg>
 {{ end }}
 </span>
 {{ end }}
@@ -354,7 +354,7 @@ Post a Comment
 <input class='thread-show hidden' id='{{ printf "off-%s" (strings.TrimPrefix "post-" $c1.id) }}' type='checkbox'/>
 <div class='comment-thread inline-thread' id='{{ printf "c%s-rt" (strings.TrimPrefix "post-" $c1.id) }}'>
 <label class='thread-toggle thread-expanded' for='{{ printf "off-%s" (strings.TrimPrefix "post-" $c1.id) }}'>
-<svg class='thread-arrow' viewBox='0 0 560 560' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-keyboard-arrow-down'></use></svg>
+<svg class='thread-arrow' viewBox='0 0 560 560' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-keyboard-arrow-down'></use></svg>
 <span class='thread-count'>Replies</span>
 </label>
 <ul class='thread-chrome thread-expanded'>
@@ -374,7 +374,7 @@ Post a Comment
 <span class='user' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
 <span itemprop='name'>{{ $cb.author }}</span>
 {{ if eq $cb.author $p.Params.author }}
-<svg class='icon blog-author' viewBox='0 0 800 800'><use href='/icons.svg?v=2f2acc90#m-check-circle-f'></use></svg>
+<svg class='icon blog-author' viewBox='0 0 800 800'><use href='/icons.svg?v=a92ac784#m-check-circle-f'></use></svg>
 {{ end }}
 </span>
 {{ end }}
@@ -394,14 +394,14 @@ Post a Comment
 </div>
 {{ if false }}
 <div class='comment-reply'>
-<a class='reply-to' data-reply-to='{{ $c1.id }}' href='javascript:;' target='_self'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-reply'></use></svg>Reply</a>
+<a class='reply-to' data-reply-to='{{ $c1.id }}' href='javascript:;' target='_self'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-reply'></use></svg>Reply</a>
 </div>
 {{ end }}
 </div>
 {{ end }}
 {{ if false }}
 <div class='comment-actions secondary-text'>
-<a class='comment-reply reply-to' data-comment-id='{{ $c1.id }}' data-reply-to='{{ $c1.id }}' href='javascript:;' target='_self'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=2f2acc90#m-reply'></use></svg>Reply</a>
+<a class='comment-reply reply-to' data-comment-id='{{ $c1.id }}' data-reply-to='{{ $c1.id }}' href='javascript:;' target='_self'><svg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'><use href='/icons.svg?v=a92ac784#m-reply'></use></svg>Reply</a>
 </div>
 {{ end }}
 </li>

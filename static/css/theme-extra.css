@@ -233,8 +233,8 @@ body {
 .rounded-social-buttons .social-button.twitter {
   color: #000000;
 }
-.rounded-social-buttons .social-button.blogger {
-  color: #F28C38;
+.rounded-social-buttons .social-button.github {
+  color: #161617;
 }
 .rounded-social-buttons .social-button.youtube {
   color: #FF0000;
@@ -252,8 +252,8 @@ body {
 .dark-mode .rounded-social-buttons .social-button.twitter {
   color: #FFFFFF;
 }
-.dark-mode .rounded-social-buttons .social-button.blogger {
-  color: #F7A05C;
+.dark-mode .rounded-social-buttons .social-button.github {
+  color: #fff;
 }
 .dark-mode .rounded-social-buttons .social-button.youtube {
   color: #FF3333;
@@ -295,12 +295,12 @@ body {
    which is getting overridden somewhere else in your stylesheet */
 .rounded-social-buttons .social-button.facebook svg  { fill: #1877F2 !important; }
 .rounded-social-buttons .social-button.twitter svg    { fill: #000000 !important; }
-.rounded-social-buttons .social-button.blogger svg    { fill: #F28C38 !important; }
+.rounded-social-buttons .social-button.github svg    { fill: #161617 !important; }
 .rounded-social-buttons .social-button.youtube svg    { fill: #FF0000 !important; }
 .rounded-social-buttons .social-button.instagram svg  { fill: #E1306C !important; }
 
 .dark-mode .rounded-social-buttons .social-button.facebook svg  { fill: #4B8EF5 !important; }
 .dark-mode .rounded-social-buttons .social-button.twitter svg    { fill: #FFFFFF !important; }
-.dark-mode .rounded-social-buttons .social-button.blogger svg    { fill: #F7A05C !important; }
+.dark-mode .rounded-social-buttons .social-button.github svg    { fill: #fff !important; }
 .dark-mode .rounded-social-buttons .social-button.youtube svg    { fill: #FF3333 !important; }
 .dark-mode .rounded-social-buttons .social-button.instagram svg  { fill: #EC6090 !important; }
