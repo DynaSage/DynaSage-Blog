@@ -90,7 +90,9 @@
       "url": "https://mashable.com/feeds/rss/tech",
       "enabled": true,
       "reuse_allowed": true,
-      "labels": []
+      "labels": [
+        "Tech"
+      ]
     },
     {
       "name": "IGN",
