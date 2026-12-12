@@ -17,6 +17,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -56,6 +57,41 @@ def strip_tags(s):
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 
+MRSS = "http://search.yahoo.com/mrss/"
+ATOM = "http://www.w3.org/2005/Atom"
+
+
+def norm_img(u, link):
+    """Absolutise an image URL and force https (http would be blocked as mixed content)."""
+    u = (u or "").strip()
+    if not u:
+        return ""
+    if u.startswith("//"):
+        u = "https:" + u
+    elif not u.startswith(("http://", "https://")):
+        u = urllib.parse.urljoin(link or "", u)
+    if u.startswith("http://"):
+        u = "https://" + u[len("http://"):]
+    return u
+
+
+def find_image(el, raw_body, link):
+    """Lead image for an <item>/<entry>: Media RSS, enclosure, then first <img> in the body."""
+    for tag in ("content", "thumbnail"):
+        for m in el.iter("{%s}%s" % (MRSS, tag)):
+            u, t, med = m.get("url"), (m.get("type") or "").lower(), (m.get("medium") or "").lower()
+            if u and (tag == "thumbnail" or med == "image" or t.startswith("image/") or not t):
+                return norm_img(u, link)
+    for enc in el.iter("enclosure"):
+        if (enc.get("type") or "").lower().startswith("image/") and enc.get("url"):
+            return norm_img(enc.get("url"), link)
+    for a in el.iter("{%s}link" % ATOM):
+        if a.get("rel") == "enclosure" and (a.get("type") or "").lower().startswith("image/"):
+            return norm_img(a.get("href"), link)
+    m = re.search(r"(?i)<img[^>]+\bsrc\s*=\s*['\"]([^'\"]+)['\"]", raw_body or "")
+    return norm_img(m.group(1), link) if m else ""
+
+
 # ----------------------------------------------------------------------------- feeds
 def parse_feed(raw):
     """RSS 2.0 and Atom. Returns [{id, link, title, text, author, categories}]."""
@@ -67,7 +103,8 @@ def parse_feed(raw):
         link = (it.findtext("link") or "").strip()
         body = it.findtext("content:encoded", namespaces=ns) or it.findtext("description") or ""
         items.append({"id": (it.findtext("guid") or link).strip(), "link": link, "title": strip_tags(it.findtext("title")),
-                      "text": strip_tags(body), "author": strip_tags(it.findtext("dc:creator", namespaces=ns) or ""),
+                      "text": strip_tags(body), "image": find_image(it, body, link),
+                      "author": strip_tags(it.findtext("dc:creator", namespaces=ns) or ""),
                       "categories": [strip_tags(c.text) for c in it.findall("category") if c.text]})
     for e in root.findall("a:entry", ns):
         link = ""
@@ -77,6 +114,7 @@ def parse_feed(raw):
         body = e.findtext("a:content", namespaces=ns) or e.findtext("a:summary", namespaces=ns) or ""
         items.append({"id": e.findtext("a:id", namespaces=ns) or link, "link": link,
                       "title": strip_tags(e.findtext("a:title", namespaces=ns)), "text": strip_tags(body),
+                      "image": find_image(e, body, link),
                       "author": strip_tags(e.findtext("a:author/a:name", namespaces=ns) or ""), "categories": []})
     return items
 
@@ -144,8 +182,16 @@ def write_post(cfg, item, feed, data, now):
         rel = "content/posts/%04d/%02d/%s_%d.html" % (d.year, d.month, slug, n)
     url = "/" + rel.split("content/posts/", 1)[1]
     src = html.escape(item["link"], quote=True)
+    # Lead image, hotlinked from the source and floated right, the way the older posts did it.
+    # referrerpolicy=no-referrer keeps the blog URL out of the request so hotlink protection is less likely to block it.
+    img = ""
+    if item.get("image"):
+        img = ("<img src=\"%s\" alt=\"%s\" class=\"wp-post-image\" "
+               "style=\"float:right; margin:0 0 10px 10px; max-width:360px; height:auto;\" "
+               "loading=\"lazy\" referrerpolicy=\"no-referrer\" />\n"
+               % (html.escape(item["image"], quote=True), html.escape(title, quote=True)))
     # Source credit, same visible format the blog always used, plus rel=nofollow.
-    body = sanitize(data["html"]) + (
+    body = img + sanitize(data["html"]) + (
         "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
         "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
     text = strip_tags(body)
@@ -159,7 +205,7 @@ def write_post(cfg, item, feed, data, now):
         "url: " + json.dumps(url),
         "labels: " + json.dumps(labels, ensure_ascii=False),
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
-        "image: \"\"",
+        "image: " + json.dumps(item.get("image") or "", ensure_ascii=False),
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps((data.get("meta_description") or "")[:160], ensure_ascii=False),
