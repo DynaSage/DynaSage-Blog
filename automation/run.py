@@ -371,20 +371,33 @@ def main():
         save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg)})
         return
     force = os.environ.get("FORCE_RUN") == "true"
+    # Two fail-closed storage guards, so automation can never silently overrun GitHub Pages'
+    # ~1 GB limit. The real limit is on the *deployed* site, so the deployed size -- written to
+    # automation/deployed.json by the deploy workflow (pages.yml) after each build -- is the
+    # primary guard. The source size (content+static) is a cheaper fallback for when that file
+    # is absent or stale; its threshold is much lower because a post renders far larger than its
+    # markdown (theme chrome). Neither guard alters a post -- they only withhold new ones, and
+    # the existing site keeps serving. A halt is surfaced in admin via the runs.json result.
+    deploy_limit = float(cfg.get("deploy_limit_mb", 0) or 0)
+    deployed_mb = load("deployed.json", {}).get("mb")
     size_limit = float(cfg.get("size_limit_mb", 0) or 0)
     size_mb = shipping_size_mb()
+    over_deploy = bool(deploy_limit) and isinstance(deployed_mb, (int, float)) and deployed_mb >= deploy_limit
+    over_source = bool(size_limit) and size_mb >= size_limit
+    run["size_mb"] = round(size_mb, 1)
+    if isinstance(deployed_mb, (int, float)):
+        run["deployed_mb"] = round(float(deployed_mb), 1)
     if not cfg.get("enabled") and not force:
         run["result"] = "disabled"
         print("Automation is disabled in automation/config.json")
-    elif size_limit and size_mb >= size_limit and not force:
-        # Fail-closed size guard: stop publishing before the site nears GitHub Pages' ~1 GB
-        # limit. Benign -- the existing site keeps serving; only new auto-posts pause. Surfaced
-        # in admin via the runs.json "halted" result. No post is altered, only withheld.
+    elif (over_deploy or over_source) and not force:
         run["result"] = "halted"
-        run["errors"].append("halted: content+static is %.0f MB, at or over the %.0f MB limit" % (size_mb, size_limit))
-        print("Size limit reached (%.0f/%.0f MB): skipping this run" % (size_mb, size_limit))
+        why = ("deployed site is %.0f MB, at or over the %.0f MB limit" % (deployed_mb, deploy_limit)
+               if over_deploy else
+               "content+static is %.0f MB, at or over the %.0f MB limit" % (size_mb, size_limit))
+        run["errors"].append("halted: " + why)
+        print("Size limit reached (%s): skipping this run" % why)
     else:
-        run["size_mb"] = round(size_mb, 1)
         today = now.astimezone(IST).date().isoformat()
         done_today = sum(1 for v in state["processed"].values() if v.get("day") == today and v.get("file"))
         budget = min(int(cfg.get("daily_cap", 5)) - done_today, int(cfg.get("max_per_run", 2)))

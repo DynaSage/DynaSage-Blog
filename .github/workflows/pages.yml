@@ -6,13 +6,13 @@ name: Build and deploy
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "docs/**", "automation/state.json", "automation/runs.json", "automation/providers.json"]
+    paths-ignore: ["README.md", "docs/**", "automation/state.json", "automation/runs.json", "automation/providers.json", "automation/deployed.json"]
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write        # to record the deployed size back to automation/deployed.json
   pages: write
   id-token: write
 
@@ -112,6 +112,30 @@ jobs:
           echo "- Files: ${files}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Size: ${size} MB (GitHub Pages published-site limit: 1 GB)" >> "$GITHUB_STEP_SUMMARY"
           if [ "$size" -gt 950 ]; then echo "::warning::Site is ${size} MB, close to the 1 GB GitHub Pages limit"; fi
+          echo "DEPLOYED_MB=${size}" >> "$GITHUB_ENV"
+
+      - name: Record deployed size for automation
+        # Write the real deployed-site size where automation/run.py reads it, so it halts
+        # posting before the site nears the 1 GB limit (the source-size check is only a
+        # fallback). Best-effort: never fails the deploy, and only commits when the whole-MB
+        # figure changes, so history stays quiet. Uses GITHUB_TOKEN, whose pushes do not
+        # trigger workflows, and automation/deployed.json is in paths-ignore anyway.
+        continue-on-error: true
+        run: |
+          f=automation/deployed.json
+          old=$(sed -n 's/.*"mb": *\([0-9][0-9]*\).*/\1/p' "$f" 2>/dev/null)
+          if [ "$old" = "${DEPLOYED_MB}" ]; then echo "Deployed size unchanged (${DEPLOYED_MB} MB)"; exit 0; fi
+          printf '{\n "mb": %s,\n "at": "%s",\n "note": "Deployed-site size in MB, written by .github/workflows/pages.yml after each build."\n}\n' \
+            "${DEPLOYED_MB}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$f"
+          git config user.name "dynasage-automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$f"
+          git commit -m "initial commit" -m "Record deployed size: ${DEPLOYED_MB} MB" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q && git push -q && { echo "recorded ${DEPLOYED_MB} MB"; exit 0; }
+            sleep 3
+          done
+          echo "::notice::Could not push deployed size; will retry next build"
 
       - uses: actions/upload-pages-artifact@v3
         with:

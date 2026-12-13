@@ -1,0 +1,5 @@
+{
+ "mb": null,
+ "at": null,
+ "note": "Deployed-site size in MB, written by .github/workflows/pages.yml after each build. run.py halts automation when mb >= config.deploy_limit_mb. null until the first deploy records it."
+}
