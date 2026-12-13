@@ -52,7 +52,7 @@ Hi, I'm **Utsanjan Maity**, a tech enthusiast passionate about exploring and sha
 
 ## 🔧 Technical Details
 
-For more technical information on how this blog is built, hosted and managed (the Blogger restore, Hugo, GitHub Pages and the admin dashboard), see the **[technical README](legacy/README.md)**.
+For more technical information on how this blog is built, hosted and managed (the Blogger restore, Hugo, GitHub Pages and the admin dashboard), see the **[Technical README](legacy/README.md)**.
 
 ## 📧 Contact
 
