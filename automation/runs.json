@@ -1,5 +1,19 @@
 [
  {
+  "started": "2026-12-13T05:59:23.505139+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/airpods-5-price-drop-brings-wireless.html",
+   "content/posts/2026/12/apple-pay-paypal-integration-brings-buy.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "ai": {
+   "gemini": 2
+  }
+ },
+ {
   "started": "2026-12-12T14:53:31.007830+00:00",
   "result": "ok",
   "created": 2,

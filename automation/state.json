@@ -19,35 +19,43 @@
    "day": "2026-12-12",
    "file": "content/posts/2026/12/modder-runs-ios-27-on-grand-theft-auto.html",
    "ai": "gemini"
+  },
+  "https://www.macrumors.com/2026/12/12/airpods-5-wireless-104-low-price/": {
+   "day": "2026-12-13",
+   "file": "content/posts/2026/12/airpods-5-price-drop-brings-wireless.html",
+   "ai": "gemini"
+  },
+  "https://www.macrumors.com/2026/12/12/paypal-pay-later-via-apple-pay/": {
+   "day": "2026-12-13",
+   "file": "content/posts/2026/12/apple-pay-paypal-integration-brings-buy.html",
+   "ai": "gemini"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-12",
+   "day": "2026-12-13",
    "n": 1,
    "until": 0,
-   "last": 1797032422.2189872
+   "last": 1797141563.5647075
   },
   "gemini#2": {
-   "day": "2026-12-12",
+   "day": "2026-12-13",
    "n": 1,
    "until": 0,
-   "last": 1797032424.8323488
+   "last": 1797141566.4516172
   },
   "gemini#3": {
-   "day": "2026-12-12",
-   "n": 1,
-   "until": 0,
-   "last": 1797087211.05957
+   "day": "2026-12-13",
+   "n": 0,
+   "until": 0
   },
   "gemini#4": {
-   "day": "2026-12-12",
-   "n": 1,
-   "until": 0,
-   "last": 1797087213.423694
+   "day": "2026-12-13",
+   "n": 0,
+   "until": 0
   },
   "gemini#5": {
-   "day": "2026-12-12",
+   "day": "2026-12-13",
    "n": 0,
    "until": 0
   }
