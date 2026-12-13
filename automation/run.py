@@ -200,6 +200,31 @@ def clip_words(s, n):
     return s[: s.rindex(" ")].rstrip() if " " in s else s
 
 
+# Directories whose bytes actually ship to the published site. `.git` (history bloat) is NOT
+# published and is deliberately excluded; measuring the whole repo would read as hundreds of MB
+# of git objects that never reach GitHub Pages.
+SHIP_DIRS = ("content", "static")
+
+
+def shipping_size_mb():
+    """Approximate size (MiB) of what gets published, as a fail-closed guard against silently
+    overrunning GitHub Pages' ~1 GB limit. Source-side proxy: the built site is usually a bit
+    larger, so the configured limit carries a safety margin. Never raises -- on any error it
+    returns 0.0 so a stat glitch can never pause posting by accident."""
+    total = 0
+    try:
+        for d in SHIP_DIRS:
+            for root, _dirs, files in os.walk(os.path.join(ROOT, d)):
+                for fn in files:
+                    try:
+                        total += os.path.getsize(os.path.join(root, fn))
+                    except OSError:
+                        pass
+    except OSError:
+        return 0.0
+    return total / (1024 * 1024)
+
+
 # ----------------------------------------------------------------------------- feeds
 def parse_feed(raw):
     """RSS 2.0 and Atom. Returns [{id, link, title, text, author, categories}]."""
@@ -346,10 +371,20 @@ def main():
         save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg)})
         return
     force = os.environ.get("FORCE_RUN") == "true"
+    size_limit = float(cfg.get("size_limit_mb", 0) or 0)
+    size_mb = shipping_size_mb()
     if not cfg.get("enabled") and not force:
         run["result"] = "disabled"
         print("Automation is disabled in automation/config.json")
+    elif size_limit and size_mb >= size_limit and not force:
+        # Fail-closed size guard: stop publishing before the site nears GitHub Pages' ~1 GB
+        # limit. Benign -- the existing site keeps serving; only new auto-posts pause. Surfaced
+        # in admin via the runs.json "halted" result. No post is altered, only withheld.
+        run["result"] = "halted"
+        run["errors"].append("halted: content+static is %.0f MB, at or over the %.0f MB limit" % (size_mb, size_limit))
+        print("Size limit reached (%.0f/%.0f MB): skipping this run" % (size_mb, size_limit))
     else:
+        run["size_mb"] = round(size_mb, 1)
         today = now.astimezone(IST).date().isoformat()
         done_today = sum(1 for v in state["processed"].values() if v.get("day") == today and v.get("file"))
         budget = min(int(cfg.get("daily_cap", 5)) - done_today, int(cfg.get("max_per_run", 2)))

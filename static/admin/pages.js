@@ -218,6 +218,8 @@ async function automationView() {
   const queue = idx.filter(x => x.a && x.s === 'draft');
   const health = (() => {
     if (!log.length) return { c: 'var(--muted)', icon: 'info', t: 'No runs yet.' };
+    if (log[0].result === 'halted') return { c: 'var(--danger)', icon: 'error',
+      t: 'Posting paused: the site is near its storage limit' + (log[0].size_mb ? ` (${Math.round(log[0].size_mb)} MB)` : '') };
     const lastPost = log.find(r => r.created > 0);
     const since = lastPost ? Math.round((Date.now() - new Date(lastPost.started)) / 36e5) : null;
     const fails = log.slice(0, 5).filter(r => r.result === 'failed' || r.result === 'stalled').length;
