@@ -216,6 +216,18 @@ async function automationView() {
   const c = conf ? JSON.parse(conf.text) : { feeds: [] };
   const log = runsF ? JSON.parse(runsF.text) : [];
   const queue = idx.filter(x => x.a && x.s === 'draft');
+  const health = (() => {
+    if (!log.length) return { c: 'var(--muted)', icon: 'info', t: 'No runs yet.' };
+    const lastPost = log.find(r => r.created > 0);
+    const since = lastPost ? Math.round((Date.now() - new Date(lastPost.started)) / 36e5) : null;
+    const fails = log.slice(0, 5).filter(r => r.result === 'failed' || r.result === 'stalled').length;
+    const parts = [lastPost ? `Last post ${since < 1 ? 'under an hour' : since + 'h'} ago` : 'No posts yet'];
+    if (fails) parts.push(`${fails} of the last 5 runs made no post`);
+    const bad = fails >= 3 || (lastPost && since > 48) || (!lastPost && log.length >= 3);
+    const warn = !bad && (fails >= 1 || (lastPost && since > 26));
+    return { c: bad ? 'var(--danger)' : warn ? 'var(--warn)' : 'var(--accent)',
+      icon: bad ? 'error' : warn ? 'warning' : 'check_circle', t: parts.join(' · ') };
+  })();
   shell(`<div class="pg">
     <h1>Automation</h1>
     <div class="set in"><section class="scard"><h3>Settings</h3>
@@ -239,6 +251,7 @@ async function automationView() {
     ${addBtn('fadd', 'Add feed')}
     <hr class="sep">
     <div class="pghead sub"><h3>Recent runs</h3></div>
+    <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
     <table class="list"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
       ${log.slice(0, 15).map(r => `<tr><td>${esc(new Date(r.started).toLocaleString())}</td><td>${esc(r.result)}</td><td>${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td>${esc((r.errors || []).slice(0, 3).join('; '))}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>

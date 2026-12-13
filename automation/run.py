@@ -10,6 +10,7 @@ Runs in GitHub Actions (.github/workflows/automation.yml). Standard library only
   5. Append a run record to automation/runs.json; exit non-zero on total failure
 Keys are GitHub Actions secrets, never in the repo (see providers.py).
 """
+import email.utils
 import html
 import json
 import os
@@ -92,6 +93,113 @@ def find_image(el, raw_body, link):
     return norm_img(m.group(1), link) if m else ""
 
 
+def parse_date(s):
+    """A feed item's date as an aware datetime, or None. Handles RFC822 (RSS) and ISO8601 (Atom)."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        d = email.utils.parsedate_to_datetime(s)
+        if d:
+            return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        pass
+    try:
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def ascii_punct(s):
+    """House style (see the prompt): straight quotes, no smart punctuation, no en/em dashes,
+    and none of the invisible/exotic spaces that mark text as machine-generated. Enforced here
+    because the model does not always obey; accented letters in names are kept."""
+    if not s:
+        return s
+    for ch in "‘’‚‛′":  # single smart quotes, prime
+        s = s.replace(ch, "'")
+    for ch in "“”„‟″":  # double smart quotes, double prime
+        s = s.replace(ch, '"')
+    s = s.replace("…", "...")                # ellipsis
+    s = re.sub(r"\s*[—―]\s*", " - ", s)  # em dash / bar -> spaced hyphen
+    s = s.replace("–", "-")                    # en dash -> hyphen
+    for ch in "​‌‍⁠﻿­":  # zero-width space/joiners, BOM, soft hyphen -> drop
+        s = s.replace(ch, "")
+    for ch in "               　":
+        s = s.replace(ch, " ")                      # every exotic/ideographic space -> normal space
+    return s
+
+
+# Opener clichés that read as machine-written. These end with "that" and the clause follows directly.
+_AI_THAT = [
+    r"it(?:'s| is) (?:worth|important) (?:to note|noting) that",
+    r"it should be noted that",
+]
+# These are followed by a comma; removing the comma-led opener is grammatically safe.
+_AI_COMMA = [
+    r"in today's (?:fast[- ]paced|ever[- ]changing|digital|modern|rapidly evolving) world",
+    r"in (?:the )?(?:ever[- ]evolving|ever[- ]changing|fast[- ]paced|rapidly changing) (?:world|landscape)(?: of [^,.<]{1,40})?",
+    r"needless to say", r"at the end of the day", r"when all is said and done",
+    r"in (?:conclusion|summary|short)", r"to (?:sum up|summari[sz]e)", r"all in all",
+    r"(?:that|with that) being said", r"rest assured", r"without a doubt", r"make no mistake",
+    r"look no further", r"moreover", r"furthermore", r"additionally", r"notably",
+    r"importantly", r"essentially", r"ultimately", r"indeed",
+]
+_AI_LEAD = re.compile(
+    r"(?i)(^|[.!?:]\s+|>\s*)"
+    r"(?:(?:" + "|".join(_AI_THAT) + r")\s+"
+    r"|(?:" + "|".join(_AI_COMMA) + r")\s*,\s+)"
+    r"([A-Za-z][\w'-]*)")
+# Brands that keep their own casing even when they start a sentence.
+_KEEP_CASE = {"iPhone", "iPad", "iPod", "iMac", "iOS", "iPadOS", "watchOS", "tvOS", "macOS",
+              "iCloud", "iTunes", "iMessage", "eBay", "AirPods", "AirTag"}
+
+
+def _fix_lead(m):
+    word = m.group(2)
+    if word in _KEEP_CASE or re.match(r"[a-z][A-Z]", word):  # leave iPhone/iOS/eBay as written
+        return m.group(1) + word
+    return m.group(1) + word[0].upper() + word[1:]
+
+
+def scrub_ai(s):
+    """Delete opener clichés and filler transitions that read as machine-written, re-capitalising
+    the word that then starts the sentence (brand casing like iPhone/iOS is kept)."""
+    if not s:
+        return s
+    prev = None
+    while prev != s:  # peel stacked openers, e.g. "Furthermore, at the end of the day, X"
+        prev = s
+        s = _AI_LEAD.sub(_fix_lead, s)
+    return s
+
+
+# Small, common words that do not help tell two headlines apart.
+STOP = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "at", "by", "is",
+        "are", "be", "as", "its", "it", "this", "that", "new", "now", "how", "why", "what",
+        "from", "your", "you", "will", "can", "has", "have", "no", "not", "but", "out", "up"}
+
+
+def title_tokens(title):
+    """The significant words of a headline, for spotting two stories that are really the same."""
+    return {w for w in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(w) >= 3 and w not in STOP}
+
+
+def similar(a, b):
+    """Jaccard overlap of two token sets, 0..1."""
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def clip_words(s, n):
+    """Trim to at most n characters, at a word boundary when possible."""
+    s = (s or "").strip()
+    if len(s) <= n:
+        return s
+    s = s[:n]
+    return s[: s.rindex(" ")].rstrip() if " " in s else s
+
+
 # ----------------------------------------------------------------------------- feeds
 def parse_feed(raw):
     """RSS 2.0 and Atom. Returns [{id, link, title, text, author, categories}]."""
@@ -104,6 +212,7 @@ def parse_feed(raw):
         body = it.findtext("content:encoded", namespaces=ns) or it.findtext("description") or ""
         items.append({"id": (it.findtext("guid") or link).strip(), "link": link, "title": strip_tags(it.findtext("title")),
                       "text": strip_tags(body), "image": find_image(it, body, link),
+                      "published": parse_date(it.findtext("pubDate") or it.findtext("dc:date", namespaces=ns)),
                       "author": strip_tags(it.findtext("dc:creator", namespaces=ns) or ""),
                       "categories": [strip_tags(c.text) for c in it.findall("category") if c.text]})
     for e in root.findall("a:entry", ns):
@@ -115,6 +224,7 @@ def parse_feed(raw):
         items.append({"id": e.findtext("a:id", namespaces=ns) or link, "link": link,
                       "title": strip_tags(e.findtext("a:title", namespaces=ns)), "text": strip_tags(body),
                       "image": find_image(e, body, link),
+                      "published": parse_date(e.findtext("a:published", namespaces=ns) or e.findtext("a:updated", namespaces=ns)),
                       "author": strip_tags(e.findtext("a:author/a:name", namespaces=ns) or ""), "categories": []})
     return items
 
@@ -173,7 +283,7 @@ def pick_labels(cfg, feed, suggested):
 def write_post(cfg, item, feed, data, now):
     publish = cfg.get("mode") == "publish"
     d = now.astimezone(IST)
-    title = data["title"].strip()[:120]
+    title = clip_words(scrub_ai(ascii_punct(data["title"])), 90)
     slug = blog_slug(title)
     rel = "content/posts/%04d/%02d/%s.html" % (d.year, d.month, slug)
     n = 1
@@ -191,7 +301,7 @@ def write_post(cfg, item, feed, data, now):
                "loading=\"lazy\" referrerpolicy=\"no-referrer\" />\n"
                % (html.escape(item["image"], quote=True), html.escape(title, quote=True)))
     # Source credit, same visible format the blog always used, plus rel=nofollow.
-    body = img + sanitize(data["html"]) + (
+    body = img + sanitize(scrub_ai(ascii_punct(data["html"]))) + (
         "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
         "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
     text = strip_tags(body)
@@ -208,7 +318,7 @@ def write_post(cfg, item, feed, data, now):
         "image: " + json.dumps(item.get("image") or "", ensure_ascii=False),
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
-        "description: " + json.dumps((data.get("meta_description") or "")[:160], ensure_ascii=False),
+        "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
         "comments: true",
         "comment_count: 0",
         "release: published",
@@ -243,46 +353,67 @@ def main():
         today = now.astimezone(IST).date().isoformat()
         done_today = sum(1 for v in state["processed"].values() if v.get("day") == today and v.get("file"))
         budget = min(int(cfg.get("daily_cap", 5)) - done_today, int(cfg.get("max_per_run", 2)))
-        for feed in cfg.get("feeds", []):
-            if budget <= 0:
-                break
-            if not feed.get("enabled"):
-                continue
-            try:
-                items = parse_feed(http(feed["url"], timeout=30))
-            except Exception as e:
-                run["errors"].append("%s: feed error: %s" % (feed["name"], e))
-                continue
-            for item in items:
-                if budget <= 0:
-                    break
-                key = item["link"] or item["id"]
-                if not key or key in state["processed"]:
-                    continue
-                if len(item["text"]) < int(cfg.get("min_source_chars", 400)):
-                    state["processed"][key] = {"day": today, "skipped": "too short"}
+        cutoff = now - timedelta(days=int(cfg.get("max_age_days", 7)))
+        dup_thresh = float(cfg.get("dup_similarity", 0.5))
+        recent_cut = (now.astimezone(IST).date() - timedelta(days=int(cfg.get("dup_window_days", 3)))).isoformat()
+        seen_titles = [title_tokens(v["title"]) for v in state["processed"].values()
+                       if v.get("file") and v.get("title") and v.get("day", "") >= recent_cut]
+        # Fetch every enabled feed, then round-robin across them (1st item of each feed, then
+        # 2nd of each, and so on) so no single feed -- e.g. the first in the list -- fills every
+        # slot before the others get a turn. Items keep their newest-first order within a feed.
+        feeds_items = []
+        if budget > 0:
+            for feed in cfg.get("feeds", []):
+                if not feed.get("enabled"):
                     continue
                 try:
-                    data, pid, model = rewrite(cfg, item, feed, state)
-                    rel = write_post(cfg, item, feed, data, now)
-                    state["processed"][key] = {"day": today, "file": rel, "ai": pid}
-                    run.setdefault("ai", {})[pid] = run.get("ai", {}).get(pid, 0) + 1
-                    run["files"].append(rel)
-                    run["created"] += 1
-                    budget -= 1
-                except providers.NoProvider as e:  # the article stays in the queue for the next run
-                    run["errors"].append("no AI provider available, stopping: %s" % e)
-                    budget = 0
+                    feeds_items.append((feed, parse_feed(http(feed["url"], timeout=30))))
                 except Exception as e:
-                    run["errors"].append("%s: %s" % (item["title"][:60], e))
-                    state["processed"][key] = {"day": today, "error": str(e)[:200]}
+                    run["errors"].append("%s: feed error: %s" % (feed["name"], e))
+        queue = []
+        for i in range(max((len(items) for _, items in feeds_items), default=0)):
+            for feed, items in feeds_items:
+                if i < len(items):
+                    queue.append((feed, items[i]))
+        for feed, item in queue:
+            if budget <= 0:
+                break
+            key = item["link"] or item["id"]
+            if not key or key in state["processed"]:
+                continue
+            if item.get("published") and item["published"] < cutoff:
+                continue  # too old to post as news; it may still be fresh via another feed
+            if len(item["text"]) < int(cfg.get("min_source_chars", 400)):
+                state["processed"][key] = {"day": today, "skipped": "too short"}
+                continue
+            tokens = title_tokens(item["title"])
+            if any(similar(tokens, t) >= dup_thresh for t in seen_titles):
+                state["processed"][key] = {"day": today, "skipped": "duplicate"}
+                continue
+            try:
+                data, pid, model = rewrite(cfg, item, feed, state)
+                rel = write_post(cfg, item, feed, data, now)
+                state["processed"][key] = {"day": today, "file": rel, "ai": pid, "title": item["title"]}
+                seen_titles.append(tokens)
+                run.setdefault("ai", {})[pid] = run.get("ai", {}).get(pid, 0) + 1
+                run["files"].append(rel)
+                run["created"] += 1
+                budget -= 1
+            except providers.NoProvider as e:  # the article stays in the queue for the next run
+                run["errors"].append("no AI provider available, stopping: %s" % e)
+                break
+            except Exception as e:
+                run["errors"].append("%s: %s" % (item["title"][:60], e))
+                state["processed"][key] = {"day": today, "error": str(e)[:200]}
         if run["errors"] and not run["created"]:
-            run["result"] = "failed"
+            # Keys all resting/over-share is a transient stall, not a failure: do not red the workflow.
+            run["result"] = "stalled" if any("no AI provider" in e for e in run["errors"]) else "failed"
         elif run["errors"]:
             run["result"] = "partial"
     # keep the dedupe list bounded (last 5,000 items)
     if len(state["processed"]) > 5000:
         state["processed"] = dict(list(state["processed"].items())[-5000:])
+    run["finished"] = datetime.now(timezone.utc).isoformat()
     save("state.json", state)
     save("runs.json", ([run] + runs)[:200])
     print(json.dumps(run, indent=1))
