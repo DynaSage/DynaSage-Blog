@@ -95,8 +95,8 @@
       ]
     },
     {
-      "name": "IGN",
-      "url": "https://feeds.feedburner.com/ign/all",
+      "name": "IGN Games",
+      "url": "https://feeds.feedburner.com/ign/games-all",
       "enabled": true,
       "reuse_allowed": true,
       "labels": [
