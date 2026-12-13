@@ -1,5 +1,24 @@
 [
  {
+  "started": "2026-12-13T21:50:23.961180+00:00",
+  "result": "partial",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/beats-360-headphone-discount-brings-100.html",
+   "content/posts/2026/12/gta-6-cellerica-side-quests-introduce.html"
+  ],
+  "errors": [
+   "T-Mobile is handing over the iPhone 18 Pro for free this wee: gemini#4: unusable answer (Invalid \\escape: line 9 column 355 (char 653))"
+  ],
+  "skipped_feeds": [],
+  "size_mb": 130.6,
+  "deployed_mb": 488.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-13T21:50:46.973641+00:00"
+ },
+ {
   "started": "2026-12-13T05:59:23.505139+00:00",
   "result": "ok",
   "created": 2,
