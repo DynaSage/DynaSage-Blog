@@ -64,7 +64,7 @@
       "name": "TechCrunch",
       "url": "https://techcrunch.com/feed/",
       "enabled": false,
-      "reuse_allowed": true,
+      "reuse_allowed": false,
       "labels": []
     },
     {
