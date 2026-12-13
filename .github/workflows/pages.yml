@@ -84,19 +84,23 @@ jobs:
           printf '%s\n' "$MEDIA_DEPLOY_KEY" > ~/.ssh/media_key
           chmod 600 ~/.ssh/media_key
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/media_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          cd public/pagefind
-          git init -q -b search
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Search index for ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
-          if git push -q --force "git@github.com:${MEDIA_REPO}.git" search; then
-            cd ../..
+          # Stage the index inside a top-level pagefind/ folder so the media site serves it at
+          # <mediaBase>/pagefind/ -- the path static/js/search.js loads from -- and the media
+          # root stays free for uploaded images. Build the orphan branch in a temp dir so no
+          # stray .git ends up in the public/ artifact.
+          work="${RUNNER_TEMP:-/tmp}/media-index"
+          rm -rf "$work"; mkdir -p "$work/pagefind"
+          cp -a public/pagefind/. "$work/pagefind/"
+          git -C "$work" init -q -b search
+          git -C "$work" config user.name "github-actions[bot]"
+          git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$work" add -A
+          git -C "$work" commit -q -m "Search index for ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          if git -C "$work" push -q --force "git@github.com:${MEDIA_REPO}.git" search; then
             rm -rf public/pagefind
-            echo "Search index published to ${MEDIA_REPO} (branch search)" >> "$GITHUB_STEP_SUMMARY"
+            echo "Search index published to ${MEDIA_REPO} (branch search, /pagefind/)" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::warning::Could not push the search index to ${MEDIA_REPO}; keeping it on this site."
-            rm -rf .git
           fi
 
       - name: Report size
