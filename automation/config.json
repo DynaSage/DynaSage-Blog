@@ -64,14 +64,14 @@
       "name": "TechCrunch",
       "url": "https://techcrunch.com/feed/",
       "enabled": false,
-      "reuse_allowed": true,
+      "reuse_allowed": false,
       "labels": []
     },
     {
       "name": "Hackaday",
       "url": "https://hackaday.com/blog/feed/",
       "enabled": false,
-      "reuse_allowed":false,
+      "reuse_allowed": false,
       "labels": [
         "DIY Hacks"
       ]
