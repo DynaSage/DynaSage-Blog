@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-14T14:22:40.586339+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/apple-plans-four-artificial.html",
+   "content/posts/2026/12/why-cd-projekt-red-casts-a-list-stars.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.6,
+  "deployed_mb": 488.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-14T14:22:46.211653+00:00"
+ },
+ {
   "started": "2026-12-13T21:50:23.961180+00:00",
   "result": "partial",
   "created": 2,

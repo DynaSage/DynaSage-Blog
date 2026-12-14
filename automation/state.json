@@ -45,20 +45,36 @@
    "file": "content/posts/2026/12/gta-6-cellerica-side-quests-introduce.html",
    "ai": "gemini",
    "title": "One of GTA 6’s Best Side Quest Could Not Happen Without Lucia in the Driver’s Seat"
+  },
+  "https://www.macrumors.com/2026/12/14/apple-plans-four-ai-product-launches/": {
+   "day": "2026-12-14",
+   "file": "content/posts/2026/12/apple-plans-four-artificial.html",
+   "ai": "gemini",
+   "title": "Apple Reportedly Plans Four AI Product Launches in Just a Few Months"
+  },
+  "https://mashable.com/tech/all-things-mobile-2026-rewind-unforgettable-mobile-moments": {
+   "day": "2026-12-14",
+   "skipped": "too short"
+  },
+  "https://www.ign.com/articles/the-reason-why-cd-projekt-red-finds-casting-a-list-stars-extremely-valuable": {
+   "day": "2026-12-14",
+   "file": "content/posts/2026/12/why-cd-projekt-red-casts-a-list-stars.html",
+   "ai": "gemini",
+   "title": "The Reason Why CD Projekt Red Finds Casting A-List Stars 'Extremely Valuable'"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-14",
-   "n": 1,
+   "n": 2,
    "until": 1797198925,
-   "last": 1797198624.6731002
+   "last": 1797258161.2180533
   },
   "gemini#2": {
    "day": "2026-12-14",
-   "n": 1,
+   "n": 2,
    "until": 1797198931,
-   "last": 1797198625.0110376
+   "last": 1797258163.4463634
   },
   "gemini#3": {
    "day": "2026-12-14",
