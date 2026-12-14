@@ -29,35 +29,54 @@
    "day": "2026-12-13",
    "file": "content/posts/2026/12/apple-pay-paypal-integration-brings-buy.html",
    "ai": "gemini"
+  },
+  "https://www.macrumors.com/2026/12/13/beats-360-black-friday-back/": {
+   "day": "2026-12-14",
+   "file": "content/posts/2026/12/beats-360-headphone-discount-brings-100.html",
+   "ai": "gemini",
+   "title": "Missed Beats 360 on Black Friday? The $100 Discount Is Back"
+  },
+  "https://mashable.com/tech/dec-12-free-apple-iphone-deal": {
+   "day": "2026-12-14",
+   "error": "gemini#4: unusable answer (Invalid \\escape: line 9 column 355 (char 653))"
+  },
+  "https://www.ign.com/articles/one-of-gta-6s-best-side-quest-could-not-happen-without-lucia-in-the-drivers-seat": {
+   "day": "2026-12-14",
+   "file": "content/posts/2026/12/gta-6-cellerica-side-quests-introduce.html",
+   "ai": "gemini",
+   "title": "One of GTA 6’s Best Side Quest Could Not Happen Without Lucia in the Driver’s Seat"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "n": 1,
-   "until": 0,
-   "last": 1797141563.5647075
+   "until": 1797198925,
+   "last": 1797198624.6731002
   },
   "gemini#2": {
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "n": 1,
-   "until": 0,
-   "last": 1797141566.4516172
+   "until": 1797198931,
+   "last": 1797198625.0110376
   },
   "gemini#3": {
-   "day": "2026-12-13",
-   "n": 0,
-   "until": 0
+   "day": "2026-12-14",
+   "n": 1,
+   "until": 0,
+   "last": 1797198631.5415688
   },
   "gemini#4": {
-   "day": "2026-12-13",
-   "n": 0,
-   "until": 0
+   "day": "2026-12-14",
+   "n": 1,
+   "until": 0,
+   "last": 1797198640.7460046
   },
   "gemini#5": {
-   "day": "2026-12-13",
-   "n": 0,
-   "until": 0
+   "day": "2026-12-14",
+   "n": 1,
+   "until": 0,
+   "last": 1797198644.9094174
   }
  }
 }
