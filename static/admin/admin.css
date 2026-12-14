@@ -809,6 +809,10 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 [aria-expanded=true]>.chev{transform:rotate(180deg)}
 .set .sr.opens .chev{flex:none;width:24px;height:24px;color:var(--muted)}
 .srsub .sr{padding-left:30px}
+/* brand logo on each configured AI-provider row (smaller than the Add-provider picker tile) */
+.srsub .sr .gico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--raised)}
+.srsub .sr .gico .mi{width:22px;height:22px}
+.srsub .sr .gico.letter{color:var(--text2);font:500 15px/1 var(--head)}
 .set .sr .v.bad,.meta.bad{color:var(--danger)}
 /* ... and a box in a dialog, which looks like a field: what is in it is 16px from its edges, like the text and icons of fields */
 .fold{margin:8px 0 20px;border:1px solid var(--muted);border-radius:var(--r);background:var(--surface);overflow:hidden}
