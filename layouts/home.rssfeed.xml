@@ -24,7 +24,7 @@
 <link>{{ .Permalink }}</link>
 <author>noreply@blogger.com ({{ .Params.author }})</author>
 {{- with .Params.social_caption }}
-<media:description type='plain'>{{ . }}</media:description>
+<media:description>{{ . }}</media:description>
 {{- end }}
 {{- with .Params.image }}
 <enclosure url='{{ . }}' length='0' type='image/jpeg'/>
