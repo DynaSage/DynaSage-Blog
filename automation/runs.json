@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-15T12:04:18.833683+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/airpods-max-design-remains-unchanged.html",
+   "content/posts/2026/12/motorola-razr-flex-27-appears-next-to.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.6,
+  "deployed_mb": 486.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-15T12:04:25.911367+00:00"
+ },
+ {
   "started": "2026-12-14T14:22:40.586339+00:00",
   "result": "ok",
   "created": 2,

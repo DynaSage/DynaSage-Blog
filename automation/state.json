@@ -61,38 +61,47 @@
    "file": "content/posts/2026/12/why-cd-projekt-red-casts-a-list-stars.html",
    "ai": "gemini",
    "title": "The Reason Why CD Projekt Red Finds Casting A-List Stars 'Extremely Valuable'"
+  },
+  "https://www.macrumors.com/2026/12/15/airpods-max-launched-six-years-ago/": {
+   "day": "2026-12-15",
+   "file": "content/posts/2026/12/airpods-max-design-remains-unchanged.html",
+   "ai": "gemini",
+   "title": "Six Years After Launch, AirPods Max Retain Their Original Design"
+  },
+  "https://www.androidheadlines.com/2026/12/motorola-razr-flex-27-appears-next-to-the-iphone-duo-and-the-size-difference-is-striking.html": {
+   "day": "2026-12-15",
+   "file": "content/posts/2026/12/motorola-razr-flex-27-appears-next-to.html",
+   "ai": "gemini",
+   "title": "Motorola Razr Flex 27 Appears Next to the iPhone Duo, and the Size Difference Is Striking"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-14",
-   "n": 2,
+   "day": "2026-12-15",
+   "n": 1,
    "until": 1797198925,
-   "last": 1797258161.2180533
+   "last": 1797336259.6611433
   },
   "gemini#2": {
-   "day": "2026-12-14",
-   "n": 2,
+   "day": "2026-12-15",
+   "n": 1,
    "until": 1797198931,
-   "last": 1797258163.4463634
+   "last": 1797336262.2112672
   },
   "gemini#3": {
-   "day": "2026-12-14",
-   "n": 1,
-   "until": 0,
-   "last": 1797198631.5415688
+   "day": "2026-12-15",
+   "n": 0,
+   "until": 0
   },
   "gemini#4": {
-   "day": "2026-12-14",
-   "n": 1,
-   "until": 0,
-   "last": 1797198640.7460046
+   "day": "2026-12-15",
+   "n": 0,
+   "until": 0
   },
   "gemini#5": {
-   "day": "2026-12-14",
-   "n": 1,
-   "until": 0,
-   "last": 1797198644.9094174
+   "day": "2026-12-15",
+   "n": 0,
+   "until": 0
   }
  }
 }
