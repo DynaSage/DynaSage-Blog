@@ -433,6 +433,14 @@ def main():
         recent_cut = (now.astimezone(IST).date() - timedelta(days=int(cfg.get("dup_window_days", 3)))).isoformat()
         seen_titles = [title_tokens(v["title"]) for v in state["processed"].values()
                        if v.get("file") and v.get("title") and v.get("day", "") >= recent_cut]
+        # Adverts, sponsored posts and shopping deals: matched (case-insensitive) against the
+        # item's title and its feed categories. Edit the list in config.json -> skip_patterns.
+        skip_res = []
+        for p in cfg.get("skip_patterns", []):
+            try:
+                skip_res.append(re.compile(p, re.I))
+            except re.error as e:
+                run["errors"].append("bad skip pattern %r: %s" % (p, e))
         # Fetch every enabled feed, then round-robin across them (1st item of each feed, then
         # 2nd of each, and so on) so no single feed -- e.g. the first in the list -- fills every
         # slot before the others get a turn. Items keep their newest-first order within a feed.
@@ -458,6 +466,11 @@ def main():
                 continue
             if item.get("published") and item["published"] < cutoff:
                 continue  # too old to post as news; it may still be fresh via another feed
+            promo = next((r.pattern for r in skip_res
+                          if r.search(item["title"]) or any(r.search(c) for c in item.get("categories", []))), None)
+            if promo:
+                state["processed"][key] = {"day": today, "skipped": "promo: " + promo}
+                continue
             if len(item["text"]) < int(cfg.get("min_source_chars", 400)):
                 state["processed"][key] = {"day": today, "skipped": "too short"}
                 continue

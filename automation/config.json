@@ -7,6 +7,40 @@
   "max_age_days": 7,
   "dup_similarity": 0.5,
   "dup_window_days": 3,
+  "skip_patterns": [
+    "\\bsponsored\\b",
+    "\\badvertorial\\b",
+    "\\bpartner content\\b",
+    "\\bdeals\\b",
+    "\\bdeal (alert|of the day)\\b",
+    "\\bdeal:",
+    "\\$\\d[\\d,.]* off\\b",
+    "\\b\\d+% off\\b",
+    "\\bsave (over |up to )?(\\$\\d|\\d+%)",
+    "\\blowest[- ](ever )?price\\b",
+    "\\bprice drop\\b",
+    "\\bon sale\\b",
+    "\\bdiscount(ed|s)?\\b",
+    "\\bpromo code\\b",
+    "\\bcoupons?\\b",
+    "\\blifetime (access|subscription|license)\\b",
+    "\\bgift (box|guide|ideas)\\b",
+    "\\bgifts\\b",
+    "\\bblack friday\\b",
+    "\\bcyber monday\\b",
+    "\\bprime day\\b",
+    "\\$\\d[\\d,.]* (for life|cheaper)\\b",
+    "\\bfor life\\b",
+    "\\bonly \\$\\d",
+    "\\bunder \\$\\d",
+    "\\bshaves \\$",
+    "^get\\b.*\\$\\d",
+    "\\bvoucher\\b",
+    "\\bgiving away\\b",
+    "\\bhow to (claim|qualify)\\b",
+    "\\bdrops? to \\$\\d",
+    "\\btoday only\\b"
+  ],
   "deploy_limit_mb": 950,
   "size_limit_mb": 200,
   "labels_default": [],
@@ -61,9 +95,11 @@
     {
       "name": "Android Headlines",
       "url": "https://www.androidheadlines.com/feed",
-      "enabled": false,
+      "enabled": true,
       "reuse_allowed": true,
-      "labels": []
+      "labels": [
+        "Android"
+      ]
     },
     {
       "name": "TechCrunch",
@@ -75,7 +111,7 @@
     {
       "name": "Hackaday",
       "url": "https://hackaday.com/blog/feed/",
-      "enabled": false,
+      "enabled": true,
       "reuse_allowed": false,
       "labels": [
         "DIY Hacks"
