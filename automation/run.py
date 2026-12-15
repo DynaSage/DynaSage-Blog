@@ -340,12 +340,13 @@ def write_post(cfg, item, feed, data, now):
         "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
     text = strip_tags(body)
     labels = pick_labels(cfg, feed, data.get("labels"))
-    # Social caption for the Threads/X mirror, generated in the same AI call. Exposed in the RSS
-    # feed so Make reads it directly (its Gemini module is gone). Plain text, <=280 chars for X;
-    # fall back to the title if the model omitted it so the field is never empty.
+    # Social caption for the Facebook/Threads/X mirror, generated in the same AI call. Exposed in
+    # the RSS feed so Make reads it directly (its Gemini module is gone). Plain text, capped at 240
+    # so an X post stays within 280 once Buffer appends the shortened link; fall back to the title
+    # if the model omitted it so the field is never empty.
     caption = scrub_ai(ascii_punct(strip_tags(data.get("social_caption") or ""))).strip()
-    if len(caption) > 280:
-        caption = caption[:277].rstrip() + "..."
+    if len(caption) > 240:
+        caption = caption[:237].rstrip() + "..."
     if not caption:
         caption = title
     iso = d.replace(microsecond=0).isoformat()
