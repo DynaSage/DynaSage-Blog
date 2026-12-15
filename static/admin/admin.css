@@ -372,6 +372,16 @@ table.list tr:last-child td{border-bottom:0}
 table.list th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.1px}
 table.list td.r,table.list th.r{text-align:right;font-variant-numeric:tabular-nums}
 table.list a{color:var(--text)}table.list a:hover{color:var(--accent)}
+/* Recent runs: too many columns for a phone; stack each row as a labelled card */
+@media (max-width:600px){
+  table.list.runs tr:first-child{display:none}
+  table.list.runs,table.list.runs tbody,table.list.runs tr{display:block}
+  table.list.runs tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  table.list.runs tr:last-child{border-bottom:0}
+  table.list.runs td{display:flex;gap:10px;border:0;padding:3px 0;overflow-wrap:break-word;word-break:normal}
+  table.list.runs td::before{content:attr(data-label);flex:0 0 66px;color:var(--muted);font-size:12px;padding-top:1px}
+  table.list.runs td.empty{display:none}
+}
 .tabs{display:inline-flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--pill);margin-bottom:18px}
 .tabs button{border:0;background:none;height:38px;padding:0 18px;color:var(--muted);font:500 13px/1 var(--head);letter-spacing:.1px;border-radius:var(--pill);cursor:pointer}
 .tabs button:hover{color:var(--text)}

@@ -255,8 +255,8 @@ async function automationView() {
     <hr class="sep">
     <div class="pghead sub"><h3>Recent runs</h3></div>
     <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
-    <table class="list"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
-      ${log.slice(0, 15).map(r => `<tr><td>${esc(new Date(r.started).toLocaleString())}</td><td>${esc(r.result)}</td><td>${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td>${esc((r.errors || []).slice(0, 3).join('; '))}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+    <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
+      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
     <hr class="sep">
     <div class="pghead sub" id="release"><h3>Staged release</h3></div>
