@@ -340,6 +340,14 @@ def write_post(cfg, item, feed, data, now):
         "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
     text = strip_tags(body)
     labels = pick_labels(cfg, feed, data.get("labels"))
+    # Social caption for the Threads/X mirror, generated in the same AI call. Exposed in the RSS
+    # feed so Make reads it directly (its Gemini module is gone). Plain text, <=280 chars for X;
+    # fall back to the title if the model omitted it so the field is never empty.
+    caption = scrub_ai(ascii_punct(strip_tags(data.get("social_caption") or ""))).strip()
+    if len(caption) > 280:
+        caption = caption[:277].rstrip() + "..."
+    if not caption:
+        caption = title
     iso = d.replace(microsecond=0).isoformat()
     # Unique Blogger-format post id. The RSS feed builds each item's <guid> as
     # "...blog-<id>.{{ .Params.blogger_id }}"; without this every automation post
@@ -361,6 +369,7 @@ def write_post(cfg, item, feed, data, now):
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
+        "social_caption: " + json.dumps(caption, ensure_ascii=False),
         "comments: true",
         "comment_count: 0",
         "release: published",
