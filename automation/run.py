@@ -14,6 +14,7 @@ import email.utils
 import html
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -264,7 +265,15 @@ def rewrite(cfg, item, feed, state):
         prompt += "\n\nFor labels, choose ONLY from this list (exact spelling): " + json.dumps(cfg["labels_allowed"], ensure_ascii=False)
 
     def accept(text):
-        data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()))
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+        # Models sometimes emit a lone backslash (\', \(, 50\%, \$9) that is a legal escape
+        # in JS/Python but not in JSON, so json.loads rejects the whole answer. Drop any
+        # backslash that is not part of a valid JSON escape; the intended character (the one
+        # after it) is kept, so the text stays clean. Valid escapes (\n \" \/ \uXXXX ...) and
+        # already-doubled backslashes are matched whole and left untouched.
+        raw = re.sub(r'\\(["\\/bfnrtu]|u[0-9a-fA-F]{4})|\\(.)',
+                     lambda m: "\\" + m.group(1) if m.group(1) else m.group(2), raw, flags=re.S)
+        data = json.loads(raw, strict=False)  # strict=False: tolerate raw newlines/tabs in strings
         if not data.get("title") or len(strip_tags(data.get("html", ""))) < 300:
             raise ValueError("AI response too short or missing title")
         return data
@@ -332,12 +341,20 @@ def write_post(cfg, item, feed, data, now):
     text = strip_tags(body)
     labels = pick_labels(cfg, feed, data.get("labels"))
     iso = d.replace(microsecond=0).isoformat()
+    # Unique Blogger-format post id. The RSS feed builds each item's <guid> as
+    # "...blog-<id>.{{ .Params.blogger_id }}"; without this every automation post
+    # shared the identical guid "...<id>." (empty suffix), so RSS readers and Make's
+    # "Watch" trigger (which dedups on guid) saw them all as one item. A 19-digit
+    # numeric id matches real Blogger ids, keeps guids unique, and gives a uniformly
+    # random last digit that the Make-side throttle filter keys on.
+    blogger_id = "post-%d" % random.randint(10 ** 18, 10 ** 19 - 1)
     fm = [
         "---",
         "title: " + json.dumps(title, ensure_ascii=False),
         "date: " + iso,
         "lastmod: " + iso,
         "url: " + json.dumps(url),
+        "blogger_id: " + json.dumps(blogger_id),
         "labels: " + json.dumps(labels, ensure_ascii=False),
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
         "image: " + json.dumps(item.get("image") or "", ensure_ascii=False),
