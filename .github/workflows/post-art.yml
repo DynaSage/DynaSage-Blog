@@ -1,0 +1,82 @@
+# Lead (16:9) and social (3:4) images for posts saved in the admin. See automation/post_art.py.
+name: Post artwork
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/posts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: post-art
+  cancel-in-progress: false
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Make artwork
+        id: art
+        run: |
+          pip install -q Pillow
+          python3 automation/post_art.py | tee changed.txt
+          if [ -s changed.txt ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+        env:
+          MEDIA_UPLOAD: ${{ secrets.MEDIA_DEPLOY_KEY != '' && '1' || '' }}
+
+      - name: Upload artwork to the media repo
+        if: steps.art.outputs.changed == '1' && hashFiles('.media-out/uploads/**') != ''
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$MEDIA_DEPLOY_KEY" > ~/.ssh/media_key
+          chmod 600 ~/.ssh/media_key
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/media_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          work="${RUNNER_TEMP}/media-main"
+          git clone -q --depth 1 --filter=blob:none --no-checkout "git@github.com:${MEDIA_REPO}.git" "$work"
+          git -C "$work" config user.name "dynasage-automation"
+          git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -a .media-out/uploads "$work/"
+          for i in 1 2 3; do
+            git -C "$work" reset -q "$(git -C "$work" rev-parse HEAD)"
+            git -C "$work" add --ignore-removal uploads
+            git -C "$work" diff --cached --quiet && exit 0
+            git -C "$work" commit -q -m "initial commit" -m "Post artwork ${GITHUB_RUN_ID}"
+            git -C "$work" push -q origin HEAD:main && exit 0
+            git -C "$work" fetch -q --depth 1 --filter=blob:none origin main
+            git -C "$work" reset -q FETCH_HEAD
+            sleep 3
+          done
+          echo "::error::Could not push artwork to ${MEDIA_REPO}"
+          exit 1
+        env:
+          MEDIA_DEPLOY_KEY: ${{ secrets.MEDIA_DEPLOY_KEY }}
+          MEDIA_REPO: ${{ vars.MEDIA_REPO || 'DynaSage/media' }}
+
+      - name: Commit the image links
+        if: steps.art.outputs.changed == '1'
+        run: |
+          rm -f changed.txt
+          git config user.name "dynasage-automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/posts
+          if [ -d static/images/auto ]; then git add static/images/auto; fi
+          git diff --cached --quiet && exit 0
+          git commit -q -m "initial commit" -m "Post artwork ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull -q --rebase --autostash && git push -q && break
+            sleep 5
+          done
+          # pushes made with GITHUB_TOKEN do not trigger other workflows, so start the site build
+          gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"
+        env:
+          GH_TOKEN: ${{ github.token }}

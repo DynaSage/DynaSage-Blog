@@ -195,6 +195,20 @@ def usable(photo_bytes):
     return _open(photo_bytes) is not None
 
 
+def cropped(photo_bytes, min_side=200):
+    """The photo itself, untouched apart from a 16:9 crop to 1200x675 (admin posts' default lead
+    image). None if it isn't a usable image."""
+    try:
+        photo = Image.open(io.BytesIO(photo_bytes))
+        photo.load()
+    except Exception:
+        return None
+    if min(photo.size) < min_side:
+        return None
+    photo = ImageOps.exif_transpose(photo).convert("RGB")
+    return jpeg(ImageOps.fit(photo, (1200, 675), Image.LANCZOS, centering=(0.5, 0.4)), quality=85)
+
+
 def render(photo_bytes, title, label):
     """(landscape_jpeg, portrait_jpeg). photo_bytes may be None/unusable -> plain background."""
     photo = _open(photo_bytes)

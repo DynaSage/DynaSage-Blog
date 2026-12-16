@@ -14,6 +14,9 @@
 <openSearch:startIndex>1</openSearch:startIndex>
 <openSearch:itemsPerPage>25</openSearch:itemsPerPage>
 {{- range (cond (eq site.Data.settings.feedBlog "None") slice $posts) }}
+{{- /* New posts (from 2026-12-16) wait for their 3:4 social artwork (automation/post_art.py,
+       a minute or two after saving) so the social mirror never posts another shape. */}}
+{{- if or .Params.social_image (.Date.Before (time "2026-12-16")) }}
 <item>
 <guid isPermaLink='false'>tag:blogger.com,1999:blog-346164806562578620.{{ .Params.blogger_id }}</guid>
 <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
@@ -41,6 +44,7 @@
 {{- end }}
 <thr:total>{{ .Params.comment_count | default 0 }}</thr:total>
 </item>
+{{- end }}
 {{- end }}
 </channel>
 </rss>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List automation social images that are no longer needed, for deletion.
+"""List automation (and post_art.py) social images that are no longer needed, for deletion.
 
 Each automated post gets a 3:4 social image (front matter `social_image`) that Make/Buffer
 posts to Threads, X and Facebook within minutes of publishing. After that nothing uses it:
@@ -67,7 +67,8 @@ def stale(kind):
     out = []
     for path in glob.glob(os.path.join(ROOT, "content", "posts", "**", "*.html"), recursive=True):
         fm = front_matter(path)
-        if "automation: true" not in fm or re.search(r"(?m)^draft:\s*true", fm):
+        # automated posts, and admin posts given artwork by automation/post_art.py (art_source)
+        if ("automation: true" not in fm and not value(fm, "art_source")) or re.search(r"(?m)^draft:\s*true", fm):
             continue
         social = value(fm, "social_image")
         t = when(fm)

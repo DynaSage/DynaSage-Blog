@@ -107,10 +107,12 @@ def icon_square(W):
 
 
 def icon_circle(W):
-    """Round icon (static/brand/Optimised/*): circle 96.5%%, triangle 68%%, on the emblem's own
-    gradient (never flat black)."""
+    """Round icon (static/brand/Optimised/*): circle 96.5%%, triangle side = 64%% of the circle and
+    1.5 units above the visual centre, on the emblem's own gradient (never flat black)."""
     small = W <= 32
-    geom, k, ox, oy = placement(W, small, 0.68)
+    geom, k, ox, oy = placement(W, small, 0.64 * 0.965)
+    if not small:
+        oy -= 1.5 * k
     bgm = shape_mask(W, "circle", frac=0.965)
     bg = disc_bg(W, W / 2, W / 2, W * 0.965 / 2)
     return compose(bg, bgm, [(poly_mask(geom, W, k, ox, oy) * bgm, 255)])
@@ -119,7 +121,7 @@ def icon_circle(W):
 def emblem(W):
     """The ringed emblem (roundsmall.png, logo-round.png, ...)."""
     k = W / b4.L_DIAM
-    ox, oy = W / 2 - b4.CX * k, W / 2 - b4.L_CY * k
+    ox, oy = W / 2 - b4.CX * k, W / 2 - b4.L_RING_CY * k
     disc = shape_mask(W, "circle")
     ring_in = shape_mask(W, "circle", frac=1 - 2 * b4.L_RING / b4.L_DIAM)
     r_in_px = (b4.L_DIAM / 2 - b4.L_RING) * k

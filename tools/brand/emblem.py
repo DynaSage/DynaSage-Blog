@@ -10,6 +10,8 @@ Design rules (keep them when changing anything here):
 - Both visible stroke ends are cut on the triangle's 60-degree angle.
 - Ring = exactly 2x the stroke; disc gradient = the original's (PROFILE); no green.
 - The mark is centred on its visual weight (area centroid), not on the triangle or the letters.
+- Ringed emblem: triangle side = 57% of the disc, mark 1 unit above the visual centre.
+- Ringless round icons: triangle side = 64% of the disc, mark 1.5 units above the visual centre.
 - 32px and below use the small cut: no ring, bigger mark, 2px strokes on whole pixels (1px at 16).
 - Lock-up: emblem diameter = 2x the wordmark's cap height, centred on it; gap = 1/3 cap height;
   clear space = 1/2 cap height.
@@ -178,7 +180,10 @@ def gradient(cx, cy, r_in):
 
 L_MARK = build(LARGE)
 L_CY = L_MARK.centroid.y
-L_DIAM = LARGE["side"] / 0.545
+# ringed emblem: triangle side = 57% of the disc, disc centre 1 unit below the visual centre (so the
+# mark sits 1 unit high) - the wide crescent above the triangle's flat top otherwise reads as blank
+L_DIAM = LARGE["side"] / 0.57
+L_RING_CY = L_CY + 1.0
 L_RING = 2 * LARGE["T"]
 
 S_MARK = build(SMALL)
@@ -196,8 +201,8 @@ def svg(size=512, fg="#ffffff"):
             '<defs>%s</defs><circle cx="%.2f" cy="%.2f" r="%.2f" fill="url(#dsg)"/>'
             '<circle cx="%.2f" cy="%.2f" r="%.2f" fill="none" stroke="#ffffff" stroke-width="%.2f"/>'
             '<path d="%s" fill="%s" fill-rule="evenodd"/></svg>'
-            % (CX - r, L_CY - r, L_DIAM, L_DIAM, size, size, gradient(CX, L_CY, r - L_RING), CX, L_CY, r,
-               CX, L_CY, r - L_RING / 2, L_RING, path_d(L_MARK), fg))
+            % (CX - r, L_RING_CY - r, L_DIAM, L_DIAM, size, size, gradient(CX, L_RING_CY, r - L_RING), CX, L_RING_CY, r,
+               CX, L_RING_CY, r - L_RING / 2, L_RING, path_d(L_MARK), fg))
 
 
 def svg_small(size=32, fg="#ffffff"):

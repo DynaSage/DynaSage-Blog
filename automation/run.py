@@ -476,6 +476,10 @@ def make_artwork(cfg, state, item, title, label, stem, d):
     return url + ".jpg", url + "-social.jpg", photo_url, credit
 
 
+class ArtworkError(Exception):
+    pass
+
+
 def write_post(cfg, item, feed, data, now, state=None):
     """Write the post. Returns (path, warning or None)."""
     publish = cfg.get("mode") == "publish"
@@ -490,17 +494,16 @@ def write_post(cfg, item, feed, data, now, state=None):
     url = "/" + rel.split("content/posts/", 1)[1]
     src = html.escape(item["link"], quote=True)
     labels = pick_labels(cfg, feed, data.get("labels"))
-    # Lead image: DynaSage artwork made from the source photo (landscape here, portrait for the
-    # social mirror). If the artwork cannot be made, fall back to hotlinking the source photo,
-    # the way the older posts did; referrerpolicy=no-referrer makes hotlink blocks less likely.
-    image, social_image, warn = item.get("image") or "", "", None
-    photo_url, credit = item.get("image") or "", ""
+    # Lead image: DynaSage artwork made from the source photo (16:9 landscape here, 3:4 portrait
+    # for the social mirror). Without it the post is not written: the item stays in the queue and
+    # is tried again next run, so every post keeps the same two image shapes.
+    warn = None
     try:
         label = (list(feed.get("labels") or []) + labels + [""])[0]
         image, social_image, photo_url, credit = make_artwork(
             cfg, state, item, title, label, os.path.basename(rel)[:-5], d)
     except Exception as e:
-        warn = "artwork: %s (used the source image)" % e
+        raise ArtworkError("artwork: %s (will retry next run)" % e)
     img = ""
     if image:
         img = ("<img src=\"%s\" alt=\"%s\" class=\"wp-post-image\" "
@@ -666,6 +669,8 @@ def main():
                 run["files"].append(rel)
                 run["created"] += 1
                 budget -= 1
+            except ArtworkError as e:  # not marked processed: tried again next run
+                run["errors"].append("%s: %s" % (item["title"][:60], e))
             except providers.NoProvider as e:  # the article stays in the queue for the next run
                 run["errors"].append("no AI provider available, stopping: %s" % e)
                 break

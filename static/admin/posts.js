@@ -373,6 +373,26 @@ async function editView(f) {
     e.target.value = '';
   };
 
+  /* lead image: right-click an image to make it the post's lead, as the photo (16:9 crop) or as
+     DynaSage branded artwork. automation/post_art.py makes the 16:9 blog image and the 3:4 social
+     image from it after saving. The marker is a style rule, so nothing is added to the post HTML. */
+  const lead = { src: fm.lead_source || '', style: fm.lead_style === 'branded' ? 'branded' : 'crop' };
+  const leadMark = document.createElement('style'); compose.after(leadMark);
+  const markLead = () => { leadMark.textContent = lead.src ? `.compose img[src="${CSS.escape(lead.src)}"]{outline:3px solid var(--acc,#1a73e8);outline-offset:2px}` : ''; };
+  markLead();
+  if (kind === 'post' && !fm.automation) compose.addEventListener('contextmenu', e => {
+    const img = e.target.closest('img'); if (!img) return;
+    e.preventDefault();
+    const src = img.getAttribute('src') || '', cur = src === lead.src;
+    const at = { getBoundingClientRect: () => ({ left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY }) };
+    menu(at, [{ head: 'Lead image' },
+      { label: 'Your photo (16:9 crop)', icon: 'image', value: 'crop', on: cur && lead.style === 'crop' },
+      { label: 'Branded artwork', icon: 'format_paint', value: 'branded', on: cur && lead.style === 'branded' }], v => {
+      lead.src = src; lead.style = v; st.metaDirty = true; markLead();
+      snack(v === 'branded' ? 'Lead image set: branded artwork. It is made a minute or two after saving.' : 'Lead image set: your photo, cropped to 16:9.', 6000);
+    }, { width: 240 });
+  });
+
   /* ---------- Post settings panel ---------- */
   const isPost = kind === 'post';
   const labelsAll = labelList(idx).map(l => l.n);
@@ -438,7 +458,22 @@ async function editView(f) {
     if (vals.location) nf.location = vals.location; else delete nf.location;
     setRelease(nf, vals.hidden ? 'hidden' : vals.robots === 'noindex' ? 'noindex' : 'published');
     if (!publish) nf.draft = true;
-    const order = doc.order || ['title', 'date', 'lastmod', 'url', 'type', 'labels', 'author', 'image', 'snippet', 'summary_text', 'description', 'blogger_id', 'comments', 'comment_count', 'release', 'build', 'draft'];
+    if (isPost && !fm.automation) {
+      // lead photo: the right-clicked one while it is still in the post, else the first image
+      const imgs = [...bodyHTML.matchAll(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/gi)].map(m => m[1].replace(/&amp;/g, '&'));
+      const src = lead.src && imgs.includes(lead.src) ? lead.src : nf.image;
+      if (src && !/^data:/i.test(src)) { nf.lead_source = src; nf.lead_style = lead.style; } else { delete nf.lead_source; delete nf.lead_style; }
+      if (fm.art_source && fm.art_source === nf.lead_source && fm.art_style === nf.lead_style && fm.image) {
+        nf.image = fm.image; if (fm.social_image) nf.social_image = fm.social_image;   // artwork still current
+      } else {
+        // new photo or style: show the photo until post_art.py replaces it with the new artwork
+        if (nf.lead_source) nf.image = nf.lead_source;
+        delete nf.social_image; delete nf.art_source; delete nf.art_style;
+      }
+    }
+    const order = (doc.order || ['title', 'date', 'lastmod', 'url', 'type', 'labels', 'author', 'image', 'snippet', 'summary_text', 'description', 'blogger_id', 'comments', 'comment_count', 'release', 'build', 'draft']).slice();
+    const media = ['social_image', 'lead_source', 'lead_style', 'art_source', 'art_style'].filter(k => !order.includes(k));
+    if (media.length) order.splice(order.includes('image') ? order.indexOf('image') + 1 : order.length, 0, ...media);
     const changes = [{ path, text: dumpDoc(nf, bodyHTML, order) }];
     if (!isNew && path !== f) changes.push({ path: f, delete: true });
     snack(publish ? (willSchedule() ? 'Scheduling…' : 'Publishing…') : 'Saving…', 0);
