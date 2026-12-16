@@ -29,3 +29,4 @@ static/admin/stats.json
 
 # brand asset builds (python3 tools/brand/emblem.py / make_assets.py)
 /tools/brand/out/
+/Brandy/

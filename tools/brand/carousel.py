@@ -28,13 +28,13 @@ W, H = 2048, 720
 OUT = os.path.join(E.OUT, "carousel")
 ICONS = json.load(open(os.path.join(BLOG, "tools", "icons.json"), encoding="utf8"))
 
-SLIDES = [  # (label, headline, line, call to action, photo in tools/brand/carousel/, focus x 0..1)
+SLIDES = [  # (label, headline, line, call to action, photo in tools/brand/carousel/, focus x 0..1[, shift px])
     ("Open source", "Projects you'll love", "Free tools and scripts by DynaSage.",
      "Visit us on GitHub", "code.jpg", 0.55),
     ("LockURL", "Password\u2011protect any link", "Lock a link without installing any extension.",
      "Try LockURL", "lock.jpg", 0.62),
     ("YouTube", "Byte by byte, story by story", "Watch DynaSage on YouTube.",
-     "Subscribe", "mic.jpg", 0.5),
+     "Subscribe", "mic.jpg", 0.5, 300),
     ("Stay connected", "Get more social with DynaSage", "Follow us, or write to us any time.",
      "Contact us", "social.jpg", 0.5),
 ]
@@ -64,7 +64,7 @@ p{margin:26px 0 0;font-size:46px;color:#b9b9bb;font-weight:700}
         arrow=arrow, mark=E.svg(84))
 
 
-def background(photo, focus):
+def background(photo, focus, shift=0):
     """The photo in black and white (as the post artwork) on the right, fading into ink under the
     text on the left; the green leak and grain go on top."""
     im = Image.new("RGB", (W, H), B.INK)
@@ -76,7 +76,7 @@ def background(photo, focus):
     for x in range(FADE):
         t = x / (FADE - 1)
         m.paste(int(round(255 * t * t * t * (t * (6 * t - 15) + 10))), (x, 0, x + 1, H))
-    im.paste(pic, (W - PW, 0), m)
+    im.paste(pic, (W - PW + shift, 0), m)          # shift > 0 moves the subject right, clear of the fade
     # keep the text side readable over light photos: ink at 80% up to the end of the text column,
     # easing out over the next 360px
     scrim = Image.new("L", (W, H), 0)
@@ -91,7 +91,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     outs = []
     for i, s in enumerate(SLIDES, 1):
-        bg = B._leak(background(s[4], s[5]), reach=0.55, strength=200)
+        bg = B._leak(background(*s[4:]), reach=0.55, strength=200)
         bg.save(os.path.join(OUT, "_bg.png"))
         html = page(*s).replace("background:transparent", "background:url(%s)" % E.uri(os.path.join(OUT, "_bg.png"), "image/png"))
         shot = E.shoot(html, "_slide%d" % i, W, H + 240)   # headless viewport is shorter than the window

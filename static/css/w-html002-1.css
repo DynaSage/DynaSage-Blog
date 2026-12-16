@@ -38,7 +38,7 @@
    border: none;
    position: relative;
    border-radius: 10px;
-   background-color: #b8b9bb;
+   background-color: #161617;   /* banners are ink (tools/brand/carousel.py) */
    box-shadow: 0 4px 10px 0 rgba(30, 30, 30, .08);
    overflow: hidden;
    min-height: 0;
