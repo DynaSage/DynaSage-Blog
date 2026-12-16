@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-16T05:59:21.382038+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/ai-hackers-get-distracted-by-tetris-and.html",
+   "content/posts/2026/12/scientific-papers-found-using-random.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.6,
+  "deployed_mb": 486.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-16T05:59:36.553744+00:00"
+ },
+ {
   "started": "2026-12-15T12:04:18.833683+00:00",
   "result": "ok",
   "created": 2,

@@ -73,33 +73,51 @@
    "file": "content/posts/2026/12/motorola-razr-flex-27-appears-next-to.html",
    "ai": "gemini",
    "title": "Motorola Razr Flex 27 Appears Next to the iPhone Duo, and the Size Difference Is Striking"
+  },
+  "https://www.macrumors.com/2026/12/15/apple-savings-interest-rate-3-75-apy/": {
+   "day": "2026-12-16",
+   "skipped": "too short"
+  },
+  "https://www.androidheadlines.com/2026/12/ai-hackers-distracted-tetris-pong-cloud-servers-study.html": {
+   "day": "2026-12-16",
+   "file": "content/posts/2026/12/ai-hackers-get-distracted-by-tetris-and.html",
+   "ai": "gemini",
+   "title": "AI Hackers Get Distracted by Tetris and Pong Instead of Attacking Cloud Servers, Study Finds"
+  },
+  "https://hackaday.com/2026/12/15/rngesus-takes-the-wheel-in-a-surprising-number-of-papers/": {
+   "day": "2026-12-16",
+   "file": "content/posts/2026/12/scientific-papers-found-using-random.html",
+   "ai": "gemini",
+   "title": "RNGesus Takes The Wheel In A Surprising Number of Papers"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-15",
+   "day": "2026-12-16",
    "n": 1,
-   "until": 1797198925,
-   "last": 1797336259.6611433
+   "until": 1797401063,
+   "last": 1797400762.221955
   },
   "gemini#2": {
-   "day": "2026-12-15",
+   "day": "2026-12-16",
    "n": 1,
    "until": 1797198931,
-   "last": 1797336262.2112672
+   "last": 1797400763.0607016
   },
   "gemini#3": {
-   "day": "2026-12-15",
-   "n": 0,
-   "until": 0
+   "day": "2026-12-16",
+   "n": 1,
+   "until": 0,
+   "last": 1797400768.323715
   },
   "gemini#4": {
-   "day": "2026-12-15",
-   "n": 0,
-   "until": 0
+   "day": "2026-12-16",
+   "n": 1,
+   "until": 0,
+   "last": 1797400774.2797468
   },
   "gemini#5": {
-   "day": "2026-12-15",
+   "day": "2026-12-16",
    "n": 0,
    "until": 0
   }
