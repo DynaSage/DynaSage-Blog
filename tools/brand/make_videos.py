@@ -5,7 +5,8 @@
 The original animation, caption and audio are kept. Only the DS mark is swapped: on every frame
 that shows the full mark, each colour channel's old mark is found (its bounding box and
 brightness), erased, and the new mark is drawn fitted to the same box in that channel. That
-keeps the RGB-split glitch, the scale motion and the fades frame-exact. The tumbling triangle
+keeps the RGB-split glitch, the scale motion and the fades frame-exact. The intro's caption
+("DOPE SATAN", from the template) becomes "DYNA SAGE", lettered as on the end screen. The tumbling triangle
 before the reveal is the same plain triangle in both logos and is left as it is.
 Needs ffmpeg (brew install ffmpeg).
 """
@@ -122,11 +123,61 @@ def pixelate(img, grid):
     return out
 
 
+CAP_BOX = (1470, 1905, 900, 200)        # intro caption area (x, y, w, h)
+_caption = {}
+
+
+def caption_template():
+    """The "DYNA SAGE" caption as drawn on the end screen (same lettering as the intro's), cut out
+    and scaled to the intro caption's height. Coverage 0..1, centred in CAP_BOX."""
+    if "t" not in _caption:
+        src = os.path.join(SRC, "End-Screen-New.MOV")
+        tmp = tempfile.mkdtemp(prefix="dscap-")
+        f = os.path.join(tmp, "c.png")
+        run("ffmpeg", "-v", "error", "-y", "-ss", "0.3", "-i", src, "-frames:v", "1", f)
+        g = np.asarray(Image.open(f).convert("L")).astype(float)
+        shutil.rmtree(tmp)
+        ys, xs = np.nonzero(g > 60)
+        crop = g[ys.min() - 3:ys.max() + 4, xs.min() - 3:xs.max() + 4] / 255
+        k = 30 / (ys.max() + 1 - ys.min())               # intro caption cap height: 30px
+        im = Image.fromarray((crop * 255).astype(np.uint8))
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        w, h = CAP_BOX[2], CAP_BOX[3]
+        t = np.zeros((h, w))
+        cx, cy = 1919.5 - CAP_BOX[0], 2006.5 - CAP_BOX[1]  # the old caption's centre
+        x0, y0 = round(cx - im.width / 2), round(cy - im.height / 2)
+        t[y0:y0 + im.height, x0:x0 + im.width] = np.asarray(im) / 255
+        _caption["t"] = t
+    return _caption["t"]
+
+
+def fix_caption(path):
+    """Intro: swap the old caption for "DYNA SAGE" with the same brightness (fade in) and the same
+    pixel dissolve at the end."""
+    x, y, w, h = CAP_BOX
+    im = Image.open(path).convert("RGB")
+    a = np.asarray(im).astype(float)
+    reg = a[y:y + h, x:x + w]
+    g = reg.max(-1)
+    if (g > 12).sum() < 20:
+        return False
+    t = caption_template()
+    level = min(1.0, g[g > 12].sum() / 255 / t.sum())    # light in the old caption vs a full one
+    new = t * 255 * level
+    grid = block_grid(g)
+    if grid:
+        new = pixelate(new, grid)
+        new *= g.sum() / max(new.sum(), 1)               # same overall light as the old frame
+    a[y:y + h, x:x + w] = np.clip(new, 0, 255)[..., None].repeat(3, -1)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(path)
+    return True
+
+
 def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
-def remake(name, out_name, first_frame, box, is_mark, codec, square_check=False):
+def remake(name, out_name, first_frame, box, is_mark, codec, square_check=False, caption=False):
     tmp = tempfile.mkdtemp(prefix="dsvid-")
     src = os.path.join(SRC, name)
     rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -138,6 +189,8 @@ def remake(name, out_name, first_frame, box, is_mark, codec, square_check=False)
     for i, f in enumerate(frames):
         if i >= first_frame and fix_frame(f, box, is_mark, square_check):
             n += 1
+        if caption:
+            fix_caption(f)
     print(name, "frames:", len(frames), "mark replaced on", n)
     dst = os.path.join(OUT, out_name)
     run("ffmpeg", "-v", "error", "-y", "-framerate", rate, "-i", os.path.join(tmp, "%04d.png"),
@@ -151,7 +204,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     # intro: the glitch starts at frame 149 (2.48 s), the letters a little later; the caption sits far below
     remake("intro.MP4", "intro.MP4", 149, (1300, 500, 1200), lambda b: True,
-           ["-c:v", "libx264", "-crf", "14", "-preset", "slow", "-movflags", "+faststart"], square_check=True)
+           ["-c:v", "libx264", "-crf", "14", "-preset", "slow", "-movflags", "+faststart"], square_check=True, caption=True)
     # end screen: the spaced caption and the mark share the centre line; the mark is the narrow one
     remake("End-Screen-New.MOV", "End-Screen-New.MOV", 0, (1320, 485, 1200),
            lambda b: (b[2] - b[0]) < 300,

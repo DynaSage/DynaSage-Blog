@@ -13,7 +13,10 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pending = () => JSON.parse(localStorage.getItem(PENDING_KEY) || '{}');
-function setPending(f, v) { const p = pending(); if (v === undefined) delete p[f]; else p[f] = v; localStorage.setItem(PENDING_KEY, JSON.stringify(p)); }
+/* changes saved here show at once, before the site rebuild updates posts-index.json. Each entry is
+   stamped; it is dropped once the index was generated well after it (the index then has it), so a
+   stale entry can never bring back a deleted post. v = null marks a deletion. */
+function setPending(f, v) { const p = pending(); if (v === undefined) delete p[f]; else p[f] = { v, t: Date.now() }; localStorage.setItem(PENDING_KEY, JSON.stringify(p)); }
 const b64enc = s => btoa(unescape(encodeURIComponent(s)));
 const b64dec = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -198,13 +201,20 @@ async function loadStats() {
 async function loadIndex(force) {
   if (index && !force) return index;
   const r = await fetch('/admin/posts-index.json?ts=' + Date.now());
-  index = r.ok ? (await r.json()).items : [];
-  const p = pending();
+  const data = r.ok ? await r.json() : { items: [] };
+  index = data.items;
+  const built = Date.parse(data.generated || '') || 0, p = pending();
+  let stale = false;
   for (const f in p) {
+    const e = p[f];
+    // unstamped entries (older admin) and entries the index already reflects are dropped;
+    // 10 minutes covers a rebuild that started before the change was committed
+    if (!e || typeof e !== 'object' || !('t' in e) || (built && built > e.t + 10 * 60000)) { delete p[f]; stale = true; continue; }
     const i = index.findIndex(x => x.f === f);
-    if (p[f] === null) { if (i >= 0) index.splice(i, 1); }
-    else if (i >= 0) index[i] = Object.assign(index[i], p[f]); else index.unshift(p[f]);
+    if (e.v === null) { if (i >= 0) index.splice(i, 1); }
+    else if (i >= 0) index[i] = Object.assign(index[i], e.v); else index.unshift(e.v);
   }
+  if (stale) localStorage.setItem(PENDING_KEY, JSON.stringify(p));
   return index;
 }
 
