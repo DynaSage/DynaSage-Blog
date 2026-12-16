@@ -89,37 +89,48 @@
    "file": "content/posts/2026/12/scientific-papers-found-using-random.html",
    "ai": "gemini",
    "title": "RNGesus Takes The Wheel In A Surprising Number of Papers"
+  },
+  "https://www.macrumors.com/2026/12/16/final-apple-support-community-shutdowns/": {
+   "day": "2026-12-16",
+   "skipped": "too short"
+  },
+  "https://www.androidheadlines.com/2026/12/google-fis-best-upgrade-in-years-is-finally-here.html": {
+   "day": "2026-12-16",
+   "file": "content/posts/2026/12/google-fi-rolls-out-super-network.html",
+   "ai": "gemini",
+   "title": "Google Fi's best upgrade in years is finally here"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-16",
-   "n": 1,
-   "until": 1797401063,
-   "last": 1797400762.221955
+   "n": 3,
+   "until": 1797442014,
+   "last": 1797441709.1579719
   },
   "gemini#2": {
    "day": "2026-12-16",
-   "n": 1,
-   "until": 1797198931,
-   "last": 1797400763.0607016
+   "n": 2,
+   "until": 1797442006,
+   "last": 1797441697.6379113
   },
   "gemini#3": {
    "day": "2026-12-16",
-   "n": 1,
-   "until": 0,
-   "last": 1797400768.323715
+   "n": 2,
+   "until": 1797442008,
+   "last": 1797441706.5857413
   },
   "gemini#4": {
    "day": "2026-12-16",
-   "n": 1,
-   "until": 0,
-   "last": 1797400774.2797468
+   "n": 2,
+   "until": 1797442009,
+   "last": 1797441708.3241968
   },
   "gemini#5": {
    "day": "2026-12-16",
-   "n": 0,
-   "until": 0
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797441688.2201564
   }
  }
 }
