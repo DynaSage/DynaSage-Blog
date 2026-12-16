@@ -11,7 +11,7 @@
   --accent:#1abc9c;--accent-h:#24d2ae;--accent-bg:rgba(26,188,156,.13);--accent-bg2:rgba(26,188,156,.22);
   --hover:rgba(255,255,255,.06);--hover2:rgba(255,255,255,.1);--danger:#f28b82;--warn:#fdd663;--info:#8ab4f8;
   --r-xs:4px;--r-sm:8px;--r:12px;--r-lg:16px;--r-xl:28px;--pill:10px;
-  --sh1:0 1px 2px rgba(0,0,0,.3);--sh2:0 10px 30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25);
+  --sh1:0 1px 2px rgba(0,0,0,.3);--sh2:0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25);
   --font:"Google Sans",Roboto,-apple-system,"Segoe UI",Arial,sans-serif;--head:"Google Sans",Roboto,Arial,sans-serif;
   --ease:cubic-bezier(.2,0,0,1);--ease-out:cubic-bezier(.05,.7,.1,1);
   --bar:#2d2d30;--field:#252526;--row:#2a2a2e;--side:#202023;--gut:#1a1a1c;--thumb:#3d3d42;--trk:#4a4a50;
@@ -513,7 +513,7 @@ body.navopen .nav-scrim{animation:fade .25s}
    Material You (M3) components, in the blog's own colors
    ====================================================================== */
 /* elevation (M3 levels 1-3) */
-:root{--e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);--e2:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);--e3:0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3)}
+:root{--e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);--e2:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);--e3:0 0 0 1px rgba(255,255,255,.08),0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3)}
 /* type scale */
 .pg h1,.pg-h{font:400 28px/36px var(--head);letter-spacing:0}
 .card h3,.scard h3{font:500 16px/24px var(--head);letter-spacing:.15px}
