@@ -1,6 +1,6 @@
-"""YouTube intro and end screen (Brandy/intro.MP4, Brandy/End-Screen-New.MOV) with the current DS mark.
+"""YouTube intro and end screen (Brandyx/intro.MP4, Brandyx/End-Screen-New.MOV) with the current DS mark.
 
-  python3 tools/brand/make_videos.py     -> Brandy/new/intro.MP4, Brandy/new/End-Screen-New.MOV
+  python3 tools/brand/make_videos.py     -> Brandyx/new/intro.MP4, Brandyx/new/End-Screen-New.MOV
 
 The original animation, caption and audio are kept. Only the DS mark is swapped: on every frame
 that shows the full mark, each colour channel's old mark is found (its bounding box and
@@ -17,13 +17,13 @@ import sys
 import tempfile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from shapely import affinity
 
 import make_assets as M
 
 b4 = M.b4
-SRC = os.path.join(b4.BLOG, "Brandy")
+SRC = os.path.join(b4.BLOG, "Brandyx")
 OUT = os.path.join(SRC, "new")
 GX0, GY0, GX1, GY1 = b4.L_MARK.bounds
 _cache = {}
@@ -41,7 +41,7 @@ def mark_mask(size, x0, y0, w, h):
     return _cache[key]
 
 
-def fix_frame(path, box, is_mark):
+def fix_frame(path, box, is_mark, square_check=False):
     """box = (x, y, size): square region holding the mark. is_mark(bbox) says whether what is
     there is the mark (not the caption)."""
     im = Image.open(path).convert("RGB")
@@ -55,9 +55,12 @@ def fix_frame(path, box, is_mark):
     if not is_mark((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)):
         return False
     dim = reg.max(-1)
-    if ((dim > 4) & (dim < 30)).sum() > 0.02 * s * s:
+    if square_check and ((dim > 4) & (dim < 30)).sum() > 0.02 * s * s:
         return False                     # the tumble's dark square is still there: triangle only
-    out = np.zeros_like(reg)
+    # background without the old mark: keeps any haze or glow the frame has (no black box)
+    hole = np.asarray(Image.fromarray((reg.max(-1) > 40).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(9))) > 0
+    out = reg.copy()
+    out[hole] = np.median(reg[~hole], axis=0) if (~hole).any() else 0
     for ch in range(3):
         c = reg[..., ch]
         on = c > 110
@@ -71,7 +74,7 @@ def fix_frame(path, box, is_mark):
         cy, cx = np.nonzero(pure if pure.sum() > 0.15 * on.sum() else on)
         bx0, by0, bx1, by1 = cx.min(), cy.min(), cx.max() + 1, cy.max() + 1
         level = np.percentile(c[on], 95)
-        out[..., ch] = mark_mask(s, bx0, by0, bx1 - bx0, by1 - by0) * level
+        out[..., ch] = np.maximum(out[..., ch], mark_mask(s, bx0, by0, bx1 - bx0, by1 - by0) * level)
     grid = block_grid(reg.max(-1))
     if grid:                             # the pixel dissolve at the end: same blocks, same grid
         out = pixelate(out, grid)
@@ -123,7 +126,7 @@ def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
-def remake(name, out_name, first_frame, box, is_mark, codec):
+def remake(name, out_name, first_frame, box, is_mark, codec, square_check=False):
     tmp = tempfile.mkdtemp(prefix="dsvid-")
     src = os.path.join(SRC, name)
     rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -133,13 +136,13 @@ def remake(name, out_name, first_frame, box, is_mark, codec):
     frames = sorted(glob.glob(os.path.join(tmp, "*.png")))
     n = 0
     for i, f in enumerate(frames):
-        if i >= first_frame and fix_frame(f, box, is_mark):
+        if i >= first_frame and fix_frame(f, box, is_mark, square_check):
             n += 1
     print(name, "frames:", len(frames), "mark replaced on", n)
     dst = os.path.join(OUT, out_name)
     run("ffmpeg", "-v", "error", "-y", "-framerate", rate, "-i", os.path.join(tmp, "%04d.png"),
         "-i", src, "-map", "0:v", "-map", "1:a", "-c:a", "copy", *codec, "-pix_fmt", "yuv420p",
-        "-shortest", dst)
+        dst)                                   # full video length (the audio may end a little earlier)
     shutil.rmtree(tmp)
     return dst
 
@@ -148,7 +151,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     # intro: the glitch starts at frame 149 (2.48 s), the letters a little later; the caption sits far below
     remake("intro.MP4", "intro.MP4", 149, (1300, 500, 1200), lambda b: True,
-           ["-c:v", "libx264", "-crf", "14", "-preset", "slow", "-movflags", "+faststart"])
+           ["-c:v", "libx264", "-crf", "14", "-preset", "slow", "-movflags", "+faststart"], square_check=True)
     # end screen: the spaced caption and the mark share the centre line; the mark is the narrow one
     remake("End-Screen-New.MOV", "End-Screen-New.MOV", 0, (1320, 485, 1200),
            lambda b: (b[2] - b[0]) < 300,

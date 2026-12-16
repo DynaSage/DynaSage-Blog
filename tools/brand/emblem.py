@@ -8,7 +8,7 @@ Design rules (keep them when changing anything here):
   horizontals 5% thinner, the S's round top overshoots the D's flat top slightly.
 - D and S are 0.6 of a stroke apart; the D's tail reaches as far left as the S reaches right.
 - Both visible stroke ends are cut on the triangle's 60-degree angle.
-- Ring = exactly the stroke weight (every ring around the mark); disc gradient = the original's (PROFILE); no green.
+- Ring = 1.5x the stroke weight (every ring around the mark), as on the original logo; disc gradient = the original's (PROFILE); no green.
 - The mark is centred on its visual weight (area centroid), not on the triangle or the letters.
 - Ringed emblem: triangle side = 57% of the disc, mark 1 unit above the visual centre.
 - Ringless round icons: triangle side = 64% of the disc, mark 1.5 units above the visual centre.
@@ -184,7 +184,7 @@ L_CY = L_MARK.centroid.y
 # mark sits 1 unit high) - the wide crescent above the triangle's flat top otherwise reads as blank
 L_DIAM = LARGE["side"] / 0.57
 L_RING_CY = L_CY + 1.0
-L_RING = LARGE["T"]                 # ring = the mark's stroke weight
+L_RING = 1.5 * LARGE["T"]           # ring = 1.5x the stroke, as the original logo (measured 1.5-1.6x)
 
 S_MARK = build(SMALL)
 # small cut: centre on visual weight, then snap so the triangle's top edge sits on a whole pixel

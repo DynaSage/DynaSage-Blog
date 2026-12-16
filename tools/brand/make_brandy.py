@@ -1,6 +1,6 @@
-"""YouTube / profile brand files (Brandy/) redrawn with the current DS emblem.
+"""YouTube / profile brand files (Brandyx/) redrawn with the current DS emblem.
 
-  python3 tools/brand/make_brandy.py   -> Brandy/new/ (the originals in Brandy/ are left as they are)
+  python3 tools/brand/make_brandy.py   -> Brandyx/new/ (the originals in Brandyx/ are left as they are)
 
 - LogoTransparent.png      ringed emblem, 500px, transparent outside the ring
 - DP-Full.jpg              profile picture: emblem gradient square, mark sized for the circle crop
@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import make_assets as M
 
 b4 = M.b4
-SRC = os.path.join(b4.BLOG, "Brandy")
+SRC = os.path.join(b4.BLOG, "Brandyx")
 OUT = os.path.join(SRC, "new")
 
 
