@@ -16,8 +16,7 @@ The design rules (stroke, ring, gradient, centring, small cut, lock-up) are at t
 
 | Style | Files |
 |---|---|
-| Rounded square, grey gradient | `static/brand/*.png` (apple, android, ms, favicons), `static/favicon.ico`, `.github/favicon.ico`, `.github/images/apple-icon-180x180.png`, `.github/images/favicon-*.png` |
-| Round, emblem gradient (no ring) | `static/brand/Optimised/**` |
+| Rounded square, grey gradient (every favicon and app icon) | `static/brand/*.png` (apple, android, ms, favicons), `static/brand/Optimised/**`, `static/favicon.ico`, `.github/favicon.ico`, `.github/images/apple-icon-180x180.png`, `.github/images/favicon-*.png` |
 | Ringed emblem | `static/brand/roundsmall.png`, `static/admin/logo.png`, `automation/assets/mark.png`, `.github/images/logo-round.png` |
 | Lock-up (emblem + wordmark) | `automation/assets/logo.png`, `.github/images/logo.png` |
 | Share image | `.github/images/og.jpg` (emblem painted over the photo) |

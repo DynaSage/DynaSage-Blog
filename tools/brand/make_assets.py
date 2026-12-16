@@ -224,11 +224,11 @@ def main():
     made.append(save_ico(icon_square, (16, 32, 48), B, "static/favicon.ico"))
     # blog: black-circle set
     for n in (57, 72, 76, 114, 120, 144, 152, 180):
-        made.append(save_png(icon_circle(n), B, "static/brand/Optimised/icons/apple-icon-%dx%d.png" % (n, n)))
+        made.append(save_png(icon_square(n), B, "static/brand/Optimised/icons/apple-icon-%dx%d.png" % (n, n)))
     for n in (32, 96):
-        made.append(save_png(icon_circle(n), B, "static/brand/Optimised/icons/favicon-%dx%d.png" % (n, n)))
-    made.append(save_png(icon_circle(310), B, "static/brand/Optimised/icons/ms-icon-310x310.png"))
-    made.append(save_ico(icon_circle, (16, 32, 48, 64), B, "static/brand/Optimised/favicon-64X64.ico"))
+        made.append(save_png(icon_square(n), B, "static/brand/Optimised/icons/favicon-%dx%d.png" % (n, n)))
+    made.append(save_png(icon_square(310), B, "static/brand/Optimised/icons/ms-icon-310x310.png"))
+    made.append(save_ico(icon_square, (16, 32, 48, 64), B, "static/brand/Optimised/favicon-64X64.ico"))
     # blog: ringed emblem
     made.append(save_png(emblem(96), B, "static/brand/roundsmall.png"))
     made.append(save_png(emblem(96), B, "static/admin/logo.png"))
