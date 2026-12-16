@@ -480,3 +480,13 @@ body .footbar.footbar .foot-in .foot-brand.foot-brand>span:not(pre):not(code):no
 /* ---- "By" before the author: its blank is part of the text, the minifier removes the one in the markup ---- */
 .Blog article.post .post-info .post-author .post-authorName:before{content:attr(data-text) "\00a0"}
 .Blog article.post .post-info .post-timestamp .publish:before{content:attr(data-text) "\00a0"}
+
+/* ---- dark mode: the panels (#2d2d30) sit on a page (#1e1e1e) of almost the same tone, so they get
+   a hairline edge and a deeper shadow to keep their outline (as the carousel). The green hover
+   glow is restated after them so it always wins. ---- */
+.dark-mode .header{box-shadow:0 1px 0 0 rgba(255,255,255,.08),0 6px 18px 0 rgba(0,0,0,.35)}
+.dark-mode #nav-widget{box-shadow:1px 0 0 0 rgba(255,255,255,.08),6px 0 18px 0 rgba(0,0,0,.3)}
+.dark-mode .Blog .blog-posts article.hentry:not(.post),.dark-mode .Blog .related-posts li,.dark-mode .FeaturedPost article,
+.dark-mode .Profile .widget-content,.dark-mode .foot-news{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 18px 0 rgba(0,0,0,.45)}
+.dark-mode .Blog .blog-posts article.hentry:not(.post):hover,.dark-mode .Blog .related-posts li:hover,.dark-mode .FeaturedPost article:hover,
+.dark-mode .foot-news:hover{box-shadow:var(--m3-glow)}

@@ -49,6 +49,9 @@
    .dark-mode .ss-container {
    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 18px 0 rgba(0, 0, 0, .45);
    }
+   .dark-mode .ss-container:hover {
+   box-shadow: var(--m3-glow);   /* keep the green hover glow (m3.css) over the dark-mode edge */
+   }
    .ss-container::before,
    .ss-container::after {
    content: "";
