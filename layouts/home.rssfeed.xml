@@ -26,9 +26,17 @@
 {{- with .Params.social_caption }}
 <media:description>{{ . }}</media:description>
 {{- end }}
-{{- with .Params.image }}
+{{- /* Enclosure = the 3:4 social artwork when the post has one (Make posts enclosures[1] to
+       Threads/X/Facebook); the thumbnail stays the landscape lead image. Social images are
+       deleted 30 days after the post (automation/prune_media.py), so from 28 days on the
+       enclosure falls back to the lead image and never points at a deleted file. */}}
+{{- $enclosure := .Params.image }}
+{{- if and .Params.social_image (.Lastmod.After (now.AddDate 0 0 -28)) }}{{ $enclosure = .Params.social_image }}{{ end }}
+{{- with $enclosure }}
 <enclosure url='{{ . }}' length='0' type='image/jpeg'/>
 <media:content url='{{ . }}' medium='image'/>
+{{- end }}
+{{- with .Params.image }}
 <media:thumbnail url='{{ . }}'/>
 {{- end }}
 <thr:total>{{ .Params.comment_count | default 0 }}</thr:total>

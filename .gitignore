@@ -7,6 +7,9 @@ url-verification.json
 __pycache__/
 *.py[cod]
 
+# automation artwork staged for the media repo (pushed there by .github/workflows/automation.yml)
+/.media-out/
+
 # Google Takeout: private data (followers, profile e-mail, photo albums) and a 126 MB feed
 # file that exceeds GitHub's 100 MB limit. Keep a private copy; the content is already in content/.
 /legacy/blogger/

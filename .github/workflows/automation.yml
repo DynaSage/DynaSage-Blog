@@ -34,6 +34,12 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Install Pillow (post artwork)
+        # automation/brandart.py draws each post's lead image and 3:4 social image. If this
+        # fails the run still posts, hotlinking the source photo as before.
+        continue-on-error: true
+        run: python3 -m pip install --quiet --user --break-system-packages "pillow>=10"
+
       - name: Fetch, rewrite, write posts
         id: run
         env:
@@ -159,7 +165,75 @@ jobs:
           CLOUDFLARE_AI_KEY_10: ${{ secrets.CLOUDFLARE_AI_KEY_10 }}
           FORCE_RUN: ${{ inputs.force }}
           TEST_PROVIDERS: ${{ inputs.test }}
+          # Only a yes/no: artwork goes to the media repo when its deploy key exists, else into
+          # static/images/auto/. The key itself is used by the next step, never by run.py.
+          MEDIA_UPLOAD: ${{ secrets.MEDIA_DEPLOY_KEY != '' && '1' || '' }}
+          # Optional, free (pixabay.com/api/docs): stock photo for a post whose own photo cannot
+          # be used. Without it the fallback searches Openverse public-domain images instead.
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python3 automation/run.py
+
+      - name: Upload artwork to the media repo (and drop old social images)
+        # Adds this run's images to the media repo's main branch (its other files are never
+        # downloaded: blobless, no checkout). The site build publishes them on the media site.
+        # Also deletes the 3:4 social images of posts older than 30 days: Buffer has long since
+        # posted them and nothing else uses them (automation/prune_media.py); blog images stay.
+        # If the push fails, this run's images go into this repo instead (static/images/auto/)
+        # and the new posts are pointed there, so a post never references a missing image.
+        if: always()
+        env:
+          MEDIA_DEPLOY_KEY: ${{ secrets.MEDIA_DEPLOY_KEY }}
+          MEDIA_REPO: ${{ vars.MEDIA_REPO || 'DynaSage/media' }}
+        run: |
+          stale=$(python3 automation/prune_media.py media || true)
+          if [ ! -d .media-out/uploads ] && [ -z "$stale" ]; then echo "No artwork this run"; exit 0; fi
+          push_media() {
+            [ -n "$MEDIA_DEPLOY_KEY" ] || return 1
+            mkdir -p ~/.ssh
+            printf '%s\n' "$MEDIA_DEPLOY_KEY" > ~/.ssh/media_key
+            chmod 600 ~/.ssh/media_key
+            export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/media_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+            work="${RUNNER_TEMP:-/tmp}/media-main"
+            rm -rf "$work"
+            git clone -q --depth 1 --filter=blob:none --no-checkout "git@github.com:${MEDIA_REPO}.git" "$work" || return 1
+            git -C "$work" config user.name "dynasage-automation"
+            git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            if [ -d .media-out/uploads ]; then cp -a .media-out/uploads "$work/"; fi
+            for i in 1 2 3; do
+              git -C "$work" reset -q "$(git -C "$work" rev-parse HEAD)"
+              if [ -d .media-out/uploads ]; then git -C "$work" add --ignore-removal uploads; fi
+              if [ -n "$stale" ]; then
+                printf '%s\n' "$stale" | git -C "$work" rm -q --cached --ignore-unmatch --pathspec-from-file=- >/dev/null
+              fi
+              git -C "$work" diff --cached --quiet && return 0     # nothing new, nothing left to drop
+              git -C "$work" commit -q -m "initial commit" -m "Automation artwork ${GITHUB_RUN_ID}"
+              git -C "$work" push -q origin HEAD:main && return 0
+              # someone else pushed (admin upload): rebuild the commit on the new tip
+              git -C "$work" fetch -q --depth 1 --filter=blob:none origin main || return 1
+              git -C "$work" reset -q FETCH_HEAD
+              sleep 3
+            done
+            return 1
+          }
+          if push_media; then
+            echo "Media repo updated: ${MEDIA_REPO}" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ ! -d .media-out/uploads ]; then
+            echo "::warning::Could not remove old social images from ${MEDIA_REPO}; will retry next run."
+            exit 0
+          fi
+          echo "::warning::Could not push artwork to ${MEDIA_REPO}; storing it on this site instead."
+          media=$(sed -n 's/^[[:space:]]*mediaBase[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' hugo.toml | head -1)
+          media="${media%/}/uploads/auto/"
+          site=$(sed -n 's/^baseURL[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' hugo.toml | head -1)
+          site="${site%/}/images/auto/"
+          mkdir -p static/images/auto
+          cp -a .media-out/uploads/auto/. static/images/auto/
+          # only the posts written by this run (untracked), never older ones
+          git ls-files --others --exclude-standard content/posts | while read -r f; do
+            sed -i "s#${media}#${site}#g" "$f"
+          done
 
       - name: Commit new posts and state (one commit per run)
         if: always()
@@ -168,6 +242,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/posts automation/state.json automation/runs.json
           if [ -f automation/providers.json ]; then git add automation/providers.json; fi
+          if [ -d static/images/auto ]; then git add static/images/auto; fi
+          # social images kept on this site (media repo unavailable) go after 30 days as well
+          python3 automation/prune_media.py static | while read -r f; do git rm -q --ignore-unmatch -- "$f"; done
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "initial commit" -m "Automation run $(date -u +%Y-%m-%dT%H:%MZ)"
           git push

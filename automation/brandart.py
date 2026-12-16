@@ -1,0 +1,202 @@
+"""DynaSage artwork for automated posts.
+
+Both images use the source photo in black and white, lit by a brand-green light leak from
+the top-right corner, with a fine film grain over everything:
+
+  landscape 1200x675  - the blog's lead image, thumbnails, og:image. No text: full-bleed
+                        photo, the round DS emblem bottom-left.
+  portrait  1080x1440 - the 3:4 image Make/Buffer posts to Threads, X and Facebook: the
+                        photo fades into an ink panel with the label, headline and logo
+                        (drawn after the grain, so the text stays crisp).
+
+Without a usable photo the picture area gets a soft grey glow instead, so every post still
+gets artwork. Pillow only; the font (Poppins Bold, OFL) and logo live in automation/assets/.
+"""
+import io
+import math
+import os
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+FONT = os.path.join(ASSETS, "Poppins-Bold.ttf")
+LOGO = os.path.join(ASSETS, "logo.png")
+MARK = os.path.join(ASSETS, "mark.png")      # round DS emblem
+
+GREEN = (26, 188, 156)      # #1ABC9C, the brand green
+INK = (22, 22, 23)          # #161617
+PAPER = (254, 254, 254)     # #fefefe
+SITE = "blog.dynasage.com"
+
+
+def _font(size):
+    return ImageFont.truetype(FONT, size)
+
+
+def _picture(photo, w, h):
+    """Black-and-white photo, cropped to fill, contrast stretched, highlights kept off pure white."""
+    if photo is None:
+        return _glow(w, h)
+    g = ImageOps.fit(photo.convert("RGB"), (w, h), Image.LANCZOS, centering=(0.5, 0.4))
+    g = ImageOps.autocontrast(ImageOps.grayscale(g), cutoff=1)
+    return ImageOps.colorize(g, black=INK, white=(232, 232, 232))
+
+
+def _glow(w, h):
+    """Stand-in for a missing photo: a soft grey glow towards the top right."""
+    g = Image.new("L", (w, h))
+    px = g.load()
+    for y in range(h):
+        for x in range(w):
+            f = 1 - min(1.0, math.hypot(x - w * 0.8, y - h * 0.2) / (max(w, h) * 0.8))
+            px[x, y] = int(150 * f ** 2)
+    return ImageOps.colorize(g, black=INK, white=PAPER)
+
+
+def _leak(im, reach=0.85, strength=235):
+    """Green light leak from the top-right corner. Two parts, so it shows on any photo:
+    a green tint (visible on light areas) and added green light (visible on dark ones)."""
+    w, h = im.size
+    small = Image.new("L", (w // 4, h // 4))
+    px = small.load()
+    sw, sh = small.size
+    for y in range(sh):
+        for x in range(sw):
+            f = max(0.0, 1 - math.hypot((sw - x) / sw, y / sh) / reach)
+            px[x, y] = int(strength * f ** 1.7)
+    mask = small.resize((w, h), Image.BILINEAR)
+    tint = ImageChops.multiply(im, Image.new("RGB", (w, h), (130, 255, 228)))
+    light = ImageChops.screen(tint, Image.new("RGB", (w, h), tuple(int(c * 0.55) for c in GREEN)))
+    return Image.composite(light, im, mask)
+
+
+def _grain(im, amount=12):
+    """Fine monochrome film grain (overlay blend: mid-tones only, blacks and whites kept)."""
+    w, h = im.size
+    n = Image.effect_noise((w, h), 64).point(lambda v: 128 + (v - 128) * amount // 64)
+    n = n.filter(ImageFilter.GaussianBlur(0.45)).convert("RGB")
+    return ImageChops.overlay(im, n)
+
+
+def _wrap(d, text, font, maxw):
+    lines, cur = [], ""
+    for word in text.split():
+        t = (cur + " " + word).strip()
+        if d.textlength(t, font=font) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = word
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _fit(d, text, maxw, max_lines, sizes):
+    """Largest size that fits in max_lines, then the narrowest width that keeps that line
+    count, so lines come out even (no single word left alone on the last line)."""
+    for s in sizes:
+        f = _font(s)
+        lines = _wrap(d, text, f, maxw)
+        if len(lines) <= max_lines:
+            lo, hi = maxw // 2, maxw
+            while hi - lo > 4:
+                mid = (lo + hi) // 2
+                if len(_wrap(d, text, f, mid)) <= len(lines):
+                    hi = mid
+                else:
+                    lo = mid
+            return f, _wrap(d, text, f, hi)
+    return f, lines[:max_lines]
+
+
+def _logo(height):
+    lg = Image.open(LOGO).convert("RGBA")
+    return lg.resize((round(lg.width * height / lg.height), height), Image.LANCZOS)
+
+
+def _fade(w, h, horizontal):
+    """Opaque at the start edge (left / top), clear at the far edge, eased."""
+    m = Image.new("L", (w, h))
+    n = w if horizontal else h
+    for k in range(n):
+        v = int(255 * (1 - k / (n - 1)) ** 1.5)
+        m.paste(v, (k, 0, k + 1, h) if horizontal else (0, k, w, k + 1))
+    return m
+
+
+def _vignette(w, h):
+    """Ink shading towards the bottom-left corner, where the emblem sits."""
+    m = Image.new("L", (w, h))
+    px = m.load()
+    for y in range(h):
+        for x in range(w):
+            f = max(0.0, 1 - math.hypot(x / w, (h - y) / h) / 0.9)
+            px[x, y] = int(220 * f ** 1.6)
+    return m
+
+
+def landscape(photo):
+    """Blog lead image: no text. Full-bleed B&W photo, green light leak top-right, film grain,
+    the round DS emblem bottom-left. The post title sits right above it on the page."""
+    W, H = 1200, 675
+    im = _picture(photo, W, H)
+    im.paste(Image.new("RGB", (W, H), INK), (0, 0), _vignette(W, H))
+    im = _grain(_leak(im))
+    im = im.convert("RGBA")
+    mark = Image.open(MARK).convert("RGBA").resize((60, 60), Image.LANCZOS)
+    im.alpha_composite(mark, (36, H - 36 - mark.height))
+    return im.convert("RGB")
+
+
+def portrait(photo, title, label):
+    W, H, ph = 1080, 1440, 900
+    im = Image.new("RGB", (W, H), INK)
+    im.paste(_picture(photo, W, ph), (0, 0))
+    fade = _fade(W, 320, False).transpose(Image.FLIP_TOP_BOTTOM)   # clear at top, ink at bottom
+    im.paste(Image.new("RGB", (W, 320), INK), (0, ph - 320), fade)
+    im = _grain(_leak(im, reach=0.6))
+    d = ImageDraw.Draw(im)
+    m = 72
+    f, lines = _fit(d, title, W - 2 * m, 4, range(84, 50, -2))
+    lh = int(f.size * 1.14)
+    y = H - 150 - lh * len(lines)
+    if label:
+        lf = _font(24)
+        tw = d.textlength(label.upper(), font=lf)
+        d.rounded_rectangle((m, y - 74, m + tw + 34, y - 30), 22, fill=GREEN)
+        d.text((m + 17, y - 52), label.upper(), font=lf, fill=INK, anchor="lm")
+    for i, ln in enumerate(lines):
+        d.text((m, y + i * lh), ln, font=f, fill=PAPER)
+    lg = _logo(56)
+    im.paste(lg, (m, H - 72 - lg.height), lg)
+    d.text((W - m, H - 72 - lg.height // 2), SITE, font=_font(24), fill=GREEN, anchor="rm")
+    return im
+
+
+def jpeg(im, quality=82):
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
+    return buf.getvalue()
+
+
+def _open(photo_bytes):
+    """Decoded photo, or None if missing, not an image, or too small to use."""
+    if not photo_bytes:
+        return None
+    try:
+        photo = Image.open(io.BytesIO(photo_bytes))
+        photo.load()
+        return photo if min(photo.size) >= 400 else None
+    except Exception:
+        return None
+
+
+def usable(photo_bytes):
+    return _open(photo_bytes) is not None
+
+
+def render(photo_bytes, title, label):
+    """(landscape_jpeg, portrait_jpeg). photo_bytes may be None/unusable -> plain background."""
+    photo = _open(photo_bytes)
+    return jpeg(landscape(photo)), jpeg(portrait(photo, title, label))

@@ -94,9 +94,18 @@ jobs:
           git -C "$work" init -q -b search
           git -C "$work" config user.name "github-actions[bot]"
           git -C "$work" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$work" add -A
+          git -C "$work" remote add origin "git@github.com:${MEDIA_REPO}.git"
+          # Images (admin uploads, automation artwork) live on the media repo's main branch.
+          # Start the published tree from it -- trees only, the images are never downloaded,
+          # and the push skips them because main already has them -- then add the index.
+          if git -C "$work" fetch -q --depth 1 --filter=blob:none origin main; then
+            git -C "$work" read-tree FETCH_HEAD
+          else
+            echo "::warning::Could not read ${MEDIA_REPO} main; publishing the search index without the uploaded images."
+          fi
+          git -C "$work" add pagefind
           git -C "$work" commit -q -m "Search index for ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
-          if git -C "$work" push -q --force "git@github.com:${MEDIA_REPO}.git" search; then
+          if git -C "$work" push -q --force origin search; then
             rm -rf public/pagefind
             echo "Search index published to ${MEDIA_REPO} (branch search, /pagefind/)" >> "$GITHUB_STEP_SUMMARY"
           else

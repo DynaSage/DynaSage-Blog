@@ -314,7 +314,170 @@ def pick_labels(cfg, feed, suggested):
     return sorted(out[: int(cfg.get("max_labels", 3))], key=str.casefold)
 
 
-def write_post(cfg, item, feed, data, now):
+def hugo_param(key, default):
+    """A top-level or [params] string value from hugo.toml (first match), else default."""
+    try:
+        with open(os.path.join(ROOT, "hugo.toml"), encoding="utf-8") as f:
+            m = re.search(r'(?m)^\s*%s\s*=\s*"([^"]+)"' % re.escape(key), f.read())
+        return m.group(1) if m else default
+    except OSError:
+        return default
+
+
+# Artwork staged for the media repo (DynaSage/media, main branch). The automation workflow
+# pushes this folder there before committing the posts; the site build then publishes it on
+# the media site next to the search index. Never committed to this repo (.gitignore).
+MEDIA_OUT = os.path.join(ROOT, ".media-out")
+
+
+def page_image(link):
+    """The article page's own share image (og:image / twitter:image), or ""."""
+    if not link:
+        return ""
+    try:
+        page = http(link, timeout=20)[:800000].decode("utf-8", "replace")
+    except Exception:
+        return ""
+    for tag in re.findall(r"(?is)<meta\b[^>]*>", page):
+        if re.search(r"""(?i)\b(?:property|name)\s*=\s*["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["']""", tag):
+            m = re.search(r"""(?i)\bcontent\s*=\s*["']([^"']+)["']""", tag)
+            if m:
+                return norm_img(html.unescape(m.group(1)), link)
+    return ""
+
+
+# Backup stock-photo searches by label, used only if the AI cannot pick one. Generic on
+# purpose: headline words mislead a stock search ("Galaxy S27" finds photos of space).
+LABEL_QUERY = {
+    "android": "smartphone", "samsung": "smartphone", "google": "smartphone", "iphone": "smartphone",
+    "apple": "laptop desk", "mac": "laptop desk", "ipad": "tablet", "apple watch": "smartwatch",
+    "wearables": "smartwatch", "audio": "headphones", "gaming": "video game controller",
+    "entertainment": "cinema", "diy hacks": "electronics workbench", "electronics": "circuit board",
+    "3d printing": "3d printer", "raspberry pi": "circuit board", "retro computing": "vintage computer",
+    "robotics": "robot", "artificial intelligence": "computer code", "security": "computer code",
+    "space": "rocket launch", "science": "laboratory", "automotive": "electric car",
+    "smart home": "smart home", "social media": "phone social media", "apps": "smartphone apps",
+    "windows": "laptop", "microsoft": "laptop", "linux": "computer code", "business": "office",
+}
+
+
+def image_query(cfg, state, item, title, label):
+    """1-3 plain words to search a stock photo that fits the article. Asked of the AI in a tiny
+    extra call (only made when no photo was found); a generic search for the label if that fails."""
+    if state is not None:
+        prompt = ("Give a stock photo search query, 1 to 3 common English words, for a picture that fits this "
+                  "news article. Describe a generic object or scene a stock photo site would have (for example: "
+                  "smartphone, gaming controller, circuit board, server room, electric car). No brand, product, "
+                  "company or person names. Answer with JSON only: {\"query\": \"...\"}\n\nTITLE: %s\nTEXT: %s"
+                  % (title, item.get("text", "")[:1500]))
+
+        def accept(text):
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            q = re.sub(r"[^A-Za-z0-9 \-]", " ", str(json.loads(raw, strict=False)["query"]))
+            q = re.sub(r"\s+", " ", q).strip()
+            if not q or len(q) > 60:
+                raise ValueError("bad query")
+            return q
+        try:
+            return providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
+        except Exception:
+            pass
+    return LABEL_QUERY.get((label or "").casefold(), "technology")
+
+
+def stock_photos(query):
+    """Candidate free-to-use stock photos for the query, best first: [(image_url, credit)].
+
+    Pixabay when the PIXABAY_API_KEY secret is set (good for tech subjects; Pixabay Content
+    License: free use, no attribution required; its API asks that images be downloaded rather
+    than hotlinked, which is what happens here), then Openverse public-domain images (CC0 /
+    public domain mark only; no key needed, smaller choice). Tries the whole query, then its
+    last word. Several candidates, so one failed download does not lose the stock photo."""
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    words = query.split()
+    for q in [query] + ([words[-1]] if len(words) > 1 else []):
+        qs, found = urllib.parse.quote(q), []
+        if key:
+            try:
+                res = json.loads(http("https://pixabay.com/api/?key=%s&q=%s&image_type=photo&orientation=horizontal"
+                                      "&safesearch=true&min_width=1200&per_page=10" % (urllib.parse.quote(key), qs),
+                                      timeout=20))
+                hits = [h for h in res.get("hits", []) if h.get("largeImageURL")][:4]
+                random.shuffle(hits)
+                found += [(h["largeImageURL"], "Image: %s on Pixabay, %s" % (h.get("user", ""), h.get("pageURL", "")))
+                          for h in hits]
+            except Exception:
+                pass
+        try:
+            res = json.loads(http("https://api.openverse.org/v1/images/?q=%s&license=cc0,pdm&size=large"
+                                  "&aspect_ratio=wide&page_size=8" % qs, timeout=20))
+            photos = [r for r in res.get("results", []) if (r.get("width") or 0) >= 1200 and r.get("url")][:3]
+            random.shuffle(photos)
+            found += [(r["url"], "Public domain (%s) via Openverse, %s" % (
+                (r.get("license") or "").upper(), r.get("foreign_landing_url") or r["url"])) for r in photos]
+        except Exception:
+            pass
+        if found:
+            return found
+    return []
+
+
+def find_photo(cfg, state, item, title, label):
+    """(photo_bytes, photo_url, credit) for the artwork, trying in order: the feed's image, the
+    article page's share image, then a stock photo that fits the article. (None, "", "") if
+    nothing usable turns up; the artwork then gets a plain background."""
+    import brandart
+
+    def get(url):
+        if not url:
+            return None
+        try:
+            b = http(url, timeout=30)
+            return b if brandart.usable(b) else None
+        except Exception:
+            return None
+
+    for url in (item.get("image"), "page"):
+        if url == "page":
+            url = page_image(item.get("link"))
+            if url == item.get("image"):
+                continue
+        b = get(url)
+        if b:
+            return b, url, ""
+    for url, credit in stock_photos(image_query(cfg, state, item, title, label))[:5]:
+        b = get(url)
+        if b:
+            return b, url, credit
+    return None, "", ""
+
+
+def make_artwork(cfg, state, item, title, label, stem, d):
+    """Branded artwork (automation/brandart.py) for a post: a text-free landscape lead image and
+    a 3:4 portrait for the social mirror. Returns (landscape_url, portrait_url, photo_url, credit).
+
+    Stored in the media repo when the workflow can push there (MEDIA_UPLOAD set), otherwise in
+    static/images/auto/ on this site."""
+    import brandart  # needs Pillow; imported here so a missing Pillow only disables artwork
+    photo, photo_url, credit = find_photo(cfg, state, item, title, label)
+    land, por = brandart.render(photo, title, label)
+    sub = "%04d/%02d" % (d.year, d.month)
+    if os.environ.get("MEDIA_UPLOAD"):
+        folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
+        base = hugo_param("mediaBase", "https://dynasage.github.io/media/").rstrip("/") + "/uploads/auto/"
+    else:
+        folder = os.path.join(ROOT, "static", "images", "auto", sub)
+        base = hugo_param("baseURL", "https://blog.dynasage.com/").rstrip("/") + "/images/auto/"
+    os.makedirs(folder, exist_ok=True)
+    for name, blob in ((stem + ".jpg", land), (stem + "-social.jpg", por)):
+        with open(os.path.join(folder, name), "wb") as f:
+            f.write(blob)
+    url = base + sub + "/" + stem
+    return url + ".jpg", url + "-social.jpg", photo_url, credit
+
+
+def write_post(cfg, item, feed, data, now, state=None):
+    """Write the post. Returns (path, warning or None)."""
     publish = cfg.get("mode") == "publish"
     d = now.astimezone(IST)
     title = clip_words(scrub_ai(ascii_punct(data["title"])), 90)
@@ -326,20 +489,29 @@ def write_post(cfg, item, feed, data, now):
         rel = "content/posts/%04d/%02d/%s_%d.html" % (d.year, d.month, slug, n)
     url = "/" + rel.split("content/posts/", 1)[1]
     src = html.escape(item["link"], quote=True)
-    # Lead image, hotlinked from the source and floated right, the way the older posts did it.
-    # referrerpolicy=no-referrer keeps the blog URL out of the request so hotlink protection is less likely to block it.
+    labels = pick_labels(cfg, feed, data.get("labels"))
+    # Lead image: DynaSage artwork made from the source photo (landscape here, portrait for the
+    # social mirror). If the artwork cannot be made, fall back to hotlinking the source photo,
+    # the way the older posts did; referrerpolicy=no-referrer makes hotlink blocks less likely.
+    image, social_image, warn = item.get("image") or "", "", None
+    photo_url, credit = item.get("image") or "", ""
+    try:
+        label = (list(feed.get("labels") or []) + labels + [""])[0]
+        image, social_image, photo_url, credit = make_artwork(
+            cfg, state, item, title, label, os.path.basename(rel)[:-5], d)
+    except Exception as e:
+        warn = "artwork: %s (used the source image)" % e
     img = ""
-    if item.get("image"):
+    if image:
         img = ("<img src=\"%s\" alt=\"%s\" class=\"wp-post-image\" "
                "style=\"display:block; width:100%%; height:auto; margin:0 0 16px;\" "
                "loading=\"lazy\" referrerpolicy=\"no-referrer\" />\n"
-               % (html.escape(item["image"], quote=True), html.escape(title, quote=True)))
+               % (html.escape(image, quote=True), html.escape(title, quote=True)))
     # Source credit, same visible format the blog always used, plus rel=nofollow.
     body = img + sanitize(scrub_ai(ascii_punct(data["html"]))) + (
         "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
         "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
     text = strip_tags(body)
-    labels = pick_labels(cfg, feed, data.get("labels"))
     # Social caption for the Facebook/Threads/X mirror, generated in the same AI call. Exposed in
     # the RSS feed so Make reads it directly (its Gemini module is gone). Plain text, capped at 240
     # so an X post stays within 280 once Buffer appends the shortened link; fall back to the title
@@ -366,7 +538,12 @@ def write_post(cfg, item, feed, data, now):
         "blogger_id: " + json.dumps(blogger_id),
         "labels: " + json.dumps(labels, ensure_ascii=False),
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
-        "image: " + json.dumps(item.get("image") or "", ensure_ascii=False),
+        "image: " + json.dumps(image, ensure_ascii=False),
+        "social_image: " + json.dumps(social_image, ensure_ascii=False),
+        # the photo the artwork was made from (feed, article page or stock) and, for a stock
+        # photo, where it came from; kept for the record, not shown on the page
+        "source_image: " + json.dumps(photo_url, ensure_ascii=False),
+    ] + (["image_credit: " + json.dumps(credit, ensure_ascii=False)] if credit else []) + [
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
@@ -385,7 +562,7 @@ def write_post(cfg, item, feed, data, now):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(fm) + "\n" + body)
-    return rel
+    return rel, warn
 
 
 def main():
@@ -480,7 +657,9 @@ def main():
                 continue
             try:
                 data, pid, model = rewrite(cfg, item, feed, state)
-                rel = write_post(cfg, item, feed, data, now)
+                rel, warn = write_post(cfg, item, feed, data, now, state)
+                if warn:
+                    run["errors"].append("%s: %s" % (item["title"][:60], warn))
                 state["processed"][key] = {"day": today, "file": rel, "ai": pid, "title": item["title"]}
                 seen_titles.append(tokens)
                 run.setdefault("ai", {})[pid] = run.get("ai", {}).get(pid, 0) + 1
