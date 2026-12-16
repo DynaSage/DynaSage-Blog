@@ -107,11 +107,13 @@ def icon_square(W):
 
 
 def icon_circle(W):
-    """Flat black circle (as static/brand/Optimised/icons/*): circle 96.5%%, triangle 68%%."""
+    """Round icon (static/brand/Optimised/*): circle 96.5%%, triangle 68%%, on the emblem's own
+    gradient (never flat black)."""
     small = W <= 32
     geom, k, ox, oy = placement(W, small, 0.68)
     bgm = shape_mask(W, "circle", frac=0.965)
-    return compose(np.zeros((W, W)), bgm, [(poly_mask(geom, W, k, ox, oy) * bgm, 255)])
+    bg = disc_bg(W, W / 2, W / 2, W * 0.965 / 2)
+    return compose(bg, bgm, [(poly_mask(geom, W, k, ox, oy) * bgm, 255)])
 
 
 def emblem(W):

@@ -399,7 +399,7 @@ main > *:not(:last-child), .sidebar > *:not(:last-child){margin-bottom:40px}
 .multipleItem .Blog .blog-posts article:nth-of-type(3n){margin-right:0}
 .Blog article, .FeaturedPost article{display:block;background-color:#fefefe;margin:0 0 20px;padding:10px 10px 15px;border-radius:4px;box-shadow:0 10px 20px 0 rgba(30,30,30,.07)}
 .Blog article .post-thumbnail{margin-bottom:15px}
-.Blog article .post-thumbnail a, .FeaturedPost article .item-thumbnail a, .PopularPosts article .item-thumbnail a, .Blog .related-posts li .item-thumbnail > *{position:relative;display:block;width:100%;padding-top:52.5%;background-color:#f7f9f8;border-radius:4px;overflow:hidden}
+.Blog article .post-thumbnail a, .FeaturedPost article .item-thumbnail a, .PopularPosts article .item-thumbnail a, .Blog .related-posts li .item-thumbnail > *{position:relative;display:block;width:100%;padding-top:56.25%;background-color:#f7f9f8;border-radius:4px;overflow:hidden}
 .Blog article .post-content{}
 .Blog article .post-label{font-size:11px;line-height:1.58em;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .Blog article .post-label a{color:#1ABC9C}
@@ -432,7 +432,7 @@ main > *:not(:last-child), .sidebar > *:not(:last-child){margin-bottom:40px}
 .Blog article.post img{display:inline-block;border-radius:3px}
 .Blog article.post .post-headline{margin-bottom:2.5rem;}
 .Blog article.post .post-thumbnail{margin-bottom:20px}
-.Blog article.post .post-thumbnail a{padding-top:34.61%}
+.Blog article.post .post-thumbnail a{padding-top:56.25%}
 .Blog article.post .post-title{font-size:24px;margin:0}
 .Blog article.post .post-info{margin-top:25px}
 .Blog article.post .post-info .post-author{font-size:inherit;color:#48525c}
@@ -716,7 +716,7 @@ main > *:not(:last-child), .sidebar > *:not(:last-child){margin-bottom:40px}
 .PopularPosts{counter-reset:popular-count}
 .PopularPosts article:not(:last-child){margin-bottom:25px}
 .PopularPosts article .item-thumbnail{margin-bottom:15px}
-.PopularPosts article .item-thumbnail a{padding-top:34.61%;background-color:#fefefe;border-radius:3px}
+.PopularPosts article .item-thumbnail a{padding-top:56.25%;background-color:#fefefe;border-radius:3px}
 .PopularPosts article .item-header{margin-top:5px}
 .PopularPosts article.no-thumbnail{display:flex}
 .PopularPosts article.no-thumbnail:before{flex-shrink:0;content:'0' counter(popular-count);counter-increment:popular-count;width:45px;font-weight:700;font-size:22px;font-family:Poppins, sans-serif;color:rgba(0,0,0,.15);}
@@ -967,7 +967,7 @@ main > *:not(:last-child), .sidebar > *:not(:last-child){margin-bottom:40px}
 .Blog article.post .post-title{font-size:22px}
 .Blog article.post .post-share .twitterThis{display:none}
 .Blog .related-posts li{width:calc(50% - 10px)}
-.Blog .related-posts li .item-thumbnail > *{padding-top:57%}
+.Blog .related-posts li .item-thumbnail > *{padding-top:56.25%}
 .Blog .post-toc{width:300px;padding-left:25px;padding-right:25px}
 .Blog .post-tocHeader label .show{left:-75px}
 .Blog .toc-menu:checked + .post-toc{right:-300px}
@@ -1119,7 +1119,7 @@ main{padding-right:25px}
 .multipleItem .Blog article .post-info .post-comment > * svg{width:16px}
 .FeaturedPost article{padding:8px}
 .FeaturedPost article .item-thumbnail{width:100%;margin:0 0 15px}
-.FeaturedPost article .item-thumbnail a{padding-top:50%}
+.FeaturedPost article .item-thumbnail a{padding-top:56.25%}
 .FeaturedPost article .item-content{padding:0 5px 8px;width:100%}
 
 .button-info > *{flex-grow:1;justify-content:center}
