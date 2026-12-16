@@ -115,13 +115,13 @@ def _logo(height):
     return lg.resize((round(lg.width * height / lg.height), height), Image.LANCZOS)
 
 
-def _fade(w, h, horizontal):
-    """Opaque at the start edge (left / top), clear at the far edge, eased."""
+def _fade(w, h):
+    """Vertical fade mask: clear at the top, opaque at the bottom. Smootherstep curve, so it
+    starts and ends with zero slope and never shows a line where it meets the solid panel."""
     m = Image.new("L", (w, h))
-    n = w if horizontal else h
-    for k in range(n):
-        v = int(255 * (1 - k / (n - 1)) ** 1.5)
-        m.paste(v, (k, 0, k + 1, h) if horizontal else (0, k, w, k + 1))
+    for k in range(h):
+        t = k / (h - 1)
+        m.paste(int(round(255 * t * t * t * (t * (6 * t - 15) + 10))), (0, k, w, k + 1))
     return m
 
 
@@ -150,11 +150,10 @@ def landscape(photo):
 
 
 def portrait(photo, title, label):
-    W, H, ph = 1080, 1440, 900
+    W, H, ph, fh = 1080, 1440, 1000, 560    # photo runs under the panel; fade is fh tall
     im = Image.new("RGB", (W, H), INK)
     im.paste(_picture(photo, W, ph), (0, 0))
-    fade = _fade(W, 320, False).transpose(Image.FLIP_TOP_BOTTOM)   # clear at top, ink at bottom
-    im.paste(Image.new("RGB", (W, 320), INK), (0, ph - 320), fade)
+    im.paste(Image.new("RGB", (W, fh), INK), (0, ph - fh), _fade(W, fh))
     im = _grain(_leak(im, reach=0.6))
     d = ImageDraw.Draw(im)
     m = 72

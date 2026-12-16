@@ -26,3 +26,6 @@ static/admin/stats.json
 
 # macOS
 .DS_Store
+
+# brand asset builds (python3 tools/brand/emblem.py / make_assets.py)
+/tools/brand/out/
