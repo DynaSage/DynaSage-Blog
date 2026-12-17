@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-17T00:15:16.802287+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/photoshop-and-lightroom-now-let-you.html",
+   "content/posts/2026/12/apple-health-ai-makeover-brings-smart.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 485.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-17T00:15:24.276381+00:00"
+ },
+ {
   "started": "2026-12-16T17:21:27.110806+00:00",
   "result": "partial",
   "created": 1,

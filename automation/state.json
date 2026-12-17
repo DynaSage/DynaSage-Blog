@@ -99,38 +99,47 @@
    "file": "content/posts/2026/12/google-fi-rolls-out-super-network.html",
    "ai": "gemini",
    "title": "Google Fi's best upgrade in years is finally here"
+  },
+  "https://www.macrumors.com/2026/12/16/adobe-disable-generative-ai/": {
+   "day": "2026-12-17",
+   "file": "content/posts/2026/12/photoshop-and-lightroom-now-let-you.html",
+   "ai": "gemini",
+   "title": "Photoshop and Lightroom Now Let You Disable Generative AI"
+  },
+  "https://www.androidheadlines.com/2026/12/apple-health-gets-an-ai-makeover-that-finally-explains-your-numbers.html": {
+   "day": "2026-12-17",
+   "file": "content/posts/2026/12/apple-health-ai-makeover-brings-smart.html",
+   "ai": "gemini",
+   "title": "Apple Health Gets an AI Makeover That Finally Explains Your Numbers"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-16",
-   "n": 3,
+   "day": "2026-12-17",
+   "n": 1,
    "until": 1797442014,
-   "last": 1797441709.1579719
+   "last": 1797466517.8835094
   },
   "gemini#2": {
-   "day": "2026-12-16",
-   "n": 2,
+   "day": "2026-12-17",
+   "n": 1,
    "until": 1797442006,
-   "last": 1797441697.6379113
+   "last": 1797466520.8775816
   },
   "gemini#3": {
-   "day": "2026-12-16",
-   "n": 2,
-   "until": 1797442008,
-   "last": 1797441706.5857413
+   "day": "2026-12-17",
+   "n": 0,
+   "until": 1797442008
   },
   "gemini#4": {
-   "day": "2026-12-16",
-   "n": 2,
-   "until": 1797442009,
-   "last": 1797441708.3241968
+   "day": "2026-12-17",
+   "n": 0,
+   "until": 1797442009
   },
   "gemini#5": {
-   "day": "2026-12-16",
-   "n": 1,
-   "until": 1797441990,
-   "last": 1797441688.2201564
+   "day": "2026-12-17",
+   "n": 0,
+   "until": 1797441990
   }
  }
 }
