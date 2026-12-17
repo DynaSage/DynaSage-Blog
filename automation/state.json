@@ -129,38 +129,47 @@
    "file": "content/posts/2026/12/apple-self-service-repair-program.html",
    "ai": "gemini",
    "title": "Apple Expands Self Service Repair Program to India"
+  },
+  "https://www.macrumors.com/2026/12/17/iphone-6s-plus-xs-max-obsolete/": {
+   "day": "2026-12-18",
+   "file": "content/posts/2026/12/iphone-xs-max-and-iphone-6s-plus-are.html",
+   "ai": "gemini",
+   "title": "iPhone 6s Plus and iPhone XS Max Now Obsolete"
+  },
+  "https://www.androidheadlines.com/2026/12/samsungs-galaxy-watch-7-gets-bumped-to-one-ui-9-watch.html": {
+   "day": "2026-12-18",
+   "file": "content/posts/2026/12/samsung-galaxy-watch-7-receives-the-one.html",
+   "ai": "gemini",
+   "title": "Samsung's Galaxy Watch 7 gets bumped to One UI 9 Watch"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "n": 1,
    "until": 1797442014,
-   "last": 1797466517.8835094
+   "last": 1797536797.8681033
   },
   "gemini#2": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "n": 1,
    "until": 1797442006,
-   "last": 1797466520.8775816
+   "last": 1797536804.5231893
   },
   "gemini#3": {
-   "day": "2026-12-17",
-   "n": 1,
-   "until": 1797442008,
-   "last": 1797487697.9376657
+   "day": "2026-12-18",
+   "n": 0,
+   "until": 1797442008
   },
   "gemini#4": {
-   "day": "2026-12-17",
-   "n": 1,
-   "until": 1797442009,
-   "last": 1797487700.8896008
+   "day": "2026-12-18",
+   "n": 0,
+   "until": 1797442009
   },
   "gemini#5": {
-   "day": "2026-12-17",
-   "n": 1,
-   "until": 1797441990,
-   "last": 1797513571.1493783
+   "day": "2026-12-18",
+   "n": 0,
+   "until": 1797441990
   }
  }
 }

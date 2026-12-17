@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-17T19:46:37.087794+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/iphone-xs-max-and-iphone-6s-plus-are.html",
+   "content/posts/2026/12/samsung-galaxy-watch-7-receives-the-one.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 490.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-17T19:46:50.678917+00:00"
+ },
+ {
   "started": "2026-12-17T13:19:30.159712+00:00",
   "result": "ok",
   "created": 1,
