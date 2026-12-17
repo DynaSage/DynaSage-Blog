@@ -123,6 +123,12 @@
    "file": "content/posts/2026/12/fired-unionized-apple-workers-launch.html",
    "ai": "gemini",
    "title": "Fired unionized Apple workers launch tech repair co-op"
+  },
+  "https://www.macrumors.com/2026/12/17/apple-expands-self-service-repair-to-india/": {
+   "day": "2026-12-17",
+   "file": "content/posts/2026/12/apple-self-service-repair-program.html",
+   "ai": "gemini",
+   "title": "Apple Expands Self Service Repair Program to India"
   }
  },
  "usage": {
@@ -152,8 +158,9 @@
   },
   "gemini#5": {
    "day": "2026-12-17",
-   "n": 0,
-   "until": 1797441990
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797513571.1493783
   }
  }
 }

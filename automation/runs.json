@@ -1,5 +1,21 @@
 [
  {
+  "started": "2026-12-17T13:19:30.159712+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/apple-self-service-repair-program.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 1
+  },
+  "finished": "2026-12-17T13:19:38.936935+00:00"
+ },
+ {
   "started": "2026-12-17T06:08:17.087609+00:00",
   "result": "ok",
   "created": 2,
