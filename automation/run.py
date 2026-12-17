@@ -388,13 +388,11 @@ def image_query(cfg, state, item, title, label):
 def stock_photos(query):
     """Candidate free-to-use stock photos for the query, best first: [(image_url, credit)].
 
-    Openverse public-domain images first (CC0 / public domain mark only; no key needed; linked
-    straight from their host, so nothing is stored), then Pixabay when the PIXABAY_API_KEY secret
-    is set (Pixabay Content License: free use, no attribution required; its API asks that images
-    be downloaded rather than hotlinked, so a Pixabay photo is stored unchanged).
+    Openverse public-domain images (CC0 / public domain mark only; no key needed), linked straight
+    from their host so nothing is stored. (Pixabay is not used: it asks that its images be
+    downloaded and stored rather than linked.)
     Tries the whole query, then its last word. Several candidates, so one failed download does
     not lose the stock photo."""
-    key = os.environ.get("PIXABAY_API_KEY", "").strip()
     words = query.split()
     for q in [query] + ([words[-1]] if len(words) > 1 else []):
         qs, found = urllib.parse.quote(q), []
@@ -407,17 +405,6 @@ def stock_photos(query):
                 (r.get("license") or "").upper(), r.get("foreign_landing_url") or r["url"])) for r in photos]
         except Exception:
             pass
-        if key:
-            try:
-                res = json.loads(http("https://pixabay.com/api/?key=%s&q=%s&image_type=photo&orientation=horizontal"
-                                      "&safesearch=true&min_width=1200&per_page=10" % (urllib.parse.quote(key), qs),
-                                      timeout=20))
-                hits = [h for h in res.get("hits", []) if h.get("largeImageURL")][:4]
-                random.shuffle(hits)
-                found += [(h["largeImageURL"], "Image: %s on Pixabay, %s" % (h.get("user", ""), h.get("pageURL", "")))
-                          for h in hits]
-            except Exception:
-                pass
         if found:
             return found
     return []
@@ -436,10 +423,9 @@ def watermarked(url):
 
 
 def find_photo(cfg, state, item, title, label):
-    """(photo_bytes, photo_url, credit, hotlink) for the post, trying in order: the feed's image,
-    the article page's share image (both skipped when watermarked, see WATERMARKED), then a free
-    stock photo that fits the article. hotlink is False only for Pixabay, whose API asks that
-    images be downloaded rather than hotlinked. (None, "", "", False) if nothing usable turns up."""
+    """(photo_bytes, photo_url, credit) for the post, trying in order: the feed's image,
+    the article page's share image (both skipped when watermarked, see WATERMARKED), then a
+    public-domain stock photo that fits the article. (None, "", "") if nothing usable turns up."""
     import brandart
 
     def get(url):
@@ -458,25 +444,24 @@ def find_photo(cfg, state, item, title, label):
                 continue
         b = get(url)
         if b:
-            return b, url, "", True
+            return b, url, ""
     for url, credit in stock_photos(image_query(cfg, state, item, title, label))[:5]:
         b = get(url)
         if b:
-            return b, url, credit, "pixabay.com" not in url
-    return None, "", "", False
+            return b, url, credit
+    return None, "", ""
 
 
 def make_artwork(cfg, state, item, title, label, stem, d):
     """Images for a post. Returns (image_url, social_url, photo_url, credit).
 
     The lead image is the source photo itself, unchanged and linked straight from where it lives
-    (the feed's or article's own image, or an Openverse public-domain photo), so nothing is stored
-    for it. Only a Pixabay photo is downloaded and stored, byte for byte, as Pixabay asks.
+    (the feed's or article's own image, or an Openverse public-domain photo): never stored.
     The 3:4 social image for the mirror (automation/brandart.py) is stored; prune_media.py deletes
     it after 30 days. Stored in the media repo when the workflow can push there (MEDIA_UPLOAD
     set), otherwise in static/images/auto/ on this site."""
     import brandart  # needs Pillow; imported here so a missing Pillow only disables artwork
-    photo, photo_url, credit, hotlink = find_photo(cfg, state, item, title, label)
+    photo, photo_url, credit = find_photo(cfg, state, item, title, label)
     if not photo:
         raise ValueError("no usable photo found")
     por = brandart.jpeg(brandart.portrait(brandart._open(photo), title, label))
@@ -488,14 +473,9 @@ def make_artwork(cfg, state, item, title, label, stem, d):
         folder = os.path.join(ROOT, "static", "images", "auto", sub)
         base = hugo_param("baseURL", "https://blog.dynasage.com/").rstrip("/") + "/images/auto/"
     os.makedirs(folder, exist_ok=True)
-    files = [(stem + "-social.jpg", por)]
-    if not hotlink:
-        files.append((stem + ".jpg", photo))
-    for name, blob in files:
-        with open(os.path.join(folder, name), "wb") as f:
-            f.write(blob)
-    url = base + sub + "/" + stem
-    return (photo_url if hotlink else url + ".jpg"), url + "-social.jpg", photo_url, credit
+    with open(os.path.join(folder, stem + "-social.jpg"), "wb") as f:
+        f.write(por)
+    return photo_url, base + sub + "/" + stem + "-social.jpg", photo_url, credit
 
 
 class ArtworkError(Exception):
