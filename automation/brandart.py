@@ -1,7 +1,7 @@
 """DynaSage artwork for automated posts.
 
-Both images use the source photo in black and white, lit by a brand-green light leak from
-the top-right corner, with a fine film grain over everything:
+Both images use the source photo in full colour (slightly richer, so it holds up in a busy
+feed), lit by a soft brand-green light leak from the top-right corner, with a fine film grain:
 
   landscape 1200x675  - the blog's lead image, thumbnails, og:image. No text: full-bleed
                         photo, the round DS emblem bottom-left.
@@ -9,14 +9,14 @@ the top-right corner, with a fine film grain over everything:
                         photo fades into an ink panel with the label, headline and logo
                         (drawn after the grain, so the text stays crisp).
 
-Without a usable photo the picture area gets a soft grey glow instead, so every post still
+Without a usable photo the picture area gets a soft green glow instead, so every post still
 gets artwork. Pillow only; the font (Poppins Bold, OFL) and logo live in automation/assets/.
 """
 import io
 import math
 import os
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 FONT = os.path.join(ASSETS, "Poppins-Bold.ttf")
@@ -34,26 +34,27 @@ def _font(size):
 
 
 def _picture(photo, w, h):
-    """Black-and-white photo, cropped to fill, contrast stretched, highlights kept off pure white."""
+    """Colour photo, cropped to fill, contrast stretched (hues kept), a little more saturation."""
     if photo is None:
         return _glow(w, h)
     g = ImageOps.fit(photo.convert("RGB"), (w, h), Image.LANCZOS, centering=(0.5, 0.4))
-    g = ImageOps.autocontrast(ImageOps.grayscale(g), cutoff=1)
-    return ImageOps.colorize(g, black=INK, white=(232, 232, 232))
+    g = ImageOps.autocontrast(g, cutoff=1, preserve_tone=True)
+    g = ImageEnhance.Color(g).enhance(1.2)
+    return ImageEnhance.Contrast(g).enhance(1.05)
 
 
 def _glow(w, h):
-    """Stand-in for a missing photo: a soft grey glow towards the top right."""
+    """Stand-in for a missing photo: a soft brand-green glow towards the top right."""
     g = Image.new("L", (w, h))
     px = g.load()
     for y in range(h):
         for x in range(w):
             f = 1 - min(1.0, math.hypot(x - w * 0.8, y - h * 0.2) / (max(w, h) * 0.8))
             px[x, y] = int(150 * f ** 2)
-    return ImageOps.colorize(g, black=INK, white=PAPER)
+    return ImageOps.colorize(g, black=INK, white=GREEN)
 
 
-def _leak(im, reach=0.85, strength=235):
+def _leak(im, reach=0.7, strength=170):
     """Green light leak from the top-right corner. Two parts, so it shows on any photo:
     a green tint (visible on light areas) and added green light (visible on dark ones)."""
     w, h = im.size
@@ -70,7 +71,7 @@ def _leak(im, reach=0.85, strength=235):
     return Image.composite(light, im, mask)
 
 
-def _grain(im, amount=12):
+def _grain(im, amount=9):
     """Fine monochrome film grain (overlay blend: mid-tones only, blacks and whites kept)."""
     w, h = im.size
     n = Image.effect_noise((w, h), 64).point(lambda v: 128 + (v - 128) * amount // 64)
@@ -137,7 +138,7 @@ def _vignette(w, h):
 
 
 def landscape(photo):
-    """Blog lead image: no text. Full-bleed B&W photo, green light leak top-right, film grain,
+    """Blog lead image: no text. Full-bleed colour photo, green light leak top-right, film grain,
     the round DS emblem bottom-left. The post title sits right above it on the page."""
     W, H = 1200, 675
     im = _picture(photo, W, H)
