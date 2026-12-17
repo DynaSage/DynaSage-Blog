@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-17T06:08:17.087609+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/the-best-paper-for-toner-transfer-and.html",
+   "content/posts/2026/12/fired-unionized-apple-workers-launch.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 485.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-17T06:08:24.118970+00:00"
+ },
+ {
   "started": "2026-12-17T00:15:16.802287+00:00",
   "result": "ok",
   "created": 2,

@@ -111,6 +111,18 @@
    "file": "content/posts/2026/12/apple-health-ai-makeover-brings-smart.html",
    "ai": "gemini",
    "title": "Apple Health Gets an AI Makeover That Finally Explains Your Numbers"
+  },
+  "https://hackaday.com/2026/12/16/the-best-paper-for-toner-transfer/": {
+   "day": "2026-12-17",
+   "file": "content/posts/2026/12/the-best-paper-for-toner-transfer-and.html",
+   "ai": "gemini",
+   "title": "The Best Paper For Toner Transfer"
+  },
+  "https://mashable.com/tech/former-apple-workers-start-first-worker-owned-repair-co-op": {
+   "day": "2026-12-17",
+   "file": "content/posts/2026/12/fired-unionized-apple-workers-launch.html",
+   "ai": "gemini",
+   "title": "Fired unionized Apple workers launch tech repair co-op"
   }
  },
  "usage": {
@@ -128,13 +140,15 @@
   },
   "gemini#3": {
    "day": "2026-12-17",
-   "n": 0,
-   "until": 1797442008
+   "n": 1,
+   "until": 1797442008,
+   "last": 1797487697.9376657
   },
   "gemini#4": {
    "day": "2026-12-17",
-   "n": 0,
-   "until": 1797442009
+   "n": 1,
+   "until": 1797442009,
+   "last": 1797487700.8896008
   },
   "gemini#5": {
    "day": "2026-12-17",
