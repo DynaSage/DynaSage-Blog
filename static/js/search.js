@@ -68,7 +68,7 @@
             var m = d.meta || {};
             var labels = (m.labels || '').split('|').filter(Boolean).slice(0, 2);
             html = html.replace(/__URL__/g, esc(d.url)).replace(/__TITLE__/g, esc(m.title))
-              .replace(/__IMAGE__/g, esc(m.image || 'https://picsum.photos/640/338'))
+              .replace(/__IMAGE__/g, esc(m.image || 'https://picsum.photos/640/360'))
               .replace(/__SNIPPET__/g, esc((d.excerpt || '').replace(/<[^>]+>/g, '').slice(0, 87)) + '&#8230;')
               .replace(/__DATE__/g, esc(m.date)).replace(/__ISODATE__/g, esc(m.isodate))
               .replace(/__LABELS__/g, labels.map(function (l) {

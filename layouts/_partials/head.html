@@ -182,6 +182,10 @@
 <link href='/css/blogger-crop.css?v=1' rel='stylesheet' type='text/css'/>
 <link as='font' crossorigin='anonymous' href='/fonts/google-sans-latin-normal.woff2' rel='preload' type='font/woff2'/>
 <link href='/css/m3.css?v={{ substr (readFile "static/css/m3.css" | md5) 0 8 }}' rel='stylesheet' type='text/css'/>
+{{- /* a picture inside a post that fails to load gets a random photo instead, like the thumbnails
+       (picsum.photos, 16:9); tiny ones just disappear. Set up in the head so
+       it also catches pictures that fail while the page is still loading */}}
+<script>document.addEventListener('error',function(e){var i=e.target;if(i.tagName!=='IMG'||!i.closest||!i.closest('.post-body')||i.dataset.ph)return;var w=+i.getAttribute('width')||0;if(i.hasAttribute('data-icon')||(w&&w<120)){i.style.display='none';return}i.dataset.ph=1;i.removeAttribute('srcset');i.removeAttribute('sizes');i.src='https://picsum.photos/1280/720?r='+Math.random().toString(36).slice(2)},true)</script>
 {{- if os.FileExists "static/css/custom.css" }}
 <link href='/css/custom.css?v={{ substr (readFile "static/css/custom.css" | md5) 0 8 }}' rel='stylesheet' type='text/css'/>
 {{- end }}

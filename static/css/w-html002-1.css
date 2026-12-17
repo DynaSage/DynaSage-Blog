@@ -44,6 +44,14 @@
    min-height: 0;
    height: auto;
    }
+   /* dark mode: the banners' ink (#161617) is almost the page's (#1e1e1e), so the card gets a
+      hairline edge (with its usual soft shadow) to keep its outline */
+   .dark-mode .ss-container {
+   box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 4px 10px 0 rgba(30, 30, 30, .08);
+   }
+   .dark-mode .ss-container:hover {
+   box-shadow: var(--m3-glow);   /* keep the green hover glow (m3.css) over the dark-mode edge */
+   }
    .ss-container::before,
    .ss-container::after {
    content: "";

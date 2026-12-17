@@ -1,7 +1,7 @@
 """DynaSage artwork for automated posts.
 
 Both images use the source photo in full colour (slightly richer, so it holds up in a busy
-feed), lit by a soft brand-green light leak from the top-right corner, with a fine film grain:
+feed) with a fine film grain. Only the portrait gets a faint brand-green light leak top-right:
 
   landscape 1200x675  - the blog's lead image, thumbnails, og:image. No text: full-bleed
                         photo, the round DS emblem bottom-left.
@@ -138,12 +138,12 @@ def _vignette(w, h):
 
 
 def landscape(photo):
-    """Blog lead image: no text. Full-bleed colour photo, green light leak top-right, film grain,
+    """Blog lead image: no text. Full-bleed colour photo (no light leak), film grain,
     the round DS emblem bottom-left. The post title sits right above it on the page."""
     W, H = 1200, 675
     im = _picture(photo, W, H)
     im.paste(Image.new("RGB", (W, H), INK), (0, 0), _vignette(W, H))
-    im = _grain(_leak(im))
+    im = _grain(im)   # no light leak: the photo's own colours, the emblem marks it as ours
     im = im.convert("RGBA")
     mark = Image.open(MARK).convert("RGBA").resize((60, 60), Image.LANCZOS)
     im.alpha_composite(mark, (36, H - 36 - mark.height))
@@ -155,7 +155,7 @@ def portrait(photo, title, label):
     im = Image.new("RGB", (W, H), INK)
     im.paste(_picture(photo, W, ph), (0, 0))
     im.paste(Image.new("RGB", (W, fh), INK), (0, ph - fh), _fade(W, fh))
-    im = _grain(_leak(im, reach=0.6))
+    im = _grain(_leak(im, reach=0.5, strength=90))   # a faint hint of brand green for the feed
     d = ImageDraw.Draw(im)
     m = 72
     f, lines = _fit(d, title, W - 2 * m, 4, range(84, 50, -2))

@@ -388,15 +388,25 @@ def image_query(cfg, state, item, title, label):
 def stock_photos(query):
     """Candidate free-to-use stock photos for the query, best first: [(image_url, credit)].
 
-    Pixabay when the PIXABAY_API_KEY secret is set (good for tech subjects; Pixabay Content
-    License: free use, no attribution required; its API asks that images be downloaded rather
-    than hotlinked, which is what happens here), then Openverse public-domain images (CC0 /
-    public domain mark only; no key needed, smaller choice). Tries the whole query, then its
-    last word. Several candidates, so one failed download does not lose the stock photo."""
+    Openverse public-domain images first (CC0 / public domain mark only; no key needed; linked
+    straight from their host, so nothing is stored), then Pixabay when the PIXABAY_API_KEY secret
+    is set (Pixabay Content License: free use, no attribution required; its API asks that images
+    be downloaded rather than hotlinked, so a Pixabay photo is stored unchanged).
+    Tries the whole query, then its last word. Several candidates, so one failed download does
+    not lose the stock photo."""
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     words = query.split()
     for q in [query] + ([words[-1]] if len(words) > 1 else []):
         qs, found = urllib.parse.quote(q), []
+        try:
+            res = json.loads(http("https://api.openverse.org/v1/images/?q=%s&license=cc0,pdm&size=large"
+                                  "&aspect_ratio=wide&page_size=8" % qs, timeout=20))
+            photos = [r for r in res.get("results", []) if (r.get("width") or 0) >= 1200 and r.get("url")][:3]
+            random.shuffle(photos)
+            found += [(r["url"], "Public domain (%s) via Openverse, %s" % (
+                (r.get("license") or "").upper(), r.get("foreign_landing_url") or r["url"])) for r in photos]
+        except Exception:
+            pass
         if key:
             try:
                 res = json.loads(http("https://pixabay.com/api/?key=%s&q=%s&image_type=photo&orientation=horizontal"
@@ -408,28 +418,32 @@ def stock_photos(query):
                           for h in hits]
             except Exception:
                 pass
-        try:
-            res = json.loads(http("https://api.openverse.org/v1/images/?q=%s&license=cc0,pdm&size=large"
-                                  "&aspect_ratio=wide&page_size=8" % qs, timeout=20))
-            photos = [r for r in res.get("results", []) if (r.get("width") or 0) >= 1200 and r.get("url")][:3]
-            random.shuffle(photos)
-            found += [(r["url"], "Public domain (%s) via Openverse, %s" % (
-                (r.get("license") or "").upper(), r.get("foreign_landing_url") or r["url"])) for r in photos]
-        except Exception:
-            pass
         if found:
             return found
     return []
 
 
+# Image addresses that point at stock-agency previews, which carry the agency's watermark or a
+# photographer credit. Those photos are never used: the post falls back to a free stock photo.
+WATERMARKED = re.compile(
+    r"(?i)(gettyimages\.|istockphoto\.|shutterstock\.|alamy\.|dreamstime\.|depositphotos\.|123rf\.|"
+    r"bigstockphoto\.|ftcdn\.net|stock\.adobe\.|canstockphoto\.|agefotostock\.|"
+    r"[/_.-]watermark(ed)?[/_.-]|[/_-]comp[/_.-])")
+
+
+def watermarked(url):
+    return bool(url and WATERMARKED.search(url))
+
+
 def find_photo(cfg, state, item, title, label):
-    """(photo_bytes, photo_url, credit) for the artwork, trying in order: the feed's image, the
-    article page's share image, then a stock photo that fits the article. (None, "", "") if
-    nothing usable turns up; the artwork then gets a plain background."""
+    """(photo_bytes, photo_url, credit, hotlink) for the post, trying in order: the feed's image,
+    the article page's share image (both skipped when watermarked, see WATERMARKED), then a free
+    stock photo that fits the article. hotlink is False only for Pixabay, whose API asks that
+    images be downloaded rather than hotlinked. (None, "", "", False) if nothing usable turns up."""
     import brandart
 
     def get(url):
-        if not url:
+        if not url or watermarked(url):
             return None
         try:
             b = http(url, timeout=30)
@@ -444,23 +458,28 @@ def find_photo(cfg, state, item, title, label):
                 continue
         b = get(url)
         if b:
-            return b, url, ""
+            return b, url, "", True
     for url, credit in stock_photos(image_query(cfg, state, item, title, label))[:5]:
         b = get(url)
         if b:
-            return b, url, credit
-    return None, "", ""
+            return b, url, credit, "pixabay.com" not in url
+    return None, "", "", False
 
 
 def make_artwork(cfg, state, item, title, label, stem, d):
-    """Branded artwork (automation/brandart.py) for a post: a text-free landscape lead image and
-    a 3:4 portrait for the social mirror. Returns (landscape_url, portrait_url, photo_url, credit).
+    """Images for a post. Returns (image_url, social_url, photo_url, credit).
 
-    Stored in the media repo when the workflow can push there (MEDIA_UPLOAD set), otherwise in
-    static/images/auto/ on this site."""
+    The lead image is the source photo itself, unchanged and linked straight from where it lives
+    (the feed's or article's own image, or an Openverse public-domain photo), so nothing is stored
+    for it. Only a Pixabay photo is downloaded and stored, byte for byte, as Pixabay asks.
+    The 3:4 social image for the mirror (automation/brandart.py) is stored; prune_media.py deletes
+    it after 30 days. Stored in the media repo when the workflow can push there (MEDIA_UPLOAD
+    set), otherwise in static/images/auto/ on this site."""
     import brandart  # needs Pillow; imported here so a missing Pillow only disables artwork
-    photo, photo_url, credit = find_photo(cfg, state, item, title, label)
-    land, por = brandart.render(photo, title, label)
+    photo, photo_url, credit, hotlink = find_photo(cfg, state, item, title, label)
+    if not photo:
+        raise ValueError("no usable photo found")
+    por = brandart.jpeg(brandart.portrait(brandart._open(photo), title, label))
     sub = "%04d/%02d" % (d.year, d.month)
     if os.environ.get("MEDIA_UPLOAD"):
         folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
@@ -469,11 +488,14 @@ def make_artwork(cfg, state, item, title, label, stem, d):
         folder = os.path.join(ROOT, "static", "images", "auto", sub)
         base = hugo_param("baseURL", "https://blog.dynasage.com/").rstrip("/") + "/images/auto/"
     os.makedirs(folder, exist_ok=True)
-    for name, blob in ((stem + ".jpg", land), (stem + "-social.jpg", por)):
+    files = [(stem + "-social.jpg", por)]
+    if not hotlink:
+        files.append((stem + ".jpg", photo))
+    for name, blob in files:
         with open(os.path.join(folder, name), "wb") as f:
             f.write(blob)
     url = base + sub + "/" + stem
-    return url + ".jpg", url + "-social.jpg", photo_url, credit
+    return (photo_url if hotlink else url + ".jpg"), url + "-social.jpg", photo_url, credit
 
 
 class ArtworkError(Exception):
@@ -494,9 +516,9 @@ def write_post(cfg, item, feed, data, now, state=None):
     url = "/" + rel.split("content/posts/", 1)[1]
     src = html.escape(item["link"], quote=True)
     labels = pick_labels(cfg, feed, data.get("labels"))
-    # Lead image: DynaSage artwork made from the source photo (16:9 landscape here, 3:4 portrait
-    # for the social mirror). Without it the post is not written: the item stays in the queue and
-    # is tried again next run, so every post keeps the same two image shapes.
+    # Lead image: the source photo as it is, linked from where it lives (see make_artwork), plus
+    # a stored 3:4 portrait for the social mirror. Without a usable photo the post is not written:
+    # the item stays in the queue and is tried again next run.
     warn = None
     try:
         label = (list(feed.get("labels") or []) + labels + [""])[0]
@@ -543,8 +565,8 @@ def write_post(cfg, item, feed, data, now, state=None):
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
         "image: " + json.dumps(image, ensure_ascii=False),
         "social_image: " + json.dumps(social_image, ensure_ascii=False),
-        # the photo the artwork was made from (feed, article page or stock) and, for a stock
-        # photo, where it came from; kept for the record, not shown on the page
+        # where the lead photo came from (feed, article page or stock) and, for a stock photo,
+        # its credit; kept for the record, not shown on the page
         "source_image: " + json.dumps(photo_url, ensure_ascii=False),
     ] + (["image_credit: " + json.dumps(credit, ensure_ascii=False)] if credit else []) + [
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
