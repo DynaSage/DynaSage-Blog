@@ -160,15 +160,22 @@ def portrait(photo, title, label):
     m = 72
     f, lines = _fit(d, title, W - 2 * m, 4, range(84, 50, -2))
     lh = int(f.size * 1.14)
-    y = H - 150 - lh * len(lines)
+    # Equal space (G) above and below the headline, measured optically: from the label pill to
+    # the capitals' top, and from the last line's baseline to the logo row (descenders hang into it)
+    G = 44
+    lg = _logo(56)
+    ink_top = lg.getchannel("A").getbbox()[1]          # the logo's own transparent margin
+    last = H - 72 - lg.height + ink_top - G            # baseline of the last line
+    first = last - lh * (len(lines) - 1)
+    cap = -f.getbbox("H", anchor="ls")[1]              # cap height in pixels
     if label:
         lf = _font(24)
         tw = d.textlength(label.upper(), font=lf)
-        d.rounded_rectangle((m, y - 74, m + tw + 34, y - 30), 22, fill=GREEN)
-        d.text((m + 17, y - 52), label.upper(), font=lf, fill=INK, anchor="lm")
+        bot = first - cap - G
+        d.rounded_rectangle((m, bot - 44, m + tw + 34, bot), 22, fill=GREEN)
+        d.text((m + 17, bot - 22), label.upper(), font=lf, fill=INK, anchor="lm")
     for i, ln in enumerate(lines):
-        d.text((m, y + i * lh), ln, font=f, fill=PAPER)
-    lg = _logo(56)
+        d.text((m, first + i * lh), ln, font=f, fill=PAPER, anchor="ls")
     im.paste(lg, (m, H - 72 - lg.height), lg)
     d.text((W - m, H - 72 - lg.height // 2), SITE, font=_font(24), fill=GREEN, anchor="rm")
     return im
