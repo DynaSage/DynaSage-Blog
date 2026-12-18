@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-18T00:42:53.132969+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/iphone-18-dummy-model-leaks-without-a.html",
+   "content/posts/2026/12/android-18-beta-2-arrives-for-pixel.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 490.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-18T00:43:00.332865+00:00"
+ },
+ {
   "started": "2026-12-17T19:46:37.087794+00:00",
   "result": "ok",
   "created": 2,

@@ -141,6 +141,18 @@
    "file": "content/posts/2026/12/samsung-galaxy-watch-7-receives-the-one.html",
    "ai": "gemini",
    "title": "Samsung's Galaxy Watch 7 gets bumped to One UI 9 Watch"
+  },
+  "https://www.macrumors.com/2026/12/17/iphone-18-dummy-no-camera-bump/": {
+   "day": "2026-12-18",
+   "file": "content/posts/2026/12/iphone-18-dummy-model-leaks-without-a.html",
+   "ai": "gemini",
+   "title": "Alleged iPhone 18 Dummy Ditches the Camera Bump"
+  },
+  "https://www.androidheadlines.com/2026/12/android-18-beta-2-pixel-bug-fixes-downgrade-warning.html": {
+   "day": "2026-12-18",
+   "file": "content/posts/2026/12/android-18-beta-2-arrives-for-pixel.html",
+   "ai": "gemini",
+   "title": "Android 18 Beta 2 Rolls Out to Pixel Phones With 11 Key Fixes Before the Holidays"
   }
  },
  "usage": {
@@ -158,13 +170,15 @@
   },
   "gemini#3": {
    "day": "2026-12-18",
-   "n": 0,
-   "until": 1797442008
+   "n": 1,
+   "until": 1797442008,
+   "last": 1797554573.6972678
   },
   "gemini#4": {
    "day": "2026-12-18",
-   "n": 0,
-   "until": 1797442009
+   "n": 1,
+   "until": 1797442009,
+   "last": 1797554576.0598333
   },
   "gemini#5": {
    "day": "2026-12-18",
