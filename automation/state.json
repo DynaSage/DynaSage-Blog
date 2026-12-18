@@ -153,6 +153,12 @@
    "file": "content/posts/2026/12/android-18-beta-2-arrives-for-pixel.html",
    "ai": "gemini",
    "title": "Android 18 Beta 2 Rolls Out to Pixel Phones With 11 Key Fixes Before the Holidays"
+  },
+  "https://www.macrumors.com/2026/12/17/oled-ipad-mini-teardown/": {
+   "day": "2026-12-18",
+   "file": "content/posts/2026/12/oled-ipad-mini-teardown-shows-easier.html",
+   "ai": "gemini",
+   "title": "OLED iPad Mini Teardown Reveals Smaller Battery, Easier Repairs"
   }
  },
  "usage": {
@@ -182,8 +188,9 @@
   },
   "gemini#5": {
    "day": "2026-12-18",
-   "n": 0,
-   "until": 1797441990
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797587171.4426148
   }
  }
 }

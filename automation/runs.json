@@ -1,5 +1,21 @@
 [
  {
+  "started": "2026-12-18T09:46:11.088527+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/oled-ipad-mini-teardown-shows-easier.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 1
+  },
+  "finished": "2026-12-18T09:46:13.870457+00:00"
+ },
+ {
   "started": "2026-12-18T00:42:53.132969+00:00",
   "result": "ok",
   "created": 2,
