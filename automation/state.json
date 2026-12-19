@@ -205,6 +205,18 @@
    "file": "content/posts/2026/12/sony-patents-hint-at-ai-ray-tracing-for.html",
    "ai": "gemini",
    "title": "Two Sony patents potentially hint at how the next PlayStation could handle lighting"
+  },
+  "https://www.androidheadlines.com/2026/12/newsweek-sues-openai-class-action-copyright.html": {
+   "day": "2026-12-20",
+   "file": "content/posts/2026/12/newsweek-sues-openai-over-copyright.html",
+   "ai": "gemini",
+   "title": "Newsweek Takes OpenAI to Court Over Scraped News and Demands Up to $150,000 per Work"
+  },
+  "https://www.ign.com/articles/final-fantasys-matsuno-yoshida-cygames-okada-lost-order-interview": {
+   "day": "2026-12-20",
+   "file": "content/posts/2026/12/lost-order-rpg-creators-detail-story.html",
+   "ai": "gemini",
+   "title": "'Think About It as a Season of TV,' Matsuno On Why Lost Order is a Live Service RPG | IGN Interview"
   }
  },
  "usage": {
@@ -222,13 +234,15 @@
   },
   "gemini#3": {
    "day": "2026-12-20",
-   "n": 0,
-   "until": 1797442008
+   "n": 1,
+   "until": 1797442008,
+   "last": 1797724485.0135126
   },
   "gemini#4": {
    "day": "2026-12-20",
-   "n": 0,
-   "until": 1797658100
+   "n": 1,
+   "until": 1797658100,
+   "last": 1797724488.3500335
   },
   "gemini#5": {
    "day": "2026-12-20",

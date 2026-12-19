@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-19T23:54:44.139133+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/newsweek-sues-openai-over-copyright.html",
+   "content/posts/2026/12/lost-order-rpg-creators-detail-story.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-19T23:54:51.887116+00:00"
+ },
+ {
   "started": "2026-12-19T19:09:04.362393+00:00",
   "result": "ok",
   "created": 2,
