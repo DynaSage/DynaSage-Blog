@@ -183,6 +183,12 @@
    "file": "content/posts/2026/12/how-time-resolved-crystallography.html",
    "ai": "gemini",
    "title": "Using Crystallography to See How Light-Sensitive Proteins Work"
+  },
+  "https://hackaday.com/2026/12/19/a-festive-ring-accelerator-for-the-holidays/": {
+   "day": "2026-12-19",
+   "file": "content/posts/2026/12/build-a-festive-ring-accelerator-for.html",
+   "ai": "gemini",
+   "title": "A Festive Ring Accelerator for the Holidays"
   }
  },
  "usage": {
@@ -194,9 +200,9 @@
   },
   "gemini#2": {
    "day": "2026-12-19",
-   "n": 1,
+   "n": 2,
    "until": 1797631972,
-   "last": 1797631671.335854
+   "last": 1797683063.9820964
   },
   "gemini#3": {
    "day": "2026-12-19",
