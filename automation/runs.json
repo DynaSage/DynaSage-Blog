@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-19T05:23:18.399923+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/meta-muse-ai-chats-to-power-facebook.html",
+   "content/posts/2026/12/how-time-resolved-crystallography.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-19T05:23:26.474943+00:00"
+ },
+ {
   "started": "2026-12-18T22:07:46.167516+00:00",
   "result": "ok",
   "created": 2,

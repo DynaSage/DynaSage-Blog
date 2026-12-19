@@ -171,14 +171,26 @@
    "file": "content/posts/2026/12/geforce-now-december-2026-update-adds.html",
    "ai": "gemini",
    "title": "GeForce NOW just landed the best casual game out there"
+  },
+  "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/": {
+   "day": "2026-12-19",
+   "file": "content/posts/2026/12/meta-muse-ai-chats-to-power-facebook.html",
+   "ai": "gemini",
+   "title": "Meta to Use Muse AI Chats for Facebook and Instagram Ads"
+  },
+  "https://hackaday.com/2026/12/18/using-crystallography-to-see-how-light-sensitive-proteins-work/": {
+   "day": "2026-12-19",
+   "file": "content/posts/2026/12/how-time-resolved-crystallography.html",
+   "ai": "gemini",
+   "title": "Using Crystallography to See How Light-Sensitive Proteins Work"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-19",
-   "n": 1,
+   "n": 2,
    "until": 1797442014,
-   "last": 1797631666.699043
+   "last": 1797657803.7116518
   },
   "gemini#2": {
    "day": "2026-12-19",
@@ -194,13 +206,15 @@
   },
   "gemini#4": {
    "day": "2026-12-19",
-   "n": 0,
-   "until": 1797442009
+   "n": 1,
+   "until": 1797658100,
+   "last": 1797657799.116978
   },
   "gemini#5": {
    "day": "2026-12-19",
-   "n": 0,
-   "until": 1797441990
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797657800.9260228
   }
  }
 }
