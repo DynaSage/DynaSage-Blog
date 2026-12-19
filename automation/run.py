@@ -526,6 +526,17 @@ def write_post(cfg, item, feed, data, now, state=None):
         caption = caption[:237].rstrip() + "..."
     if not caption:
         caption = title
+    # Instagram's own caption (longer, 3-5 hashtags; links do not work there, so "Link in bio"
+    # goes right above the hashtag line). Line breaks are kept, each line cleaned on its own;
+    # falls back to the social caption.
+    ig = [scrub_ai(ascii_punct(strip_tags(ln))).strip()
+          for ln in str(data.get("instagram_caption") or "").replace("\r", "").split("\n")]
+    ig = re.sub(r"\n{3,}", "\n\n", "\n".join(ig)).strip()[:2000] or caption
+    head, sep, tags = ig.rpartition("\n")
+    if sep and tags.startswith("#"):
+        ig_caption = head.rstrip() + "\n\nLink in bio \U0001F517\n\n" + tags
+    else:
+        ig_caption = ig + "\n\nLink in bio \U0001F517"
     iso = d.replace(microsecond=0).isoformat()
     # Unique Blogger-format post id. The RSS feed builds each item's <guid> as
     # "...blog-<id>.{{ .Params.blogger_id }}"; without this every automation post
@@ -553,6 +564,7 @@ def write_post(cfg, item, feed, data, now, state=None):
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
         "social_caption: " + json.dumps(caption, ensure_ascii=False),
+        "instagram_caption: " + json.dumps(ig_caption, ensure_ascii=False),
         "comments: true",
         "comment_count: 0",
         "release: published",

@@ -1,6 +1,6 @@
 {{- printf "<?xml version='1.0' encoding='UTF-8'?>" | safeHTML }}
 {{- $posts := first 25 (partialCached "allposts" . "allposts") }}
-<rss xmlns:atom='http://www.w3.org/2005/Atom' xmlns:openSearch='http://a9.com/-/spec/opensearchrss/1.0/' xmlns:blogger='http://schemas.google.com/blogger/2008' xmlns:georss='http://www.georss.org/georss' xmlns:gd="http://schemas.google.com/g/2005" xmlns:thr='http://purl.org/syndication/thread/1.0' xmlns:media='http://search.yahoo.com/mrss/' version='2.0'>
+<rss xmlns:atom='http://www.w3.org/2005/Atom' xmlns:openSearch='http://a9.com/-/spec/opensearchrss/1.0/' xmlns:blogger='http://schemas.google.com/blogger/2008' xmlns:georss='http://www.georss.org/georss' xmlns:gd="http://schemas.google.com/g/2005" xmlns:thr='http://purl.org/syndication/thread/1.0' xmlns:media='http://search.yahoo.com/mrss/' xmlns:dynasage='https://blog.dynasage.com/ns/' version='2.0'>
 <channel>
 <atom:id>tag:blogger.com,1999:blog-346164806562578620</atom:id>
 <lastBuildDate>{{ (index $posts 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
@@ -28,6 +28,12 @@
 <author>noreply@blogger.com ({{ .Params.author }})</author>
 {{- with .Params.social_caption }}
 <media:description>{{ . }}</media:description>
+{{- end }}
+{{- /* Instagram's caption (longer, with hashtags; Make adds "Link in bio"); older posts use the
+       social caption. Line breaks as &#10;, or the minifier squeezes the blank line before the
+       hashtags. Make: 1.rssFields.`dynasage:instagram_caption`.value */}}
+{{- with .Params.instagram_caption | default .Params.social_caption }}
+<dynasage:instagram_caption>{{ replace (htmlEscape .) "\n" "&#10;" | safeHTML }}</dynasage:instagram_caption>
 {{- end }}
 {{- /* Enclosure = the 3:4 social artwork when the post has one (Make posts enclosures[1] to
        Threads/X/Facebook); the thumbnail stays the landscape lead image. Social images are
