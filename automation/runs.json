@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-19T19:09:04.362393+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/motorola-razr-flex-27-leaks-ahead-of.html",
+   "content/posts/2026/12/sony-patents-hint-at-ai-ray-tracing-for.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.3,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-19T19:09:11.083042+00:00"
+ },
+ {
   "started": "2026-12-19T12:24:23.267350+00:00",
   "result": "ok",
   "created": 1,

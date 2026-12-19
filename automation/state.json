@@ -189,38 +189,51 @@
    "file": "content/posts/2026/12/build-a-festive-ring-accelerator-for.html",
    "ai": "gemini",
    "title": "A Festive Ring Accelerator for the Holidays"
+  },
+  "https://www.macrumors.com/2026/12/19/amazons-super-saturday-sale/": {
+   "day": "2026-12-20",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidheadlines.com/2026/12/motorola-razr-flex-27-real-life-photos-leak.html": {
+   "day": "2026-12-20",
+   "file": "content/posts/2026/12/motorola-razr-flex-27-leaks-ahead-of.html",
+   "ai": "gemini",
+   "title": "Motorola Razr Flex 27 Real-Life Photos Leak With 'Invisible' Crease and Unique Finishes"
+  },
+  "https://mashable.com/tech/sony-playstation-patent-ai-ray-tracing": {
+   "day": "2026-12-20",
+   "file": "content/posts/2026/12/sony-patents-hint-at-ai-ray-tracing-for.html",
+   "ai": "gemini",
+   "title": "Two Sony patents potentially hint at how the next PlayStation could handle lighting"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-19",
-   "n": 2,
+   "day": "2026-12-20",
+   "n": 1,
    "until": 1797442014,
-   "last": 1797657803.7116518
+   "last": 1797707345.1853085
   },
   "gemini#2": {
-   "day": "2026-12-19",
-   "n": 2,
+   "day": "2026-12-20",
+   "n": 1,
    "until": 1797631972,
-   "last": 1797683063.9820964
+   "last": 1797707348.3195276
   },
   "gemini#3": {
-   "day": "2026-12-19",
-   "n": 1,
-   "until": 1797442008,
-   "last": 1797631672.658862
+   "day": "2026-12-20",
+   "n": 0,
+   "until": 1797442008
   },
   "gemini#4": {
-   "day": "2026-12-19",
-   "n": 1,
-   "until": 1797658100,
-   "last": 1797657799.116978
+   "day": "2026-12-20",
+   "n": 0,
+   "until": 1797658100
   },
   "gemini#5": {
-   "day": "2026-12-19",
-   "n": 1,
-   "until": 1797441990,
-   "last": 1797657800.9260228
+   "day": "2026-12-20",
+   "n": 0,
+   "until": 1797441990
   }
  }
 }
