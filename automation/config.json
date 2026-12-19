@@ -111,7 +111,7 @@
     {
       "name": "Hackaday",
       "url": "https://hackaday.com/blog/feed/",
-      "enabled": true,
+      "enabled": false,
       "reuse_allowed": true,
       "labels": [
         "DIY Hacks"
