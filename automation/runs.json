@@ -1,5 +1,16 @@
 [
  {
+  "started": "2026-12-20T12:30:34.965195+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "finished": "2026-12-20T12:30:34.990225+00:00"
+ },
+ {
   "started": "2026-12-20T05:13:16.118499+00:00",
   "result": "ok",
   "created": 1,
