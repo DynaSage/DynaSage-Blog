@@ -217,6 +217,12 @@
    "file": "content/posts/2026/12/lost-order-rpg-creators-detail-story.html",
    "ai": "gemini",
    "title": "'Think About It as a Season of TV,' Matsuno On Why Lost Order is a Live Service RPG | IGN Interview"
+  },
+  "https://mashable.com/tech/dec-20-microsoft-office-professional-2021-for-windows-lifetime-license": {
+   "day": "2026-12-20",
+   "file": "content/posts/2026/12/microsoft-office-2021-pro-deal-ends.html",
+   "ai": "gemini",
+   "title": "Today’s the last day to own MS Office 2021 Pro for just $29.97"
   }
  },
  "usage": {
@@ -246,8 +252,9 @@
   },
   "gemini#5": {
    "day": "2026-12-20",
-   "n": 0,
-   "until": 1797441990
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797743596.9586353
   }
  }
 }
