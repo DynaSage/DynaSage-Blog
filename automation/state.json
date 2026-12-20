@@ -223,38 +223,51 @@
    "file": "content/posts/2026/12/microsoft-office-2021-pro-deal-ends.html",
    "ai": "gemini",
    "title": "Today’s the last day to own MS Office 2021 Pro for just $29.97"
+  },
+  "https://www.androidheadlines.com/2026/12/us-blacklists-47-entities-ai-chip-smuggling-japan.html": {
+   "day": "2026-12-21",
+   "file": "content/posts/2026/12/us-trade-blacklist-adds-47-entities.html",
+   "ai": "gemini",
+   "title": "US Blacklists 47 Entities, Including Three Japan AI Companies, to Trade Blacklist Over Chip Smuggling"
+  },
+  "https://mashable.com/tech/dec-20-best-amazon-super-sunday-sony-xm4c-headphones-deal": {
+   "day": "2026-12-21",
+   "skipped": "promo: \\bonly \\$\\d"
+  },
+  "https://www.ign.com/articles/gta-6-has-given-a-spark-to-the-whole-industry-says-bioshock-and-judas-creator-ken-levine": {
+   "day": "2026-12-21",
+   "file": "content/posts/2026/12/gta-6-praised-as-true-next-gen-title-by.html",
+   "ai": "gemini",
+   "title": "GTA 6 Has \"Given a Spark to the Whole Industry,\" Says BioShock and Judas Creator Ken Levine"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-20",
+   "day": "2026-12-21",
    "n": 1,
    "until": 1797442014,
-   "last": 1797707345.1853085
+   "last": 1797794570.052075
   },
   "gemini#2": {
-   "day": "2026-12-20",
+   "day": "2026-12-21",
    "n": 1,
    "until": 1797631972,
-   "last": 1797707348.3195276
+   "last": 1797794573.24576
   },
   "gemini#3": {
-   "day": "2026-12-20",
-   "n": 1,
-   "until": 1797442008,
-   "last": 1797724485.0135126
+   "day": "2026-12-21",
+   "n": 0,
+   "until": 1797442008
   },
   "gemini#4": {
-   "day": "2026-12-20",
-   "n": 1,
-   "until": 1797658100,
-   "last": 1797724488.3500335
+   "day": "2026-12-21",
+   "n": 0,
+   "until": 1797658100
   },
   "gemini#5": {
-   "day": "2026-12-20",
-   "n": 1,
-   "until": 1797441990,
-   "last": 1797743596.9586353
+   "day": "2026-12-21",
+   "n": 0,
+   "until": 1797441990
   }
  }
 }

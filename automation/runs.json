@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-20T19:22:49.591836+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/us-trade-blacklist-adds-47-entities.html",
+   "content/posts/2026/12/gta-6-praised-as-true-next-gen-title-by.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-20T19:22:58.518468+00:00"
+ },
+ {
   "started": "2026-12-20T12:30:34.965195+00:00",
   "result": "ok",
   "created": 0,
