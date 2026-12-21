@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-21T21:07:51.799357+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/apple-s-best-products-of-2026-top-picks.html",
+   "content/posts/2026/12/google-messages-is-removing-its-sms.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-21T21:08:02.967067+00:00"
+ },
+ {
   "started": "2026-12-21T10:46:04.373844+00:00",
   "result": "ok",
   "created": 1,

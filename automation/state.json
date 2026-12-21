@@ -269,38 +269,47 @@
    "file": "content/posts/2026/12/best-smartwatches-of-2026-top-picks.html",
    "ai": "gemini",
    "title": "The 5 best smartwatches of 2026: Comparing the latest models from Apple, Google, and Samsung"
+  },
+  "https://www.macrumors.com/2026/12/21/apple-2026-product-of-the-year/": {
+   "day": "2026-12-22",
+   "file": "content/posts/2026/12/apple-s-best-products-of-2026-top-picks.html",
+   "ai": "gemini",
+   "title": "Apple's 2026 Product of the Year"
+  },
+  "https://www.androidheadlines.com/2026/12/google-messages-warns-users-that-its-sms-only-setting-is-going-away.html": {
+   "day": "2026-12-22",
+   "file": "content/posts/2026/12/google-messages-is-removing-its-sms.html",
+   "ai": "gemini",
+   "title": "Google Messages Warns Users That Its SMS-Only Setting Is Going Away"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-21",
+   "day": "2026-12-22",
    "n": 1,
    "until": 1797442014,
-   "last": 1797794570.052075
+   "last": 1797887272.4867132
   },
   "gemini#2": {
-   "day": "2026-12-21",
+   "day": "2026-12-22",
    "n": 1,
    "until": 1797631972,
-   "last": 1797794573.24576
+   "last": 1797887277.9613688
   },
   "gemini#3": {
-   "day": "2026-12-21",
-   "n": 1,
-   "until": 1797442008,
-   "last": 1797812868.4888053
+   "day": "2026-12-22",
+   "n": 0,
+   "until": 1797442008
   },
   "gemini#4": {
-   "day": "2026-12-21",
-   "n": 1,
-   "until": 1797658100,
-   "last": 1797812871.4489148
+   "day": "2026-12-22",
+   "n": 0,
+   "until": 1797658100
   },
   "gemini#5": {
-   "day": "2026-12-21",
-   "n": 1,
-   "until": 1797441990,
-   "last": 1797849965.3535109
+   "day": "2026-12-22",
+   "n": 0,
+   "until": 1797441990
   }
  }
 }
