@@ -263,6 +263,12 @@
    "file": "content/posts/2026/12/ios-27-3-released-with-siri-ai-upgrades.html",
    "ai": "gemini",
    "title": "Top Stories: iOS 27.3 Released, iOS 27.4 Beta, Apple Watch Redesigns, and More"
+  },
+  "https://mashable.com/article/best-smartwatches-2026-tested-reviewed": {
+   "day": "2026-12-21",
+   "file": "content/posts/2026/12/best-smartwatches-of-2026-top-picks.html",
+   "ai": "gemini",
+   "title": "The 5 best smartwatches of 2026: Comparing the latest models from Apple, Google, and Samsung"
   }
  },
  "usage": {
@@ -292,8 +298,9 @@
   },
   "gemini#5": {
    "day": "2026-12-21",
-   "n": 0,
-   "until": 1797441990
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797849965.3535109
   }
  }
 }
