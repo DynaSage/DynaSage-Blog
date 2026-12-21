@@ -239,6 +239,30 @@
    "file": "content/posts/2026/12/gta-6-praised-as-true-next-gen-title-by.html",
    "ai": "gemini",
    "title": "GTA 6 Has \"Given a Spark to the Whole Industry,\" Says BioShock and Judas Creator Ken Levine"
+  },
+  "https://www.ign.com/articles/best-deals-for-december-20-2026": {
+   "day": "2026-12-21",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.macrumors.com/2026/12/19/apple-store-king-of-prussia-renovations/": {
+   "day": "2026-12-21",
+   "skipped": "too short"
+  },
+  "https://www.androidheadlines.com/2026/12/tp-link-systems-changes-us-name-to-arqorem.html": {
+   "day": "2026-12-21",
+   "file": "content/posts/2026/12/tp-link-us-business-rebrands-as-arqorem.html",
+   "ai": "gemini",
+   "title": "TP-Link’s US Business Rebrands as Arqorem to Distance Itself From Chinese Ties Amid Router Ban"
+  },
+  "https://mashable.com/tech/dec-20-best-amazon-super-sunday-kindle-paperwhite-deal": {
+   "day": "2026-12-21",
+   "skipped": "promo: \\bonly \\$\\d"
+  },
+  "https://www.macrumors.com/2026/12/19/top-stories-ios-27-3-released/": {
+   "day": "2026-12-21",
+   "file": "content/posts/2026/12/ios-27-3-released-with-siri-ai-upgrades.html",
+   "ai": "gemini",
+   "title": "Top Stories: iOS 27.3 Released, iOS 27.4 Beta, Apple Watch Redesigns, and More"
   }
  },
  "usage": {
@@ -256,13 +280,15 @@
   },
   "gemini#3": {
    "day": "2026-12-21",
-   "n": 0,
-   "until": 1797442008
+   "n": 1,
+   "until": 1797442008,
+   "last": 1797812868.4888053
   },
   "gemini#4": {
    "day": "2026-12-21",
-   "n": 0,
-   "until": 1797658100
+   "n": 1,
+   "until": 1797658100,
+   "last": 1797812871.4489148
   },
   "gemini#5": {
    "day": "2026-12-21",

@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-21T00:27:47.478344+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/tp-link-us-business-rebrands-as-arqorem.html",
+   "content/posts/2026/12/ios-27-3-released-with-siri-ai-upgrades.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-21T00:27:54.032072+00:00"
+ },
+ {
   "started": "2026-12-20T19:22:49.591836+00:00",
   "result": "ok",
   "created": 2,
