@@ -293,6 +293,16 @@
    "file": "content/posts/2026/12/samsung-health-is-preparing.html",
    "ai": "gemini",
    "title": "Samsung Health Is Preparing a Major Upgrade for Women's Health Tracking"
+  },
+  "https://www.macrumors.com/2026/12/22/arc-browser-shuts-down-today/": {
+   "day": "2026-12-22",
+   "skipped": "too short"
+  },
+  "https://mashable.com/tech/wired-earbuds-bose-sony-trend": {
+   "day": "2026-12-22",
+   "file": "content/posts/2026/12/wired-earbuds-return-as-major-audio.html",
+   "ai": "gemini",
+   "title": "Wired earbuds have been back for years. Audio brands are finally starting to capitalize on the opportunity."
   }
  },
  "usage": {
@@ -322,8 +332,9 @@
   },
   "gemini#5": {
    "day": "2026-12-22",
-   "n": 0,
-   "until": 1797441990
+   "n": 1,
+   "until": 1797441990,
+   "last": 1797935043.0528722
   }
  }
 }
