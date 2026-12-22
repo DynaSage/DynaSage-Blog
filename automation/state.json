@@ -303,38 +303,54 @@
    "file": "content/posts/2026/12/wired-earbuds-return-as-major-audio.html",
    "ai": "gemini",
    "title": "Wired earbuds have been back for years. Audio brands are finally starting to capitalize on the opportunity."
+  },
+  "https://www.macrumors.com/2026/12/22/apple-revised-ios-27-4-beta/": {
+   "day": "2026-12-23",
+   "file": "content/posts/2026/12/apple-releases-revised-ios-27-4.html",
+   "ai": "gemini",
+   "title": "Apple Seeds Revised First Betas of iOS 27.4 and More"
+  },
+  "https://www.androidheadlines.com/2026/12/google-wallet-dedicated-offers-section.html": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bcoupons?\\b"
+  },
+  "https://mashable.com/tech/nvidia-jensen-huang-ces-2027-appearance": {
+   "day": "2026-12-23",
+   "file": "content/posts/2026/12/nvidia-ceo-jensen-huang-to-attend-ces.html",
+   "ai": "gemini",
+   "title": "Jensen Huang will attend CES 2027 following Nvidia scandal"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-22",
+   "day": "2026-12-23",
    "n": 1,
-   "until": 1797442014,
-   "last": 1797887272.4867132
+   "until": 1797967763,
+   "last": 1797967462.8696182
   },
   "gemini#2": {
-   "day": "2026-12-22",
+   "day": "2026-12-23",
    "n": 1,
-   "until": 1797631972,
-   "last": 1797887277.9613688
+   "until": 1797967764,
+   "last": 1797967463.2055624
   },
   "gemini#3": {
-   "day": "2026-12-22",
-   "n": 1,
+   "day": "2026-12-23",
+   "n": 2,
    "until": 1797442008,
-   "last": 1797907379.277825
+   "last": 1797967475.754823
   },
   "gemini#4": {
-   "day": "2026-12-22",
+   "day": "2026-12-23",
    "n": 1,
-   "until": 1797658100,
-   "last": 1797907389.2810447
+   "until": 1797967773,
+   "last": 1797967472.5165162
   },
   "gemini#5": {
-   "day": "2026-12-22",
+   "day": "2026-12-23",
    "n": 1,
-   "until": 1797441990,
-   "last": 1797935043.0528722
+   "until": 1797967775,
+   "last": 1797967473.6705153
   }
  }
 }
