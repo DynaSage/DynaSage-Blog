@@ -281,6 +281,18 @@
    "file": "content/posts/2026/12/google-messages-is-removing-its-sms.html",
    "ai": "gemini",
    "title": "Google Messages Warns Users That Its SMS-Only Setting Is Going Away"
+  },
+  "https://www.macrumors.com/2026/12/21/meta-muse-network/": {
+   "day": "2026-12-22",
+   "file": "content/posts/2026/12/meta-muse-network-lets-ai-assistants.html",
+   "ai": "gemini",
+   "title": "Your Meta Muse Can Now Make Plans With Your Friend's Muse"
+  },
+  "https://www.androidheadlines.com/2026/12/samsung-health-is-preparing-a-major-upgrade-for-womens-health-tracking.html": {
+   "day": "2026-12-22",
+   "file": "content/posts/2026/12/samsung-health-is-preparing.html",
+   "ai": "gemini",
+   "title": "Samsung Health Is Preparing a Major Upgrade for Women's Health Tracking"
   }
  },
  "usage": {
@@ -298,13 +310,15 @@
   },
   "gemini#3": {
    "day": "2026-12-22",
-   "n": 0,
-   "until": 1797442008
+   "n": 1,
+   "until": 1797442008,
+   "last": 1797907379.277825
   },
   "gemini#4": {
    "day": "2026-12-22",
-   "n": 0,
-   "until": 1797658100
+   "n": 1,
+   "until": 1797658100,
+   "last": 1797907389.2810447
   },
   "gemini#5": {
    "day": "2026-12-22",
