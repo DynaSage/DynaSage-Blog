@@ -349,7 +349,7 @@ async function editView(f) {
   };
   drawToolbar(); updateToolbar();
   /* find / replace in HTML view */
-  const openFind = rep => { $('#findbar').hidden = false; $('#fr').hidden = $('#frep').hidden = $('#frall').hidden = !rep; $('#fq').focus(); };
+  const openFind = rep => { if ($('#findbar').hidden) slide($('#findbar'), true); $('#fr').hidden = $('#frep').hidden = $('#frall').hidden = !rep; $('#fq').focus(); };
   const findNext = () => {
     const q = $('#fq').value; if (!q) return false;
     let i = htmlbox.value.toLowerCase().indexOf(q.toLowerCase(), htmlbox.selectionEnd);
@@ -362,7 +362,7 @@ async function editView(f) {
   $('#fnext').onclick = findNext; $('#fq').onkeydown = e => { if (e.key === 'Enter') findNext(); };
   $('#frep').onclick = () => { const q = $('#fq').value; if (htmlbox.value.slice(htmlbox.selectionStart, htmlbox.selectionEnd).toLowerCase() === q.toLowerCase() && q) { document.execCommand('insertText', false, $('#fr').value); renderHL(); } findNext(); };
   $('#frall').onclick = () => { const q = $('#fq').value; if (!q) return; const n = htmlbox.value.split(q).length - 1; htmlbox.value = htmlbox.value.split(q).join($('#fr').value); renderHL(); snack(n + ' replaced'); };
-  $('#fclose').onclick = () => { $('#findbar').hidden = true; };
+  $('#fclose').onclick = () => slide($('#findbar'), false);
   /* image upload */
   $('#imgfile').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;

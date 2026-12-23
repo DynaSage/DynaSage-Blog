@@ -291,6 +291,30 @@ async function confirmBox(text, okLabel = 'OK', title) {
   return !!(await dialog({ title, small: true, body: `<p class="dtxt">${esc(text)}</p>`, actions: [{ label: 'Cancel', value: false }, { label: okLabel, value: true, acc: true }] }));
 }
 /* form bits */
+/* Everything that slides open or shut uses this: height (and padding) with a fade, in the page's easing.
+   el is shown with el.hidden = false before and hidden again after closing; done(open) runs at the end.
+   Instant when the system asks for less motion. A second call mid-way turns it round smoothly. */
+function slide(el, open, done) {
+  if (!el) return;
+  if (el._anim) el._anim.cancel();
+  const fin = () => { el._anim = null; el.style.overflow = ''; if (!open) el.hidden = true; if (done) done(open); };
+  if (!el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.hidden = !open; if (done) done(open); return; }
+  el.hidden = false;
+  const cs = getComputedStyle(el), full = { height: el.scrollHeight + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 };
+  const none = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+  el.style.overflow = 'hidden';
+  const a = el._anim = el.animate(open ? [none, full] : [full, none], { duration: Math.min(380, 200 + el.scrollHeight / 12), easing: 'cubic-bezier(.2,0,0,1)' });
+  a.onfinish = fin;
+}
+/* every <details> (Stats rows): slide its content instead of the browser's jump */
+document.addEventListener('click', e => {
+  const sum = e.target.closest('details>summary'); if (!sum) return;
+  const d = sum.parentNode, body = [...d.children].filter(c => c !== sum);
+  if (!body.length) return;
+  e.preventDefault();
+  if (!d.open) { d.open = true; body.forEach(b => slide(b, true)); }
+  else { let n = body.length; body.forEach(b => slide(b, false, () => { if (--n === 0) { d.open = false; body.forEach(x => { x.hidden = false; }); } })); }
+});
 function swHTML(id, on, dis) { return `<label class="sw"><input type="checkbox" id="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><span class="tr"></span><span class="th"></span></label>`; }
 /* Every text field: outlined, with its label in the field until there is text, then on the border (an example text keeps it there).
    o: type, textarea + rows, ph (example), max (with a counter), hint, dis, cls, trail (icon buttons in the field). A password gets an eye. */

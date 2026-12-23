@@ -180,10 +180,10 @@ async function themeEditHTML() {
   const orig = ta.value;
   leaveGuard = async () => ta.value === orig || confirmBox('Discard your changes to this file?', 'Discard');
   $('#tfSel').onclick = e => menu(e.currentTarget, THEME_FILES.map((t, i) => ({ label: t[0], value: i, on: i === fi })), async v => { if (ta.value !== orig && !await confirmBox('Discard your changes to this file?', 'Discard')) return; leaveGuard = null; view.tfile = v; themeEditHTML(); }, { width: 320 });
-  $('#tfFmt').onclick = () => { $('#findbar').hidden = false; $('#fq').focus(); };
+  $('#tfFmt').onclick = () => { if ($('#findbar').hidden) slide($('#findbar'), true); $('#fq').focus(); };
   const findNext = () => { const q = $('#fq').value.toLowerCase(); if (!q) return; let i = ta.value.toLowerCase().indexOf(q, ta.selectionEnd); if (i < 0) i = ta.value.toLowerCase().indexOf(q); if (i < 0) return snack('No results');
     ta.focus(); ta.setSelectionRange(i, i + q.length); const ln = ta.value.slice(0, i).split('\n').length; const el = $(`.l[data-n="${ln}"]`, hl); if (el) el.scrollIntoView({ block: 'center' }); };
-  $('#fnext').onclick = findNext; $('#fq').onkeydown = e => { if (e.key === 'Enter') findNext(); }; $('#fclose').onclick = () => { $('#findbar').hidden = true; };
+  $('#fnext').onclick = findNext; $('#fq').onkeydown = e => { if (e.key === 'Enter') findNext(); }; $('#fclose').onclick = () => slide($('#findbar'), false);
   $('#tfSave').onclick = async () => {
     if (ta.value === orig) return snack('No changes');
     try { await commit([{ path: THEME_FILES[fi][1], text: ta.value }], 'Theme: edit ' + THEME_FILES[fi][1]); leaveGuard = null; snack('Saved. If a template has an error the blog will not rebuild; you will see a message.', 6000); themeEditHTML(); }
@@ -271,14 +271,6 @@ async function automationView() {
     ${addBtn('fadd', 'Add feed')}
     </div>
     <hr class="sep">
-    <div class="pghead sub opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><h3>Recent runs</h3>${ic('expand_more', 'chev')}</div>
-    <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
-    <div class="foldb"${autoFold.runs ? '' : ' hidden'}>
-    <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
-      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
-    <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
-    </div>
-    <hr class="sep">
     <div class="pghead sub opens" id="release" data-fold="release" role="button" tabindex="0" aria-expanded="${autoFold.release}"><h3>Staged release</h3>${ic('expand_more', 'chev')}</div>
     <div class="foldb"${autoFold.release ? '' : ' hidden'}>
     <p class="dtxt">Publish, no-index or hide many posts at once. A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</p>
@@ -289,7 +281,15 @@ async function automationView() {
       ${mfHTML('rlabel', 'Only posts with this label (optional)', '')}${mfHTML('rlist', 'Only addresses listed in a repository file (optional)', '', { ph: 'automation/release-list.txt' })}
       ${mfHTML('rlimit', 'Maximum number of posts (newest first, 0 = no limit)', '0', { type: 'number' })}
       <div class="mrow"><span class="lbl">Dry run (only report what would change)</span>${swHTML('rdry', true)}</div>
-      <button class="fbtn" id="rgo" style="margin-top:12px">${ic('rocket_launch')}Run</button></div></div></div>`);
+      <button class="fbtn" id="rgo" style="margin-top:12px">${ic('rocket_launch')}Run</button></div></div>
+    <hr class="sep">
+    <div class="pghead sub opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><h3>Recent runs</h3>${ic('expand_more', 'chev')}</div>
+    <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
+    <div class="foldb"${autoFold.runs ? '' : ' hidden'}>
+    <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
+      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+    <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
+    </div></div>`);
   wireFields($('#main'));
   const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
   aiWire(c, ai, saveConf);

@@ -67,7 +67,7 @@ async function aiSaveNames(changes) {
 }
 /* a row that opens and closes the part after it */
 function aiFold(head, body, then) {
-  head.onclick = () => { body.hidden = !body.hidden; head.setAttribute('aria-expanded', !body.hidden); if (then) then(!body.hidden); };
+  head.onclick = () => { const open = head.getAttribute('aria-expanded') !== 'true'; head.setAttribute('aria-expanded', open); if (then) then(open); slide(body, open); };
   head.onkeydown = e => { if (e.target === head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); head.onclick(); } };
 }
 let aiOpen = false;
@@ -195,7 +195,7 @@ async function aiDialog(id, c, d, saveConf) {
         wireRow(box.lastElementChild); wireFields(box.lastElementChild); $('input', box.lastElementChild).focus();
       };
       const fold = $('[data-keys-fold]', sc); if (fold) aiFold(fold, $('.fb', sc));
-      $$('[data-edkey]', sc).forEach(b => b.onclick = () => { const p = $(`[data-edit="${b.dataset.edkey}"]`, sc); p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); if (!p.hidden) $('input', p).focus(); });
+      $$('[data-edkey]', sc).forEach(b => b.onclick = () => { const p = $(`[data-edit="${b.dataset.edkey}"]`, sc); const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); slide(p, open); if (open) $('input', p).focus(); });
       slots.forEach(n => { const i = $('#ain' + n, sc); i.addEventListener('input', () => { $(`[data-slot="${n}"] .who`, sc).textContent = i.value.trim() || 'Key ' + n; }); }); // shown right away, kept only on Save
       $$('[data-rmkey]', sc).forEach(b => b.onclick = async () => {
         const n = +b.dataset.rmkey;
