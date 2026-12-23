@@ -782,6 +782,10 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 .pghead h1,.pghead h3{flex:1;min-width:0;margin:0}
 .pghead .ib,.pghead .mbtn{margin-top:-2px;margin-bottom:-2px}
 .pghead.sub{margin-bottom:12px}.pghead.sub h3{font:400 20px/28px var(--head)}.pghead.sub h3 span{color:var(--muted)}
+/* a section heading that opens and closes what is under it (Automation: Feeds, Recent runs), with the chevron of a settings row */
+.pghead.opens{cursor:pointer}.pghead.sub.opens{flex-wrap:nowrap}.pghead.sub.opens h3{flex:1}
+.pghead.opens .chev{flex:none;width:24px;height:24px;margin-right:12px;color:var(--muted)}
+.pghead.opens:focus-visible{outline-offset:4px}
 .phead{padding:0}
 .set.in{margin:0;padding:0;max-width:none}
 /* phones: the controls of a section heading go under it, the selection bar keeps to the screen */

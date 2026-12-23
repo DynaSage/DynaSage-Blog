@@ -422,7 +422,7 @@ function shell(inner, o = {}) {
     { label: 'Staged release', icon: 'rocket_launch', value: 'release' }, { label: 'Automation', icon: 'autorenew', value: 'automation' }, { sep: 1 },
     { label: 'GitHub repository', icon: 'code', value: 'gh' }, { label: 'Site builds', icon: 'refresh', value: 'builds' },
     { label: 'GoatCounter', icon: 'bar_chart', value: 'gc' }, { label: 'Disqus', icon: 'comment', value: 'dq' }],
-    v => ({ release: () => { location.hash = 'automation'; }, automation: () => { location.hash = 'automation'; },
+    v => ({ release: () => { autoFold.release = autoFold.jump = true; if (location.hash === '#automation') automationView(); else location.hash = 'automation'; }, automation: () => { location.hash = 'automation'; },
       gh: () => window.open(`https://github.com/${cfg.owner}/${cfg.repo}`, '_blank'), builds: () => window.open(`https://github.com/${cfg.owner}/${cfg.repo}/actions`, '_blank'),
       gc: () => window.open('https://dynasage.goatcounter.com', '_blank'), dq: () => window.open('https://dopesatan.disqus.com/admin/moderate/', '_blank') })[v](), { alignRight: true, width: 240 });
   $('#avBtn').onclick = e => menu(e.currentTarget, [{ head: me ? (me.name || me.login) : '' }, { head: me ? '@' + me.login + ' · ' + cfg.owner + '/' + cfg.repo : '' }, { sep: 1 },

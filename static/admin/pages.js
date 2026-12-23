@@ -209,7 +209,8 @@ async function readingView() {
 }
 
 /* ====================================================================== Automation (the one addition to Blogger) + staged release */
-let rulesOpen = false; /* the Content rules fold stays open across a save (the view redraws) */
+let rulesOpen = false; /* the folds stay open across a save (the view redraws) */
+const autoFold = { feeds: false, runs: false, release: false, jump: false }; /* jump: the apps menu asked for Staged release */
 async function automationView() {
   loading();
   const [conf, runsF, ai, runs, idx] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
@@ -223,7 +224,7 @@ async function automationView() {
   const health = (() => {
     if (!log.length) return { c: 'var(--muted)', icon: 'info', t: 'No runs yet.' };
     if (log[0].result === 'halted') { const mb = log[0].deployed_mb != null ? log[0].deployed_mb : log[0].size_mb;
-      return { c: 'var(--danger)', icon: 'error',
+      return { c: 'var(--danger)', icon: 'error_outline',
         t: 'Posting paused: the site is near its storage limit' + (mb != null ? ` (${Math.round(mb)} MB)` : '') }; }
     const lastPost = log.find(r => r.created > 0);
     const since = lastPost ? Math.round((Date.now() - new Date(lastPost.started)) / 36e5) : null;
@@ -233,7 +234,7 @@ async function automationView() {
     const bad = fails >= 3 || (lastPost && since > 48) || (!lastPost && log.length >= 3);
     const warn = !bad && (fails >= 1 || (lastPost && since > 26));
     return { c: bad ? 'var(--danger)' : warn ? 'var(--warn)' : 'var(--accent)',
-      icon: bad ? 'error' : warn ? 'warning' : 'check_circle', t: parts.join(' · ') };
+      icon: bad ? 'error_outline' : warn ? 'warning' : 'done', t: parts.join(' · ') };
   })();
   shell(`<div class="pg">
     <h1>Automation</h1>
@@ -257,24 +258,29 @@ async function automationView() {
       <div class="sr" data-a="config"><div class="txt"><div class="k">All automation settings</div><div class="v">automation/config.json</div></div></div>
       <div class="sr" data-a="run"><div class="txt"><div class="k lnk">${P ? 'Post one now' : 'Run now'}</div>${P ? '<div class="v">Picks the best story waiting and posts it now, whatever the posting times</div>' : ''}</div></div>
     </section></div>
-    <hr class="sep">
+    ${queue.length || c.mode !== 'publish' ? `<hr class="sep">
     <div class="pghead sub"><h3>Review queue <span>(${queue.length})</span></h3>
       ${queue.length ? `<button class="mbtn" id="qAll">Select all</button><button class="mbtn" id="qApprove">Approve selected</button><button class="mbtn" id="qReject" style="color:var(--danger)">Reject selected</button>` : ''}</div>
     ${queue.slice(0, 100).map(x => `<div class="crow" style="align-items:center"><label class="radio pick"><input type="checkbox" class="qsel" data-f="${esc(x.f)}"></label><div class="cb2"><div class="who"><a href="#edit/${encodeURIComponent(x.f)}">${esc(x.t)}</a></div><div class="meta">${esc(shortDate(x.d))} · ${esc((x.l || []).join(', '))}</div></div>
-      <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}
+      <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}` : ''}
     <hr class="sep">
-    <div class="pghead sub"><h3>Feeds</h3></div>
-    ${c.feeds.map((f, i) => `<div class="crow feed"><div class="cb2"><div class="who">${esc(f.name)}</div><div class="meta" style="overflow-wrap:anywhere">${esc(f.url)}</div>${P ? `<div class="meta">${(f.pillars || []).length ? 'For: ' + esc(f.pillars.map(pName).join(', ')) : 'For: every kind of post'}</div>` : ''}${(f.labels || []).length ? `<div class="meta">Labels: ${esc(f.labels.join(', '))}</div>` : ''}<div class="meta">${f.reuse_allowed ? 'Source allows republishing' : '<span style="color:var(--warn)">Source does not allow republishing: short summaries with commentary and a link only</span>'}</div></div>
+    <div class="pghead sub opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><h3>Feeds <span>(${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off)</span></h3>${ic('expand_more', 'chev')}</div>
+    <div class="foldb"${autoFold.feeds ? '' : ' hidden'}>
+    ${c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="crow feed"><div class="cb2"><div class="who">${esc(f.name)}</div><div class="meta" style="overflow-wrap:anywhere">${esc(f.url)}</div>${P ? `<div class="meta">${(f.pillars || []).length ? 'For: ' + esc(f.pillars.map(pName).join(', ')) : 'For: every kind of post'}</div>` : ''}${(f.labels || []).length ? `<div class="meta">Labels: ${esc(f.labels.join(', '))}</div>` : ''}<div class="meta">${f.reuse_allowed ? 'Source allows republishing' : '<span style="color:var(--warn)">Source does not allow republishing: short summaries with commentary and a link only</span>'}</div></div>
       <div class="cacts">${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fedit="${i}" title="Edit">${ic('edit')}</button><button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div></div>`).join('')}
     ${addBtn('fadd', 'Add feed')}
+    </div>
     <hr class="sep">
-    <div class="pghead sub"><h3>Recent runs</h3></div>
+    <div class="pghead sub opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><h3>Recent runs</h3>${ic('expand_more', 'chev')}</div>
     <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
+    <div class="foldb"${autoFold.runs ? '' : ' hidden'}>
     <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
-      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.pillars ? ` <span style="color:var(--muted)">${esc(Object.keys(r.pillars).map(pName).join(', '))}</span>` : ''}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
+    </div>
     <hr class="sep">
-    <div class="pghead sub" id="release"><h3>Staged release</h3></div>
+    <div class="pghead sub opens" id="release" data-fold="release" role="button" tabindex="0" aria-expanded="${autoFold.release}"><h3>Staged release</h3>${ic('expand_more', 'chev')}</div>
+    <div class="foldb"${autoFold.release ? '' : ' hidden'}>
     <p class="dtxt">Publish, no-index or hide many posts at once. A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</p>
     <div style="max-width:520px">
       ${ctlHTML('raction', 'Action', '<select id="raction"><option value="published">Publish (indexed)</option><option value="noindex">Publish with no-index</option><option value="hidden">Hide</option></select>')}
@@ -283,10 +289,12 @@ async function automationView() {
       ${mfHTML('rlabel', 'Only posts with this label (optional)', '')}${mfHTML('rlist', 'Only addresses listed in a repository file (optional)', '', { ph: 'automation/release-list.txt' })}
       ${mfHTML('rlimit', 'Maximum number of posts (newest first, 0 = no limit)', '0', { type: 'number' })}
       <div class="mrow"><span class="lbl">Dry run (only report what would change)</span>${swHTML('rdry', true)}</div>
-      <button class="fbtn" id="rgo" style="margin-top:12px">${ic('rocket_launch')}Run</button></div></div>`);
+      <button class="fbtn" id="rgo" style="margin-top:12px">${ic('rocket_launch')}Run</button></div></div></div>`);
   wireFields($('#main'));
   const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
   aiWire(c, ai, saveConf);
+  $$('[data-fold]').forEach(h => aiFold(h, $(`[data-fold="${h.dataset.fold}"] ~ .foldb`), o => { autoFold[h.dataset.fold] = o; }));
+  if (autoFold.jump) { autoFold.jump = false; $('#release').scrollIntoView({ block: 'start' }); }
   if ($('[data-rules-fold]')) aiFold($('[data-rules-fold]'), $('#rulesCard .srsub'), o => { rulesOpen = o; });
   $('#a-enabled').onchange = e => { c.enabled = e.target.checked; saveConf(c.enabled ? 'turn on' : 'turn off'); };
   $$('[data-a]').forEach(r => r.onclick = async e => {
