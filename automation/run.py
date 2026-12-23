@@ -9,7 +9,7 @@ posting times in config.json (post_times, IST). Standard library (+ Pillow for t
      and tips, free AI tools, security alerts); the pillar furthest behind its share gets the slot.
      Open-source projects are checked on GitHub (stars, license, activity) before writing.
   4. Rewrite with the AI providers that are on, sharing the work between them (providers.py)
-  5. Write content/posts/YYYY/MM/<slug>.html with a visible, nofollow source credit
+  5. Write content/posts/YYYY/MM/<slug>.html with a "Written by DynaSage" line and a visible, nofollow source credit
      (draft in "review" mode, published in "publish" mode), honouring the daily cap. The lead
      image is linked from the source (never stored); a post without a good on-topic image is skipped.
   6. Append a run record to automation/runs.json; exit non-zero on total failure
@@ -995,15 +995,17 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     main = sanitize(scrub_ai(ascii_punct(data["html"])))
     if pillar:
         main = keep_links(main, links)
-    # Source credit, same visible format the blog always used, plus rel=nofollow. A picture from
-    # another site than the article is credited to that site on its own line.
+    # Credit line: DynaSage wrote it, then the source article (rel=nofollow). A picture from another
+    # site than the article is credited to that site on the same line. (Older posts keep the old
+    # "from ... -via DynaSage" line; they are never rewritten.)
     pic_page = item.get("_photo_page") or ""
-    pic_credit = ("<br>\nimage: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
+    pic_credit = (" &middot; Image: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
                   % (html.escape(pic_page, quote=True), html.escape(host(pic_page)))
                   if pic_page and host(pic_page) != host(item["link"]) else "")
     body = img + main + (
-        "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s"
-        "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"]), pic_credit))
+        "\n<div class='source-credit'><br>\nWritten by <a href=\"https://blog.dynasage.com\">DynaSage</a><br>\n"
+        "Source: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s</div>\n"
+        % (src, html.escape(feed["name"]), pic_credit))
     text = strip_tags(body)
     # Social caption for the Facebook/Threads/X mirror, generated in the same AI call and exposed in
     # the RSS feed for Make: one hashtag, at most 240 characters so an X post stays within 280 once
