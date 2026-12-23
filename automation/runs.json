@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-23T01:27:37.604769+00:00",
+  "result": "ok",
+  "created": 2,
+  "files": [
+   "content/posts/2026/12/apple-health-119-lab-test-features.html",
+   "content/posts/2026/12/apple-may-give-iphone-18-a-camera.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "ai": {
+   "gemini": 2
+  },
+  "finished": "2026-12-23T01:27:46.919862+00:00"
+ },
+ {
   "started": "2026-12-22T19:24:21.924885+00:00",
   "result": "ok",
   "created": 2,

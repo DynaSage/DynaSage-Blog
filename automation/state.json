@@ -319,20 +319,32 @@
    "file": "content/posts/2026/12/nvidia-ceo-jensen-huang-to-attend-ces.html",
    "ai": "gemini",
    "title": "Jensen Huang will attend CES 2027 following Nvidia scandal"
+  },
+  "https://www.macrumors.com/2026/12/22/apple-health-lab-test-review/": {
+   "day": "2026-12-23",
+   "file": "content/posts/2026/12/apple-health-119-lab-test-features.html",
+   "ai": "gemini",
+   "title": "Apple Health's $119 Lab Test: What It Gets Right and Wrong"
+  },
+  "https://www.androidheadlines.com/2026/12/apple-may-give-iphone-18-a-camera-redesign-to-cut-costs.html": {
+   "day": "2026-12-23",
+   "file": "content/posts/2026/12/apple-may-give-iphone-18-a-camera.html",
+   "ai": "gemini",
+   "title": "Apple May Give iPhone 18 a Camera Redesign To Cut Costs"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-23",
-   "n": 1,
+   "n": 2,
    "until": 1797967763,
-   "last": 1797967462.8696182
+   "last": 1797989258.439967
   },
   "gemini#2": {
    "day": "2026-12-23",
-   "n": 1,
+   "n": 2,
    "until": 1797967764,
-   "last": 1797967463.2055624
+   "last": 1797989261.754658
   },
   "gemini#3": {
    "day": "2026-12-23",
