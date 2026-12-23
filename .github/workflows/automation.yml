@@ -4,7 +4,9 @@ name: Automation
 
 on:
   schedule:
-    - cron: "17 */3 * * *"        # every 3 hours
+    # A cheap check every 15 minutes; it only posts when one of the posting times in
+    # automation/config.json (post_times, IST) is due, so the times can be changed in admin.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -34,14 +36,26 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Is a posting time due?
+        # Manual runs (admin → Run now, Test providers) always go ahead.
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 automation/run.py --due
+          fi
+
       - name: Install Pillow (post artwork)
-        # automation/brandart.py draws each post's lead image and 3:4 social image. If this
-        # fails the run still posts, hotlinking the source photo as before.
+        if: steps.due.outputs.due == 'true'
+        # automation/brandart.py draws each post's 3:4 social image. Without Pillow a post
+        # cannot get its social image, so the run skips posting.
         continue-on-error: true
         run: python3 -m pip install --quiet --user --break-system-packages "pillow>=10"
 
       - name: Fetch, rewrite, write posts
         id: run
+        if: steps.due.outputs.due == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -164,13 +178,14 @@ jobs:
           CLOUDFLARE_AI_KEY_9: ${{ secrets.CLOUDFLARE_AI_KEY_9 }}
           CLOUDFLARE_AI_KEY_10: ${{ secrets.CLOUDFLARE_AI_KEY_10 }}
           FORCE_RUN: ${{ inputs.force }}
+          # Admin "Run now": post one now, whatever the posting times say.
+          RUN_NOW: ${{ github.event_name == 'workflow_dispatch' && !inputs.test }}
+          # Read-only GitHub API calls (checking a tool's repository: stars, licence, releases).
+          GITHUB_TOKEN: ${{ github.token }}
           TEST_PROVIDERS: ${{ inputs.test }}
           # Only a yes/no: artwork goes to the media repo when its deploy key exists, else into
           # static/images/auto/. The key itself is used by the next step, never by run.py.
           MEDIA_UPLOAD: ${{ secrets.MEDIA_DEPLOY_KEY != '' && '1' || '' }}
-          # Optional, free (pixabay.com/api/docs): stock photo for a post whose own photo cannot
-          # be used. Without it the fallback searches Openverse public-domain images instead.
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python3 automation/run.py
 
       - name: Upload artwork to the media repo (and drop old social images)
@@ -180,7 +195,7 @@ jobs:
         # posted them and nothing else uses them (automation/prune_media.py); blog images stay.
         # If the push fails, this run's images go into this repo instead (static/images/auto/)
         # and the new posts are pointed there, so a post never references a missing image.
-        if: always()
+        if: always() && steps.due.outputs.due == 'true'
         env:
           MEDIA_DEPLOY_KEY: ${{ secrets.MEDIA_DEPLOY_KEY }}
           MEDIA_REPO: ${{ vars.MEDIA_REPO || 'DynaSage/media' }}
@@ -236,7 +251,7 @@ jobs:
           done
 
       - name: Commit new posts and state (one commit per run)
-        if: always()
+        if: always() && steps.due.outputs.due == 'true'
         run: |
           git config user.name "dynasage-automation"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

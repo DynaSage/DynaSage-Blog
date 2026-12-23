@@ -214,6 +214,9 @@ async function automationView() {
   const [conf, runsF, ai, runs, idx] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
     gh(`${R()}/actions/workflows/automation.yml/runs?per_page=10`).catch(() => ({ workflow_runs: [] })), loadIndex()]);
   const c = conf ? JSON.parse(conf.text) : { feeds: [] };
+  /* the kinds of post (config "pillars"): tools, ai, alerts */
+  const P = c.pillars && Object.keys(c.pillars).length ? c.pillars : null, PK = P ? Object.keys(P) : [];
+  const pName = k => ({ tools: 'Free tools', ai: 'AI tools', alerts: 'Security alerts' })[k] || k;
   const log = runsF ? JSON.parse(runsF.text) : [];
   const queue = idx.filter(x => x.a && x.s === 'draft');
   const health = (() => {
@@ -237,10 +240,18 @@ async function automationView() {
       <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">Fetch the feeds below on a schedule and write posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
       <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
       <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
+      ${P ? `<div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
+      <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%`).join(' · '))}${P.alerts && P.alerts.max_per_day ? esc(`, at most ${P.alerts.max_per_day} alert a day`) : ''}</div></div></div>
+      <div class="sr" data-a="pillar"><div class="txt"><div class="k">What each kind of post covers</div><div class="v">${esc(PK.map(k => `${pName(k)} (${P[k].label || k})`).join(' · '))}: topics, image tag and how each is written</div></div></div>
+      <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>` : ''}
       <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
+      ${P ? `<div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
+      <div class="sr" data-a="image"><div class="txt"><div class="k">Image quality</div><div class="v">Landscape, at least ${esc(c.image_min_width || 1200)} px wide. A story without such an image is skipped</div></div></div>
+      <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source tools</div><div class="v">Up to ${esc(Number(c.max_stars || 10000).toLocaleString())} GitHub stars${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger tool${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. A tool is never posted twice</div></div></div>
+      <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>` : ''}
       ${aiCard(c, ai)}
       <div class="sr" data-a="config"><div class="txt"><div class="k">All automation settings</div><div class="v">automation/config.json</div></div></div>
-      <div class="sr" data-a="run"><div class="txt"><div class="k lnk">Run now</div></div></div>
+      <div class="sr" data-a="run"><div class="txt"><div class="k lnk">${P ? 'Post one now' : 'Run now'}</div>${P ? '<div class="v">Picks the best story waiting and posts it now, whatever the posting times</div>' : ''}</div></div>
     </section></div>
     <hr class="sep">
     <div class="pghead sub"><h3>Review queue <span>(${queue.length})</span></h3>
@@ -249,14 +260,14 @@ async function automationView() {
       <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}
     <hr class="sep">
     <div class="pghead sub"><h3>Feeds</h3></div>
-    ${c.feeds.map((f, i) => `<div class="crow feed"><div class="cb2"><div class="who">${esc(f.name)}</div><div class="meta" style="overflow-wrap:anywhere">${esc(f.url)}</div>${(f.labels || []).length ? `<div class="meta">Labels: ${esc(f.labels.join(', '))}</div>` : ''}<div class="meta">${f.reuse_allowed ? 'Source allows republishing' : '<span style="color:var(--warn)">Source does not allow republishing: short summaries with commentary and a link only</span>'}</div></div>
+    ${c.feeds.map((f, i) => `<div class="crow feed"><div class="cb2"><div class="who">${esc(f.name)}</div><div class="meta" style="overflow-wrap:anywhere">${esc(f.url)}</div>${P ? `<div class="meta">${(f.pillars || []).length ? 'For: ' + esc(f.pillars.map(pName).join(', ')) : 'For: every kind of post'}</div>` : ''}${(f.labels || []).length ? `<div class="meta">Labels: ${esc(f.labels.join(', '))}</div>` : ''}<div class="meta">${f.reuse_allowed ? 'Source allows republishing' : '<span style="color:var(--warn)">Source does not allow republishing: short summaries with commentary and a link only</span>'}</div></div>
       <div class="cacts">${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fedit="${i}" title="Edit">${ic('edit')}</button><button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div></div>`).join('')}
     ${addBtn('fadd', 'Add feed')}
     <hr class="sep">
     <div class="pghead sub"><h3>Recent runs</h3></div>
     <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
     <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
-      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.pillars ? ` <span style="color:var(--muted)">${esc(Object.keys(r.pillars).map(pName).join(', '))}</span>` : ''}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
     <hr class="sep">
     <div class="pghead sub" id="release"><h3>Staged release</h3></div>
@@ -279,10 +290,52 @@ async function automationView() {
     if (a === 'enabled') { $('#a-enabled').checked = !$('#a-enabled').checked; $('#a-enabled').onchange({ target: $('#a-enabled') }); }
     if (a === 'mode') { const v = await choiceDialog('New posts', [['review', 'Save as drafts for review'], ['publish', 'Publish automatically']], c.mode || 'review'); if (v) { c.mode = v; saveConf('mode ' + v); } }
     if (a === 'cap') { const v = await textDialog('Posts per day (maximum)', String(c.daily_cap), { type: 'number' }); if (v != null && parseInt(v, 10) >= 0) { c.daily_cap = parseInt(v, 10); saveConf('daily cap ' + v); } }
+    if (a === 'times') { const v = await textDialog('Posting times (IST)', (c.post_times || []).join(', '), { ph: '08:00, 12:30, 18:00', intro: 'One post at each time, in India time (24-hour, separated by commas). A time stays due for 2½ hours, so a late or failed run still posts.',
+      validate: x => x.split(',').map(t => t.trim()).filter(Boolean).every(t => /^([01]?\d|2[0-3]):[0-5]\d$/.test(t)) ? '' : 'Use 24-hour times like 08:00, 15:30' });
+      if (v != null) { c.post_times = [...new Set(v.split(',').map(t => t.trim()).filter(Boolean).map(t => t.padStart(5, '0')))].sort(); saveConf('posting times ' + c.post_times.join(' ')); } }
+    if (a === 'mix') { let out = null;
+      const ok = await dialog({ title: 'Content mix', body: '<p class="dtxt">Share of posts for each kind, in percent (adds up to 100). Each slot goes to the kind furthest behind its share over the last 20 posts.</p>'
+        + PK.map(k => mfHTML('mx-' + k, pName(k) + ' (%)', String(P[k].share || 0), { type: 'number' })).join('')
+        + (P.alerts ? mfHTML('mx-max', 'Security alerts per day (maximum, 0 = no limit)', String(P.alerts.max_per_day || 0), { type: 'number' }) : ''),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = Object.fromEntries(PK.map(k => [k, Math.max(0, parseInt($('#mx-' + k, sc).value, 10) || 0)]));
+          const sum = Object.values(out).reduce((x, y) => x + y, 0);
+          if (sum !== 100) { snack(`The shares add up to ${sum}%, not 100%`, 4000, null, 'warn'); return false; }
+          if (P.alerts) out._max = Math.max(0, parseInt($('#mx-max', sc).value, 10) || 0);
+          return true; } }], onOpen: wireFields });
+      if (ok) { PK.forEach(k => { P[k].share = out[k]; }); if (P.alerts) P.alerts.max_per_day = out._max; saveConf('content mix ' + PK.map(k => k + ' ' + out[k]).join(' ')); } }
+    if (a === 'pillar') { const k = await choiceDialog('What each kind of post covers', PK.map(x => [x, pName(x)]), PK[0]); if (!k) return;
+      const q = P[k]; let out = null;
+      const ok = await dialog({ title: pName(k), wide: true, body: mfHTML('pl-label', 'Tag on the image', q.label || '', { max: 20 })
+        + (k === 'alerts' ? mfHTML('pl-breach', 'Tag for a data breach or security flaw', q.label_breach || '', { max: 20 }) : '')
+        + mfHTML('pl-brief', 'What it covers (the story picker reads this)', q.brief || '', { textarea: true, rows: 5 })
+        + mfHTML('pl-ins', 'How to write it (added to the rewrite prompt)', q.instructions || '', { textarea: true, rows: 8 }),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = { label: $('#pl-label', sc).value.trim(), brief: $('#pl-brief', sc).value.trim(), instructions: $('#pl-ins', sc).value.trim() };
+          if (k === 'alerts') out.label_breach = $('#pl-breach', sc).value.trim();
+          if (!out.label || !out.brief) { snack('Fill in the tag and what it covers', 4000, null, 'warn'); return false; }
+          return true; } }], onOpen: wireFields });
+      if (ok) { Object.assign(q, out); saveConf('pillar ' + k); } }
+    if (a === 'screen') { const v = await textDialog('Story picker prompt', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('story picker prompt'); } }
+    if (a === 'score') { const v = await textDialog('Story score (minimum)', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
+    if (a === 'image') { const v = await textDialog('Image quality', String(c.image_min_width || 1200), { type: 'number', label: 'Minimum width (px)', intro: 'The lead photo is linked from the source, never stored. It must be landscape and at least this wide; a story without one is skipped.', validate: x => parseInt(x, 10) >= 600 ? '' : 'At least 600 px' }); if (v != null) { c.image_min_width = parseInt(v, 10); saveConf('image width ' + v); } }
+    if (a === 'tools') { let out = null;
+      const ok = await dialog({ title: 'Open-source tools', body: '<p class="dtxt">A tool with a GitHub repository is posted only if it is maintained (updated in the last 90 days, a release in the last year or a store listing), has a licence, and is not too famous. Bigger tools can be allowed by name.</p>'
+        + mfHTML('tl-stars', 'GitHub stars (maximum)', String(c.max_stars || 10000), { type: 'number' })
+        + mfHTML('tl-allow', 'Allowed bigger tools (owner/repo, one per line)', (c.tool_allowlist || []).join('\n'), { textarea: true, rows: 4, ph: 'TeamNewPipe/NewPipe' }),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = { stars: parseInt($('#tl-stars', sc).value, 10), allow: $('#tl-allow', sc).value.split(/\n/).map(x => x.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '')).filter(Boolean) };
+          if (!(out.stars > 0)) { snack('Enter the maximum number of stars', 4000, null, 'warn'); return false; }
+          const bad = out.allow.find(x => !/^[\w.-]+\/[\w.-]+$/.test(x)); if (bad) { snack('Not owner/repo: ' + bad, 4000, null, 'warn'); return false; }
+          return true; } }], onOpen: wireFields });
+      if (ok) { c.max_stars = out.stars; c.tool_allowlist = out.allow; saveConf('tool rules'); } }
+    if (a === 'never') { const v = await textDialog('Never post', (c.never_patterns || []).join('\n'), { textarea: true, rows: 12, wide: true, mono: true, intro: 'A story whose title or text matches any of these is never posted (one pattern per line, case does not matter; \\b marks a word edge).',
+      validate: x => { for (const l of x.split('\n').map(y => y.trim()).filter(Boolean)) { try { new RegExp(l); } catch (err) { return 'Not a valid pattern: ' + l; } } return ''; } });
+      if (v != null) { c.never_patterns = v.split('\n').map(y => y.trim()).filter(Boolean); saveConf('never-post list'); } }
     if (a === 'prompt') { const k = 'prompt' in c ? 'prompt' : 'rewrite_prompt'; const v = await textDialog('Rewrite prompt', c[k] || '', { textarea: true, rows: 10, wide: true }); if (v != null) { c[k] = v; saveConf('rewrite prompt'); } }
     if (a === 'config') { const v = await textDialog('automation/config.json', JSON.stringify(c, null, 2), { textarea: true, rows: 16, mono: true, wide: true, intro: 'The AI keys are GitHub secrets, never stored here.', validate: x => { try { JSON.parse(x); return ''; } catch (err) { return 'Invalid JSON: ' + err.message; } } });
       if (v != null) { try { await commit([{ path: 'automation/config.json', text: v.replace(/\s*$/, '\n') }], 'Automation: settings'); snack('Saved'); automationView(); } catch (err) { snack('Could not save: ' + err.message); } } }
-    if (a === 'run') { try { await dispatch('automation.yml'); snack('Automation started'); } catch (err) { snack(err.message, 8000, null, 'error'); } }
+    if (a === 'run') { try { await dispatch('automation.yml'); snack(P ? 'Started: one post in a few minutes, if a story is good enough' : 'Automation started', 5000); } catch (err) { snack(err.message, 8000, null, 'error'); } }
   });
   c.feeds.forEach((f, i) => { $('#feed-' + i).onchange = e => { f.enabled = e.target.checked; saveConf((f.enabled ? 'enable' : 'disable') + ' feed ' + f.name); }; });
   $$('[data-fdel]').forEach(b => b.onclick = async () => { if (await confirmBox('Remove this feed?', 'Remove')) { c.feeds.splice(+b.dataset.fdel, 1); saveConf('remove feed'); } });
@@ -292,9 +345,10 @@ async function automationView() {
     const ok = await dialog({ title: f ? 'Edit feed' : 'Add feed',
       body: mfHTML('fn', 'Name', f ? f.name : '') + mfHTML('fu', 'Feed URL', f ? f.url : '', { type: 'url', ph: 'https://example.com/feed' })
         + mfHTML('fl', 'Labels (separate by commas)', f ? (f.labels || []).join(', ') : '', { hint: 'Added to every post from this feed, along with the default labels.' })
-        + `<div class="mrow"><span class="lbl">Source allows republishing</span>${swHTML('fr', f ? !!f.reuse_allowed : false)}</div>`,
+        + `<div class="mrow"><span class="lbl">Source allows republishing</span>${swHTML('fr', f ? !!f.reuse_allowed : false)}</div>`
+        + (P ? `<p class="dtxt">Kinds of post this feed is used for (none ticked: all of them)</p>` + PK.map(k => `<label class="radio"><input type="checkbox" class="fpil" value="${esc(k)}"${f && (f.pillars || []).includes(k) ? ' checked' : ''}><span>${esc(pName(k))}</span></label>`).join('') : ''),
       actions: [{ label: 'Cancel', value: false }, { label: f ? 'Save' : 'Add', value: true, acc: true, check: sc => {
-        v = { name: $('#fn', sc).value.trim(), url: $('#fu', sc).value.trim(), labels: $('#fl', sc).value.split(',').map(s => s.trim()).filter(Boolean), reuse: $('#fr', sc).checked };
+        v = { name: $('#fn', sc).value.trim(), url: $('#fu', sc).value.trim(), labels: $('#fl', sc).value.split(',').map(s => s.trim()).filter(Boolean), reuse: $('#fr', sc).checked, pillars: $$('.fpil:checked', sc).map(i => i.value) };
         if (!/^https?:\/\//.test(v.url)) { snack('Enter a feed URL'); return false; }
         if (c.feeds.some(x => x !== f && x.url === v.url)) { snack('That feed is already in the list'); return false; }
         return true; } }], onOpen: wireFields });
@@ -303,7 +357,7 @@ async function automationView() {
   const noReuseNote = () => snack('This source does not allow republishing: posts will be short summaries with commentary and a link.', 6000);
   $('#fadd').onclick = async () => {
     const v = await feedDialog(null); if (!v) return;
-    c.feeds.push({ name: v.name || new URL(v.url).hostname, url: v.url, enabled: true, reuse_allowed: v.reuse, labels: v.labels });
+    c.feeds.push(Object.assign({ name: v.name || new URL(v.url).hostname, url: v.url, enabled: true, reuse_allowed: v.reuse, labels: v.labels }, P ? { pillars: v.pillars } : {}));
     if (!v.reuse) noReuseNote();
     saveConf('add feed ' + v.url);
   };
@@ -311,7 +365,7 @@ async function automationView() {
     const f = c.feeds[+b.dataset.fedit];
     const v = await feedDialog(f); if (!v) return;
     if (f.reuse_allowed && !v.reuse) noReuseNote();
-    Object.assign(f, { name: v.name || new URL(v.url).hostname, url: v.url, reuse_allowed: v.reuse, labels: v.labels });
+    Object.assign(f, { name: v.name || new URL(v.url).hostname, url: v.url, reuse_allowed: v.reuse, labels: v.labels }, P ? { pillars: v.pillars } : {});
     saveConf('edit feed ' + f.name);
   });
   $$('[data-q]').forEach(b => b.onclick = () => postAction(b.dataset.q, [b.dataset.f], 'post').then(() => automationView()));

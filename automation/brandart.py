@@ -3,14 +3,14 @@
 Both images use the source photo in full colour (slightly richer, so it holds up in a busy
 feed) with a fine film grain. Only the portrait gets a faint brand-green light leak top-right:
 
-  landscape 1200x675  - the blog's lead image, thumbnails, og:image. No text: full-bleed
-                        photo, the round DS emblem bottom-left.
-  portrait  1080x1440 - the 3:4 image Make/Buffer posts to Threads, X and Facebook: the
-                        photo fades into an ink panel with the label, headline and logo
+  landscape 1200x675  - kept for older callers; new posts lead with the source photo itself,
+                        linked from where it lives and never stored.
+  portrait  1080x1440 - the 3:4 image Make/Buffer posts to Threads, X, Facebook and
+                        Instagram: the photo fades into an ink panel with the tag (the
+                        pillar: FREE TOOL, AI TIP, SCAM ALERT), the hook line and the logo
                         (drawn after the grain, so the text stays crisp).
 
-Without a usable photo the picture area gets a soft green glow instead, so every post still
-gets artwork. Pillow only; the font (Poppins Bold, OFL) and logo live in automation/assets/.
+The automation never calls this without a good on-topic photo (it skips the post instead). Pillow only; the font (Poppins Bold, OFL) and logo live in automation/assets/.
 """
 import io
 import math
@@ -23,7 +23,7 @@ FONT = os.path.join(ASSETS, "Poppins-Bold.ttf")
 LOGO = os.path.join(ASSETS, "logo.png")
 MARK = os.path.join(ASSETS, "mark.png")      # round DS emblem
 
-GREEN = (26, 188, 156)      # #1ABC9C, the brand green
+GREEN = (25, 188, 156)      # #19BC9C, the brand green
 INK = (22, 22, 23)          # #161617
 PAPER = (254, 254, 254)     # #fefefe
 SITE = "blog.dynasage.com"

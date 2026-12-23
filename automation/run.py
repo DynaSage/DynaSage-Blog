@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """RSS -> AI rewrite -> Hugo post. Replaces the Make.com scenario.
 
-Runs in GitHub Actions (.github/workflows/automation.yml). Standard library only.
+Runs in GitHub Actions (.github/workflows/automation.yml) every 15 minutes, but posts only at the
+posting times in config.json (post_times, IST). Standard library (+ Pillow for the artwork).
   1. Read automation/config.json (editable from the admin panel)
   2. Fetch enabled feeds, skip items already in automation/state.json (dedupe by link/guid)
-  3. Rewrite with the AI providers that are on, sharing the work between them (providers.py)
-  4. Write content/posts/YYYY/MM/<slug>.html with a visible, nofollow source credit
-     (draft in "review" mode, published in "publish" mode), honouring the daily cap
-  5. Append a run record to automation/runs.json; exit non-zero on total failure
+  3. Pillar mode (config "pillars"): one AI call sorts the new stories into the pillars (free tools
+     and tips, free AI tools, security alerts); the pillar furthest behind its share gets the slot.
+     Open-source projects are checked on GitHub (stars, license, activity) before writing.
+  4. Rewrite with the AI providers that are on, sharing the work between them (providers.py)
+  5. Write content/posts/YYYY/MM/<slug>.html with a visible, nofollow source credit
+     (draft in "review" mode, published in "publish" mode), honouring the daily cap. The lead
+     image is linked from the source (never stored); a post without a good on-topic image is skipped.
+  6. Append a run record to automation/runs.json; exit non-zero on total failure
 Keys are GitHub Actions secrets, never in the repo (see providers.py).
 """
 import email.utils
@@ -125,8 +130,10 @@ def ascii_punct(s):
     s = s.replace("…", "...")                # ellipsis
     s = re.sub(r"\s*[—―]\s*", " - ", s)  # em dash / bar -> spaced hyphen
     s = s.replace("–", "-")                    # en dash -> hyphen
-    for ch in "​‌‍⁠﻿­":  # zero-width space/joiners, BOM, soft hyphen -> drop
+    for ch in "\u200b\u200c\u2060\ufeff\u00ad":  # zero-width space/non-joiner, BOM, soft hyphen -> drop
         s = s.replace(ch, "")
+    # zero-width joiner: dropped, except inside an emoji sequence, where it holds 🕵️‍♂️ or 👨‍💻 together
+    s = re.sub("(?<![\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F])\u200d|\u200d(?![\U0001F000-\U0001FAFF\u2600-\u27BF])", "", s)
     for ch in "               　":
         s = s.replace(ch, " ")                      # every exotic/ideographic space -> normal space
     return s
@@ -237,7 +244,7 @@ def parse_feed(raw):
         link = (it.findtext("link") or "").strip()
         body = it.findtext("content:encoded", namespaces=ns) or it.findtext("description") or ""
         items.append({"id": (it.findtext("guid") or link).strip(), "link": link, "title": strip_tags(it.findtext("title")),
-                      "text": strip_tags(body), "image": find_image(it, body, link),
+                      "text": strip_tags(body), "html": body, "image": find_image(it, body, link),
                       "published": parse_date(it.findtext("pubDate") or it.findtext("dc:date", namespaces=ns)),
                       "author": strip_tags(it.findtext("dc:creator", namespaces=ns) or ""),
                       "categories": [strip_tags(c.text) for c in it.findall("category") if c.text]})
@@ -249,16 +256,243 @@ def parse_feed(raw):
         body = e.findtext("a:content", namespaces=ns) or e.findtext("a:summary", namespaces=ns) or ""
         items.append({"id": e.findtext("a:id", namespaces=ns) or link, "link": link,
                       "title": strip_tags(e.findtext("a:title", namespaces=ns)), "text": strip_tags(body),
-                      "image": find_image(e, body, link),
+                      "html": body, "image": find_image(e, body, link),
                       "published": parse_date(e.findtext("a:published", namespaces=ns) or e.findtext("a:updated", namespaces=ns)),
                       "author": strip_tags(e.findtext("a:author/a:name", namespaces=ns) or ""), "categories": []})
     return items
 
 
+# ----------------------------------------------------------------------------- schedule
+def due_slot(cfg, now, state):
+    """The posting time (IST "HH:MM" from config post_times) that is due now and not done yet
+    today, or None. A slot stays due for 150 minutes, so a late or failed check still posts;
+    after that it is let go (no burst of catch-up posts in the evening). Without post_times the
+    old behaviour stays: a run every 3 hours."""
+    times = [t for t in cfg.get("post_times") or [] if re.fullmatch(r"\d{1,2}:\d{2}", str(t))]
+    nowi = now.astimezone(IST)
+    if not times:
+        return "legacy" if nowi.hour % 3 == 0 and nowi.minute < 15 else None
+    done = state.get("slots", {}).get(nowi.date().isoformat(), [])
+    for t in sorted(times, key=lambda x: [int(n) for n in x.split(":")], reverse=True):
+        h, m = (int(n) for n in t.split(":"))
+        slot = nowi.replace(hour=h, minute=m, second=0, microsecond=0)
+        if slot <= nowi and nowi - slot <= timedelta(minutes=150):
+            return None if t in done else t
+    return None
+
+
+def mark_slot(state, now, slot):
+    nowi = now.astimezone(IST)
+    slots = state.setdefault("slots", {})
+    slots.setdefault(nowi.date().isoformat(), []).append(slot)
+    keep = (nowi.date() - timedelta(days=3)).isoformat()
+    for day in [d for d in slots if d < keep]:
+        del slots[day]
+
+
+# ----------------------------------------------------------------------------- pillars
+MAX_TRIES = 4  # rewrite calls per posting time at most (the AI may skip stories it finds unfit)
+PILLAR_NAMES = {"tools": "Free tools and tips", "ai": "Free AI tools", "alerts": "Security alerts"}
+
+
+def pillars(cfg):
+    """{id: settings} of the pillars switched on (share > 0), or {} for the old news mode."""
+    return {p: v for p, v in (cfg.get("pillars") or {}).items() if float(v.get("share", 0) or 0) > 0}
+
+
+def feed_pillars(cfg, feed):
+    """The pillars a feed's stories may go to (no list = all of them)."""
+    on = pillars(cfg)
+    return [p for p in (feed.get("pillars") or list(on)) if p in on]
+
+
+def pillar_order(cfg, state, today):
+    """Pillars to try for this slot, most behind its share first (over the last 20 posts). A pillar
+    that already has its max_per_day today is left out."""
+    on = pillars(cfg)
+    made = [v for v in state["processed"].values() if v.get("file") and v.get("pillar")]
+    hist = [v["pillar"] for v in made][-20:]
+    total = sum(float(v["share"]) for v in on.values())
+    out = []
+    for p, v in on.items():
+        cap = v.get("max_per_day")
+        if cap is not None and sum(1 for x in made if x["pillar"] == p and x.get("day") == today) >= int(cap):
+            continue
+        out.append((float(v["share"]) / total * (len(hist) + 1) - hist.count(p), p))
+    return [p for _, p in sorted(out, reverse=True)]
+
+
+def screen(cfg, state, cands, recent):
+    """One AI call that reads the candidate stories and says which pillar each fits, with a 1-10
+    score for how likely people are to save or share a post about it.
+    cands: [(key, feed, item, allowed_pillars)]. Returns {key: (pillar or None, score, why)}."""
+    lines = []
+    for i, (key, feed, item, allowed) in enumerate(cands):
+        lines.append("%d. [%s] (%s) %s :: %s" % (i, "/".join(allowed), feed["name"], item["title"],
+                                                  re.sub(r"\s+", " ", item["text"])[:280]))
+    prompt = "%s\n\nPILLARS:\n%s\n\nALREADY POSTED (never pick the same tool or story again):\n%s\n\nCANDIDATES (id. [allowed pillars] (source) title :: summary):\n%s" % (
+        cfg.get("screen_prompt", ""),
+        "\n".join("- %s: %s" % (p, v.get("brief", PILLAR_NAMES.get(p, p))) for p, v in pillars(cfg).items()),
+        "\n".join("- " + t for t in recent[-40:]) or "- (nothing yet)",
+        "\n".join(lines))
+
+    def accept(text):
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+        data = json.loads(raw, strict=False)
+        picks = data.get("picks") if isinstance(data, dict) else data
+        if not isinstance(picks, list):
+            raise ValueError("no picks list")
+        return picks
+
+    picks = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
+    out = {key: (None, 0, "off-topic") for key, *_ in cands}
+    for p in picks:
+        try:
+            i, pil, score = int(p.get("id")), str(p.get("pillar") or ""), int(p.get("score") or 0)
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if 0 <= i < len(cands) and pil in cands[i][3]:
+            out[cands[i][0]] = (pil, score, str(p.get("why") or "")[:120])
+    return out
+
+
+# ----------------------------------------------------------------------------- GitHub
+def gh_api(path):
+    head = {"Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        head["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    return json.loads(http("https://api.github.com" + path, headers=head, timeout=20))
+
+
+def main_repo(repos, item):
+    """The repository the article is about: one whose name is in the title, else the most-linked."""
+    words = set(re.findall(r"[a-z0-9]+", item["title"].lower()))
+    for r in repos:
+        name = r.split("/")[1].lower()
+        if name in words or re.sub(r"[^a-z0-9]", "", name) in words:
+            return r
+    return repos[0] if repos else None
+
+
+def repo_by_name(item):
+    """When the article doesn't link the project: its distinctive name from the headline (a
+    CamelCase word like ReFra or KeePassDX) looked up on GitHub, exact repository name only."""
+    for w in re.findall(r"\b[A-Za-z][a-z0-9]+[A-Z][A-Za-z0-9]*\b", item["title"]):
+        if w.lower() in ("iphone", "ipad", "macos", "ios", "youtube", "chatgpt", "whatsapp", "github", "linkedin", "tiktok", "playstation"):
+            continue
+        try:
+            res = gh_api("/search/repositories?q=%s+in:name&sort=stars&per_page=10" % urllib.parse.quote(w))
+        except Exception:
+            return None
+        for r in res.get("items", []):
+            if r.get("name", "").lower() == w.lower():
+                return r["full_name"]
+    return None
+
+
+def check_repo(cfg, repo, stores, now):
+    """(ok, facts, reason) for the pillar rules: not archived, under max_stars unless on the
+    allowlist, an open-source license, a commit in the last 90 days, and a release in the last
+    365 days (or, with no releases at all, a store page to install from)."""
+    try:
+        r = gh_api("/repos/" + repo)
+    except Exception as e:
+        return False, {}, "GitHub lookup failed (%s)" % str(e)[:60]
+    full = r.get("full_name") or repo
+    facts = {"repo": full, "url": r.get("html_url"), "stars": r.get("stargazers_count", 0),
+             "license": (r.get("license") or {}).get("spdx_id"), "homepage": r.get("homepage") or ""}
+    allow = {a.strip().lower() for a in cfg.get("tool_allowlist", []) if a.strip()}
+    if r.get("archived"):
+        return False, facts, "archived"
+    if facts["stars"] > int(cfg.get("max_stars", 10000)) and full.lower() not in allow:
+        return False, facts, "%d stars, over the limit (add it to the allowlist to allow it)" % facts["stars"]
+    if not facts["license"]:
+        return False, facts, "no license"
+    pushed = parse_date(r.get("pushed_at"))
+    if not pushed or now - pushed > timedelta(days=90):
+        return False, facts, "no commit in 3 months"
+    try:
+        rel = gh_api("/repos/%s/releases/latest" % full)
+        facts["release"] = (rel.get("published_at") or "")[:10]
+        when = parse_date(rel.get("published_at"))
+        if not when or now - when > timedelta(days=365):
+            return False, facts, "no release in 12 months"
+    except urllib.error.HTTPError as e:
+        if e.code != 404 or not stores:
+            return False, facts, "no releases and no store page"
+    return True, facts, ""
+
+
+# ----------------------------------------------------------------------------- captions
+GENERIC_TAGS = {"tech", "technews", "news", "technology", "update", "updates", "trending", "viral", "latest"}
+
+
+def tag_word(text):
+    """'Smart Home' -> 'SmartHome', 'open-source' -> 'OpenSource', 'opensource' stays."""
+    words = re.findall(r"[^\W_]+", text)
+    if len(words) == 1:
+        return words[0]
+    return "".join(w[:1].upper() + w[1:] for w in words)
+
+
+def fix_hashtags(line, limit=5):
+    """A clean hashtag line: words after each # joined (no spaces), generic tags and repeats
+    dropped, at most `limit`."""
+    out = []
+    for part in line.split("#")[1:]:
+        t = tag_word(part.strip())
+        if t and t.lower() not in GENERIC_TAGS and t.lower() not in [x.lower() for x in out]:
+            out.append(t)
+    return " ".join("#" + t for t in out[:limit])
+
+
+def label_tags(labels, n):
+    return " ".join("#" + tag_word(l) for l in labels[:n] if tag_word(l).lower() not in GENERIC_TAGS)
+
+
+def social_text(raw, labels, limit=240):
+    """Threads/X caption: plain text, exactly one hashtag at the end (added from the first label if
+    the model left it out), at most `limit` characters, shortened in the text, never in the tag."""
+    text = scrub_ai(ascii_punct(strip_tags(raw or ""))).strip()
+    tags = re.findall(r"#[^\W_]+", text)
+    text = re.sub(r"\s*#[^\W_]+", "", text).strip()
+    tag = ("#" + tags[0][1:]) if tags and tags[0][1:].lower() not in GENERIC_TAGS else (label_tags(labels, 1) or "")
+    room = limit - (len(tag) + 1 if tag else 0)
+    if len(text) > room:
+        text = clip_words(text, room - 3).rstrip(".,;:") + "..."
+    return (text + " " + tag).strip()
+
+
+def instagram_text(raw, fallback, labels):
+    """Instagram caption: the model's lines cleaned one by one, "Link in bio" above a clean line
+    of 3-5 hashtags (taken from labels when the model gave none)."""
+    lines = [scrub_ai(ascii_punct(strip_tags(ln))).strip() for ln in str(raw or "").replace("\r", "").split("\n")]
+    lines = [ln for ln in lines if not re.fullmatch(r"(?i)link in (the )?bio\W*", ln)]
+    tag_line = ""
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i]:
+            if lines[i].count("#") >= 2 or lines[i].startswith("#"):
+                tag_line = lines.pop(i)
+            break
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()[:2000] or fallback
+    body = re.sub(r"\s*#[^\W_]+\s*$", "", body).strip()
+    tags = fix_hashtags(tag_line) or label_tags(labels, 3)
+    return body + "\n\nLink in bio \U0001F517" + ("\n\n" + tags if tags else "")
+
+
 # ----------------------------------------------------------------------------- AI
-def rewrite(cfg, item, feed, state):
+def rewrite(cfg, item, feed, state, pillar=None, facts=None, links=()):
     prompt = "%s\n\nSOURCE: %s\nSOURCE TITLE: %s\nSOURCE TEXT:\n%s" % (
         cfg["prompt"], feed["name"], item["title"], item["text"][:12000])
+    if pillar:
+        pv = pillars(cfg).get(pillar, {})
+        prompt += "\n\nPILLAR: %s (%s)\n%s" % (pillar, PILLAR_NAMES.get(pillar, pillar), pv.get("instructions", ""))
+        if facts:
+            prompt += ("\n\nPROJECT FACTS (checked on GitHub just now): %s, %s GitHub stars, license %s%s."
+                       % (facts.get("repo"), facts.get("stars"), facts.get("license"),
+                          ", latest release " + facts["release"] if facts.get("release") else ""))
+        prompt += ("\n\nOFFICIAL LINKS (the only URLs you may link to in the html):\n" + "\n".join("- " + u for u in links)
+                   if links else "\n\nOFFICIAL LINKS: none. Do not add any link.")
     if not feed.get("reuse_allowed"):
         prompt += "\n\nThe source does NOT allow republishing: keep the summary brief (max 120 words) and make the commentary the main part."
     if cfg.get("labels_allowed"):
@@ -274,6 +508,8 @@ def rewrite(cfg, item, feed, state):
         raw = re.sub(r'\\(["\\/bfnrtu]|u[0-9a-fA-F]{4})|\\(.)',
                      lambda m: "\\" + m.group(1) if m.group(1) else m.group(2), raw, flags=re.S)
         data = json.loads(raw, strict=False)  # strict=False: tolerate raw newlines/tabs in strings
+        if pillar and data.get("skip"):
+            return data  # the model judged the story unfit for the pillar: the caller drops it
         if not data.get("title") or len(strip_tags(data.get("html", ""))) < 300:
             raise ValueError("AI response too short or missing title")
         return data
@@ -330,14 +566,24 @@ def hugo_param(key, default):
 MEDIA_OUT = os.path.join(ROOT, ".media-out")
 
 
-def page_image(link):
-    """The article page's own share image (og:image / twitter:image), or ""."""
+_PAGES = {}
+
+
+def fetch_page(link):
+    """The article page's HTML (first 1.5 MB), fetched once per run; "" if it cannot be read."""
     if not link:
         return ""
-    try:
-        page = http(link, timeout=20)[:800000].decode("utf-8", "replace")
-    except Exception:
-        return ""
+    if link not in _PAGES:
+        try:
+            _PAGES[link] = http(link, timeout=25)[:1500000].decode("utf-8", "replace")
+        except Exception:
+            _PAGES[link] = ""
+    return _PAGES[link]
+
+
+def page_image(link):
+    """The article page's own share image (og:image / twitter:image), or ""."""
+    page = fetch_page(link)
     for tag in re.findall(r"(?is)<meta\b[^>]*>", page):
         if re.search(r"""(?i)\b(?:property|name)\s*=\s*["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["']""", tag):
             m = re.search(r"""(?i)\bcontent\s*=\s*["']([^"']+)["']""", tag)
@@ -346,68 +592,64 @@ def page_image(link):
     return ""
 
 
-# Backup stock-photo searches by label, used only if the AI cannot pick one. Generic on
-# purpose: headline words mislead a stock search ("Galaxy S27" finds photos of space).
-LABEL_QUERY = {
-    "android": "smartphone", "samsung": "smartphone", "google": "smartphone", "iphone": "smartphone",
-    "apple": "laptop desk", "mac": "laptop desk", "ipad": "tablet", "apple watch": "smartwatch",
-    "wearables": "smartwatch", "audio": "headphones", "gaming": "video game controller",
-    "entertainment": "cinema", "diy hacks": "electronics workbench", "electronics": "circuit board",
-    "3d printing": "3d printer", "raspberry pi": "circuit board", "retro computing": "vintage computer",
-    "robotics": "robot", "artificial intelligence": "computer code", "security": "computer code",
-    "space": "rocket launch", "science": "laboratory", "automotive": "electric car",
-    "smart home": "smart home", "social media": "phone social media", "apps": "smartphone apps",
-    "windows": "laptop", "microsoft": "laptop", "linux": "computer code", "business": "office",
-}
+def page_body(page):
+    """The article part of a page: <article> if there is one, else the whole page, without
+    scripts, styles, navigation, asides and comments."""
+    blocks = re.findall(r"(?is)<article\b.*?</article>", page)
+    body = max(blocks, key=len) if blocks and len(max(blocks, key=len)) > len(page) // 20 else page
+    return re.sub(r"(?is)<(script|style|noscript|nav|aside|footer|header|form)\b.*?</\1>", " ", body)
 
 
-def image_query(cfg, state, item, title, label):
-    """1-3 plain words to search a stock photo that fits the article. Asked of the AI in a tiny
-    extra call (only made when no photo was found); a generic search for the label if that fails."""
-    if state is not None:
-        prompt = ("Give a stock photo search query, 1 to 3 common English words, for a picture that fits this "
-                  "news article. Describe a generic object or scene a stock photo site would have (for example: "
-                  "smartphone, gaming controller, circuit board, server room, electric car). No brand, product, "
-                  "company or person names. Answer with JSON only: {\"query\": \"...\"}\n\nTITLE: %s\nTEXT: %s"
-                  % (title, item.get("text", "")[:1500]))
-
-        def accept(text):
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-            q = re.sub(r"[^A-Za-z0-9 \-]", " ", str(json.loads(raw, strict=False)["query"]))
-            q = re.sub(r"\s+", " ", q).strip()
-            if not q or len(q) > 60:
-                raise ValueError("bad query")
-            return q
-        try:
-            return providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
-        except Exception:
-            pass
-    return LABEL_QUERY.get((label or "").casefold(), "technology")
+def article_text(page):
+    """Readable text of the article (paragraphs, headings, list items), for feeds that only
+    carry a short summary."""
+    def grab(src):
+        return "\n".join(t for t in (strip_tags(m[1]) for m in re.findall(r"(?is)<(p|h2|h3|li)\b[^>]*>(.*?)</\1>", src)) if len(t) > 40)
+    text = grab(page_body(page))
+    return text if len(text) >= 600 else max(text, grab(re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", page)), key=len)
 
 
-def stock_photos(query):
-    """Candidate free-to-use stock photos for the query, best first: [(image_url, credit)].
+def page_images(page, link):
+    """Large images inside the article (largest srcset candidate, or a declared width), best first."""
+    out = []
+    for tag in re.findall(r"(?is)<img\b[^>]*>", page_body(page)):
+        best, bw = "", 0
+        ss = re.search(r"""(?i)\bsrcset\s*=\s*["']([^"']*)""", tag)
+        for u, w in re.findall(r"([^\s,]+)\s+(\d+)w", html.unescape(ss.group(1)) if ss else ""):
+            if int(w) > bw:
+                best, bw = u, int(w)
+        if not best:
+            m = re.search(r"""(?i)\bsrc\s*=\s*["']([^"']+)["']""", tag)
+            wm = re.search(r"""(?i)\bwidth\s*=\s*["']?(\d+)""", tag)
+            if m and wm:
+                best, bw = m.group(1), int(wm.group(1))
+        if best and bw >= 1000:
+            out.append((bw, norm_img(html.unescape(best), link)))
+    return [u for _, u in sorted(out, key=lambda x: -x[0])][:4]
 
-    Openverse public-domain images (CC0 / public domain mark only; no key needed), linked straight
-    from their host so nothing is stored. (Pixabay is not used: it asks that its images be
-    downloaded and stored rather than linked.)
-    Tries the whole query, then its last word. Several candidates, so one failed download does
-    not lose the stock photo."""
-    words = query.split()
-    for q in [query] + ([words[-1]] if len(words) > 1 else []):
-        qs, found = urllib.parse.quote(q), []
-        try:
-            res = json.loads(http("https://api.openverse.org/v1/images/?q=%s&license=cc0,pdm&size=large"
-                                  "&aspect_ratio=wide&page_size=8" % qs, timeout=20))
-            photos = [r for r in res.get("results", []) if (r.get("width") or 0) >= 1200 and r.get("url")][:3]
-            random.shuffle(photos)
-            found += [(r["url"], "Public domain (%s) via Openverse, %s" % (
-                (r.get("license") or "").upper(), r.get("foreign_landing_url") or r["url"])) for r in photos]
-        except Exception:
-            pass
-        if found:
-            return found
-    return []
+
+REPO_RE = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")
+NOT_REPO = {"sponsors", "topics", "orgs", "apps", "features", "about", "login", "marketplace", "collections",
+            "settings", "site", "enterprise", "pricing", "security", "readme"}
+STORE_RE = re.compile(r"""https?://(?:f-droid\.org/(?:[a-z]{2}(?:[_-][A-Za-z]+)?/)?packages/[\w.]+|play\.google\.com/store/apps/details\?id=[\w.]+|apps\.apple\.com/[^\s"'<>]+|flathub\.org/(?:en/)?apps/[\w.-]+|apps\.microsoft\.com/[^\s"'<>]+|snapcraft\.io/[\w-]+)""")
+
+
+def page_links(item):
+    """(GitHub repos 'owner/name', most-linked first; store links) found in the article."""
+    raw = html.unescape(page_body(fetch_page(item.get("link"))) + " " + (item.get("html") or ""))
+    count = {}
+    for o, n in REPO_RE.findall(raw):
+        n = re.sub(r"\.git$", "", n)
+        if o.lower() in NOT_REPO or n.lower() in ("issues", "pulls", "releases", "wiki"):
+            continue
+        k = "%s/%s" % (o, n)
+        count[k] = count.get(k, 0) + 1
+    stores = []
+    for u in STORE_RE.findall(raw):
+        u = u.rstrip(").,;")
+        if u not in stores:
+            stores.append(u)
+    return sorted(count, key=lambda k: -count[k]), stores[:6]
 
 
 # Image addresses that point at stock-agency previews, which carry the agency's watermark or a
@@ -422,49 +664,55 @@ def watermarked(url):
     return bool(url and WATERMARKED.search(url))
 
 
-def find_photo(cfg, state, item, title, label):
-    """(photo_bytes, photo_url, credit) for the post, trying in order: the feed's image,
-    the article page's share image (both skipped when watermarked, see WATERMARKED), then a
-    public-domain stock photo that fits the article. (None, "", "") if nothing usable turns up."""
+def good_image(b, min_width):
+    """A photo that can lead a post: decodes, landscape, at least min_width pixels wide."""
+    import io
     import brandart
+    from PIL import Image
+    if not brandart.usable(b):
+        return False
+    w, h = Image.open(io.BytesIO(b)).size
+    return w >= min_width and w >= 1.25 * h
 
-    def get(url):
-        if not url or watermarked(url):
-            return None
+
+def find_photo(cfg, item, extra=()):
+    """(photo_bytes, photo_url): the first image about the post's own subject that meets the
+    quality bar (config image_min_width, landscape). Tried in order: the feed's image, the article
+    page's share image, large images inside the article, then `extra` (the project's own website
+    image). Watermarked agency previews are skipped. No generic stock photos: without a good
+    on-topic image the post is skipped. (None, "") if nothing qualifies."""
+    if item.get("_photo"):  # already found before the AI call (make_pillar_post)
+        return item["_photo"]
+    min_w = int(cfg.get("image_min_width", 1200))
+    link = item.get("link")
+    tried = set()
+    for url in [item.get("image"), page_image(link)] + page_images(fetch_page(link), link) + list(extra):
+        url = html.unescape(url or "").strip()  # pages write & as &amp; or &#038; in attributes
+        if not url or url in tried or watermarked(url):
+            continue
+        tried.add(url)
         try:
             b = http(url, timeout=30)
-            return b if brandart.usable(b) else None
         except Exception:
-            return None
-
-    for url in (item.get("image"), "page"):
-        if url == "page":
-            url = page_image(item.get("link"))
-            if url == item.get("image"):
-                continue
-        b = get(url)
-        if b:
-            return b, url, ""
-    for url, credit in stock_photos(image_query(cfg, state, item, title, label))[:5]:
-        b = get(url)
-        if b:
-            return b, url, credit
-    return None, "", ""
+            continue
+        if good_image(b, min_w):
+            return b, url
+    return None, ""
 
 
-def make_artwork(cfg, state, item, title, label, stem, d):
-    """Images for a post. Returns (image_url, social_url, photo_url, credit).
+def make_artwork(cfg, item, headline, label, stem, d, extra=()):
+    """Images for a post. Returns (image_url, social_url).
 
-    The lead image is the source photo itself, unchanged and linked straight from where it lives
-    (the feed's or article's own image, or an Openverse public-domain photo): never stored.
-    The 3:4 social image for the mirror (automation/brandart.py) is stored; prune_media.py deletes
-    it after 30 days. Stored in the media repo when the workflow can push there (MEDIA_UPLOAD
-    set), otherwise in static/images/auto/ on this site."""
+    The lead image is the source photo itself, unchanged and linked straight from where it lives:
+    never stored. The 3:4 social image for the mirror (automation/brandart.py: the photo, the
+    pillar tag and the hook) is stored; prune_media.py deletes it after 30 days. Stored in the
+    media repo when the workflow can push there (MEDIA_UPLOAD set), otherwise in
+    static/images/auto/ on this site."""
     import brandart  # needs Pillow; imported here so a missing Pillow only disables artwork
-    photo, photo_url, credit = find_photo(cfg, state, item, title, label)
+    photo, photo_url = find_photo(cfg, item, extra)
     if not photo:
-        raise ValueError("no usable photo found")
-    por = brandart.jpeg(brandart.portrait(brandart._open(photo), title, label))
+        raise NoImage("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
+    por = brandart.jpeg(brandart.portrait(brandart._open(photo), headline, label))
     sub = "%04d/%02d" % (d.year, d.month)
     if os.environ.get("MEDIA_UPLOAD"):
         folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
@@ -475,14 +723,34 @@ def make_artwork(cfg, state, item, title, label, stem, d):
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, stem + "-social.jpg"), "wb") as f:
         f.write(por)
-    return photo_url, base + sub + "/" + stem + "-social.jpg", photo_url, credit
+    return photo_url, base + sub + "/" + stem + "-social.jpg"
+
+
+def photo_extra(links):
+    """The project's own website share image, a last choice after the article's images."""
+    return [page_image(u) for u in links if u and "github.com" not in u and not STORE_RE.match(u)][:1]
+
+
+class NoImage(Exception):
+    """No good on-topic image: the post is skipped (never a generic stock photo)."""
 
 
 class ArtworkError(Exception):
     pass
 
 
-def write_post(cfg, item, feed, data, now, state=None):
+def keep_links(body, allowed):
+    """Unwrap every <a> whose address is not one of `allowed` (the official links handed to the
+    model): the words stay, an invented or copied URL does not."""
+    ok = {u.rstrip("/") for u in allowed}
+
+    def fix(m):
+        href = re.search(r"""(?i)href\s*=\s*["']([^"']+)""", m.group(1))
+        return m.group(0) if href and html.unescape(href.group(1)).rstrip("/") in ok else m.group(2)
+    return re.sub(r"(?is)<a\b([^>]*)>(.*?)</a>", fix, body)
+
+
+def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     """Write the post. Returns (path, warning or None)."""
     publish = cfg.get("mode") == "publish"
     d = now.astimezone(IST)
@@ -496,14 +764,20 @@ def write_post(cfg, item, feed, data, now, state=None):
     url = "/" + rel.split("content/posts/", 1)[1]
     src = html.escape(item["link"], quote=True)
     labels = pick_labels(cfg, feed, data.get("labels"))
-    # Lead image: the source photo as it is, linked from where it lives (see make_artwork), plus
-    # a stored 3:4 portrait for the social mirror. Without a usable photo the post is not written:
-    # the item stays in the queue and is tried again next run.
+    # The social image carries the hook (a short line made for the feed) and the pillar's tag
+    # (FREE TOOL / AI TIP / SCAM ALERT); old news mode: the title and the first label.
+    hook = clip_words(scrub_ai(ascii_punct(strip_tags(data.get("hook") or ""))), 80) if pillar else ""
+    if pillar:
+        pv = pillars(cfg).get(pillar, {})
+        label = pv.get("label_breach") if pillar == "alerts" and data.get("alert_kind") == "breach" and pv.get("label_breach") else pv.get("label", "")
+    else:
+        label = (list(feed.get("labels") or []) + labels + [""])[0]
     warn = None
     try:
-        label = (list(feed.get("labels") or []) + labels + [""])[0]
-        image, social_image, photo_url, credit = make_artwork(
-            cfg, state, item, title, label, os.path.basename(rel)[:-5], d)
+        image, social_image = make_artwork(cfg, item, hook or title, label, os.path.basename(rel)[:-5], d,
+                                           photo_extra(links))
+    except NoImage:
+        raise
     except Exception as e:
         raise ArtworkError("artwork: %s (will retry next run)" % e)
     img = ""
@@ -512,31 +786,20 @@ def write_post(cfg, item, feed, data, now, state=None):
                "style=\"display:block; width:100%%; height:auto; margin:0 0 16px;\" "
                "loading=\"lazy\" referrerpolicy=\"no-referrer\" />\n"
                % (html.escape(image, quote=True), html.escape(title, quote=True)))
+    main = sanitize(scrub_ai(ascii_punct(data["html"])))
+    if pillar:
+        main = keep_links(main, links)
     # Source credit, same visible format the blog always used, plus rel=nofollow.
-    body = img + sanitize(scrub_ai(ascii_punct(data["html"]))) + (
+    body = img + main + (
         "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
         "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
     text = strip_tags(body)
-    # Social caption for the Facebook/Threads/X mirror, generated in the same AI call. Exposed in
-    # the RSS feed so Make reads it directly (its Gemini module is gone). Plain text, capped at 240
-    # so an X post stays within 280 once Buffer appends the shortened link; fall back to the title
-    # if the model omitted it so the field is never empty.
-    caption = scrub_ai(ascii_punct(strip_tags(data.get("social_caption") or ""))).strip()
-    if len(caption) > 240:
-        caption = caption[:237].rstrip() + "..."
-    if not caption:
-        caption = title
-    # Instagram's own caption (longer, 3-5 hashtags; links do not work there, so "Link in bio"
-    # goes right above the hashtag line). Line breaks are kept, each line cleaned on its own;
-    # falls back to the social caption.
-    ig = [scrub_ai(ascii_punct(strip_tags(ln))).strip()
-          for ln in str(data.get("instagram_caption") or "").replace("\r", "").split("\n")]
-    ig = re.sub(r"\n{3,}", "\n\n", "\n".join(ig)).strip()[:2000] or caption
-    head, sep, tags = ig.rpartition("\n")
-    if sep and tags.startswith("#"):
-        ig_caption = head.rstrip() + "\n\nLink in bio \U0001F517\n\n" + tags
-    else:
-        ig_caption = ig + "\n\nLink in bio \U0001F517"
+    # Social caption for the Facebook/Threads/X mirror, generated in the same AI call and exposed in
+    # the RSS feed for Make: one hashtag, at most 240 characters so an X post stays within 280 once
+    # Buffer appends the link; the title if the model left it out.
+    caption = social_text(data.get("social_caption"), labels) or title
+    # Instagram's own caption (links do not work there, so "Link in bio" goes above the hashtags).
+    ig_caption = instagram_text(data.get("instagram_caption"), caption, labels)
     iso = d.replace(microsecond=0).isoformat()
     # Unique Blogger-format post id. The RSS feed builds each item's <guid> as
     # "...blog-<id>.{{ .Params.blogger_id }}"; without this every automation post
@@ -556,15 +819,17 @@ def write_post(cfg, item, feed, data, now, state=None):
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
         "image: " + json.dumps(image, ensure_ascii=False),
         "social_image: " + json.dumps(social_image, ensure_ascii=False),
-        # where the lead photo came from (feed, article page or stock) and, for a stock photo,
-        # its credit; kept for the record, not shown on the page
-        "source_image: " + json.dumps(photo_url, ensure_ascii=False),
-    ] + (["image_credit: " + json.dumps(credit, ensure_ascii=False)] if credit else []) + [
+        # where the lead photo is linked from (kept for the record, not shown on the page)
+        "source_image: " + json.dumps(image, ensure_ascii=False),
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
         "social_caption: " + json.dumps(caption, ensure_ascii=False),
         "instagram_caption: " + json.dumps(ig_caption, ensure_ascii=False),
+    ] + ([
+        "pillar: " + json.dumps(pillar),
+        "hook: " + json.dumps(hook or title, ensure_ascii=False),
+    ] if pillar else []) + [
         "comments: true",
         "comment_count: 0",
         "release: published",
@@ -582,16 +847,87 @@ def write_post(cfg, item, feed, data, now, state=None):
     return rel, warn
 
 
+def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today):
+    """Write one post for a pillar. Returns the file path, or None after marking the item skipped."""
+    def skip(why):
+        state["processed"][key] = {"day": today, "skipped": why, "pillar": pillar}
+        return None
+    min_chars = int(cfg.get("min_source_chars", 400))
+    if len(item["text"]) < min_chars:  # most feeds carry a summary only: read the article itself
+        full = article_text(fetch_page(item["link"]))
+        if len(full) > len(item["text"]):
+            item = dict(item, text=full)
+    if len(item["text"]) < min_chars:
+        return skip("too short")
+    repos, stores = page_links(item)
+    facts, links = None, []
+    if pillar in ("tools", "ai"):
+        repo = main_repo(repos, item) or repo_by_name(item)
+        if repo:
+            if repo.lower() in [r.lower() for r in state.get("posted_repos", [])]:
+                return skip("already posted: " + repo)
+            ok, facts, why = check_repo(cfg, repo, stores, now)
+            if not ok:
+                return skip("github %s: %s" % (repo, why))
+            links.append(facts["url"])
+            if facts.get("homepage", "").startswith("http"):
+                links.append(facts["homepage"])
+    links += [u for u in stores if u not in links]
+    if pillar == "alerts":
+        links.append("https://cybercrime.gov.in")
+    # The image comes first: a story without a good on-topic image is skipped before it costs
+    # an AI call. write_post reuses the photo found here.
+    try:
+        photo = find_photo(cfg, item, photo_extra(links))
+    except ImportError as e:  # Pillow missing: try again next slot
+        raise ArtworkError("artwork: %s" % e)
+    if not photo[0]:
+        return skip("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
+    item = dict(item, _photo=photo)
+    run["tries"] = run.get("tries", 0) + 1
+    data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
+    if data.get("skip"):
+        return skip("ai: " + str(data["skip"])[:150])
+    try:
+        rel, warn = write_post(cfg, item, feed, data, now, state, pillar, links)
+    except NoImage as e:
+        return skip(str(e))
+    if warn:
+        run["errors"].append("%s: %s" % (item["title"][:60], warn))
+    if facts:
+        state.setdefault("posted_repos", []).append(facts["repo"])
+    state["processed"][key] = {"day": today, "file": rel, "ai": pid, "title": item["title"], "pillar": pillar}
+    run.setdefault("ai", {})[pid] = run.get("ai", {}).get(pid, 0) + 1
+    run.setdefault("pillars", {})[pillar] = run.get("pillars", {}).get(pillar, 0) + 1
+    return rel
+
+
 def main():
     cfg = load("config.json", {})
     state = load("state.json", {"processed": {}})
-    runs = load("runs.json", [])
     now = datetime.now(timezone.utc)
+    run_now = os.environ.get("RUN_NOW") == "true"
+    if "--due" in sys.argv:
+        # Cheap check for the workflow, which runs every 15 minutes: is a posting time due?
+        due = bool(cfg.get("enabled")) and due_slot(cfg, now, state) is not None
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            with open(out, "a") as f:
+                f.write("due=%s\n" % str(due).lower())
+        print("due" if due else "not due")
+        return
+    runs = load("runs.json", [])
     run = {"started": now.isoformat(), "result": "ok", "created": 0, "files": [], "errors": [], "skipped_feeds": []}
     if os.environ.get("TEST_PROVIDERS") == "true":
         save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg)})
         return
     force = os.environ.get("FORCE_RUN") == "true"
+    slot = None if run_now or force else due_slot(cfg, now, state)
+    if not (run_now or force or slot):
+        print("No posting time is due")
+        return
+    if slot:
+        run["slot"] = slot
     # Two fail-closed storage guards, so automation can never silently overrun GitHub Pages'
     # ~1 GB limit. The real limit is on the *deployed* site, so the deployed size -- written to
     # automation/deployed.json by the deploy workflow (pages.yml) after each build -- is the
@@ -608,6 +944,7 @@ def main():
     run["size_mb"] = round(size_mb, 1)
     if isinstance(deployed_mb, (int, float)):
         run["deployed_mb"] = round(float(deployed_mb), 1)
+    stalled = False
     if not cfg.get("enabled") and not force:
         run["result"] = "disabled"
         print("Automation is disabled in automation/config.json")
@@ -620,28 +957,33 @@ def main():
         print("Size limit reached (%s): skipping this run" % why)
     else:
         today = now.astimezone(IST).date().isoformat()
+        on = pillars(cfg)
         done_today = sum(1 for v in state["processed"].values() if v.get("day") == today and v.get("file"))
-        budget = min(int(cfg.get("daily_cap", 5)) - done_today, int(cfg.get("max_per_run", 2)))
+        budget = min(int(cfg.get("daily_cap", 5)) - done_today, 1 if on else int(cfg.get("max_per_run", 2)))
         cutoff = now - timedelta(days=int(cfg.get("max_age_days", 7)))
         dup_thresh = float(cfg.get("dup_similarity", 0.5))
         recent_cut = (now.astimezone(IST).date() - timedelta(days=int(cfg.get("dup_window_days", 3)))).isoformat()
         seen_titles = [title_tokens(v["title"]) for v in state["processed"].values()
                        if v.get("file") and v.get("title") and v.get("day", "") >= recent_cut]
-        # Adverts, sponsored posts and shopping deals: matched (case-insensitive) against the
-        # item's title and its feed categories. Edit the list in config.json -> skip_patterns.
+        # Adverts and shopping deals (skip_patterns), and topics the blog never posts about
+        # (never_patterns: abuse tools, piracy, crypto...): matched, case-insensitive, against the
+        # item's title and its feed categories. Both lists are in config.json (admin).
         skip_res = []
-        for p in cfg.get("skip_patterns", []):
-            try:
-                skip_res.append(re.compile(p, re.I))
-            except re.error as e:
-                run["errors"].append("bad skip pattern %r: %s" % (p, e))
+        for name in ("skip_patterns", "never_patterns"):
+            for p in cfg.get(name, []):
+                try:
+                    skip_res.append((name, re.compile(p, re.I)))
+                except re.error as e:
+                    run["errors"].append("bad pattern %r: %s" % (p, e))
         # Fetch every enabled feed, then round-robin across them (1st item of each feed, then
         # 2nd of each, and so on) so no single feed -- e.g. the first in the list -- fills every
         # slot before the others get a turn. Items keep their newest-first order within a feed.
         feeds_items = []
+        if budget <= 0:
+            run["note"] = "daily cap reached (%s posts today)" % done_today
         if budget > 0:
             for feed in cfg.get("feeds", []):
-                if not feed.get("enabled"):
+                if not feed.get("enabled") or (on and not feed_pillars(cfg, feed)):
                     continue
                 try:
                     feeds_items.append((feed, parse_feed(http(feed["url"], timeout=30))))
@@ -652,50 +994,103 @@ def main():
             for feed, items in feeds_items:
                 if i < len(items):
                     queue.append((feed, items[i]))
+        cands = []
         for feed, item in queue:
-            if budget <= 0:
-                break
             key = item["link"] or item["id"]
-            if not key or key in state["processed"]:
+            if not key or key in state["processed"] or any(key == c[0] for c in cands):
                 continue
             if item.get("published") and item["published"] < cutoff:
-                continue  # too old to post as news; it may still be fresh via another feed
-            promo = next((r.pattern for r in skip_res
-                          if r.search(item["title"]) or any(r.search(c) for c in item.get("categories", []))), None)
-            if promo:
-                state["processed"][key] = {"day": today, "skipped": "promo: " + promo}
+                continue  # too old; it may still be fresh via another feed
+            hit = next((("promo: " if n == "skip_patterns" else "never: ") + r.pattern for n, r in skip_res
+                        if r.search(item["title"]) or any(r.search(c) for c in item.get("categories", []))), None)
+            if hit:
+                state["processed"][key] = {"day": today, "skipped": hit}
                 continue
-            if len(item["text"]) < int(cfg.get("min_source_chars", 400)):
+            if not on and len(item["text"]) < int(cfg.get("min_source_chars", 400)):
                 state["processed"][key] = {"day": today, "skipped": "too short"}
                 continue
             tokens = title_tokens(item["title"])
             if any(similar(tokens, t) >= dup_thresh for t in seen_titles):
                 state["processed"][key] = {"day": today, "skipped": "duplicate"}
                 continue
+            cands.append((key, feed, item, feed_pillars(cfg, feed) if on else []))
+        if budget > 0 and on:
+            # Pillar mode: one AI call sorts the new stories into pillars (cached for later slots),
+            # then the pillar most behind its share gets this slot, best-scoring story first.
+            cache = state.setdefault("screen", {})
+            for k in [k for k, v in cache.items() if v[2] < cutoff.date().isoformat()]:
+                del cache[k]
+            fresh = [c for c in cands if c[0] not in cache][:int(cfg.get("screen_max", 40))]
+            recent = [v["title"] for v in state["processed"].values() if v.get("file") and v.get("title")]
+            try:
+                if fresh:
+                    for k, (pil, score, why) in screen(cfg, state, fresh, recent).items():
+                        if pil:
+                            cache[k] = [pil, score, today]
+                        else:
+                            state["processed"][k] = {"day": today, "skipped": "off-topic"}
+                min_score = int(cfg.get("min_score", 6))
+                for pillar in pillar_order(cfg, state, today):
+                    picks = sorted([c for c in cands if c[0] in cache and cache[c[0]][0] == pillar
+                                    and cache[c[0]][1] >= min_score and c[0] not in state["processed"]],
+                                   key=lambda c: -cache[c[0]][1])
+                    for key, feed, item, _ in picks:
+                        if run.get("tries", 0) >= MAX_TRIES:
+                            break
+                        try:
+                            rel = make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today)
+                        except ArtworkError as e:  # not marked processed: tried again next slot
+                            run["errors"].append("%s: %s" % (item["title"][:60], e))
+                            continue
+                        except providers.NoProvider:
+                            raise
+                        except Exception as e:
+                            run["errors"].append("%s: %s" % (item["title"][:60], e))
+                            state["processed"][key] = {"day": today, "error": str(e)[:200], "pillar": pillar}
+                            continue
+                        cache.pop(key, None)
+                        if rel:
+                            run["files"].append(rel)
+                            run["created"] += 1
+                            budget -= 1
+                            break
+                    if budget <= 0 or run.get("tries", 0) >= MAX_TRIES:
+                        break
+                if not run["created"]:
+                    run["note"] = "nothing good enough for this slot"
+            except providers.NoProvider as e:  # stories stay queued; the slot is tried again
+                run["errors"].append("no AI provider available, stopping: %s" % e)
+                stalled = True
+        for key, feed, item, _ in (cands if budget > 0 and not on else []):
+            if budget <= 0:
+                break
             try:
                 data, pid, model = rewrite(cfg, item, feed, state)
                 rel, warn = write_post(cfg, item, feed, data, now, state)
                 if warn:
                     run["errors"].append("%s: %s" % (item["title"][:60], warn))
                 state["processed"][key] = {"day": today, "file": rel, "ai": pid, "title": item["title"]}
-                seen_titles.append(tokens)
+                seen_titles.append(title_tokens(item["title"]))
                 run.setdefault("ai", {})[pid] = run.get("ai", {}).get(pid, 0) + 1
                 run["files"].append(rel)
                 run["created"] += 1
                 budget -= 1
-            except ArtworkError as e:  # not marked processed: tried again next run
+            except (ArtworkError, NoImage) as e:  # not marked processed: tried again next run
                 run["errors"].append("%s: %s" % (item["title"][:60], e))
             except providers.NoProvider as e:  # the article stays in the queue for the next run
                 run["errors"].append("no AI provider available, stopping: %s" % e)
+                stalled = True
                 break
             except Exception as e:
                 run["errors"].append("%s: %s" % (item["title"][:60], e))
                 state["processed"][key] = {"day": today, "error": str(e)[:200]}
         if run["errors"] and not run["created"]:
             # Keys all resting/over-share is a transient stall, not a failure: do not red the workflow.
-            run["result"] = "stalled" if any("no AI provider" in e for e in run["errors"]) else "failed"
+            run["result"] = "stalled" if stalled else "failed"
         elif run["errors"]:
             run["result"] = "partial"
+    if slot and slot != "legacy" and not stalled:
+        mark_slot(state, now, slot)
     # keep the dedupe list bounded (last 5,000 items)
     if len(state["processed"]) > 5000:
         state["processed"] = dict(list(state["processed"].items())[-5000:])
