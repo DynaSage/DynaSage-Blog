@@ -222,9 +222,9 @@ async function automationView() {
   const log = runsF ? JSON.parse(runsF.text) : [];
   const queue = idx.filter(x => x.a && x.s === 'draft');
   const health = (() => {
-    if (!log.length) return { c: 'var(--muted)', icon: 'info', t: 'No runs yet.' };
+    if (!log.length) return { k: '', t: 'No runs yet' };
     if (log[0].result === 'halted') { const mb = log[0].deployed_mb != null ? log[0].deployed_mb : log[0].size_mb;
-      return { c: 'var(--danger)', icon: 'error_outline',
+      return { k: 'bad',
         t: 'Posting paused: the site is near its storage limit' + (mb != null ? ` (${Math.round(mb)} MB)` : '') }; }
     const lastPost = log.find(r => r.created > 0);
     const since = lastPost ? Math.round((Date.now() - new Date(lastPost.started)) / 36e5) : null;
@@ -233,8 +233,7 @@ async function automationView() {
     if (fails) parts.push(`${fails} of the last 5 runs made no post`);
     const bad = fails >= 3 || (lastPost && since > 48) || (!lastPost && log.length >= 3);
     const warn = !bad && (fails >= 1 || (lastPost && since > 26));
-    return { c: bad ? 'var(--danger)' : warn ? 'var(--warn)' : 'var(--accent)',
-      icon: bad ? 'error_outline' : warn ? 'warning' : 'done', t: parts.join(' · ') };
+    return { k: bad ? 'bad' : warn ? 'warn' : 'ok', t: parts.join(' · ') };
   })();
   shell(`<div class="pg">
     <h1>Automation</h1>
@@ -263,37 +262,38 @@ async function automationView() {
       ${queue.length ? `<button class="mbtn" id="qAll">Select all</button><button class="mbtn" id="qApprove">Approve selected</button><button class="mbtn" id="qReject" style="color:var(--danger)">Reject selected</button>` : ''}</div>
     ${queue.slice(0, 100).map(x => `<div class="crow" style="align-items:center"><label class="radio pick"><input type="checkbox" class="qsel" data-f="${esc(x.f)}"></label><div class="cb2"><div class="who"><a href="#edit/${encodeURIComponent(x.f)}">${esc(x.t)}</a></div><div class="meta">${esc(shortDate(x.d))} · ${esc((x.l || []).join(', '))}</div></div>
       <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}` : ''}
-    <hr class="sep">
-    <div class="pghead sub opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><h3>Feeds <span>(${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off)</span></h3>${ic('expand_more', 'chev')}</div>
-    <div class="foldb"${autoFold.feeds ? '' : ' hidden'}>
-    ${c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="crow feed"><div class="cb2"><div class="who">${esc(f.name)}</div><div class="meta" style="overflow-wrap:anywhere">${esc(f.url)}</div>${P ? `<div class="meta">${(f.pillars || []).length ? 'For: ' + esc(f.pillars.map(pName).join(', ')) : 'For: every kind of post'}</div>` : ''}${(f.labels || []).length ? `<div class="meta">Labels: ${esc(f.labels.join(', '))}</div>` : ''}<div class="meta">${f.reuse_allowed ? 'Source allows republishing' : '<span style="color:var(--warn)">Source does not allow republishing: short summaries with commentary and a link only</span>'}</div></div>
-      <div class="cacts">${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fedit="${i}" title="Edit">${ic('edit')}</button><button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div></div>`).join('')}
-    ${addBtn('fadd', 'Add feed')}
-    </div>
-    <hr class="sep">
-    <div class="pghead sub opens" id="release" data-fold="release" role="button" tabindex="0" aria-expanded="${autoFold.release}"><h3>Staged release</h3>${ic('expand_more', 'chev')}</div>
-    <div class="foldb"${autoFold.release ? '' : ' hidden'}>
-    <p class="dtxt">Publish, no-index or hide many posts at once. A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</p>
-    <div style="max-width:520px">
+    <div class="set in">
+    <section class="scard"><h3>Feeds</h3>
+      <div class="sr opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><div class="txt"><div class="k">Feed list</div><div class="v">${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off</div></div>${ic('expand_more', 'chev')}</div>
+      <div class="srsub"${autoFold.feeds ? '' : ' hidden'}>
+      ${c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="sr" data-fedit="${i}"><div class="txt"><div class="k">${esc(f.name)}</div><div class="v url" title="${esc(f.url)}">${esc(f.url.replace(/^https?:\/\/(www\.)?/, ''))}</div><div class="v">${esc([P ? ((f.pillars || []).length ? 'For ' + f.pillars.map(pName).join(', ') : 'For every kind of post') : '', (f.labels || []).length ? 'Labels: ' + f.labels.join(', ') : ''].filter(Boolean).join(' · '))}</div>${f.reuse_allowed ? '' : '<div class="v warn">No republishing: short summaries with a link only</div>'}</div>${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div>`).join('')}
+      <div class="sr" id="fadd"><div class="txt"><div class="k lnk">Add feed</div></div></div>
+      </div>
+    </section>
+    <section class="scard" id="release"><h3>Staged release</h3>
+      <div class="sr opens" data-fold="release" role="button" tabindex="0" aria-expanded="${autoFold.release}"><div class="txt"><div class="k">Publish, no-index or hide many posts at once</div><div class="v">A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</div></div>${ic('expand_more', 'chev')}</div>
+      <div class="srsub"${autoFold.release ? '' : ' hidden'}><div class="srbox">
       ${ctlHTML('raction', 'Action', '<select id="raction"><option value="published">Publish (indexed)</option><option value="noindex">Publish with no-index</option><option value="hidden">Hide</option></select>')}
       ${ctlHTML('rfrom', 'Posts dated from (optional)', '<input type="datetime-local" id="rfrom">')}
       ${ctlHTML('rto', 'Posts dated until (optional)', '<input type="datetime-local" id="rto">')}
       ${mfHTML('rlabel', 'Only posts with this label (optional)', '')}${mfHTML('rlist', 'Only addresses listed in a repository file (optional)', '', { ph: 'automation/release-list.txt' })}
       ${mfHTML('rlimit', 'Maximum number of posts (newest first, 0 = no limit)', '0', { type: 'number' })}
       <div class="mrow"><span class="lbl">Dry run (only report what would change)</span>${swHTML('rdry', true)}</div>
-      <button class="fbtn" id="rgo" style="margin-top:12px">${ic('rocket_launch')}Run</button></div></div>
-    <hr class="sep">
-    <div class="pghead sub opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><h3>Recent runs</h3>${ic('expand_more', 'chev')}</div>
-    <div class="crow" style="align-items:center;gap:10px;color:${health.c}">${ic(health.icon)}<span style="font-size:13px">${esc(health.t)}</span></div>
-    <div class="foldb"${autoFold.runs ? '' : ' hidden'}>
+      <button class="fbtn" id="rgo">${ic('rocket_launch')}Run</button></div></div>
+    </section>
+    <section class="scard"><h3>Recent runs</h3>
+      <div class="sr opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><div class="txt"><div class="k">Run history</div><div class="v ${health.k}">${esc(health.t)}</div></div>${ic('expand_more', 'chev')}</div>
+      <div class="srsub"${autoFold.runs ? '' : ' hidden'}><div class="srbox">
     <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
       ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
-    </div></div>`);
+      </div></div>
+    </section></div>
+    </div>`);
   wireFields($('#main'));
   const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
   aiWire(c, ai, saveConf);
-  $$('[data-fold]').forEach(h => aiFold(h, $(`[data-fold="${h.dataset.fold}"] ~ .foldb`), o => { autoFold[h.dataset.fold] = o; }));
+  $$('[data-fold]').forEach(h => aiFold(h, h.nextElementSibling, o => { autoFold[h.dataset.fold] = o; }));
   if (autoFold.jump) { autoFold.jump = false; $('#release').scrollIntoView({ block: 'start' }); }
   if ($('[data-rules-fold]')) aiFold($('[data-rules-fold]'), $('#rulesCard .srsub'), o => { rulesOpen = o; });
   $('#a-enabled').onchange = e => { c.enabled = e.target.checked; saveConf(c.enabled ? 'turn on' : 'turn off'); };
@@ -351,7 +351,7 @@ async function automationView() {
     if (a === 'run') { try { await dispatch('automation.yml'); snack(P ? 'Started: one post in a few minutes, if a story is good enough' : 'Automation started', 5000); } catch (err) { snack(err.message, 8000, null, 'error'); } }
   });
   c.feeds.forEach((f, i) => { $('#feed-' + i).onchange = e => { f.enabled = e.target.checked; saveConf((f.enabled ? 'enable' : 'disable') + ' feed ' + f.name); }; });
-  $$('[data-fdel]').forEach(b => b.onclick = async () => { if (await confirmBox('Remove this feed?', 'Remove')) { c.feeds.splice(+b.dataset.fdel, 1); saveConf('remove feed'); } });
+  $$('[data-fdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await confirmBox('Remove this feed?', 'Remove')) { c.feeds.splice(+b.dataset.fdel, 1); saveConf('remove feed'); } });
   /* one dialog for adding and editing a feed: name, address, labels, republishing */
   const feedDialog = async f => {
     let v = null;
@@ -374,7 +374,7 @@ async function automationView() {
     if (!v.reuse) noReuseNote();
     saveConf('add feed ' + v.url);
   };
-  $$('[data-fedit]').forEach(b => b.onclick = async () => {
+  $$('[data-fedit]').forEach(b => b.onclick = async e => { if (e.target.closest('.sw, [data-fdel]')) return;
     const f = c.feeds[+b.dataset.fedit];
     const v = await feedDialog(f); if (!v) return;
     if (f.reuse_allowed && !v.reuse) noReuseNote();

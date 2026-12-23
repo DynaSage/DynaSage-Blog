@@ -828,6 +828,12 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 .srsub .sr .gico .mi{width:22px;height:22px}
 .srsub .sr .gico.letter{color:var(--text2);font:500 15px/1 var(--head)}
 .set .sr .v.bad,.meta.bad{color:var(--danger)}
+.set .sr .v.warn{color:var(--warn)}.set .sr .v.ok{color:var(--accent)}
+/* a form or table that opens inside a settings card (Automation: Staged release, Recent runs), lined up with the sub-rows */
+.srsub .srbox{padding:6px 14px 16px 30px}
+.set .sr .v.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.list.runs .meta{color:var(--muted);font-size:13px}
+.srsub .srbox .fbtn{margin-top:12px}
 /* ... and a box in a dialog, which looks like a field: what is in it is 16px from its edges, like the text and icons of fields */
 .fold{margin:8px 0 20px;border:1px solid var(--muted);border-radius:var(--r);background:var(--surface);overflow:hidden}
 .fold>.fh{display:flex;align-items:center;gap:16px;min-height:54px;padding:0 15px;font-size:16px;line-height:24px;cursor:pointer;transition:background-color .18s}
