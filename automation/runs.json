@@ -1,5 +1,64 @@
 [
  {
+  "started": "2026-12-23T13:33:02.613187+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "note": "daily cap reached (5 posts today)",
+  "finished": "2026-12-23T13:33:02.652318+00:00"
+ },
+ {
+  "started": "2026-12-23T13:23:17.161983+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "note": "daily cap reached (5 posts today)",
+  "finished": "2026-12-23T13:23:17.206900+00:00"
+ },
+ {
+  "started": "2026-12-23T13:16:50.322183+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "note": "daily cap reached (5 posts today)",
+  "finished": "2026-12-23T13:16:50.366234+00:00"
+ },
+ {
+  "started": "2026-12-23T12:27:13.565022+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/just-the-links-removes-ai-summaries.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-23T12:27:23.972823+00:00"
+ },
+ {
   "started": "2026-12-23T01:27:37.604769+00:00",
   "result": "ok",
   "created": 2,
