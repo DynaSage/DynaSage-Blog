@@ -241,7 +241,7 @@ async function automationView() {
       <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">Fetch the feeds below on a schedule and write posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
       <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
       <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
-      ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, image quality, tools and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
+      ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, lead picture, tools and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${rulesOpen ? '' : ' hidden'}>
       <div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
       <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%`).join(' · '))}${P.alerts && P.alerts.max_per_day ? esc(`, at most ${P.alerts.max_per_day} alert a day`) : ''}</div></div></div>
@@ -249,7 +249,8 @@ async function automationView() {
       <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
-      <div class="sr" data-a="image"><div class="txt"><div class="k">Image quality</div><div class="v">Landscape, at least ${esc(c.image_min_width || 1200)} px wide. A story without such an image is skipped</div></div></div>
+      <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">At least ${esc(c.image_min_width || 1600)} px wide, no watermark, checked by Gemini for how exactly it shows the story. A story without one is skipped</div></div></div>
+      <div class="sr" data-a="search"><div class="txt"><div class="k">Picture search</div><div class="v">${ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? esc(`Brave Search key added · at most ${c.search_daily_max || 25} searches a day`) : 'No Brave Search key: only the feeds and official websites are searched'}</div></div></div>
       <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source tools</div><div class="v">Up to ${esc(Number(c.max_stars || 10000).toLocaleString())} GitHub stars${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger tool${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. A tool is never posted twice</div></div></div>
       <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>
       </div></div>` : `<div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>`}
@@ -331,7 +332,27 @@ async function automationView() {
       if (ok) { Object.assign(q, out); saveConf('pillar ' + k); } }
     if (a === 'screen') { const v = await textDialog('Story picker prompt', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('story picker prompt'); } }
     if (a === 'score') { const v = await textDialog('Story score (minimum)', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
-    if (a === 'image') { const v = await textDialog('Image quality', String(c.image_min_width || 1200), { type: 'number', label: 'Minimum width (px)', intro: 'The lead photo is linked from the source, never stored. It must be landscape and at least this wide; a story without one is skipped.', validate: x => parseInt(x, 10) >= 600 ? '' : 'At least 600 px' }); if (v != null) { c.image_min_width = parseInt(v, 10); saveConf('image width ' + v); } }
+    if (a === 'image') { let out = null;
+      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">The picture is linked from where it lives, never stored. Gemini looks at each one: any watermark, site logo or photo credit rules it out, and it must show the story itself. The best clean one is used, from the article, the same story in the other feeds, the official website or a picture search; a story without one is skipped.</p>'
+        + mfHTML('lp-w', 'Minimum width (px)', String(c.image_min_width || 1600), { type: 'number' })
+        + mfHTML('lp-on', 'How exactly it shows the story (1 to 10)', String(c.image_min_on_topic || 7), { type: 'number' })
+        + mfHTML('lp-q', 'How good it looks as a header (1 to 10)', String(c.image_min_quality || 6), { type: 'number' }),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = { w: parseInt($('#lp-w', sc).value, 10), on: parseInt($('#lp-on', sc).value, 10), q: parseInt($('#lp-q', sc).value, 10) };
+          if (!(out.w >= 600)) { snack('Width: at least 600 px', 4000, null, 'warn'); return false; }
+          if (![out.on, out.q].every(n => n >= 1 && n <= 10)) { snack('Use numbers from 1 to 10', 4000, null, 'warn'); return false; }
+          return true; } }], onOpen: wireFields });
+      if (ok) { c.image_min_width = out.w; c.image_min_on_topic = out.on; c.image_min_quality = out.q; saveConf('lead picture rules'); } }
+    if (a === 'search') { let out = null; const has = ai.secrets && ai.secrets.has('BRAVE_API_KEY');
+      const ok = await dialog({ title: 'Picture search', body: '<p class="dtxt">When the article, the other feeds and the official website have no clean picture, Brave Search looks for the same story elsewhere on the web. Make a free account at <a href="https://api-dashboard.search.brave.com/" target="_blank" rel="noopener">api-dashboard.search.brave.com</a> (about 1,000 searches a month free) and paste its key here. It is saved as a GitHub secret, never in the site.</p>'
+        + mfHTML('ps-key', has ? 'New key (leave empty to keep the current one)' : 'Brave Search API key', '', { type: 'password' })
+        + mfHTML('ps-max', 'Searches a day (maximum)', String(c.search_daily_max || 25), { type: 'number', hint: 'A post uses at most 2. 25 a day stays inside the free credit.' }),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = { key: $('#ps-key', sc).value.trim(), max: parseInt($('#ps-max', sc).value, 10) };
+          if (!(out.max >= 0)) { snack('Enter the number of searches a day', 4000, null, 'warn'); return false; }
+          if (out.key && /\s/.test(out.key)) { snack('The key has no spaces', 4000, null, 'warn'); return false; }
+          return true; } }], onOpen: wireFields });
+      if (ok) { if (out.key && !(await aiPutSecret('BRAVE_API_KEY', out.key))) return; c.search_daily_max = out.max; saveConf(out.key ? 'picture search key' : 'picture search limit'); } }
     if (a === 'tools') { let out = null;
       const ok = await dialog({ title: 'Open-source tools', body: '<p class="dtxt">A tool with a GitHub repository is posted only if it is maintained (updated in the last 90 days, a release in the last year or a store listing), has a licence, and is not too famous. Bigger tools can be allowed by name.</p>'
         + mfHTML('tl-stars', 'GitHub stars (maximum)', String(c.max_stars || 10000), { type: 'number' })

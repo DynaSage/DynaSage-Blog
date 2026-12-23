@@ -231,7 +231,7 @@ async function aiPutSecret(name, value, id) {
     return true;
   } catch (e) {
     if (/not accessible|Not Found|403|admin rights/i.test(e.message)) infoDialog('Your GitHub token cannot save keys',
-      `<p>Give the token the repository permission <b>Secrets: Read and write</b> on GitHub (Settings → Developer settings → Personal access tokens), then save again.</p><p>Or add the key on GitHub yourself: <a href="${aiSecretsPage()}/new" target="_blank" rel="noopener">new secret</a>, name <code>${name}</code> (more keys: <code>${AI[id][1]}_2</code> to <code>_${AI_MAX_KEYS}</code>)${id === 'cloudflare' ? ', value <code>account ID:token</code>' : ''}. Then turn the provider on here.</p>`);
+      `<p>Give the token the repository permission <b>Secrets: Read and write</b> on GitHub (Settings → Developer settings → Personal access tokens), then save again.</p><p>Or add the key on GitHub yourself: <a href="${aiSecretsPage()}/new" target="_blank" rel="noopener">new secret</a>, name <code>${name}</code>${AI[id] ? ` (more keys: <code>${AI[id][1]}_2</code> to <code>_${AI_MAX_KEYS}</code>)` : ''}${id === 'cloudflare' ? ', value <code>account ID:token</code>' : ''}.${AI[id] ? ' Then turn the provider on here.' : ''}</p>`);
     else snack('Could not save the key: ' + e.message, 8000);
     return false;
   }

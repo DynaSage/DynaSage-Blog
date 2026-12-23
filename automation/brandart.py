@@ -13,6 +13,7 @@ feed) with a fine film grain. Only the portrait gets a faint brand-green light l
 The automation never calls this without a good on-topic photo (it skips the post instead). Pillow only; the font (Poppins Bold, OFL) and logo live in automation/assets/.
 """
 import io
+import itertools
 import math
 import os
 
@@ -33,11 +34,13 @@ def _font(size):
     return ImageFont.truetype(FONT, size)
 
 
-def _picture(photo, w, h):
-    """Colour photo, cropped to fill, contrast stretched (hues kept), a little more saturation."""
+def _picture(photo, w, h, focus=0.5):
+    """Colour photo, cropped to fill, contrast stretched (hues kept), a little more saturation.
+    focus: where the main subject is across the photo (0 left, 0.5 middle, 1 right); the crop
+    keeps it in view."""
     if photo is None:
         return _glow(w, h)
-    g = ImageOps.fit(photo.convert("RGB"), (w, h), Image.LANCZOS, centering=(0.5, 0.4))
+    g = ImageOps.fit(photo.convert("RGB"), (w, h), Image.LANCZOS, centering=(min(1.0, max(0.0, focus)), 0.4))
     g = ImageOps.autocontrast(g, cutoff=1, preserve_tone=True)
     g = ImageEnhance.Color(g).enhance(1.2)
     return ImageEnhance.Contrast(g).enhance(1.05)
@@ -93,21 +96,33 @@ def _wrap(d, text, font, maxw):
     return lines
 
 
-def _fit(d, text, maxw, max_lines, sizes):
+def _split(d, words, font, n, maxw):
+    """The words over exactly n lines, as even as possible (the widest line as narrow as it
+    can be), never leaving one word alone on the last line when there is a choice."""
+    best = None
+    for cut in itertools.combinations(range(1, len(words)), n - 1):
+        b = (0,) + cut + (len(words),)
+        lines = [" ".join(words[b[i]:b[i + 1]]) for i in range(n)]
+        w = max(d.textlength(ln, font=font) for ln in lines)
+        if w > maxw:
+            continue
+        if len(words) > n and b[-1] - b[-2] == 1:
+            w += maxw * 0.2
+        if best is None or w < best[0]:
+            best = (w, lines)
+    return best and best[1]
+
+
+def _fit(d, text, maxw, max_lines, sizes, min_lines=1):
     """Largest size that fits in max_lines, then the narrowest width that keeps that line
-    count, so lines come out even (no single word left alone on the last line)."""
+    count, so lines come out even (no single word left alone on the last line). A short title
+    is spread over at least min_lines lines (as many as it has words) at the same size."""
     for s in sizes:
         f = _font(s)
         lines = _wrap(d, text, f, maxw)
         if len(lines) <= max_lines:
-            lo, hi = maxw // 2, maxw
-            while hi - lo > 4:
-                mid = (lo + hi) // 2
-                if len(_wrap(d, text, f, mid)) <= len(lines):
-                    hi = mid
-                else:
-                    lo = mid
-            return f, _wrap(d, text, f, hi)
+            want = max(len(lines), min(min_lines, max_lines, len(text.split())))
+            return f, _split(d, text.split(), f, want, maxw) or lines
     return f, lines[:max_lines]
 
 
@@ -150,15 +165,15 @@ def landscape(photo):
     return im.convert("RGB")
 
 
-def portrait(photo, title, label):
+def portrait(photo, title, label, focus=0.5):
     W, H, ph, fh = 1080, 1440, 1000, 560    # photo runs under the panel; fade is fh tall
     im = Image.new("RGB", (W, H), INK)
-    im.paste(_picture(photo, W, ph), (0, 0))
+    im.paste(_picture(photo, W, ph, focus), (0, 0))
     im.paste(Image.new("RGB", (W, fh), INK), (0, ph - fh), _fade(W, fh))
     im = _grain(_leak(im, reach=0.5, strength=90))   # a faint hint of brand green for the feed
     d = ImageDraw.Draw(im)
     m = 72
-    f, lines = _fit(d, title, W - 2 * m, 4, range(84, 50, -2))
+    f, lines = _fit(d, title, W - 2 * m, 4, range(84, 50, -2), min_lines=3)
     lh = int(f.size * 1.14)
     # Equal space (G) above and below the headline, measured optically: from the label pill to
     # the capitals' top, and from the last line's baseline to the logo row (descenders hang into it)

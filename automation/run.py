@@ -292,6 +292,7 @@ def mark_slot(state, now, slot):
 
 # ----------------------------------------------------------------------------- pillars
 MAX_TRIES = 4  # rewrite calls per posting time at most (the AI may skip stories it finds unfit)
+MAX_PICTURES = 8  # stories whose pictures are checked per posting time at most
 PILLAR_NAMES = {"tools": "Free tools and tips", "ai": "Free AI tools", "alerts": "Security alerts"}
 
 
@@ -675,11 +676,32 @@ def good_image(b, min_width):
     return w >= min_width and w >= 1.25 * h
 
 
+GENERIC_IMG = re.compile(r"(?i)(?:^|[/_.-])(?:default|placeholder|fallback|og[-_]?default|share[-_]?default)(?:[-_.]|$)")
+
+
+def site_image(link):
+    """The share image of the site's front page ("" if none). Cached with the page."""
+    p = urllib.parse.urlsplit(link or "")
+    return page_image("%s://%s/" % (p.scheme, p.netloc)) if p.netloc else ""
+
+
+def generic_image(img, page):
+    """True if img is a site's generic share image (the same on every page, or named
+    default/placeholder) rather than one made for this page. A site's own front page keeps its
+    image: for a tool's own website that image is the tool's."""
+    if GENERIC_IMG.search(urllib.parse.urlsplit(img).path):
+        return True
+    p = urllib.parse.urlsplit(page or "")
+    if not p.netloc or p.path in ("", "/"):
+        return False
+    return img == site_image(page)
+
+
 def find_photo(cfg, item, extra=()):
     """(photo_bytes, photo_url): the first image about the post's own subject that meets the
     quality bar (config image_min_width, landscape). Tried in order: the feed's image, the article
     page's share image, large images inside the article, then `extra` (the project's own website
-    image). Watermarked agency previews are skipped. No generic stock photos: without a good
+    image). Watermarked agency previews and a site's generic share image are skipped. No generic stock photos: without a good
     on-topic image the post is skipped. (None, "") if nothing qualifies."""
     if item.get("_photo"):  # already found before the AI call (make_pillar_post)
         return item["_photo"]
@@ -691,6 +713,8 @@ def find_photo(cfg, item, extra=()):
         if not url or url in tried or watermarked(url):
             continue
         tried.add(url)
+        if url not in extra and generic_image(url, link):  # extra was checked against its own page
+            continue
         try:
             b = http(url, timeout=30)
         except Exception:
@@ -698,6 +722,180 @@ def find_photo(cfg, item, extra=()):
         if good_image(b, min_w):
             return b, url
     return None, ""
+
+
+# ----------------------------------------------------------------------------- lead picture
+# The blog post's lead picture: high quality, exactly about the story, and never with a watermark.
+# Pictures are gathered from the source article, the same story in the other feeds, the official
+# website and, if a Brave Search key is set, the same story elsewhere on the web. Each one that is
+# large enough is shown to a model that can see (Gemini), which says whether it has a watermark,
+# how exactly it shows the story and how good it would look; the best clean one is used.
+VALNET_WM = re.compile(r"(?i)/wp-content/uploads/wm/")   # XDA, Android Police, How-To Geek...: stamped copies
+LOOK_PROMPT = """You choose the lead picture for a blog post. Look at each picture (in order, id 0 to %d).
+
+STORY: %s
+SUMMARY: %s
+
+For each picture answer:
+- "watermark": true if ANY watermark, site name or logo, photographer or agency credit, or stock-photo mark is stamped on the picture (in a corner, across it or along an edge). A product's own logo, or an app's screen, that is part of what the picture shows is not a watermark.
+- "on_topic": 0-10, how exactly it shows this story's subject (10: the exact app, product, company, scam or feature the story is about; 5: related but generic; 0: unrelated).
+- "quality": 0-10, how good it would look as a large blog header (10: crisp, professional editorial photo, render or clean screenshot; low: blurry, small details, busy collage, text-heavy).
+- "kind": one of photo, screenshot, render, illustration, logo_card, text_card, collage, other.
+- "focus_x": 0 to 1, where the main subject's centre is across the picture (0 left edge, 0.5 middle, 1 right edge), so a narrow crop keeps it in view.
+
+Answer with JSON only: {"images": [{"id": 0, "watermark": false, "on_topic": 8, "quality": 7, "kind": "photo", "focus_x": 0.5}]}"""
+LOOK_MAX = 6          # pictures per look (one AI call)
+SEARCH_URL = "https://api.search.brave.com/res/v1/%s/search?%s"
+
+
+def host(url):
+    return urllib.parse.urlsplit(url or "").netloc.lower().removeprefix("www.")
+
+
+def related_items(item, pool):
+    """The same story in the other feeds of this run (another site, a similar headline)."""
+    mine, h = title_tokens(item["title"]), host(item.get("link"))
+    return [o for o in pool if host(o.get("link")) != h and similar(mine, title_tokens(o.get("title"))) >= 0.5][:3]
+
+
+def look_copy(b):
+    """A copy small enough to send for a look (1024px wide JPEG): small watermarks stay visible."""
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(b)).convert("RGB")
+    im.thumbnail((1024, 1024))
+    out = io.BytesIO()
+    im.save(out, "JPEG", quality=82)
+    return out.getvalue()
+
+
+def look(cfg, state, item, pics):
+    """One AI look at up to LOOK_MAX pictures. Returns the best clean, on-topic one with where its
+    subject is, (bytes, image_url, page_url, origin, focus_x), or None.
+    pics: [(bytes, image_url, page_url, origin)]."""
+    prompt = LOOK_PROMPT % (len(pics) - 1, item["title"], re.sub(r"\s+", " ", item.get("text", ""))[:400])
+
+    def accept(text):
+        data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
+        rows = data.get("images") if isinstance(data, dict) else data
+        if not isinstance(rows, list):
+            raise ValueError("no images list")
+        return rows
+
+    rows = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat(),
+                         images=[look_copy(p[0]) for p in pics])[0]
+    min_on, min_q = int(cfg.get("image_min_on_topic", 7)), int(cfg.get("image_min_quality", 6))
+    best, best_score = None, -1
+    for r in rows:
+        try:
+            i, on, q, kind = int(r.get("id")), int(r.get("on_topic", 0)), int(r.get("quality", 0)), str(r.get("kind", ""))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if not 0 <= i < len(pics) or r.get("watermark") is not False or on < min_on or q < min_q or kind in ("text_card", "other"):
+            continue
+        score = 2 * on + q - (2 if kind in ("logo_card", "collage") else 0)
+        if score > best_score:
+            try:
+                fx = min(1.0, max(0.0, float(r.get("focus_x", 0.5))))
+            except (TypeError, ValueError):
+                fx = 0.5
+            best, best_score = pics[i] + (fx,), score
+    return best
+
+
+def search(cfg, state, kind, params):
+    """Brave Search (news or images), within the daily cap. [] without a key or over the cap."""
+    key = os.environ.get("BRAVE_API_KEY", "").strip()
+    if not key:
+        return []
+    today = datetime.now(IST).date().isoformat()
+    use = state.setdefault("search", {})
+    if use.get("day") != today:
+        use.clear()
+        use.update(day=today, n=0)
+    if use["n"] >= int(cfg.get("search_daily_max", 25)):
+        return []
+    use["n"] += 1
+    try:
+        data = json.loads(http(SEARCH_URL % (kind, urllib.parse.urlencode(params)), None,
+                               {"Accept": "application/json", "X-Subscription-Token": key}, 30))
+        return data.get("results") or []
+    except Exception as e:
+        print("search %s failed: %s" % (kind, str(e)[:160]))
+        return []
+
+
+def search_words(item, facts):
+    """What to search for: the tool's name if there is one, else the headline's main words."""
+    if facts and facts.get("repo"):
+        return facts["repo"].split("/")[-1].replace("-", " ")
+    words = re.findall(r"[A-Za-z0-9][\w.+-]*", item["title"])
+    return " ".join(words[:12])
+
+
+def choose_picture(cfg, state, item, links, pool, facts):
+    """(bytes, image_url, page_url, focus_x) of the best clean, on-topic, high-quality picture, or None.
+    Cheapest sources first; a search is made only when they have nothing good enough."""
+    min_w = int(cfg.get("image_min_width", 1600))
+    link = item.get("link")
+    seen = set()
+
+    def fetch(url, page):
+        url = html.unescape(url or "").strip()
+        if not url.startswith("http") or url in seen or watermarked(url) or VALNET_WM.search(url):
+            return None
+        seen.add(url)
+        if generic_image(url, page):
+            return None
+        try:
+            b = http(url, timeout=30)
+        except Exception:
+            return None
+        return (b, url) if good_image(b, min_w) else None
+
+    def stage(cands):
+        pics = []
+        for url, page, origin in cands:
+            got = fetch(url, page)
+            if got:
+                pics.append((got[0], got[1], page, origin))
+            if len(pics) >= LOOK_MAX:
+                break
+        return look(cfg, state, item, pics) if pics else None
+
+    def own():
+        yield item.get("image"), link, "source"
+        yield page_image(link), link, "source"
+        for u in page_images(fetch_page(link), link):
+            yield u, link, "source"
+        for o in related_items(item, pool):
+            yield o.get("image"), o["link"], "feed"
+            yield page_image(o["link"]), o["link"], "feed"
+        for u in links:
+            if u and "github.com" not in u and not STORE_RE.match(u) and "cybercrime.gov.in" not in u:
+                yield page_image(u), u, "official"
+
+    def news():
+        q = search_words(item, None)
+        for r in search(cfg, state, "news", {"q": q, "count": 10, "freshness": "pw", "safesearch": "strict"}):
+            page = r.get("url") or ""
+            if host(page) == host(link):
+                continue
+            yield (r.get("thumbnail") or {}).get("original") or page_image(page), page, "web"
+
+    def images():
+        q = search_words(item, facts)
+        for r in search(cfg, state, "images", {"q": q, "count": 30, "safesearch": "strict"}):
+            p = r.get("properties") or {}
+            if p.get("width") and int(p["width"]) < min_w:
+                continue
+            yield p.get("url"), r.get("url") or "", "web"
+
+    for cands in (own(), news(), images()):
+        best = stage(cands)
+        if best:
+            return best[0], best[1], best[2], best[4]
+    return None
 
 
 def make_artwork(cfg, item, headline, label, stem, d, extra=()):
@@ -712,7 +910,7 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     photo, photo_url = find_photo(cfg, item, extra)
     if not photo:
         raise NoImage("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
-    por = brandart.jpeg(brandart.portrait(brandart._open(photo), headline, label))
+    por = brandart.jpeg(brandart.portrait(brandart._open(photo), headline, label, item.get("_focus", 0.5)))
     sub = "%04d/%02d" % (d.year, d.month)
     if os.environ.get("MEDIA_UPLOAD"):
         folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
@@ -728,7 +926,13 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
 
 def photo_extra(links):
     """The project's own website share image, a last choice after the article's images."""
-    return [page_image(u) for u in links if u and "github.com" not in u and not STORE_RE.match(u)][:1]
+    out = []
+    for u in links:
+        if u and "github.com" not in u and not STORE_RE.match(u):
+            img = page_image(u)
+            if img and not generic_image(img, u):
+                out.append(img)
+    return out[:1]
 
 
 class NoImage(Exception):
@@ -767,6 +971,8 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     # The social image carries the hook (a short line made for the feed) and the pillar's tag
     # (FREE TOOL / AI TIP / SCAM ALERT); old news mode: the title and the first label.
     hook = clip_words(scrub_ai(ascii_punct(strip_tags(data.get("hook") or ""))), 80) if pillar else ""
+    if len(hook) < 30:
+        hook = ""   # too short to fill the image (asked for 40-60): the headline says the same, longer
     if pillar:
         pv = pillars(cfg).get(pillar, {})
         label = pv.get("label_breach") if pillar == "alerts" and data.get("alert_kind") == "breach" and pv.get("label_breach") else pv.get("label", "")
@@ -789,10 +995,15 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     main = sanitize(scrub_ai(ascii_punct(data["html"])))
     if pillar:
         main = keep_links(main, links)
-    # Source credit, same visible format the blog always used, plus rel=nofollow.
+    # Source credit, same visible format the blog always used, plus rel=nofollow. A picture from
+    # another site than the article is credited to that site on its own line.
+    pic_page = item.get("_photo_page") or ""
+    pic_credit = ("<br>\nimage: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
+                  % (html.escape(pic_page, quote=True), html.escape(host(pic_page)))
+                  if pic_page and host(pic_page) != host(item["link"]) else "")
     body = img + main + (
-        "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
-        "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"])))
+        "\n<div class='source-credit'><br>\nfrom <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s"
+        "<br>\n-via <a href=\"https://blog.dynasage.com\">DynaSage</a></div>\n" % (src, html.escape(feed["name"]), pic_credit))
     text = strip_tags(body)
     # Social caption for the Facebook/Threads/X mirror, generated in the same AI call and exposed in
     # the RSS feed for Make: one hashtag, at most 240 characters so an X post stays within 280 once
@@ -847,7 +1058,7 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     return rel, warn
 
 
-def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today):
+def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=()):
     """Write one post for a pillar. Returns the file path, or None after marking the item skipped."""
     def skip(why):
         state["processed"][key] = {"day": today, "skipped": why, "pillar": pillar}
@@ -875,15 +1086,16 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today):
     links += [u for u in stores if u not in links]
     if pillar == "alerts":
         links.append("https://cybercrime.gov.in")
-    # The image comes first: a story without a good on-topic image is skipped before it costs
-    # an AI call. write_post reuses the photo found here.
+    # The picture comes first: a story without a clean, on-topic, high-quality picture is skipped
+    # before the rewrite. write_post reuses the picture found here.
+    run["pictures"] = run.get("pictures", 0) + 1
     try:
-        photo = find_photo(cfg, item, photo_extra(links))
+        pic = choose_picture(cfg, state, item, links, pool, facts)
     except ImportError as e:  # Pillow missing: try again next slot
         raise ArtworkError("artwork: %s" % e)
-    if not photo[0]:
-        return skip("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
-    item = dict(item, _photo=photo)
+    if not pic:
+        return skip("no clean, on-topic picture of at least %spx" % cfg.get("image_min_width", 1600))
+    item = dict(item, _photo=(pic[0], pic[1]), _photo_page=pic[2], _focus=pic[3])
     run["tries"] = run.get("tries", 0) + 1
     data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
     if data.get("skip"):
@@ -994,6 +1206,7 @@ def main():
             for feed, items in feeds_items:
                 if i < len(items):
                     queue.append((feed, items[i]))
+        pool = [it for _, it in queue]  # every story of this run: the same story elsewhere may have a better picture
         cands = []
         for feed, item in queue:
             key = item["link"] or item["id"]
@@ -1035,10 +1248,10 @@ def main():
                                     and cache[c[0]][1] >= min_score and c[0] not in state["processed"]],
                                    key=lambda c: -cache[c[0]][1])
                     for key, feed, item, _ in picks:
-                        if run.get("tries", 0) >= MAX_TRIES:
+                        if run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
                             break
                         try:
-                            rel = make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today)
+                            rel = make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool)
                         except ArtworkError as e:  # not marked processed: tried again next slot
                             run["errors"].append("%s: %s" % (item["title"][:60], e))
                             continue
@@ -1054,7 +1267,7 @@ def main():
                             run["created"] += 1
                             budget -= 1
                             break
-                    if budget <= 0 or run.get("tries", 0) >= MAX_TRIES:
+                    if budget <= 0 or run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
                         break
                 if not run["created"]:
                     run["note"] = "nothing good enough for this slot"

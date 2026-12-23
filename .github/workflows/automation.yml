@@ -182,6 +182,9 @@ jobs:
           RUN_NOW: ${{ github.event_name == 'workflow_dispatch' && !inputs.test }}
           # Read-only GitHub API calls (checking a tool's repository: stars, licence, releases).
           GITHUB_TOKEN: ${{ github.token }}
+          # Optional (admin → Automation → Content rules → Picture search): finds a clean picture of
+          # the same story elsewhere on the web when the feeds have none.
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
           TEST_PROVIDERS: ${{ inputs.test }}
           # Only a yes/no: artwork goes to the media repo when its deploy key exists, else into
           # static/images/auto/. The key itself is used by the next step, never by run.py.

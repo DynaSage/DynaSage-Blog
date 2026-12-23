@@ -6,6 +6,7 @@ article, as is a whole provider that answers unusably. Keys are GitHub Actions s
 NAME, NAME_2 ... NAME_10. `limit` (requests a day, per key) only shares the load; change it in the admin.
 The same list is in static/admin/ai.js (names, secrets, default models and limits): keep them alike.
 """
+import base64
 import json
 import os
 import re
@@ -13,6 +14,9 @@ import time
 import urllib.error
 
 # id: (name, base URL, secret, default model, models to look for when it is gone, requests a day)
+# providers whose models can look at pictures (the automation checks lead images for watermarks)
+SEES = {"gemini"}
+
 CATALOG = {
     "gemini": ("Google Gemini", None, "GEMINI_API_KEY", "gemini-2.5-flash", ("flash",), 200),
     "groq": ("Groq", "https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-120b", ("gpt-oss-120b", "llama-3.3-70b", "70b", "llama"), 500),
@@ -88,10 +92,11 @@ def _post(http, url, body, headers):
         raise err
 
 
-def _call(http, pid, cfg, key, model, prompt):
+def _call(http, pid, cfg, key, model, prompt, images=None):
     if pid == "gemini":
+        parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images or []]
         out = _post(http, "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model,
-                    {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"}},
+                    {"contents": [{"parts": parts}], "generationConfig": {"temperature": 0.2 if images else 0.7, "responseMimeType": "application/json"}},
                     {"x-goog-api-key": key})
         return out["candidates"][0]["content"]["parts"][0]["text"]
     base, key = _endpoint(pid, cfg, key)
@@ -127,18 +132,18 @@ def _other_model(http, pid, cfg, key, tried):
     return None
 
 
-def ask(http, pid, cfg, key, prompt):
+def ask(http, pid, cfg, key, prompt, images=None):
     """One answer from one key. Returns (text, model)."""
     model = cfg.get("model") or CATALOG[pid][3]
     try:
-        return _call(http, pid, cfg, key, model, prompt), model
+        return _call(http, pid, cfg, key, model, prompt, images), model
     except RuntimeError as e:
         if getattr(e, "code", 0) not in (400, 404) or not re.search(r"model|not found|decommission|deprecat", str(e), re.I):
             raise
         other = _other_model(http, pid, cfg, key, model)
         if not other:
             raise
-        return _call(http, pid, cfg, key, other, prompt), other
+        return _call(http, pid, cfg, key, other, prompt, images), other
 
 
 def configured(cfg):
@@ -155,9 +160,14 @@ def settings(cfg):
     return {pid: s for pid, s in configured(cfg).items() if keys(pid) and (pid != "custom" or s.get("base_url"))}
 
 
-def run(http, cfg, state, prompt, accept, now=time.time, day=None):
-    """Ask the providers, least used first, until one gives an answer `accept` takes."""
+def run(http, cfg, state, prompt, accept, now=time.time, day=None, images=None):
+    """Ask the providers, least used first, until one gives an answer `accept` takes.
+    With images (JPEG bytes), only providers that can look at pictures are asked (SEES)."""
     on = settings(cfg)
+    if images:
+        on = {pid: v for pid, v in on.items() if pid in SEES}
+        if not on:
+            raise NoProvider("no AI provider that can look at pictures (Google Gemini) is switched on with a key")
     if not on:
         raise NoProvider("no AI provider is switched on with a key (admin -> Automation)")
     usage = state.setdefault("usage", {})
@@ -185,7 +195,7 @@ def run(http, cfg, state, prompt, accept, now=time.time, day=None):
         u["n"] += 1
         u["last"] = now()
         try:
-            text, model = ask(http, pid, on[pid], key, prompt)
+            text, model = ask(http, pid, on[pid], key, prompt, images)
             try:
                 data = accept(text)
             except Exception as e:
