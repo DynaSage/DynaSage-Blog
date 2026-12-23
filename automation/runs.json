@@ -1,5 +1,17 @@
 [
  {
+  "started": "2026-12-23T13:23:17.161983+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "note": "daily cap reached (5 posts today)",
+  "finished": "2026-12-23T13:23:17.206900+00:00"
+ },
+ {
   "started": "2026-12-23T13:16:50.322183+00:00",
   "result": "ok",
   "created": 0,
