@@ -331,6 +331,377 @@
    "file": "content/posts/2026/12/apple-may-give-iphone-18-a-camera.html",
    "ai": "gemini",
    "title": "Apple May Give iPhone 18 a Camera Redesign To Cut Costs"
+  },
+  "https://feed.itsfoss.com/link/24361/17575444/lf-holiday-deals-26": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/jbls-clip-5-speaker-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bon sale\\b"
+  },
+  "https://9to5toys.com/2026/12/22/holiday-google-play-deals/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/": {
+   "day": "2026-12-23",
+   "skipped": "never: \\bcrypto(currency)?\\b"
+  },
+  "https://www.androidpolice.com/this-last-minute-discount-knocks-1350-off-sqd-mini-led-google-tv/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/22/deals-fitbit-air-google-pixel-phone-googlebook-s26-ultra/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.pcworld.com/article/550968/best-laptop-deals-3.html": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/22/pixel-10-lowest-price-ever/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\blowest[- ](ever )?price\\b"
+  },
+  "https://www.androidpolice.com/the-garmin-smartwatch-with-unlimited-battery-life-is-now-just-250/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/22/some-gifts-that-might-be-perfect-for-the-tech-nerd-who-already-has-everything/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bgift (box|guide|ideas)\\b"
+  },
+  "https://lifehacker.com/tech/samsung-galaxy-watch-9-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bon sale\\b"
+  },
+  "https://lifehacker.com/tech/garmin-fenix-smartwatch-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://www.gizbot.com/gaming/news/free-fire-max-redeem-codes-for-december-23-2026-21-codes-to-try-today-and-how-to-claim-free-reward-130599.html": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bhow to (claim|qualify)\\b"
+  },
+  "https://www.pcworld.com/article/813362/best-pc-computer-deals.html": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/samsung-34-inch-ultrawide-monitor-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://www.pcworld.com/article/2999556/best-mini-pc-deals-top-picks-for-performance-gaming-and-more.html": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5toys.com/2026/12/21/holiday-highlight-google-play-deals/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/m5-macbook-air-sales-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/lifehacker-deals-live-blog?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/amazon-16-inch-echo-show-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/21/deals-pixel-11-pro-fitbit-air-echo-time-legion-go-s/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/21/google-messages-only-send-sms-toggle/": {
+   "day": "2026-12-23",
+   "skipped": "duplicate"
+  },
+  "https://lifehacker.com/tech/amazon-kindle-colorsoft-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/bose-quietcomfort-anc-headphones-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/jbl-charge-6-speaker-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/best-tech-deals-this-week?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.gizbot.com/artificial-intelligence/meta-muse-can-now-talk-to-your-friends-ai-and-make-plans-how-to-enable-it-130569.html": {
+   "day": "2026-12-23",
+   "skipped": "duplicate"
+  },
+  "https://www.gizbot.com/gaming/news/garena-free-fire-max-redeem-codes-for-december-22-2026-check-todays-codes-and-how-to-claim-free-r-130571.html": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bhow to (claim|qualify)\\b"
+  },
+  "https://lifehacker.com/tech/fitbit-air-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\blowest[- ](ever )?price\\b"
+  },
+  "https://9to5google.com/2026/12/18/these-last-minute-galaxy-watch-deals-are-up-to-42-off/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5toys.com/2026/12/18/todays-highlight-google-play-deals-63/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/bose-soundlink-flex-bluetooth-speaker-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bon sale\\b"
+  },
+  "https://lifehacker.com/ad/home/these-discounted-aura-smart-frames-arrive-before-christmas?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/anker-soundcore-liberty-5-earbuds-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/18/deals-pixel-watch-5-best-buy-last-minute-doorbuster-sale/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/blink-2k-floodlight-camera-video-doorbell-bundle-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/home/practical-gifts-for-the-dad-who-wants-nothing?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://lifehacker.com/tech/amazon-kindle-sales-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://www.thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece": {
+   "day": "2026-12-23",
+   "skipped": "never: \\bcrypto(currency)?\\b"
+  },
+  "https://lifehacker.com/ad/tech/proton-vpn-plus-70-percent-off-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/dyson-airwrap-id-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/google-pixel-watch-5-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://9to5google.com/2026/12/17/deals-google-fitbit-air-fitbit-edge-belkin-dock-kindle/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/ad/tech/hisense-tvs-best-buy-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/17/first-fitbit-air-edge-discounts/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdiscount(ed|s)?\\b"
+  },
+  "https://lifehacker.com/tech/best-e-readers-to-gift?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://lifehacker.com/health/best-smart-ring-gifts?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://lifehacker.com/tech/delete-your-amazon-search-history-when-shopping-for-gifts?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://9to5toys.com/2026/12/16/todays-highlight-google-play-deals-62/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/sony-xm4c-headphone-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/ad/tech/proton-vpn-plus-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/bose-atmos-smart-ultra-soundbar-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/16/deals-pixel-buds-pro-2-galaxy-buds-4-pro-echo-show-16/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/16/give-the-gift-that-finds-the-draft-thermal-masters-thermal-cameras-are-all-on-sale/": {
+   "day": "2026-12-23",
+   "skipped": "promo: \\bon sale\\b"
+  },
+  "https://www.xda-developers.com/open-source-office-alternative-improves-favorite-libreoffice-features/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/these-are-the-5-gadgets-im-most-excited-to-see-at-ces-2027/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/microsoft-excel-stopped-putting-everything-on-one-sheet/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/use-localsend-web-for-file-transfers/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/23/photoshop-lightroom-turn-off-generative-ai/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/navidrome-v0-66-fixes-security-flaws-and-adds-plugin-sso/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/health/i-tried-stravas-new-chatbot?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3311601/where-microsoft-office-still-runs-circles-around-free-alternatives.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/22/pixel-now-playing-explore/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/samsung-new-exynos-2700-is-official-will-your-galaxy-s27-in-india-get-it-check-what-changes-130615.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/nvidia-chips-found-in-iranian-drones-says-report/article71847597.ece": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/from-breakfast-to-dinner-how-much-of-your-daily-indian-food-can-an-air-fryer-cook-101798013559574.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.xda-developers.com/switched-to-these-open-source-apps-without-giving-up-the-features-i-love/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/your-pixels-now-playing-is-quietly-turning-into-a-music-discovery-app/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/googles-most-boring-phone-is-suddenly-its-most-exciting/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/obsolete-technologies-modern-computers-still-use/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/23/microsoft-edge-passwords-sync-copilot-january/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17575049/own-your-phone-initiative": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/next-claude-opus-model-will-block-llm-pretraining-research/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3314321/cancel-your-ai-subscriptions-and-get-everyai-box-for-a-flat-59-99.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/22/gemini-integration-google-messages-android/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gaming/news/people-are-building-games-in-hours-with-claude-opus-5-6-ai-but-reddit-is-not-fully-convinced-130613.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack/article71847600.ece": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/does-your-tv-actually-support-dolby-atmos-or-is-it-just-downmixing-heres-how-to-check-before-buying-a-soundbar-101797960470507.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/coinbase-customers-stolen-id-details-could-fuel-identity-fraud": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.xda-developers.com/open-source-apps-that-work-even-when-your-internet-is-down/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/yearly-app-usage-recap/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/smart-home-new-years-resolutions-2027/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/how-fix-gta-6s-annoying-input-delay-on-xbox-playstation/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17574827/document-foundation-statutes-update": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/microsoft-plans-optional-edge-data-sync-with-copilot-in-2027/": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/health/health-resolutions-for-2027-that-have-nothing-to-do-with-weight-loss?utm_medium=RSS": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/artificial-intelligence/meta-muse-just-came-to-india-but-a-new-complaint-could-get-it-blocked-on-whatsapp-whats-happening-130611.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/over-42-of-refurbished-smartphone-sales-on-cashify-were-five-year-old-devices/article71847726.ece": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/hard-water-ruining-your-washing-machine-front-load-vs-top-load-machines-built-to-handle-indian-tds-levels-101797928008557.html": {
+   "day": "2026-12-23",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/23/just-the-links-eff-ai-overviews-google-bing/": {
+   "day": "2026-12-23",
+   "file": "content/posts/2026/12/just-the-links-removes-ai-summaries.html",
+   "ai": "gemini",
+   "title": "Just the Links, a Free EFF Extension, Removes AI Overviews From Google and Bing Search Results",
+   "pillar": "tools"
   }
  },
  "usage": {
@@ -354,15 +725,32 @@
   },
   "gemini#4": {
    "day": "2026-12-23",
-   "n": 1,
+   "n": 2,
    "until": 1797967773,
-   "last": 1797967472.5165162
+   "last": 1798028838.999265
   },
   "gemini#5": {
    "day": "2026-12-23",
-   "n": 1,
+   "n": 2,
    "until": 1797967775,
-   "last": 1797967473.6705153
+   "last": 1798028840.6990476
   }
+ },
+ "screen": {
+  "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update": [
+   "alerts",
+   9,
+   "2026-12-23"
+  ],
+  "https://www.pcworld.com/article/3318968/all-pcs-lacking-this-certificate-face-the-risk-of-being-blocked-from-upgrading-to-windows-11.html": [
+   "tools",
+   8,
+   "2026-12-23"
+  ]
+ },
+ "slots": {
+  "2026-12-23": [
+   "15:30"
+  ]
  }
 }
