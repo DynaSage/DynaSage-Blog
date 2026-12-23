@@ -209,6 +209,7 @@ async function readingView() {
 }
 
 /* ====================================================================== Automation (the one addition to Blogger) + staged release */
+let rulesOpen = false; /* the Content rules fold stays open across a save (the view redraws) */
 async function automationView() {
   loading();
   const [conf, runsF, ai, runs, idx] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
@@ -241,14 +242,17 @@ async function automationView() {
       <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
       <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
       ${P ? `<div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
-      <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%`).join(' · '))}${P.alerts && P.alerts.max_per_day ? esc(`, at most ${P.alerts.max_per_day} alert a day`) : ''}</div></div></div>
+      <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%`).join(' · '))}${P.alerts && P.alerts.max_per_day ? esc(`, at most ${P.alerts.max_per_day} alert a day`) : ''}</div></div></div>` : ''}
+      ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Prompts, what each kind of post covers, story score, image quality, tools and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
+      <div class="srsub"${rulesOpen ? '' : ' hidden'}>
       <div class="sr" data-a="pillar"><div class="txt"><div class="k">What each kind of post covers</div><div class="v">${esc(PK.map(k => `${pName(k)} (${P[k].label || k})`).join(' · '))}: topics, image tag and how each is written</div></div></div>
-      <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>` : ''}
+      <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
-      ${P ? `<div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
+      <div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
       <div class="sr" data-a="image"><div class="txt"><div class="k">Image quality</div><div class="v">Landscape, at least ${esc(c.image_min_width || 1200)} px wide. A story without such an image is skipped</div></div></div>
       <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source tools</div><div class="v">Up to ${esc(Number(c.max_stars || 10000).toLocaleString())} GitHub stars${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger tool${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. A tool is never posted twice</div></div></div>
-      <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>` : ''}
+      <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>
+      </div></div>` : `<div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>`}
       ${aiCard(c, ai)}
       <div class="sr" data-a="config"><div class="txt"><div class="k">All automation settings</div><div class="v">automation/config.json</div></div></div>
       <div class="sr" data-a="run"><div class="txt"><div class="k lnk">${P ? 'Post one now' : 'Run now'}</div>${P ? '<div class="v">Picks the best story waiting and posts it now, whatever the posting times</div>' : ''}</div></div>
@@ -283,6 +287,7 @@ async function automationView() {
   wireFields($('#main'));
   const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
   aiWire(c, ai, saveConf);
+  if ($('[data-rules-fold]')) aiFold($('[data-rules-fold]'), $('#rulesCard .srsub'), o => { rulesOpen = o; });
   $('#a-enabled').onchange = e => { c.enabled = e.target.checked; saveConf(c.enabled ? 'turn on' : 'turn off'); };
   $$('[data-a]').forEach(r => r.onclick = async e => {
     if (e.target.closest('.sw')) return;
