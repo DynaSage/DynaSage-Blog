@@ -480,3 +480,6 @@ body .footbar.footbar .foot-in .foot-brand.foot-brand>span:not(pre):not(code):no
 /* ---- "By" before the author: its blank is part of the text, the minifier removes the one in the markup ---- */
 .Blog article.post .post-info .post-author .post-authorName:before{content:attr(data-text) "\00a0"}
 .Blog article.post .post-info .post-timestamp .publish:before{content:attr(data-text) "\00a0"}
+
+/* Credits at the end of a post: Written by, Source and Image, one to a line, smaller than the text */
+.post-body .source-credit, .source-credit { font-size: 0.82em; line-height: 1.6; }

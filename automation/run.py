@@ -995,11 +995,11 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     main = sanitize(scrub_ai(ascii_punct(data["html"])))
     if pillar:
         main = keep_links(main, links)
-    # Credit line: DynaSage wrote it, then the source article (rel=nofollow). A picture from another
-    # site than the article is credited to that site on the same line. (Older posts keep the old
-    # "from ... -via DynaSage" line; they are never rewritten.)
+    # Credits, one to a line in smaller type (.source-credit in m3.css): DynaSage wrote it, then the
+    # source article (rel=nofollow), then a picture from another site than the article. (Older posts
+    # keep the old "from ... -via DynaSage" line; they are never rewritten.)
     pic_page = item.get("_photo_page") or ""
-    pic_credit = (" &middot; Image: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
+    pic_credit = ("<br>\nImage: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
                   % (html.escape(pic_page, quote=True), html.escape(host(pic_page)))
                   if pic_page and host(pic_page) != host(item["link"]) else "")
     body = img + main + (
