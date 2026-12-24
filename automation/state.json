@@ -702,55 +702,285 @@
    "ai": "gemini",
    "title": "Just the Links, a Free EFF Extension, Removes AI Overviews From Google and Bing Search Results",
    "pillar": "tools"
+  },
+  "https://www.pcworld.com/article/2548950/best-vpn-deals.html": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/23/motorola-ma2-wireless-android-auto-discount/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdiscount(ed|s)?\\b"
+  },
+  "https://lifehacker.com/work/best-dirty-secret-santa-gifts?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://www.gizbot.com/deal-of-the-day/best-phone-deals-under-rs-15000-real-discounts-launch-price-check-130621.html": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/your-next-vlogging-camera-just-got-a-100-discount/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/best-vpn-and-security-gifts-to-buy?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://9to5google.com/2026/12/23/chromebook-best-buy-clear-out-sale/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://www.androidpolice.com/tcl-85-inch-google-tv-drops-to-just-600-for-just-one-day/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/eufy-smart-lock-palm-vein-recognition-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://9to5google.com/2026/12/23/deals-best-buy-last-minute-flash-sale-galaxy-watch-9/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/hisense-u8qg-75-inch-qled-tv-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/23/fitbit-air-discount-cuts-the-price-to-89-with-free-second-band-included/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdiscount(ed|s)?\\b"
+  },
+  "https://www.androidpolice.com/score-the-google-fitbit-air-with-an-extra-band-for-just-89/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://9to5google.com/2026/12/23/some-gifts-that-might-be-perfect-for-the-tech-nerd-who-already-has-everything/": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bgift (box|guide|ideas)\\b"
+  },
+  "https://www.androidpolice.com/galaxy-fit-4-shows-up-on-retail-website-showing-off-images-and-specs/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/some-claude-users-just-got-a-free-christmas-reset-heres-how-to-check-if-youre-eligible/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17575607/local-ai-weekly-15": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/openai-launches-gpt-6-2-cyber-an-ai-model-for-finding-exploits-and-patching-associated-bugs/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/the-out-of-touch-adults-guide-to-kid-culture-roblox-vaping-sisters?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/news/iphone-20-pro-smart-glasses-a-robot-for-your-home-everything-apple-may-launch-in-2027-130623.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/ipad-mini-2026-review-the-best-ipad-mini-yet-and-perhaps-an-ideal-reading-device/article71851374.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/dualchannel-vs-3-channel-dashcams-when-does-recording-inside-your-car-actually-make-sense-101797936788896.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/ive-used-android-file-managers-but-none-understood-my-files-like-this-one/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-learned-the-hard-way-that-you-can-diagnose-3d-printer-problems-by-ear/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/it-didnt-take-long-but-fox-is-already-shoving-ads-into-roku/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17575557/best-foss-android-apps-2026-27": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/mistral-ai-launches-discovery-team-for-scientific-research/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/23/lawnchair-16-launcher-update/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/nvidia-ceo-reiterates-call-for-us-chip-exports/article71847598.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/figured-out-which-chatgpt-model-to-use-after-chat-and-work-merger/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/linux-names-kernel-73-its-2026-lts-release-through-october-2028/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-wasted-gigabytes-downloading-ai-models-before-i-understood-quantization/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/google-brings-antigravity-s-agent-mission-control-to-android-and-ios-devices/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/23/youtube-music-fullscreen-art-library-pins/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/indias-mainline-smartphone-retailers-eye-2027-downturn/article71851347.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/lawnchair-16-beta-android-launcher-foldable-phone-support/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/dont-ruin-your-smart-tv-by-making-these-critical-mistakes/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/netflix-amazon-prime-disney-making-old-favorite-shows-look-awful/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/23/roblox-ftc-lawsuit-child-safety-coppa/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/movies-like-from?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3320416/adobe-backtracks-allows-users-to-disable-ai.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/23/oppo-find-n7-launch-date-wide-shape-report/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/inside-malwarebytes/2026/12/how-we-learned-to-ship-android-updates-every-two-weeks": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update": {
+   "day": "2026-12-24",
+   "file": "content/posts/2026/12/apple-iphone-security-update-fixes.html",
+   "ai": "gemini",
+   "title": "Apple fixes exploited iPhone flaw in latest security update",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-23",
-   "n": 2,
+   "day": "2026-12-24",
+   "n": 1,
    "until": 1797967763,
-   "last": 1797989258.439967
+   "last": 1798083868.223614
   },
   "gemini#2": {
-   "day": "2026-12-23",
-   "n": 2,
+   "day": "2026-12-24",
+   "n": 1,
    "until": 1797967764,
-   "last": 1797989261.754658
+   "last": 1798083872.5611658
   },
   "gemini#3": {
-   "day": "2026-12-23",
-   "n": 2,
-   "until": 1797442008,
-   "last": 1797967475.754823
+   "day": "2026-12-24",
+   "n": 1,
+   "until": 1798084177,
+   "last": 1798083874.1784377
   },
   "gemini#4": {
-   "day": "2026-12-23",
-   "n": 2,
+   "day": "2026-12-24",
+   "n": 1,
    "until": 1797967773,
-   "last": 1798028838.999265
+   "last": 1798083877.4351282
   },
   "gemini#5": {
-   "day": "2026-12-23",
-   "n": 2,
-   "until": 1797967775,
-   "last": 1798028840.6990476
+   "day": "2026-12-24",
+   "n": 0,
+   "until": 1797967775
   }
  },
  "screen": {
-  "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-exploited-iphone-flaw-in-latest-security-update": [
-   "alerts",
-   9,
-   "2026-12-23"
-  ],
   "https://www.pcworld.com/article/3318968/all-pcs-lacking-this-certificate-face-the-risk-of-being-blocked-from-upgrading-to-windows-11.html": [
    "tools",
    8,
    "2026-12-23"
+  ],
+  "https://www.howtogeek.com/zorin-os-182-recognizes-430-windows-apps-finds-linux-replacement-each/": [
+   "tools",
+   8,
+   "2026-12-24"
+  ],
+  "https://www.pcworld.com/article/3316373/tired-of-personalized-google-ads-heres-how-to-turn-them-off.html": [
+   "tools",
+   8,
+   "2026-12-24"
+  ],
+  "https://lifehacker.com/tech/proton-now-offers-a-private-alternative-to-google-translate?utm_medium=RSS": [
+   "tools",
+   9,
+   "2026-12-24"
+  ],
+  "https://www.pcworld.com/article/3316627/this-free-site-lets-you-hop-aboard-any-live-flight-in-3d.html": [
+   "tools",
+   8,
+   "2026-12-24"
+  ],
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/yazio-breach-exposes-deeply-personal-data-of-millions-of-users": [
+   "alerts",
+   9,
+   "2026-12-24"
+  ],
+  "https://alternativeto.net/news/2026/12/osmand-5-5-rolls-out-on-ios-with-enhanced-free-version-redesigned-search-and-free-carplay/": [
+   "tools",
+   8,
+   "2026-12-24"
   ]
  },
  "slots": {
   "2026-12-23": [
    "15:30"
+  ],
+  "2026-12-24": [
+   "08:00"
   ]
+ },
+ "search": {
+  "day": "2026-12-24",
+  "n": 1
  }
 }
