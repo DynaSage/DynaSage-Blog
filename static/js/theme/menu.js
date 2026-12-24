@@ -23,3 +23,13 @@
     timer = setTimeout(function () { sub.checked = true; }, 260);
   });
 })();
+
+/* Back to top (the button at the bottom right on wider screens): it shows once the reader is 500px down
+   the page and hides again near the top, like on the agency page. On phones it sits in the bottom bar. */
+(function () {
+  'use strict';
+  var html = document.documentElement, queued = false;
+  function check() { queued = false; html.classList.toggle('scrolled', window.pageYOffset > 500); }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+  check();
+})();

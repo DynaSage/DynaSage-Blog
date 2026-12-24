@@ -248,6 +248,16 @@ button.translate-icon.busy{animation:m3-pulse .9s ease-in-out infinite alternate
 @media (hover:hover){
 .button:hover,.load-more:hover,.ckWrap .btn:hover,.read-aloud button:hover,.Blog .blog-pager>*:hover,.Blog .post-pagenav>*:hover,.widget input[type=submit]:hover,.widget input[type=button]:hover,.FollowByEmail .follow-by-email-label:hover,.rounded-social-buttons .social-button.social-button:hover,.Label .label-more:hover>svg,.top-link a:hover,.navigation-menu .top-link a:hover,.post-labels a:hover{box-shadow:var(--m3-glow)}
 }
+/* ---- back to top (wider screens): like the agency page, hidden until the reader is 500px down (menu.js
+   sets .scrolled), then it rises in; the same green glow as the agency page on hover. Phones keep it in the bottom bar. ---- */
+@media (min-width:641px){
+.navigation-mobile .top-link a{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s var(--m3-ease),transform .25s var(--m3-ease),visibility 0s .25s,box-shadow .3s var(--m3-ease),background-color .3s var(--m3-ease)}
+.scrolled .navigation-mobile .top-link a{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--m3-ease),transform .25s var(--m3-ease),box-shadow .3s var(--m3-ease),background-color .3s var(--m3-ease)}
+}
+@media (hover:hover) and (min-width:641px){
+.navigation-mobile .top-link a:hover{background-color:#d8dee2;box-shadow:0 0 0 1px rgba(26,188,156,.4),0 0 10px 1px rgba(26,188,156,.35)}
+.dark-mode .navigation-mobile .top-link a:hover{background-color:#4a4a4d;box-shadow:0 0 0 1px rgba(26,188,156,.4),0 0 10px 1px rgba(26,188,156,.35)}
+}
 .rounded-social-buttons .social-button{transition:box-shadow .3s var(--m3-ease),transform .3s var(--m3-ease),background-color .3s var(--m3-ease)}
 
 /* ---- gadgets that can be added in Layout ---- */
