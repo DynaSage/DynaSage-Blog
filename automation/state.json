@@ -901,37 +901,193 @@
    "ai": "gemini",
    "title": "Apple fixes exploited iPhone flaw in latest security update",
    "pillar": "alerts"
+  },
+  "https://www.gizbot.com/gadgets/features/last-minute-christmas-gifts-for-tech-savvy-friends-gadgets-under-rs-2000-that-can-arrive-today-130635.html": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bgifts\\b"
+  },
+  "https://www.gizbot.com/gaming/news/garena-free-fire-max-redeem-codes-for-december-24-2026-check-full-list-how-to-claim-rewards-and-w-130631.html": {
+   "day": "2026-12-24",
+   "skipped": "promo: \\bhow to (claim|qualify)\\b"
+  },
+  "https://feed.itsfoss.com/link/24361/17576377/aare-android-auto-alternative": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/moto-g88-full-specs-leak-144hz-display-6-500mah-battery-and-a-new-look-but-is-it-coming-to-india-130639.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/indias-smartphone-market-forecast-to-decline-4-in-2027/article71852160.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/budget-drip-coffee-makers-with-glass-carafes-easy-brewing-and-practical-features-for-everyday-coffee-prep-at-home-101797930529022.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/product/2026/12/malwarebytes-earns-top-certification-in-all-6-mrg-effitas-tests-of-2026": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17576347/holiday-hackathons-2026": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/moonshot-launches-kimi-k3-2-flash-a-smaller-and-cost-efficient-model-aimed-at-everyday-work/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/features/samsung-galaxy-ecosystem-z-fold7-tab-s12-plus-book6-pro-130645.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-to-launch-phone-4c-for-under-25k-buyers-in-india-on-dec-28/article71852139.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/audiobookshelf-3-0-ships-with-a-new-react-web-client-that-includes-a-unified-e-reader/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3313978/why-pc-games-stutter-the-first-time-you-play-them.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-india-launch-confirmed-for-december-28-check-design-expected-price-and-specs-130641.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/how-major-smartphone-brands-weathered-2026-amid-memory-chip-crunch/article71851791.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3315519/happy-festivus-big-tech-ive-got-a-lot-of-problems-with-you.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/artificial-intelligence/openai-brings-back-ai-model-whose-agents-planned-a-wedding-says-employee-removed-safety-checks-130637.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/3-obsidian-plugins-i-overlooked-that-actually-surprised-me/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/40-million-people-still-use-this-music-player-and-i-completely-see-why/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/22/svt-av2-open-source-av2-encoder-release-candidate/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/infographics/2026-12-23/tech-wrapped-2026-biggest-technology-updates-of-the-year/index.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/windows-has-two-ways-of-running-file-explorer-and-most-people-only-use-one/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/chatgpt-skydive-is-equal-parts-impressive-and-unsettling?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3319831/critical-security-flaw-in-chrome-how-to-protect-yourself.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/23/pixel-11-pro-extended-look/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/your-whatsapp-chats-are-getting-protection-from-future-quantum-computers-what-it-means-for-you-130633.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/spacex-confirms-limiting-starlink-starshield-in-ukraine/article71851350.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/pocketsized-cameras-with-compact-designs-sharp-imaging-and-versatile-features-for-travel-vlogging-and-everyday-photography-101797595771916.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/stop-using-the-ls-command/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/linux-picked-older-kernel-to-carry-into-2028/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/22/google-home-ask-home-gemini-automations-update/": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/811315/best-monitors-2.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/article71851351.ece": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/my-work-from-home-desk-needs-a-second-screen-and-these-27-inch-monitors-fit-the-budget-101797938786031.html": {
+   "day": "2026-12-24",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/proton-now-offers-a-private-alternative-to-google-translate?utm_medium=RSS": {
+   "day": "2026-12-24",
+   "file": "content/posts/2026/12/proton-translate-offers-a-private.html",
+   "ai": "gemini",
+   "title": "Proton Now Offers a Private Alternative to Google Translate",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-24",
-   "n": 1,
-   "until": 1797967763,
-   "last": 1798083868.223614
+   "n": 2,
+   "until": 1798110197,
+   "last": 1798109895.8354094
   },
   "gemini#2": {
    "day": "2026-12-24",
-   "n": 1,
+   "n": 2,
    "until": 1797967764,
-   "last": 1798083872.5611658
+   "last": 1798109897.0826864
   },
   "gemini#3": {
    "day": "2026-12-24",
-   "n": 1,
+   "n": 2,
    "until": 1798084177,
-   "last": 1798083874.1784377
+   "last": 1798109909.5166633
   },
   "gemini#4": {
    "day": "2026-12-24",
-   "n": 1,
+   "n": 2,
    "until": 1797967773,
-   "last": 1798083877.4351282
+   "last": 1798109911.924595
   },
   "gemini#5": {
    "day": "2026-12-24",
-   "n": 0,
-   "until": 1797967775
+   "n": 1,
+   "until": 1797967775,
+   "last": 1798109893.9448502
   }
  },
  "screen": {
@@ -950,11 +1106,6 @@
    8,
    "2026-12-24"
   ],
-  "https://lifehacker.com/tech/proton-now-offers-a-private-alternative-to-google-translate?utm_medium=RSS": [
-   "tools",
-   9,
-   "2026-12-24"
-  ],
   "https://www.pcworld.com/article/3316627/this-free-site-lets-you-hop-aboard-any-live-flight-in-3d.html": [
    "tools",
    8,
@@ -969,6 +1120,31 @@
    "tools",
    8,
    "2026-12-24"
+  ],
+  "https://alternativeto.net/news/2026/12/aliasvault-0-33-adds-new-identity-and-wi-fi-types-and-card-and-identity-autofill-in-extension/": [
+   "tools",
+   8,
+   "2026-12-24"
+  ],
+  "https://www.howtogeek.com/going-holiday-shopping-turn-on-these-samsung-galaxy-settings-before-you-step-out/": [
+   "tools",
+   7,
+   "2026-12-24"
+  ],
+  "https://www.ghacks.net/2026/12/22/ios-27-3-1-mobilebackup-zero-day-fix/": [
+   "tools",
+   8,
+   "2026-12-24"
+  ],
+  "https://www.malwarebytes.com/blog/ai/2026/12/fake-muse-apps-stole-facebook-accounts-even-with-2fa-switched-on": [
+   "alerts",
+   9,
+   "2026-12-24"
+  ],
+  "https://www.androidpolice.com/youtube-music-pin-to-library/": [
+   "tools",
+   7,
+   "2026-12-24"
   ]
  },
  "slots": {
@@ -976,11 +1152,12 @@
    "15:30"
   ],
   "2026-12-24": [
-   "08:00"
+   "08:00",
+   "15:30"
   ]
  },
  "search": {
   "day": "2026-12-24",
-  "n": 1
+  "n": 2
  }
 }

@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-24T10:58:10.933527+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/proton-translate-offers-a-private.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-24T10:58:34.610867+00:00"
+ },
+ {
   "started": "2026-12-24T03:44:25.230961+00:00",
   "result": "partial",
   "created": 1,
