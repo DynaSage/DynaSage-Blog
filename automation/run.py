@@ -31,6 +31,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blogger  # noqa: E402
 import providers  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1127,6 +1128,21 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     return photo_url, base + sub + "/" + stem + "-social.jpg"
 
 
+def store_on_blogger(cfg, item, stem):
+    """(link or "", warning or None): the lead picture stored on the Blogger blog, as config.json
+    blogger_pictures says: "own" = only artwork we made, "all" = every lead picture, "off". When it
+    fails the post keeps the picture it has (the media repo's copy, or the link to the source)."""
+    mode, pic = cfg.get("blogger_pictures", "own"), item.get("_photo")
+    if not pic or mode not in ("own", "all") or (pic[1] and mode != "all") or not blogger.ready():
+        return "", None
+    try:
+        return blogger.upload(http, pic[0], stem), None
+    except blogger.BloggerError as e:
+        return "", "picture not stored on Blogger: %s" % e
+    except Exception as e:  # the type only: a message could carry a private address
+        return "", "picture not stored on Blogger: %s" % type(e).__name__
+
+
 def photo_extra(links):
     """The project's own website share image, a last choice after the article's images."""
     out = []
@@ -1189,6 +1205,9 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         raise
     except Exception as e:
         raise ArtworkError("artwork: %s (will retry next run)" % e)
+    first = image   # where the picture is without Blogger: the media repo's copy, or its own site
+    stored, warn = store_on_blogger(cfg, item, os.path.basename(rel)[:-5])
+    image = stored or image
     img = ""
     if image:
         img = ("<img src=\"%s\" alt=\"%s\" class=\"wp-post-image\" "
@@ -1236,8 +1255,9 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
         "image: " + json.dumps(image, ensure_ascii=False),
         "social_image: " + json.dumps(social_image, ensure_ascii=False),
-        # where the lead photo is linked from (kept for the record, not shown on the page)
-        "source_image: " + json.dumps(image, ensure_ascii=False),
+        # where the lead photo came from, or the media repo's copy of our own artwork: what to go
+        # back to if the Blogger copy ever disappears (not shown on the page)
+        "source_image: " + json.dumps(first, ensure_ascii=False),
     ] + ([
         # our own artwork on a themed background: kept so it is not used again soon (used_scenes)
         "art_scene: " + json.dumps(item["_scene"]),
@@ -1342,7 +1362,8 @@ def main():
     runs = load("runs.json", [])
     run = {"started": now.isoformat(), "result": "ok", "created": 0, "files": [], "errors": [], "skipped_feeds": []}
     if os.environ.get("TEST_PROVIDERS") == "true":
-        save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg)})
+        save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg),
+                                "blogger": blogger.check(http) if cfg.get("blogger_pictures", "own") != "off" else None})
         return
     force = os.environ.get("FORCE_RUN") == "true"
     slot = None if run_now or force else due_slot(cfg, now, state)

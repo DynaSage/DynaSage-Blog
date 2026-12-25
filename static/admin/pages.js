@@ -211,6 +211,14 @@ async function readingView() {
 /* ====================================================================== Automation (the one addition to Blogger) + staged release */
 let rulesOpen = false; /* the folds stay open across a save (the view redraws) */
 const autoFold = { feeds: false, runs: false, release: false, jump: false }; /* jump: the apps menu asked for Staged release */
+/* The Picture storage row: what goes to Blogger, and how the last test went (automation/blogger.py) */
+function bloggerLine(c, ai) {
+  const mode = c.blogger_pictures || 'own', t = ai.test && ai.test.blogger;
+  if (mode === 'off') return 'Blogger is off: our own pictures are kept in the media repo, others are linked from where they live';
+  const what = mode === 'all' ? 'Every lead picture goes to Blogger' : 'Our own pictures go to Blogger, others are linked from where they live';
+  if (ai.secrets && !['BLOGGER_EMAIL', 'BLOGGER_BLOG', 'GMAIL_USER', 'GMAIL_APP_PASSWORD'].every(n => ai.secrets.has(n))) return 'Blogger is not set up yet: our own pictures are kept in the media repo';
+  return what + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers below)');
+}
 async function automationView() {
   loading();
   const [conf, runsF, ai, runs, idx] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
@@ -251,6 +259,7 @@ async function automationView() {
       <div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
       <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">At least ${esc(c.image_min_width || 1600)} px wide, no watermark, checked by Gemini for how exactly it shows the story. If none is good enough, one is made from the app's own icon</div></div></div>
       <div class="sr" data-a="search"><div class="txt"><div class="k">Picture search</div><div class="v">${ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? esc(`Brave Search key added · at most ${c.search_daily_max || 25} searches a day`) : 'No Brave Search key: only the feeds and official websites are searched'}</div></div></div>
+      <div class="sr" data-a="store"><div class="txt"><div class="k">Picture storage</div><div class="v">${esc(bloggerLine(c, ai))}</div></div></div>
       <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source tools</div><div class="v">Up to ${esc(Number(c.max_stars || 10000).toLocaleString())} GitHub stars${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger tool${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. A tool is never posted twice</div></div></div>
       <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>
       </div></div>` : `<div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>`}
@@ -333,7 +342,7 @@ async function automationView() {
     if (a === 'screen') { const v = await textDialog('Story picker prompt', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('story picker prompt'); } }
     if (a === 'score') { const v = await textDialog('Story score (minimum)', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
     if (a === 'image') { let out = null;
-      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">The picture is linked from where it lives. Gemini looks at each one: any watermark, site logo, photo credit or big text rules it out, and it must show the story itself. The best clean one is used, from the article, the same story in the other feeds, the official website or a picture search. Only when none is good enough is one made from the official icon and kept in the media repo; without an icon either, the story is skipped.</p>'
+      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">Where the picture is kept is set under Picture storage. Gemini looks at each one: any watermark, site logo, photo credit or big text rules it out, and it must show the story itself. The best clean one is used, from the article, the same story in the other feeds, the official website or a picture search. Only when none is good enough is one made from the official icon and stored as set under Picture storage; without an icon either, the story is skipped.</p>'
         + mfHTML('lp-w', 'Minimum width (px)', String(c.image_min_width || 1600), { type: 'number' })
         + mfHTML('lp-on', 'How exactly it shows the story (1 to 10)', String(c.image_min_on_topic || 8), { type: 'number' })
         + mfHTML('lp-q', 'How good it looks as a header (1 to 10)', String(c.image_min_quality || 6), { type: 'number' })
@@ -355,6 +364,22 @@ async function automationView() {
           if (out.key && /\s/.test(out.key)) { snack('The key has no spaces', 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
       if (ok) { if (out.key && !(await aiPutSecret('BRAVE_API_KEY', out.key))) return; c.search_daily_max = out.max; saveConf(out.key ? 'picture search key' : 'picture search limit'); } }
+    if (a === 'store') { let out = null; const has = n => !!(ai.secrets && ai.secrets.has(n)), mode = c.blogger_pictures || 'own';
+      const F = [['BLOGGER_EMAIL', 'ps-to', 'Blogger posting address', 'text'], ['BLOGGER_BLOG', 'ps-blog', 'Public address of that blog', 'text'], ['GMAIL_USER', 'ps-from', 'Gmail address that sends', 'text'], ['GMAIL_APP_PASSWORD', 'ps-pass', 'Gmail app password', 'password']];
+      const ok = await dialog({ title: 'Picture storage', body: '<p class="dtxt">Pictures are emailed to a Blogger blog and linked from there at full size. If that fails, the post uses the media repo copy or the original link. All four details are saved as GitHub secrets.</p>'
+        + '<p class="dtxt">Posting address: Blogger → Settings → Email → Post using email, with “Publish email immediately”. App password: <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</p>'
+        + radioHTML('ps-mode', 'own', 'Only pictures we make ourselves', mode === 'own') + radioHTML('ps-mode', 'all', 'Every lead picture, including other sites’ photos', mode === 'all') + radioHTML('ps-mode', 'off', 'Off', mode === 'off')
+        + F.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved, leave empty to keep)' : ''), '', { type })).join(''),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = { mode: $('[name="ps-mode"]:checked', sc).value, v: F.map(([n, id]) => [n, $('#' + id, sc).value.trim()]).filter(x => x[1]) };
+          const g = Object.fromEntries(out.v), mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (g.BLOGGER_EMAIL && !/^[^\s@]+@blogger\.com$/i.test(g.BLOGGER_EMAIL)) { snack('The posting address ends in @blogger.com', 4000, null, 'warn'); return false; }
+          if (g.BLOGGER_BLOG && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+\/?$/i.test(g.BLOGGER_BLOG)) { snack('Enter the blog address, such as https://name.blogspot.com', 4000, null, 'warn'); return false; }
+          if (g.GMAIL_USER && !mail.test(g.GMAIL_USER)) { snack('Enter the full Gmail address', 4000, null, 'warn'); return false; }
+          if (g.GMAIL_APP_PASSWORD && g.GMAIL_APP_PASSWORD.replace(/\s/g, '').length !== 16) { snack('An app password has 16 letters', 4000, null, 'warn'); return false; }
+          return true; } }], onOpen: wireFields });
+      if (ok) { for (const [n, v] of out.v) if (!(await aiPutSecret(n, v))) return;
+        if (out.mode !== mode) { c.blogger_pictures = out.mode; saveConf('picture storage'); } else if (out.v.length) { snack('Saved'); automationView(); } } }
     if (a === 'tools') { let out = null;
       const ok = await dialog({ title: 'Open-source tools', body: '<p class="dtxt">A tool with a GitHub repository is posted only if it is maintained (updated in the last 90 days, a release in the last year or a store listing), has a licence, and is not too famous. Bigger tools can be allowed by name.</p>'
         + mfHTML('tl-stars', 'GitHub stars (maximum)', String(c.max_stars || 10000), { type: 'number' })

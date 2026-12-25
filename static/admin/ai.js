@@ -242,8 +242,8 @@ async function aiTest() {
   const read = () => getFile('automation/providers.json').then(f => (f ? JSON.parse(f.text).checked : '')).catch(() => '');
   const before = await read();
   try { await dispatch('automation.yml', { test: 'true' }); } catch (e) { return snack('Could not start the test: ' + e.message, 8000); }
-  snack('Testing the providers, about a minute…', 0, null, 'busy');
-  for (let i = 0; i < 24; i++) {
+  snack('Testing the providers, a minute or two…', 0, null, 'busy');
+  for (let i = 0; i < 36; i++) {
     await sleep(8000);
     const now = await read();
     if (now && now !== before) { if ($('#aiCard')) { await automationView(); snack('Test finished'); } else $$('.snack.k-busy').forEach(s => s.remove()); return; }

@@ -192,6 +192,12 @@ jobs:
           # Optional (admin → Automation → Content rules → Picture search): finds a clean picture of
           # the same story elsewhere on the web when the feeds have none.
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+          # Optional (admin → Automation → Content rules → Picture storage): lead pictures are emailed
+          # to a Blogger blog and linked from there (automation/blogger.py).
+          BLOGGER_EMAIL: ${{ secrets.BLOGGER_EMAIL }}
+          BLOGGER_BLOG: ${{ secrets.BLOGGER_BLOG }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TEST_PROVIDERS: ${{ inputs.test }}
           # Only a yes/no: artwork goes to the media repo when its deploy key exists, else into
           # static/images/auto/. The key itself is used by the next step, never by run.py.
