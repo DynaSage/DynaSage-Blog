@@ -6,6 +6,8 @@ on:
   schedule:
     # A cheap check every 15 minutes; it only posts when one of the posting times in
     # automation/config.json (post_times, IST) is due, so the times can be changed in admin.
+    # GitHub drops most of these (only 3-5 a day ran in December 2026), so cron-job.org also
+    # starts the workflow every 15 minutes with scheduled=true (see below); this stays as a backup.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
@@ -15,6 +17,10 @@ on:
         default: false
       test:
         description: "Only check the AI providers (admin → Automation → Test providers)"
+        type: boolean
+        default: false
+      scheduled:
+        description: "Timed check from cron-job.org: post only if a posting time is due"
         type: boolean
         default: false
 
@@ -37,10 +43,11 @@ jobs:
           fetch-depth: 1
 
       - name: Is a posting time due?
-        # Manual runs (admin → Run now, Test providers) always go ahead.
+        # Manual runs (admin → Run now, Test providers) always go ahead; the timed check from
+        # cron-job.org (scheduled=true) and GitHub's own schedule post only when a time is due.
         id: due
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then
             echo "due=true" >> "$GITHUB_OUTPUT"
           else
             python3 automation/run.py --due
@@ -179,7 +186,7 @@ jobs:
           CLOUDFLARE_AI_KEY_10: ${{ secrets.CLOUDFLARE_AI_KEY_10 }}
           FORCE_RUN: ${{ inputs.force }}
           # Admin "Run now": post one now, whatever the posting times say.
-          RUN_NOW: ${{ github.event_name == 'workflow_dispatch' && !inputs.test }}
+          RUN_NOW: ${{ github.event_name == 'workflow_dispatch' && !inputs.test && !inputs.scheduled }}
           # Read-only GitHub API calls (checking a tool's repository: stars, licence, releases).
           GITHUB_TOKEN: ${{ github.token }}
           # Optional (admin → Automation → Content rules → Picture search): finds a clean picture of
