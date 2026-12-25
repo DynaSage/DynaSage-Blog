@@ -30,6 +30,8 @@ GREEN = (25, 188, 156)      # #19BC9C, the brand green
 INK = (22, 22, 23)          # #161617
 PAPER = (254, 254, 254)     # #fefefe
 SITE = "blog.dynasage.com"
+ICON = 0.56                             # our own artwork: the icon's height, as a share of the picture's
+ICON_BOTTOM = 0.5 + ICON / 2            # where that icon ends (portrait: `bottom`)
 
 
 def _font(size):
@@ -167,15 +169,31 @@ def landscape(photo):
     return im.convert("RGB")
 
 
-def portrait(photo, title, label, focus=0.5):
-    W, H, ph, fh = 1080, 1440, 1000, 560    # photo runs under the panel; fade is fh tall
+def _fade_top(photo, bottom, W, ph, text):
+    """Where the fade on a social image starts (it always ends at ph). Normally 560 px up. If the
+    picture's main subject ends lower than that fade leaves clear, it starts later, so the subject stays
+    clear: at most 300 px up, and never so late that the headline (its top at `text`) loses its dark
+    background. The closer the subject runs to the picture's lower end, where no fade could keep it
+    clear, the closer to the normal one again.
+    bottom: where the subject ends in the photo (0 top, 1 bottom), None if not known."""
+    long, short = ph - 560, ph - 300
+    if photo is None or not bottom:
+        return long
+    k = max(W / photo.width, ph / photo.height)                    # the crop _picture makes
+    end = bottom * photo.height * k - (photo.height * k - ph) * 0.4
+    free = 0.25                      # the first quarter of the fade is barely visible (up to 10%)
+    top = (end - free * ph) / (1 - free)
+    if top > short:
+        low = free * ph + (1 - free) * short                       # as low as the short fade can keep clear
+        top = short - (short - long) * min(1.0, (end - low) / (ph - low))
+    return round(max(long, min(top, (text - 0.8 * ph) / 0.2)))     # 94% dark behind the headline
+
+
+def portrait(photo, title, label, focus=0.5, bottom=None):
+    W, H, ph = 1080, 1440, 1000             # photo runs under the panel
     im = Image.new("RGB", (W, H), INK)
-    im.paste(_picture(photo, W, ph, focus), (0, 0))
-    im.paste(Image.new("RGB", (W, fh), INK), (0, ph - fh), _fade(W, fh))
-    im = _grain(_leak(im, reach=0.5, strength=90))   # a faint hint of brand green for the feed
-    d = ImageDraw.Draw(im)
     m = 72
-    f, lines = _fit(d, title, W - 2 * m, 4, range(84, 50, -2), min_lines=3)
+    f, lines = _fit(ImageDraw.Draw(im), title, W - 2 * m, 4, range(84, 50, -2), min_lines=3)
     lh = int(f.size * 1.14)
     # Equal space (G) above and below the headline, measured optically: from the label pill to
     # the capitals' top, and from the last line's baseline to the logo row (descenders hang into it)
@@ -185,6 +203,11 @@ def portrait(photo, title, label, focus=0.5):
     last = H - 72 - lg.height + ink_top - G            # baseline of the last line
     first = last - lh * (len(lines) - 1)
     cap = -f.getbbox("H", anchor="ls")[1]              # cap height in pixels
+    im.paste(_picture(photo, W, ph, focus), (0, 0))
+    top = _fade_top(photo, bottom, W, ph, first - cap)
+    im.paste(Image.new("RGB", (W, ph - top), INK), (0, top), _fade(W, ph - top))
+    im = _grain(_leak(im, reach=0.5, strength=90))   # a faint hint of brand green for the feed
+    d = ImageDraw.Draw(im)
     if label:
         lf = _font(24)
         tw = d.textlength(label.upper(), font=lf)
@@ -314,7 +337,7 @@ def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
     background in the icon's own colour that suits the story (`scene`, see scenes.py). No text."""
     import scenes   # only needed here: the social images never depend on it
     icon = icon.convert("RGBA")
-    side = round(H * 0.46)
+    side = round(H * ICON)
     clear = 1 - ImageStat.Stat(icon.getchannel("A")).mean[0] / 255
     if clear > 0.12:
         # a see-through logo: on an app tile (white, or dark for a light logo) so it stands out
@@ -323,6 +346,8 @@ def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
         top, low = ((48, 48, 52), (20, 20, 22)) if light else ((255, 255, 255), (236, 236, 241))
         tile = Image.composite(Image.new("RGB", (side, side), low), Image.new("RGB", (side, side), top),
                                Image.linear_gradient("L").resize((side, side))).convert("RGBA")
+        # its own empty margin goes first, so every logo fills the tile alike
+        icon = icon.crop(icon.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox())
         mark = ImageOps.contain(icon, (round(side * 0.64), round(side * 0.64)), Image.LANCZOS)
         _raised(tile, mark, ((side - mark.width) // 2, (side - mark.height) // 2))
         icon = tile

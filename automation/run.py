@@ -763,8 +763,10 @@ For each picture answer:
 - "kind": one of photo, render, logo_art, screenshot, illustration, text_card, collage, other.
 - "focus_x": 0 to 1, where the main subject's centre is across the picture (0 left edge, 0.5 middle, 1 right edge),
   so a narrow crop keeps it in view.
+- "bottom_y": 0 to 1, how far down the main subject reaches (0 top edge, 1 bottom edge; 1 if it is cut off by the
+  bottom edge), so text placed below does not cover it.
 
-Answer with JSON only: {"images": [{"id": 0, "shows": "...", "same_subject": true, "watermark": false, "text": "none", "on_topic": 9, "quality": 8, "kind": "photo", "focus_x": 0.5}]}"""
+Answer with JSON only: {"images": [{"id": 0, "shows": "...", "same_subject": true, "watermark": false, "text": "none", "on_topic": 9, "quality": 8, "kind": "photo", "focus_x": 0.5, "bottom_y": 0.8}]}"""
 # How each kind of picture ranks once it passes: a real photo first, clean logo art and renders next.
 KIND_BONUS = {"photo": 3, "render": 2, "logo_art": 2, "illustration": 0, "screenshot": -1}
 LOOK_MAX = 6          # pictures per look (one AI call)
@@ -794,7 +796,7 @@ def look_copy(b):
 
 def look(cfg, state, item, pics):
     """One AI look at up to LOOK_MAX pictures. Returns the best clean, on-topic one with where its
-    subject is, (bytes, image_url, page_url, origin, focus_x), or None.
+    subject is, (bytes, image_url, page_url, origin, focus_x, bottom_y or None), or None.
     pics: [(bytes, image_url, page_url, origin)]."""
     prompt = LOOK_PROMPT % (len(pics) - 1, item["title"], item.get("_subject") or "(see the story)",
                             re.sub(r"\s+", " ", item.get("text", ""))[:400])
@@ -830,7 +832,12 @@ def look(cfg, state, item, pics):
                 fx = min(1.0, max(0.0, float(r.get("focus_x", 0.5))))
             except (TypeError, ValueError):
                 fx = 0.5
-            best, best_score = pics[i] + (fx,), score
+            try:
+                low = float(r.get("bottom_y"))
+                low = low if 0.2 <= low <= 1 else None
+            except (TypeError, ValueError):
+                low = None      # the social image keeps its normal fade
+            best, best_score = pics[i] + (fx, low), score
     return best
 
 
@@ -879,7 +886,7 @@ def about_subject(item, *texts):
 
 
 def choose_picture(cfg, state, item, links, pool, facts):
-    """(bytes, image_url, page_url, focus_x) of the best clean, on-topic, high-quality picture, or None.
+    """(bytes, image_url, page_url, focus_x, scene, bottom_y) of the best clean, on-topic, high-quality picture, or None.
     Cheapest sources first; a search is made only when they have nothing good enough."""
     min_w = int(cfg.get("image_min_width", 1600))
     link = item.get("link")
@@ -941,7 +948,7 @@ def choose_picture(cfg, state, item, links, pool, facts):
     for cands in (own(), news(), images()):
         best = stage(cands)
         if best:
-            return best[0], best[1], best[2], best[4]
+            return best[0], best[1], best[2], best[4], "", best[5]
     # Nothing good to link to anywhere: our own artwork from the subject's official icon.
     return icon_art(cfg, state, item, links, facts)
 
@@ -1059,8 +1066,9 @@ def pick_scene(cfg, state, item):
 
 def icon_art(cfg, state, item, links, facts):
     """Our own lead artwork from the subject's official icon, for when no good picture could be found
-    to link to: (jpeg bytes, None, page the icon came from, 0.5, background), or None. The icon has to
-    be the subject's own (the same AI look as the pictures, on the finished artwork)."""
+    to link to: (jpeg bytes, None, page the icon came from, 0.5, background, where
+    the icon ends), or None. The icon has to be the subject's own (the same AI look as the pictures, on
+    the finished artwork)."""
     import io
     import brandart
     from PIL import Image
@@ -1094,7 +1102,7 @@ def icon_art(cfg, state, item, links, facts):
         best = look(cfg, state, item, [(brandart.jpeg(brandart.icon_art(ic, scene=scene, seed=seed), 90), None, page, "icon")
                                        for ic, page in icons])
         if best:
-            return best[0], None, best[2], 0.5, scene
+            return best[0], None, best[2], 0.5, scene, brandart.ICON_BOTTOM
     return None
 
 
@@ -1110,7 +1118,8 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     photo, photo_url = find_photo(cfg, item, extra)
     if not photo:
         raise NoImage("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
-    por = brandart.jpeg(brandart.portrait(brandart._open(photo), headline, label, item.get("_focus", 0.5)))
+    por = brandart.jpeg(brandart.portrait(brandart._open(photo), headline, label, item.get("_focus", 0.5),
+                                          item.get("_bottom")))
     sub = "%04d/%02d" % (d.year, d.month)
     if os.environ.get("MEDIA_UPLOAD"):
         folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
@@ -1326,7 +1335,7 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
     if not pic:
         return skip("no clean, on-topic picture of at least %spx" % cfg.get("image_min_width", 1600))
     item = dict(item, _photo=(pic[0], pic[1]), _photo_page=pic[2], _focus=pic[3],
-                _scene=pic[4] if len(pic) > 4 else "")
+                _scene=pic[4], _bottom=pic[5])
     run["tries"] = run.get("tries", 0) + 1
     data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
     if data.get("skip"):

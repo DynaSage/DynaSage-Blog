@@ -1,0 +1,65 @@
+# New lead pictures for existing posts: push <post>.jpg to automation/new-pictures/ and this uploads
+# it to the Blogger blog (admin → Automation → Picture storage) and links the post to it.
+name: Store pictures
+
+on:
+  push:
+    branches: [main]
+    paths: ["automation/new-pictures/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# the same group as the automation: the two never commit at the same time
+concurrency:
+  group: automation
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet --user --break-system-packages "pillow>=10"
+
+      - name: Upload the pictures and link the posts
+        id: store
+        continue-on-error: true
+        env:
+          BLOGGER_EMAIL: ${{ secrets.BLOGGER_EMAIL }}
+          BLOGGER_BLOG: ${{ secrets.BLOGGER_BLOG }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python3 automation/store_pictures.py
+
+      - name: Commit and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "dynasage-automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/posts automation   # the pictures folder is gone once it is empty
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -q -m "initial commit" -m "New lead pictures stored on Blogger"
+          for i in 1 2 3; do
+            git push -q && break
+            [ "$i" = 3 ] && exit 1
+            sleep 3
+            git pull -q --rebase
+          done
+          # pushes made with GITHUB_TOKEN do not trigger other workflows, so start the site build
+          gh workflow run pages.yml --ref main
+
+      - name: Report a failed upload
+        if: steps.store.outcome == 'failure'
+        run: |
+          echo "::error::Some pictures were not stored (see the upload step). Their posts are unchanged."
+          exit 1
