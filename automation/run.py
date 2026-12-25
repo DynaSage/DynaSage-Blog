@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
@@ -325,8 +326,9 @@ def pillar_order(cfg, state, today):
 
 def screen(cfg, state, cands, recent):
     """One AI call that reads the candidate stories and says which pillar each fits, with a 1-10
-    score for how likely people are to save or share a post about it.
-    cands: [(key, feed, item, allowed_pillars)]. Returns {key: (pillar or None, score, why)}."""
+    score for how likely people are to save or share a post about it, and the exact thing the story
+    is about (the picture search looks for that).
+    cands: [(key, feed, item, allowed_pillars)]. Returns {key: (pillar or None, score, why, subject)}."""
     lines = []
     for i, (key, feed, item, allowed) in enumerate(cands):
         lines.append("%d. [%s] (%s) %s :: %s" % (i, "/".join(allowed), feed["name"], item["title"],
@@ -346,14 +348,14 @@ def screen(cfg, state, cands, recent):
         return picks
 
     picks = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
-    out = {key: (None, 0, "off-topic") for key, *_ in cands}
+    out = {key: (None, 0, "off-topic", "") for key, *_ in cands}
     for p in picks:
         try:
             i, pil, score = int(p.get("id")), str(p.get("pillar") or ""), int(p.get("score") or 0)
         except (TypeError, ValueError, AttributeError):
             continue
         if 0 <= i < len(cands) and pil in cands[i][3]:
-            out[cands[i][0]] = (pil, score, str(p.get("why") or "")[:120])
+            out[cands[i][0]] = (pil, score, str(p.get("why") or "")[:120], clip_words(str(p.get("subject") or ""), 60))
     return out
 
 
@@ -734,16 +736,36 @@ VALNET_WM = re.compile(r"(?i)/wp-content/uploads/wm/")   # XDA, Android Police, 
 LOOK_PROMPT = """You choose the lead picture for a blog post. Look at each picture (in order, id 0 to %d).
 
 STORY: %s
+SUBJECT (what the story is about): %s
 SUMMARY: %s
 
-For each picture answer:
-- "watermark": true if ANY watermark, site name or logo, photographer or agency credit, or stock-photo mark is stamped on the picture (in a corner, across it or along an edge). A product's own logo, or an app's screen, that is part of what the picture shows is not a watermark.
-- "on_topic": 0-10, how exactly it shows this story's subject (10: the exact app, product, company, scam or feature the story is about; 5: related but generic; 0: unrelated).
-- "quality": 0-10, how good it would look as a large blog header (10: crisp, professional editorial photo, render or clean screenshot; low: blurry, small details, busy collage, text-heavy).
-- "kind": one of photo, screenshot, render, illustration, logo_card, text_card, collage, other.
-- "focus_x": 0 to 1, where the main subject's centre is across the picture (0 left edge, 0.5 middle, 1 right edge), so a narrow crop keeps it in view.
+The best picture is a sharp, high-quality photo of exactly this subject. Clean logo or app-icon artwork of the
+subject (on a plain, gradient or themed background, no other text) and official product renders are also good.
 
-Answer with JSON only: {"images": [{"id": 0, "watermark": false, "on_topic": 8, "quality": 7, "kind": "photo", "focus_x": 0.5}]}"""
+For each picture answer:
+- "shows": a few words on what the picture actually shows, naming the product, app, device or company if you can tell.
+- "same_subject": true only if it shows this story's exact subject: its own device, app, interface, logo, official art,
+  or (for a story about a whole company or service) that company's own logo or product. A different product of the same
+  company (for example Notepad or Paint for a story about another Microsoft tool), a competitor, or a generic stock
+  scene is false.
+- "watermark": true if ANY watermark, site name or logo, photographer or agency credit, or stock-photo mark is stamped
+  on the picture (in a corner, across it or along an edge). A product's own logo that is part of what the picture shows
+  is not a watermark.
+- "text": "large" if any headline, title, tagline, caption, sentence or banner text is written on the picture, or text
+  fills a big part of it; "small" if the only text is a short word or number that is part of a logo or icon (for
+  example "27.4" inside an iOS icon, or the product's own name in its logo), or small interface text inside a
+  screenshot; "none" if there is no readable text. Blocks or bars drawn where text would be are not text.
+- "on_topic": 0-10 (10: unmistakably this exact subject; 8: this subject, less clearly; 5 or less: same company but
+  another product, related or generic; 0: unrelated).
+- "quality": 0-10, how good it would look as a large blog header (10: crisp, professional photo or render; low:
+  blurry, small details, busy collage).
+- "kind": one of photo, render, logo_art, screenshot, illustration, text_card, collage, other.
+- "focus_x": 0 to 1, where the main subject's centre is across the picture (0 left edge, 0.5 middle, 1 right edge),
+  so a narrow crop keeps it in view.
+
+Answer with JSON only: {"images": [{"id": 0, "shows": "...", "same_subject": true, "watermark": false, "text": "none", "on_topic": 9, "quality": 8, "kind": "photo", "focus_x": 0.5}]}"""
+# How each kind of picture ranks once it passes: a real photo first, clean logo art and renders next.
+KIND_BONUS = {"photo": 3, "render": 2, "logo_art": 2, "illustration": 0, "screenshot": -1}
 LOOK_MAX = 6          # pictures per look (one AI call)
 SEARCH_URL = "https://api.search.brave.com/res/v1/%s/search?%s"
 
@@ -773,7 +795,8 @@ def look(cfg, state, item, pics):
     """One AI look at up to LOOK_MAX pictures. Returns the best clean, on-topic one with where its
     subject is, (bytes, image_url, page_url, origin, focus_x), or None.
     pics: [(bytes, image_url, page_url, origin)]."""
-    prompt = LOOK_PROMPT % (len(pics) - 1, item["title"], re.sub(r"\s+", " ", item.get("text", ""))[:400])
+    prompt = LOOK_PROMPT % (len(pics) - 1, item["title"], item.get("_subject") or "(see the story)",
+                            re.sub(r"\s+", " ", item.get("text", ""))[:400])
 
     def accept(text):
         data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
@@ -784,16 +807,23 @@ def look(cfg, state, item, pics):
 
     rows = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat(),
                          images=[look_copy(p[0]) for p in pics])[0]
-    min_on, min_q = int(cfg.get("image_min_on_topic", 7)), int(cfg.get("image_min_quality", 6))
+    for r in rows if isinstance(rows, list) else []:
+        if isinstance(r, dict):
+            print("look %s: %s | same=%s wm=%s text=%s on=%s q=%s %s" % (
+                r.get("id"), str(r.get("shows", ""))[:60], r.get("same_subject"), r.get("watermark"),
+                r.get("text"), r.get("on_topic"), r.get("quality"), r.get("kind")))
+    min_on, min_q = int(cfg.get("image_min_on_topic", 8)), int(cfg.get("image_min_quality", 6))
     best, best_score = None, -1
     for r in rows:
         try:
             i, on, q, kind = int(r.get("id")), int(r.get("on_topic", 0)), int(r.get("quality", 0)), str(r.get("kind", ""))
         except (TypeError, ValueError, AttributeError):
             continue
-        if not 0 <= i < len(pics) or r.get("watermark") is not False or on < min_on or q < min_q or kind in ("text_card", "other"):
+        text = str(r.get("text", "large")).lower()
+        if (not 0 <= i < len(pics) or r.get("watermark") is not False or r.get("same_subject") is not True
+                or text == "large" or kind not in KIND_BONUS or on < min_on or q < min_q):
             continue
-        score = 2 * on + q - (2 if kind in ("logo_card", "collage") else 0)
+        score = 2 * on + q + KIND_BONUS[kind] - (1 if text == "small" and kind == "screenshot" else 0)
         if score > best_score:
             try:
                 fx = min(1.0, max(0.0, float(r.get("focus_x", 0.5))))
@@ -826,11 +856,25 @@ def search(cfg, state, kind, params):
 
 
 def search_words(item, facts):
-    """What to search for: the tool's name if there is one, else the headline's main words."""
+    """What to search for: the story's subject (named when the story was picked), else the
+    project's name, else the headline's main words."""
+    if item.get("_subject"):
+        return item["_subject"]
     if facts and facts.get("repo"):
         return facts["repo"].split("/")[-1].replace("-", " ")
     words = re.findall(r"[A-Za-z0-9][\w.+-]*", item["title"])
     return " ".join(words[:12])
+
+
+def about_subject(item, *texts):
+    """Is a search result (its title, description, address) about this story's subject? Most of the
+    subject's words must be in it, so a page about another product of the same company is left out
+    (a picture from it would show the wrong thing). Without a subject: a headline much like ours."""
+    have = title_tokens(" ".join(re.sub(r"[-_/.]+", " ", t or "") for t in texts))
+    want = title_tokens(item.get("_subject") or "")
+    if want:
+        return len(want & have) >= max(1, -(-len(want) * 3 // 5))
+    return similar(title_tokens(item["title"]), have) >= 0.2
 
 
 def choose_picture(cfg, state, item, links, pool, facts):
@@ -879,7 +923,7 @@ def choose_picture(cfg, state, item, links, pool, facts):
         q = search_words(item, None)
         for r in search(cfg, state, "news", {"q": q, "count": 10, "freshness": "pw", "safesearch": "strict"}):
             page = r.get("url") or ""
-            if host(page) == host(link):
+            if host(page) == host(link) or not about_subject(item, r.get("title"), r.get("description"), page):
                 continue
             yield (r.get("thumbnail") or {}).get("original") or page_image(page), page, "web"
 
@@ -889,12 +933,167 @@ def choose_picture(cfg, state, item, links, pool, facts):
             p = r.get("properties") or {}
             if p.get("width") and int(p["width"]) < min_w:
                 continue
+            if not about_subject(item, r.get("title"), r.get("url"), p.get("url")):
+                continue
             yield p.get("url"), r.get("url") or "", "web"
 
     for cands in (own(), news(), images()):
         best = stage(cands)
         if best:
             return best[0], best[1], best[2], best[4]
+    # Nothing good to link to anywhere: our own artwork from the subject's official icon.
+    return icon_art(cfg, state, item, links, facts)
+
+
+ICON_MIN = 400  # px: a smaller icon looks soft drawn large
+
+
+def site_icons(link):
+    """A website's own app icons (apple-touch-icon, the web app manifest's icons, large <link
+    rel=icon>), largest first. SVG is left out (cannot be drawn here)."""
+    page = fetch_page(link)
+    out = []
+    for tag in re.findall(r"(?is)<link\b[^>]*>", page):
+        rel = (re.search(r"""(?i)\brel\s*=\s*["']([^"']+)["']""", tag) or [None, ""])[1].lower()
+        href = (re.search(r"""(?i)\bhref\s*=\s*["']([^"']+)["']""", tag) or [None, ""])[1]
+        if not href:
+            continue
+        href = urllib.parse.urljoin(link, html.unescape(href))
+        if rel == "manifest":
+            try:
+                man = json.loads(http(href, timeout=15))
+                for ic in man.get("icons") or []:
+                    size = max([int(n) for n in re.findall(r"\d+", str(ic.get("sizes") or "0"))] or [0])
+                    if ic.get("src") and not str(ic["src"]).lower().endswith(".svg"):
+                        out.append((size, urllib.parse.urljoin(href, ic["src"])))
+            except Exception:
+                pass
+        elif "apple-touch-icon" in rel or rel in ("icon", "shortcut icon"):
+            size = max([int(n) for n in re.findall(r"\d+", (re.search(r"""(?i)\bsizes\s*=\s*["']([^"']+)["']""", tag) or [None, "0"])[1])] or [0])
+            if not href.lower().split("?")[0].endswith((".svg", ".ico")):
+                out.append((size or (180 if "apple" in rel else 0), href))
+    return [u for size, u in sorted(out, reverse=True) if size == 0 or size >= ICON_MIN // 2]
+
+
+def app_store_icons(item, links):
+    """The subject's App Store icon (1024px): from an App Store link in the story, else by name."""
+    found = []
+    ids = [m for u in links for m in re.findall(r"apps\.apple\.com/.*?/id(\d+)", u or "")]
+    queries = (["lookup?" + urllib.parse.urlencode({"id": ",".join(ids)})] if ids else [])
+    if item.get("_subject"):
+        queries += ["search?" + urllib.parse.urlencode({"term": item["_subject"], "entity": e, "limit": 5, "country": "us"})
+                    for e in ("software", "macSoftware")]
+    for q in queries:
+        try:
+            data = json.loads(http("https://itunes.apple.com/" + q, timeout=20))
+        except Exception:
+            continue
+        for r in data.get("results") or []:
+            art = r.get("artworkUrl512") or ""
+            if art and (ids and q.startswith("lookup") or about_subject(item, r.get("trackName"))):
+                found.append((re.sub(r"/\d+x\d+bb\.\w+$", "/1024x1024bb.png", art), (r.get("trackViewUrl") or "").split("?")[0]))
+    return found
+
+
+SCENE_PROMPT = """The header picture of a blog post shows the app's or product's own icon on a background. Choose the background.
+
+STORY: %s
+SUBJECT: %s
+SUMMARY: %s
+
+Backgrounds:
+%s
+
+"gradient" is the right answer for about nine stories in ten. Choose another one only when the subject itself plainly
+calls for it, so that a reader sees the link at once: stars for an AI model called Astra, payment cards for a
+pay-later service. If the link needs explaining, or is only about one feature of the product, answer "gradient".
+
+Answer with JSON only: {"scene": "gradient"}"""
+
+
+def used_scenes(days):
+    """Themed backgrounds already on a post of the last `days` days (art_scene in its front matter)."""
+    today = datetime.now(IST).date()
+    first, used = (today - timedelta(days=days)).isoformat(), set()
+    for month in {(today - timedelta(days=n)).strftime("%Y/%m") for n in range(days + 1)}:
+        folder = os.path.join(ROOT, "content", "posts", *month.split("/"))
+        for name in os.listdir(folder) if os.path.isdir(folder) else ():
+            if not name.endswith(".html"):
+                continue
+            with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
+                head = f.read(6000)
+            scene = re.search(r'(?m)^art_scene: "(\w+)"', head)
+            day = re.search(r"(?m)^date: [\"']?(\d{4}-\d\d-\d\d)", head)
+            if scene and day and day.group(1) >= first:
+                used.add(scene.group(1))
+    return used
+
+
+def pick_scene(cfg, state, item):
+    """The background for our own artwork (scenes.py): the gradient, unless the story plainly calls for
+    a themed one that no post has used in the last art_scene_rest_days days (0: always the gradient)."""
+    import scenes
+    rest = int(cfg.get("art_scene_rest_days", 90))
+    if rest <= 0:
+        return "gradient"
+    used = used_scenes(rest)
+    free = {k: v[0] for k, v in scenes.SCENES.items() if k == "gradient" or k not in used}
+    if len(free) < 2:
+        return "gradient"
+
+    def accept(text):
+        name = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)["scene"]
+        if name not in free:
+            raise ValueError("not one of the backgrounds")
+        return name
+    prompt = SCENE_PROMPT % (item["title"], item.get("_subject") or "(see the story)",
+                             re.sub(r"\s+", " ", item.get("text", ""))[:400],
+                             "\n".join("- %s: %s" % kv for kv in free.items()))
+    try:
+        return providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
+    except Exception as e:  # a background is never worth losing the post over
+        print("background: %s" % str(e)[:160])
+        return "gradient"
+
+
+def icon_art(cfg, state, item, links, facts):
+    """Our own lead artwork from the subject's official icon, for when no good picture could be found
+    to link to: (jpeg bytes, None, page the icon came from, 0.5, background), or None. The icon has to
+    be the subject's own (the same AI look as the pictures, on the finished artwork)."""
+    import io
+    import brandart
+    from PIL import Image
+    cands = app_store_icons(item, links)
+    for u in links:
+        if u and not STORE_RE.match(u) and "github.com" not in u and "cybercrime.gov.in" not in u:
+            cands += [(i, u) for i in site_icons(u)]
+    if facts and facts.get("repo"):
+        owner = facts["repo"].split("/")[0]
+        if about_subject(item, owner):  # an organisation named after the project: its logo
+            cands.append(("https://github.com/%s.png?size=600" % owner, "https://github.com/" + facts["repo"]))
+    icons, seen = [], set()
+    for url, page in cands:
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            ic = Image.open(io.BytesIO(http(url, timeout=20)))
+            ic.load()
+        except Exception:
+            continue
+        if min(ic.size) < ICON_MIN or not 0.8 <= ic.width / ic.height <= 1.25:
+            continue
+        icons.append((ic, page))
+        if len(icons) >= 3:
+            break
+    if not icons:
+        return None
+    seed = zlib.crc32(item["link"].encode("utf-8"))   # the same background never looks the same twice
+    for scene in dict.fromkeys((pick_scene(cfg, state, item), "gradient")):   # rejected: the plain one
+        best = look(cfg, state, item, [(brandart.jpeg(brandart.icon_art(ic, scene=scene, seed=seed), 90), None, page, "icon")
+                                       for ic, page in icons])
+        if best:
+            return best[0], None, best[2], 0.5, scene
     return None
 
 
@@ -921,6 +1120,10 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, stem + "-social.jpg"), "wb") as f:
         f.write(por)
+    if not photo_url:  # our own artwork (icon_art): stored for good next to it, never pruned
+        with open(os.path.join(folder, stem + ".jpg"), "wb") as f:
+            f.write(photo)
+        photo_url = base + sub + "/" + stem + ".jpg"
     return photo_url, base + sub + "/" + stem + "-social.jpg"
 
 
@@ -999,9 +1202,10 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     # source article (rel=nofollow), then a picture from another site than the article. (Older posts
     # keep the old "from ... -via DynaSage" line; they are never rewritten.)
     pic_page = item.get("_photo_page") or ""
-    pic_credit = ("<br>\nImage: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
-                  % (html.escape(pic_page, quote=True), html.escape(host(pic_page)))
-                  if pic_page and host(pic_page) != host(item["link"]) else "")
+    own_art = bool(item.get("_photo")) and not item["_photo"][1]  # our artwork from the official icon
+    pic_credit = ("<br>\n%s: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
+                  % ("Logo" if own_art else "Image", html.escape(pic_page, quote=True), html.escape(host(pic_page)))
+                  if pic_page and (own_art or host(pic_page) != host(item["link"])) else "")
     body = img + main + (
         "\n<div class='source-credit'><br>\nWritten by <a href=\"https://blog.dynasage.com\">DynaSage</a><br>\n"
         "Source: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s</div>\n"
@@ -1034,6 +1238,10 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         "social_image: " + json.dumps(social_image, ensure_ascii=False),
         # where the lead photo is linked from (kept for the record, not shown on the page)
         "source_image: " + json.dumps(image, ensure_ascii=False),
+    ] + ([
+        # our own artwork on a themed background: kept so it is not used again soon (used_scenes)
+        "art_scene: " + json.dumps(item["_scene"]),
+    ] if item.get("_scene") not in (None, "", "gradient") else []) + [
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
@@ -1097,7 +1305,8 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
         raise ArtworkError("artwork: %s" % e)
     if not pic:
         return skip("no clean, on-topic picture of at least %spx" % cfg.get("image_min_width", 1600))
-    item = dict(item, _photo=(pic[0], pic[1]), _photo_page=pic[2], _focus=pic[3])
+    item = dict(item, _photo=(pic[0], pic[1]), _photo_page=pic[2], _focus=pic[3],
+                _scene=pic[4] if len(pic) > 4 else "")
     run["tries"] = run.get("tries", 0) + 1
     data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
     if data.get("skip"):
@@ -1239,9 +1448,9 @@ def main():
             recent = [v["title"] for v in state["processed"].values() if v.get("file") and v.get("title")]
             try:
                 if fresh:
-                    for k, (pil, score, why) in screen(cfg, state, fresh, recent).items():
+                    for k, (pil, score, why, subject) in screen(cfg, state, fresh, recent).items():
                         if pil:
-                            cache[k] = [pil, score, today]
+                            cache[k] = [pil, score, today, subject]
                         else:
                             state["processed"][k] = {"day": today, "skipped": "off-topic"}
                 min_score = int(cfg.get("min_score", 6))
@@ -1252,8 +1461,9 @@ def main():
                     for key, feed, item, _ in picks:
                         if run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
                             break
+                        subject = cache[key][3] if len(cache[key]) > 3 else ""
                         try:
-                            rel = make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool)
+                            rel = make_pillar_post(cfg, state, run, feed, dict(item, _subject=subject), key, pillar, now, today, pool)
                         except ArtworkError as e:  # not marked processed: tried again next slot
                             run["errors"].append("%s: %s" % (item["title"][:60], e))
                             continue
