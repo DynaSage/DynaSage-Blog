@@ -38,7 +38,7 @@
   "image_min_on_topic": 8,
   "image_min_quality": 6,
   "art_scene_rest_days": 90,
-  "blogger_pictures": "all",
+  "blogger_pictures": "own",
   "search_daily_max": 25,
   "max_stars": 10000,
   "tool_allowlist": [],
