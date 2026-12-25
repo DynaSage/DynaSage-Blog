@@ -1056,38 +1056,203 @@
    "ai": "gemini",
    "title": "Proton Now Offers a Private Alternative to Google Translate",
    "pillar": "tools"
+  },
+  "https://www.androidpolice.com/score-an-galaxy-s25-ultra-for-just-850/": {
+   "day": "2026-12-25",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/grab-the-motorola-razr-2025-for-500/": {
+   "day": "2026-12-25",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/beats-powerbeats-pro-2-stay-locked-in-and-deliver-big-sounds-at-100-off/": {
+   "day": "2026-12-25",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.howtogeek.com/automatic-brightness-trick-home-assistant/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-fix-my-familys-phones-every-time-i-visit-and-the-same-settings-cause-almost-every-problem/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/24/aurora-silicon-linux-apple-silicon-macs-beta/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17576441/foss-weekly-26-52": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/fish-4-10-brings-command-substitutions-a-new-gruvbox-color-theme-and-other-improvements/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3321042/watch-out-credit-card-skimmers-are-spreading-through-the-internet.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/24/new-google-messages-features/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/news/nothing-hints-at-its-2027-products-in-new-ad-including-a-foldable-and-a-laptop-all-details-130647.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/how-to/2026/12/how-to-set-up-your-new-phone-safely-this-christmas": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/switched-google-maps-pc-found-features-phone-app-hides/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/windows-10s-free-updates-run-to-2027-still-put-linux-mint-on-an-old-pc/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/artefact-edits-pdf-and-documents-and-becomes-a-dashboard/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/linkwarden-2-18-brings-enhanced-search-cleaner-page-archiving-html-file-upload-and-more/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/695190/best-free-vpn-for-android.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/24/google-antigravity-holiday-quota-reset/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/news/redmi-watch-6-lite-india-launch-date-confirmed-for-january-5-check-expected-specs-battery-and-feat-130643.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/it-ministry-publishes-online-safety-consultation-paper-mooting-vpn-registration-whatsapp-interoperability/article71853571.ece": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/dram-less-ssds-are-fast-enough-for-gaming-and-save-you-money-in-2026/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/replaced-monitor-with-projector-only-worked-dark/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/24/gpuscope-gpu-side-channel-browser-tabs/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/zotero-11-launches-with-multi-window-workflows-smarter-search-and-faster-performance/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3317623/updf-review.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/24/pebble-smartwatch-major-update/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/netflix-shows-watch-this-weekend-december-25/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/boox-picco-is-the-cutest-ereader-ive-ever-seen-the-best-i-tried-in-2026/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/24/silksong-steelslayer-second-free-expansion/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3320627/your-pc-is-allowed-to-be-fun-too.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/24/nothing-phone-4c-official-teaser-date/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/why-a-cheap-mini-pc-makes-a-better-living-room-gaming-pc-than-a-tower/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/gemini-for-home-remembers-now/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/tested-free-terminal-apps-windows-11-one-winner-replaced-windows-terminal/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/samsung-high-efficiency-videos-4k-storage/": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/397529/surfshark-vpn-review-2.html": {
+   "day": "2026-12-25",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/microsoft-free-tool-ai-models-on-pc-no-internet/": {
+   "day": "2026-12-25",
+   "file": "content/posts/2026/12/run-free-ai-models-locally-on-your-pc.html",
+   "ai": "gemini",
+   "title": "Microsoft has a free tool that runs AI models on my PC with no internet, and I stopped sending my questions to the cloud",
+   "pillar": "ai"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-24",
-   "n": 2,
+   "day": "2026-12-25",
+   "n": 1,
    "until": 1798110197,
-   "last": 1798109895.8354094
+   "last": 1798166358.6710503
   },
   "gemini#2": {
-   "day": "2026-12-24",
-   "n": 2,
+   "day": "2026-12-25",
+   "n": 1,
    "until": 1797967764,
-   "last": 1798109897.0826864
+   "last": 1798166365.7547424
   },
   "gemini#3": {
-   "day": "2026-12-24",
-   "n": 2,
+   "day": "2026-12-25",
+   "n": 1,
    "until": 1798084177,
-   "last": 1798109909.5166633
+   "last": 1798166367.3868408
   },
   "gemini#4": {
-   "day": "2026-12-24",
-   "n": 2,
-   "until": 1797967773,
-   "last": 1798109911.924595
+   "day": "2026-12-25",
+   "n": 0,
+   "until": 1797967773
   },
   "gemini#5": {
-   "day": "2026-12-24",
-   "n": 1,
-   "until": 1797967775,
-   "last": 1798109893.9448502
+   "day": "2026-12-25",
+   "n": 0,
+   "until": 1797967775
   }
  },
  "screen": {
@@ -1145,6 +1310,16 @@
    "tools",
    7,
    "2026-12-24"
+  ],
+  "https://www.ghacks.net/2026/12/24/proton-translate-private-translator-75-languages/": [
+   "tools",
+   9,
+   "2026-12-25"
+  ],
+  "https://www.androidpolice.com/pixel-4a-alibi-dashcam-app-open-source/": [
+   "tools",
+   8,
+   "2026-12-25"
   ]
  },
  "slots": {
@@ -1154,10 +1329,13 @@
   "2026-12-24": [
    "08:00",
    "15:30"
+  ],
+  "2026-12-25": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-24",
-  "n": 2
+  "day": "2026-12-25",
+  "n": 1
  }
 }

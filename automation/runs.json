@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-25T02:39:12.031897+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/run-free-ai-models-locally-on-your-pc.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "08:00",
+  "size_mb": 130.4,
+  "deployed_mb": 491.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "ai": 1
+  },
+  "finished": "2026-12-25T02:39:29.337964+00:00"
+ },
+ {
   "started": "2026-12-24T10:58:10.933527+00:00",
   "result": "partial",
   "created": 1,
