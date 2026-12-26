@@ -14,6 +14,7 @@ GitHub secrets (admin -> Automation -> Content rules -> Picture storage):
 
 runs.json and the logs are public: errors carry fixed words only, never an address.
 """
+import imaplib
 import io
 import json
 import os
@@ -22,9 +23,11 @@ import secrets
 import smtplib
 import time
 import urllib.parse
+from email import message_from_bytes
 from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import parseaddr
 
 NAMES = ("BLOGGER_EMAIL", "BLOGGER_BLOG", "GMAIL_USER", "GMAIL_APP_PASSWORD")
 MAX_BYTES = 15 * 1024 * 1024   # Gmail takes 25 MB, and an attachment grows by a third
@@ -76,6 +79,37 @@ def _send(c, token, b, kind, stem):
         raise BloggerError("Gmail refused the sign-in (check the address and the app password)") from None
     except (smtplib.SMTPException, OSError, ValueError) as e:
         raise BloggerError("the email could not be sent (%s)" % type(e).__name__) from None
+
+
+def _tidy(c):
+    """Move our own picture emails from Gmail's Sent folder to its Trash (Gmail empties that after 30
+    days). Only emails this file sent: to the posting address, titled exactly like a token. The
+    pictures stay: Blogger keeps its own copies. A failure here never matters to the post."""
+    try:
+        with imaplib.IMAP4_SSL("imap.gmail.com", timeout=30) as m:
+            m.login(c["GMAIL_USER"], c["GMAIL_APP_PASSWORD"].replace(" ", ""))
+            box = {}
+            for row in m.list()[1]:      # the folders' names depend on the account's language
+                hit = re.match(rb'\((.*?)\) "[^"]*" (.+)$', row or b"")
+                for flag in (b"\\Sent", b"\\Trash"):
+                    if hit and flag in hit.group(1).split():
+                        box[flag] = hit.group(2).decode("ascii")
+            sent, trash = box[b"\\Sent"], box[b"\\Trash"]
+            if m.select(sent)[0] != "OK":
+                raise ValueError
+            ours = []
+            for uid in m.uid("SEARCH", "SUBJECT", '"ds-"', "TO", '"%s"' % c["BLOGGER_EMAIL"])[1][0].split():
+                data = m.uid("FETCH", uid, "(BODY.PEEK[HEADER.FIELDS (SUBJECT TO)])")[1]
+                head = message_from_bytes(data[0][1])
+                if (re.fullmatch(r"ds-[0-9a-f]{16}", (head["Subject"] or "").strip())
+                        and parseaddr(head["To"] or "")[1].lower() == c["BLOGGER_EMAIL"].lower()):
+                    ours.append(uid)
+            imaplib.Commands.setdefault("MOVE", ("SELECTED",))   # not known to every Python version
+            if ours and m.uid("MOVE", b",".join(ours).decode(), trash)[0] != "OK":
+                raise ValueError
+            print("Sent folder: %d picture emails moved to Trash" % len(ours))
+    except Exception as e:   # the type only: a message could carry a private address
+        print("Sent folder not tidied (%s)" % type(e).__name__)
 
 
 def _find(http, c, token):
@@ -137,6 +171,7 @@ def upload(http, b, stem):
         except Exception:
             same = False
         if same:
+            _tidy(c)
             return url
         raise BloggerError("Blogger changed the picture's size or quality")
     raise BloggerError(why)
