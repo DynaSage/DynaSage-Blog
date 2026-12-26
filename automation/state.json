@@ -1223,34 +1223,210 @@
    "ai": "gemini",
    "title": "Microsoft has a free tool that runs AI models on my PC with no internet, and I stopped sending my questions to the cloud",
    "pillar": "ai"
+  },
+  "https://www.hindustantimes.com/technology/new-year-new-desk-setup-the-pc-accessories-to-check-in-amazon-s-year-end-flash-deals-101798022988682.html": {
+   "day": "2026-12-26",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.pcworld.com/article/3314330/get-windows-11-pro-and-office-2021-together-for-30-97.html": {
+   "day": "2026-12-26",
+   "skipped": "promo: ^get\\b.*\\$\\d"
+  },
+  "https://www.androidpolice.com/skullcandy-crusher-anc-2-headphones-are-now-110-off/": {
+   "day": "2026-12-26",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/replacing-logic-pro-android-apps/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/best-home-assistant-dashboard-cards/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/unpatched-router-security-flaws/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/25/snapdragon-x2-adreno-driver-local-ai-fix/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17577091/slax-comeback": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/443089/best-free-software-for-pc.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/25/android-auto-youtube-app-workaround/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/apps/whatsapp-new-festive-update-makes-it-snow-in-your-chats-on-android-and-iphone-heres-how-to-try-it-130659.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/neck-massager-with-heat-vs-cordless-massage-gun-which-one-is-actually-worth-buying-for-desk-job-stiffness-101798006143148.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-turned-an-old-laptop-into-a-retro-console-with-a-linux-distro-that-uses-just-100mb-of-ram/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-combined-justwatch-tv-tubi-and-pluto-tv-and-it-let-me-cancel-my-netflix-subscription/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/25/windows-11-photos-gallery-ai-agents-microsoft/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17576791/linux-open-source-stories-2026": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/419905/how-to-set-up-new-computer.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/25/google-pixel-internal-wallpapers/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/vivo-may-be-working-on-a-phone-with-a-massive-15-000mah-battery-could-launch-in-2027-what-we-know-130663.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/gifting-a-smartwatch-to-parents-why-battery-life-and-android-iphone-compatibility-matter-more-than-flashy-features-101798015322918.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/via-lightweight-android-browser-chrome-comparison/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/this-is-the-local-llm-i-use-to-power-my-smart-home/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-gave-androids-status-bar-a-second-job-and-its-surprisingly-useful/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/25/meta-glasses-banned-netherlands-amsterdam-court/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3316120/remembering-gordon-mah-ung-with-a-mcdonalds-breakfast-sandwich.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/25/android-apps-new-smartphone/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/samsung-galaxy-a38-spotted-on-geekbench-with-8gb-ram-ahead-of-launch-expected-specs-130657.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/talking-to-my-ai-assistant-isbetter-than-typing-to-it/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/netflix-documentaries-to-binge-watch-this-weekend-december-25/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/keep-wi-fi-alive-during-blackout-with-these-tricks/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/25/fortnite-refunds-ftc-48-million-third-round/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/vivo-x500-vs-oppo-find-x10-check-price-in-india-camera-battery-and-key-differences-130661.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/iqoo-16-vs-xiaomi-18-pro-heres-what-makes-these-january-flagships-worth-watching-101798015483874.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-ditched-pixel-notification-dots-for-a-week-and-im-going-back/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/why-a-25gbe-switch-is-a-better-upgrade-than-a-wi-fi-7-router/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/windows-11-shows-how-much-battery-every-app-uses-and-the-worst-one-on-my-laptop-surprised-me/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3314333/make-piano-your-2027-goal-with-5-years-of-flowkey-for-54-97.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/news/this-aadhaar-update-is-free-until-december-31-2026-how-to-do-it-from-your-phone-130551.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-stopped-relying-on-travel-wi-fi-offline-android-setup/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/foobar2000-is-the-free-music-player-ive-used-for-20-years-and-nothing-has-replaced-it/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/home-network-audit-tools/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/pdf-edit-merge-paperknife-open-source-app/": {
+   "day": "2026-12-26",
+   "file": "content/posts/2026/12/paperknife-free-offline-pdf-editor-app.html",
+   "ai": "gemini",
+   "title": "I stopped using online PDF websites thanks to this free and offline open source alternative",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "n": 1,
    "until": 1798110197,
-   "last": 1798166358.6710503
+   "last": 1798271497.7664554
   },
   "gemini#2": {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "n": 1,
    "until": 1797967764,
-   "last": 1798166365.7547424
+   "last": 1798271513.640848
   },
   "gemini#3": {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "n": 1,
    "until": 1798084177,
-   "last": 1798166367.3868408
+   "last": 1798271515.6821873
   },
   "gemini#4": {
-   "day": "2026-12-25",
-   "n": 0,
-   "until": 1797967773
+   "day": "2026-12-26",
+   "n": 1,
+   "until": 1797967773,
+   "last": 1798271518.2075915
   },
   "gemini#5": {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "n": 0,
    "until": 1797967775
   }
@@ -1332,10 +1508,13 @@
   ],
   "2026-12-25": [
    "08:00"
+  ],
+  "2026-12-26": [
+   "12:30"
   ]
  },
  "search": {
-  "day": "2026-12-25",
-  "n": 1
+  "day": "2026-12-26",
+  "n": 2
  }
 }
