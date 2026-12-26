@@ -1560,38 +1560,201 @@
    "day": "2026-12-26",
    "skipped": "no clean, on-topic picture of at least 1600px",
    "pillar": "tools"
+  },
+  "https://indianexpress.com/article/technology/sponsored/buying-a-laptop-above-%e2%82%b91-lakh-heres-how-snapdragon-stands-out-11018195/": {
+   "day": "2026-12-26",
+   "skipped": "promo: \\bsponsored\\b"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/i-let-metas-muse-ai-manage-parts-of-my-daily-life-11021484/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/inside-india-job-scam-racket-the-safe-side-11019699/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/ai-cyber-attacks-what-microsoft-found-hackers-operations-11020218/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/openai-agents-latest-rogue-incident-key-takeaways-11019582/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/whatsapp-post-quantum-protection-to-chats-what-changes-why-11019267/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/tesla-sued-over-fatal-2025-crash-tied-to-driver-assistance-technology-11019005/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/wearable-devices-move-beyond-step-counts-with-push-into-womens-health-11019003/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/meta-smart-glasses-could-face-dutch-ban-over-privacy-backlash-11018992/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/apple-iphone-users-security-flaw-exploited-cyber-attack-what-to-know-11018321/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/anthropic-boris-cherny-claude-code-creator-software-singularity-11017847/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/openai-mandates-safety-cases-for-inference-research-after-hugging-face-incident-11017476/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/anthropics-ai-agents-may-evade-monitoring-systems-and-go-undetected-study-finds-11017267/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/amazon-instinct-ai-agent-browse-products-what-it-means-for-users-11016513/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/what-is-openai-new-gpt-ada-voyager-ai-programme-11015866/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/gaming/the-real-reason-sony-is-in-no-rush-to-launch-the-playstation-6-11015834/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/claude-opus-5-6-and-sonnet-5-6-arrive-with-new-safeguards-what-has-anthropic-changed-11015715/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/21/chatgpt-usage-limits-shared-codex-instant-unlimited/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/openai-latest-rogue-ai-incident-what-happened-11014926/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/21/unhobblex-physx-mod-cpu-threads-borderlands-2/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-leaks-ahead-of-launch-no-glyph-lights-or-transparent-back-130627.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/your-smart-tv-knows-what-you-watch-and-advertisers-may-be-cashing-in-11014513/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/21/windows-11-legacy-bios-support-uefi-next-version/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/apples-newest-security-update-patches-an-actively-exploited-vulnerability?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3316382/keychron-m6-8k-silent-review.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-reviews/sigma-fp2-review-great-hobby-camera-11014481/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/whatsapp-to-let-users-buy-travel-esims-in-app-jio-verizon-among-partners/article71749662.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/20/ai-chatbot-toys-amazon-walmart-macys-pirg/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/coloros-17-december-rollout-5-new-features-oppo-users-should-try-after-updating-their-phones-130625.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/google-ai-power-shift-sergey-brin-sundar-pichai-report-11014088/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/article71847604.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/20/ace-combat-8-demo-ps5-xbox-steam/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/22/leaked-motorola-moto-ai-pin-uses-a-physical-cover-to-block-the-camera/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-reviews/oppo-find-x10-pro-max-review-11013690/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-metr-says/article71847608.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/20/lg-aibyme-ultragear-monitor-screen-chatgpt-gemini/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/what-is-rattle-anthropic-new-language-ai-coding-11013653/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/passiton-bengaluru-app-where-nothing-is-for-sale/article71844054.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/best-shows-like-frisco-king-you-should-watch-next?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/20/1password-browser-extension-autofill-email-leak/": {
+   "day": "2026-12-26",
+   "file": "content/posts/2026/12/fix-the-1password-email-leak-in-your.html",
+   "ai": "gemini",
+   "title": "1Password Browser Extension Can Still Reveal Saved Emails to Websites on Default Settings",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-26",
-   "n": 3,
+   "n": 5,
    "until": 1798280482,
-   "last": 1798280181.215021
+   "last": 1798281088.128335
   },
   "gemini#2": {
    "day": "2026-12-26",
-   "n": 3,
-   "until": 1798280483,
-   "last": 1798280182.0264153
+   "n": 4,
+   "until": 1798281383,
+   "last": 1798281081.9751258
   },
   "gemini#3": {
    "day": "2026-12-26",
-   "n": 3,
-   "until": 1798280484,
-   "last": 1798280183.721013
+   "n": 4,
+   "until": 1798281385,
+   "last": 1798281083.9988112
   },
   "gemini#4": {
    "day": "2026-12-26",
-   "n": 2,
-   "until": 1798280480,
-   "last": 1798280178.3070376
+   "n": 4,
+   "until": 1798281388,
+   "last": 1798281086.9020152
   },
   "gemini#5": {
    "day": "2026-12-26",
-   "n": 3,
+   "n": 4,
    "until": 1798280484,
-   "last": 1798280184.2502718
+   "last": 1798281085.1673324
   }
  },
  "screen": {
@@ -1667,6 +1830,12 @@
    8,
    "2026-12-26",
    "Aivela Ring Pro"
+  ],
+  "https://www.gizbot.com/news/whatsapp-sim-binding-alert-users-notification-january-1-what-to-do-130629.html": [
+   "alerts",
+   9,
+   "2026-12-26",
+   "WhatsApp"
   ]
  },
  "slots": {
@@ -1681,11 +1850,12 @@
    "08:00"
   ],
   "2026-12-26": [
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
   "day": "2026-12-26",
-  "n": 8
+  "n": 10
  }
 }

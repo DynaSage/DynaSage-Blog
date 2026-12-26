@@ -1,5 +1,27 @@
 [
  {
+  "started": "2026-12-26T10:31:07.991706+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/fix-the-1password-email-leak-in-your.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-26T10:32:14.719581+00:00"
+ },
+ {
   "started": "2026-12-26T10:15:49.074105+00:00",
   "result": "stalled",
   "created": 0,
