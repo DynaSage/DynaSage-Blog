@@ -1,5 +1,22 @@
 [
  {
+  "started": "2026-12-26T10:15:49.074105+00:00",
+  "result": "stalled",
+  "created": 0,
+  "files": [],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden",
+   "no AI provider available, stopping: gemini: HTTP 503; gemini#2: HTTP 503; gemini#3: HTTP 503; gemini#4: resting; gemini#5: HTTP 503"
+  ],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 3,
+  "tries": 1,
+  "finished": "2026-12-26T10:16:24.739444+00:00"
+ },
+ {
   "started": "2026-12-26T07:51:32.512854+00:00",
   "result": "partial",
   "created": 1,

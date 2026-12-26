@@ -1398,37 +1398,200 @@
    "ai": "gemini",
    "title": "I stopped using online PDF websites thanks to this free and offline open source alternative",
    "pillar": "tools"
+  },
+  "https://www.pcworld.com/article/3314343/no-more-expensive-cloud-storage-this-year-get-8tb-for-life-for-279-97.html": {
+   "day": "2026-12-26",
+   "skipped": "promo: \\bfor life\\b"
+  },
+  "https://www.pcworld.com/article/3314350/curiosity-stream-costs-less-than-six-months-of-netflix-and-you-pay-just-once.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/computer/reviews/acer-predator-atlas-8-review-gaming-performance-battery-life-130655.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/bought-galaxy-phone-only-have-30-days-opt-out-samsungs-arbitration-clause/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/new-open-source-apps-windows/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/ios-27-4-launch-date-tipped-when-will-your-iphone-get-it-new-features-and-all-details-130653.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/gave-gemini-chatgpt-claude-the-same-everyday-tasks-one-was-consistently-better/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/powershell-commands-revealed-things-didnt-know-windows-11/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/asus-rog-xbox-ally-x-vs-acer-predator-atlas-8/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/redmi-note-17-aura-edition-launches-in-india-on-january-5-check-design-camera-and-expected-specs-130651.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/quest-diagnostics-reveals-scale-of-breach-as-2-45-million-patients-are-notified": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/ninja-crispi-microwave-air-fryer-3-months-favorite-kitchen-gadget-ever/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/changed-setting-raspberry-pi-proper-sleep-mode/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-turned-my-midrange-android-phone-into-a-living-room-gaming-console/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/will-your-next-phone-cover-cost-more-indias-new-duty-on-chinese-mobile-covers-explained-simply-130649.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-december-14-december-20-2": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/iphone-settings-i-changed-after-the-latest-update/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/makeuseof-best-of-2026/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/openai-says-employee-action-contributed-to-experimental-ai-agents-goals-including-wedding-plans/article71851357.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17574372/kde-oxygen-labs-experiments": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17573866/linux-kernel-7-4-release": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/x-is-down-for-everyone?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17573122/getting-app-on-flathub": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/best-movie-for-fans-of-blade-runner-2099?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17572882/session-fold-token-swap": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/best-shows-like-the-hunting-wives-to-watch-next?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3306561/read-this-mcu-cheat-sheet-before-you-watch-avengers-doomsday.html": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/daily-quiz-on-game-awards/article71851286.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/things-users-can-now-connect-ai-apps-through-mcp-beta/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/you-can-now-mostly-disable-ai-tools-in-photoshop?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/22/amazon-prime-free-pc-games-luna-december/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/xbox-live-is-down?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/national/andhra-pradesh/jntua-v-c-urges-sitams-graduates-to-adapt-to-rapidly-changing-technologies/article71848785.ece": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/21/flock-safety-license-plate-search-logs-delete/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/is-this-lastpass-email-a-scam?utm_medium=RSS": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/23/nothing-phone-4c-ditches-transparent-design-and-sounds-cheap-in-first-leak/": {
+   "day": "2026-12-26",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/24/proton-translate-private-translator-75-languages/": {
+   "day": "2026-12-26",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
+  },
+  "https://alternativeto.net/news/2026/12/aliasvault-0-33-adds-new-identity-and-wi-fi-types-and-card-and-identity-autofill-in-extension/": {
+   "day": "2026-12-26",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-26",
-   "n": 1,
-   "until": 1798110197,
-   "last": 1798271497.7664554
+   "n": 3,
+   "until": 1798280482,
+   "last": 1798280181.215021
   },
   "gemini#2": {
    "day": "2026-12-26",
-   "n": 1,
-   "until": 1797967764,
-   "last": 1798271513.640848
+   "n": 3,
+   "until": 1798280483,
+   "last": 1798280182.0264153
   },
   "gemini#3": {
    "day": "2026-12-26",
-   "n": 1,
-   "until": 1798084177,
-   "last": 1798271515.6821873
+   "n": 3,
+   "until": 1798280484,
+   "last": 1798280183.721013
   },
   "gemini#4": {
    "day": "2026-12-26",
-   "n": 1,
-   "until": 1797967773,
-   "last": 1798271518.2075915
+   "n": 2,
+   "until": 1798280480,
+   "last": 1798280178.3070376
   },
   "gemini#5": {
    "day": "2026-12-26",
-   "n": 0,
-   "until": 1797967775
+   "n": 3,
+   "until": 1798280484,
+   "last": 1798280184.2502718
   }
  },
  "screen": {
@@ -1462,11 +1625,6 @@
    8,
    "2026-12-24"
   ],
-  "https://alternativeto.net/news/2026/12/aliasvault-0-33-adds-new-identity-and-wi-fi-types-and-card-and-identity-autofill-in-extension/": [
-   "tools",
-   8,
-   "2026-12-24"
-  ],
   "https://www.howtogeek.com/going-holiday-shopping-turn-on-these-samsung-galaxy-settings-before-you-step-out/": [
    "tools",
    7,
@@ -1487,15 +1645,28 @@
    7,
    "2026-12-24"
   ],
-  "https://www.ghacks.net/2026/12/24/proton-translate-private-translator-75-languages/": [
-   "tools",
-   9,
-   "2026-12-25"
-  ],
   "https://www.androidpolice.com/pixel-4a-alibi-dashcam-app-open-source/": [
    "tools",
    8,
    "2026-12-25"
+  ],
+  "https://www.androidpolice.com/hide-private-details-screenshots-google-photos/": [
+   "tools",
+   8,
+   "2026-12-26",
+   "Google Photos"
+  ],
+  "https://alternativeto.net/news/2026/12/voxtral-3-1-multilingual-transcription-and-cross-language-voice-cloning/": [
+   "ai",
+   7,
+   "2026-12-26",
+   "Voxtral 3.1"
+  ],
+  "https://9to5google.com/2026/12/23/this-249-smart-ring-does-everything-i-need-complete-with-google-health-connect-and-no-subscription/": [
+   "tools",
+   8,
+   "2026-12-26",
+   "Aivela Ring Pro"
   ]
  },
  "slots": {
@@ -1515,6 +1686,6 @@
  },
  "search": {
   "day": "2026-12-26",
-  "n": 2
+  "n": 8
  }
 }
