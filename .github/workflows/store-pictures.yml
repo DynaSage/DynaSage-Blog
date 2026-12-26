@@ -1,5 +1,5 @@
-# New lead pictures for existing posts: push <post>.jpg to automation/new-pictures/ and this uploads
-# it to the Blogger blog (admin → Automation → Picture storage) and links the post to it.
+# New lead pictures for existing posts: push <post>.json to automation/new-pictures/ (it says where
+# the picture comes from, see automation/store_pictures.py) and this uploads it to the Blogger blog (admin → Automation → Picture storage) and links the post to it.
 name: Store pictures
 
 on:

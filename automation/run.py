@@ -378,6 +378,45 @@ def main_repo(repos, item):
     return repos[0] if repos else None
 
 
+def name_app(cfg, state, item):
+    """The app or tool a story is about, for the picture search and the official links. The story picker
+    sees only the headline and a short summary, which often hide the name ("this free app replaced..."),
+    so then the whole article is read. Only a name that is really in the article counts; else ""."""
+    known = (item.get("_subject") or "").strip()
+    if known[:1].isupper() and known in item["title"]:
+        return known
+    full = max(item["text"], article_text(fetch_page(item.get("link"))), key=len)   # a feed may cut it short
+    text = re.sub(r"\s+", " ", item["title"] + ". " + full)
+    prompt = ("Which ONE app, tool, website or feature does this article tell readers to use? Give its exact name as the "
+              "article writes it (for example \"KeePassDX\"), not a description, not a rival it is compared with, and "
+              "not the company unless that is the product's name. If it is a list of several, or no name is given, "
+              "answer with an empty name.\nAnswer with JSON only: {\"name\": \"KeePassDX\"}\n\nARTICLE:\n" + text[:12000])
+
+    def accept(answer):
+        data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", answer.strip()), strict=False)
+        if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+            raise ValueError("no name")
+        return data["name"].strip()
+    name = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
+    return name if 2 <= len(name) <= 60 and name.lower() in text.lower() else ""
+
+
+def repo_of_app(item):
+    """The GitHub project named exactly like the app ("PaperKnife+" is PaperKnifePlus), for an article
+    that calls it open source without linking it. A little-known namesake is not trusted."""
+    flat = lambda t: re.sub(r"[^a-z0-9]", "", t.lower().replace("+", "plus"))
+    name = item.get("_subject") or ""
+    if len(flat(name)) < 4 or not re.search(r"(?i)open[- ]source|github|f-droid", item["text"]):
+        return None
+    try:
+        res = gh_api("/search/repositories?q=%s+in:name&sort=stars&per_page=10"
+                     % urllib.parse.quote(re.sub(r"[^\w -]", "", name.replace("+", "Plus"))))
+    except Exception:
+        return None
+    return next((r["full_name"] for r in res.get("items", [])
+                 if flat(r.get("name", "")) == flat(name) and r.get("stargazers_count", 0) >= 50), None)
+
+
 def repo_by_name(item):
     """When the article doesn't link the project: its distinctive name from the headline (a
     CamelCase word like ReFra or KeePassDX) looked up on GitHub, exact repository name only."""
@@ -495,7 +534,9 @@ def rewrite(cfg, item, feed, state, pillar=None, facts=None, links=()):
             prompt += ("\n\nPROJECT FACTS (checked on GitHub just now): %s, %s GitHub stars, license %s%s."
                        % (facts.get("repo"), facts.get("stars"), facts.get("license"),
                           ", latest release " + facts["release"] if facts.get("release") else ""))
-        prompt += ("\n\nOFFICIAL LINKS (the only URLs you may link to in the html):\n" + "\n".join("- " + u for u in links)
+        prompt += ("\n\nOFFICIAL LINKS (the only URLs you may link to in the html; "
+                   + ("link to the first one where you say how to get or open it" if item.get("_app") else "link where it helps")
+                   + "):\n" + "\n".join("- " + u for u in links)
                    if links else "\n\nOFFICIAL LINKS: none. Do not add any link.")
     if not feed.get("reuse_allowed"):
         prompt += "\n\nThe source does NOT allow republishing: keep the summary brief (max 120 words) and make the commentary the main part."
@@ -752,8 +793,11 @@ For each picture answer:
 - "watermark": true if ANY watermark, site name or logo, photographer or agency credit, or stock-photo mark is stamped
   on the picture (in a corner, across it or along an edge). A product's own logo that is part of what the picture shows
   is not a watermark.
+- "name_seen": true only if you can actually read the subject's own name, or see its own logo or icon, in the picture.
+  Never assume it: an app or website of the same kind (another PDF editor, another chat app) is not this subject.
 - "text": "large" if any headline, title, tagline, caption, sentence or banner text is written on the picture, or text
-  fills a big part of it; "small" if the only text is a short word or number that is part of a logo or icon (for
+  fills a big part of it (a document, form, article or web page full of writing counts, also inside a screenshot);
+  "small" if the only text is a short word or number that is part of a logo or icon (for
   example "27.4" inside an iOS icon, or the product's own name in its logo), or small interface text inside a
   screenshot; "none" if there is no readable text. Blocks or bars drawn where text would be are not text.
 - "on_topic": 0-10 (10: unmistakably this exact subject; 8: this subject, less clearly; 5 or less: same company but
@@ -766,7 +810,7 @@ For each picture answer:
 - "bottom_y": 0 to 1, how far down the main subject reaches (0 top edge, 1 bottom edge; 1 if it is cut off by the
   bottom edge), so text placed below does not cover it.
 
-Answer with JSON only: {"images": [{"id": 0, "shows": "...", "same_subject": true, "watermark": false, "text": "none", "on_topic": 9, "quality": 8, "kind": "photo", "focus_x": 0.5, "bottom_y": 0.8}]}"""
+Answer with JSON only: {"images": [{"id": 0, "shows": "...", "same_subject": true, "watermark": false, "name_seen": true, "text": "none", "on_topic": 9, "quality": 8, "kind": "photo", "focus_x": 0.5, "bottom_y": 0.8}]}"""
 # How each kind of picture ranks once it passes: a real photo first, clean logo art and renders next.
 KIND_BONUS = {"photo": 3, "render": 2, "logo_art": 2, "illustration": 0, "screenshot": -1}
 LOOK_MAX = 6          # pictures per look (one AI call)
@@ -812,8 +856,8 @@ def look(cfg, state, item, pics):
                          images=[look_copy(p[0]) for p in pics])[0]
     for r in rows if isinstance(rows, list) else []:
         if isinstance(r, dict):
-            print("look %s: %s | same=%s wm=%s text=%s on=%s q=%s %s" % (
-                r.get("id"), str(r.get("shows", ""))[:60], r.get("same_subject"), r.get("watermark"),
+            print("look %s: %s | same=%s wm=%s name=%s text=%s on=%s q=%s %s" % (
+                r.get("id"), str(r.get("shows", ""))[:60], r.get("same_subject"), r.get("watermark"), r.get("name_seen"),
                 r.get("text"), r.get("on_topic"), r.get("quality"), r.get("kind")))
     min_on, min_q = int(cfg.get("image_min_on_topic", 8)), int(cfg.get("image_min_quality", 6))
     best, best_score = None, -1
@@ -825,6 +869,11 @@ def look(cfg, state, item, pics):
         text = str(r.get("text", "large")).lower()
         if (not 0 <= i < len(pics) or r.get("watermark") is not False or r.get("same_subject") is not True
                 or text == "large" or kind not in KIND_BONUS or on < min_on or q < min_q):
+            continue
+        # An app looks much like its rivals: a screenshot, or for a story about an app any picture found
+        # by searching the web, has to show its name or logo (or come from its official page).
+        if (r.get("name_seen") is not True and pics[i][3] != "official"
+                and (kind == "screenshot" or (item.get("_app") and pics[i][3] == "web"))):
             continue
         score = 2 * on + q + KIND_BONUS[kind] - (1 if text == "small" and kind == "screenshot" else 0)
         if score > best_score:
@@ -842,7 +891,7 @@ def look(cfg, state, item, pics):
 
 
 def search(cfg, state, kind, params):
-    """Brave Search (news or images), within the daily cap. [] without a key or over the cap."""
+    """Brave Search (news, images or web), within the daily cap. [] without a key or over the cap."""
     key = os.environ.get("BRAVE_API_KEY", "").strip()
     if not key:
         return []
@@ -857,7 +906,7 @@ def search(cfg, state, kind, params):
     try:
         data = json.loads(http(SEARCH_URL % (kind, urllib.parse.urlencode(params)), None,
                                {"Accept": "application/json", "X-Subscription-Token": key}, 30))
-        return data.get("results") or []
+        return ((data.get("web") or {}) if kind == "web" else data).get("results") or []
     except Exception as e:
         print("search %s failed: %s" % (kind, str(e)[:160]))
         return []
@@ -882,6 +931,8 @@ def about_subject(item, *texts):
     want = title_tokens(item.get("_subject") or "")
     if want:
         return len(want & have) >= max(1, -(-len(want) * 3 // 5))
+    if item.get("_app"):
+        return False    # an app nobody could name: nothing found could be known to be it
     return similar(title_tokens(item["title"]), have) >= 0.2
 
 
@@ -1077,6 +1128,9 @@ def icon_art(cfg, state, item, links, facts):
         if u and not STORE_RE.match(u) and "github.com" not in u and "cybercrime.gov.in" not in u:
             cands += [(i, u) for i in site_icons(u)]
     if facts and facts.get("repo"):
+        # the icon Android projects keep for F-Droid
+        cands.append(("https://raw.githubusercontent.com/%s/HEAD/fastlane/metadata/android/en-US/images/icon.png"
+                      % facts["repo"], "https://github.com/" + facts["repo"]))
         owner = facts["repo"].split("/")[0]
         if about_subject(item, owner):  # an organisation named after the project: its logo
             cands.append(("https://github.com/%s.png?size=600" % owner, "https://github.com/" + facts["repo"]))
@@ -1137,6 +1191,17 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     return photo_url, base + sub + "/" + stem + "-social.jpg"
 
 
+def drop_copy(url):
+    """Take our own artwork out of what this run will push to GitHub (make_artwork put it there in case
+    Blogger failed). Social images are never touched."""
+    for mark, folder in (("/uploads/auto/", os.path.join(MEDIA_OUT, "uploads", "auto")),
+                         ("/images/auto/", os.path.join(ROOT, "static", "images", "auto"))):
+        if mark in url and not url.endswith("-social.jpg"):
+            path = os.path.join(folder, *url.split(mark, 1)[1].split("/"))
+            if os.path.isfile(path):
+                os.remove(path)
+
+
 def store_on_blogger(cfg, item, stem):
     """(link or "", warning or None): the lead picture stored on the Blogger blog, as config.json
     blogger_pictures says: "own" = only artwork we made, "all" = every lead picture, "off". When it
@@ -1169,6 +1234,73 @@ class NoImage(Exception):
 
 class ArtworkError(Exception):
     pass
+
+
+LINK_NAMES = (("play.google.com", "Google Play"), ("apps.apple.com", "App Store"), ("github.com", "GitHub"),
+              ("f-droid.org", "F-Droid"), ("flathub.org", "Flathub"), ("apps.microsoft.com", "Microsoft Store"),
+              ("snapcraft.io", "Snap Store"), ("chromewebstore.google.com", "Chrome Web Store"),
+              ("addons.mozilla.org", "Firefox Add-ons"))
+NOT_OFFICIAL = re.compile(r"(?i)(^|\.)(x\.com|t\.co|t\.me|youtu\.be|(facebook|twitter|instagram|threads|reddit|youtube|linkedin|pinterest|flipboard|"
+                          r"bsky|amazon|amzn|wikipedia|medium|softonic|uptodown|apkpure|apkmirror|apkcombo|"
+                          r"malavida|filehippo|cnet|softpedia|alternativeto|producthunt)\.[a-z.]+)$")
+
+
+def official_links(cfg, state, item, known):
+    """Where readers get or open the app the story is about: up to 3 addresses, best first, or [].
+    Candidates are the project and store pages already found (`known`), the links in the article and a
+    web search. The AI only chooses among them (rivals, namesakes and download sites are left out), so
+    an address can never be made up."""
+    name = item.get("_subject") or ""
+    if not name:
+        return []
+    cands = {}
+
+    def add(url, about):
+        url = re.sub(r"[?&](?:utm_\w+|ref|referrer)=[^&#]*", "", html.unescape(url or "").strip())
+        h = host(url)
+        if (url.startswith("http") and h and h != host(item.get("link")) and not NOT_OFFICIAL.search(h)
+                and not re.search(r"(?i)\.(?:jpe?g|png|webp|gif|svg)$", url.split("?")[0]) and len(cands) < 30):
+            cands.setdefault(url, re.sub(r"\s+", " ", strip_tags(about or ""))[:160])
+    for u in known:
+        add(u, "linked from the article or found on GitHub")
+    for u, words in re.findall(r"""(?is)<a\b[^>]*?href\s*=\s*["'](https?://[^"']+)["'][^>]*>(.*?)</a>""",
+                               page_body(fetch_page(item.get("link"))) + (item.get("html") or "")):
+        add(u, "link in the article: " + strip_tags(words))
+    for r in search(cfg, state, "web", {"q": name + " official download", "count": 10, "safesearch": "strict"}):
+        add(r.get("url"), "%s: %s" % (r.get("title") or "", r.get("description") or ""))
+    if not cands:
+        return []
+    urls = list(cands)
+    prompt = ("A blog post tells readers about %s. From the numbered addresses below choose where they can officially "
+              "download, install or open exactly this product: its own website, its own project page or its page in an "
+              "app store. Best for an ordinary reader first, at most 3, no two for the same place. Leave out rivals, "
+              "another product or another developer's app with a similar name (check against the article), news, "
+              "reviews, help pages, forums and third-party download sites. If you are not sure about an address, leave "
+              "it out; an empty list is fine.\nAnswer with JSON only: {\"ids\": [3, 0]}\n\nADDRESSES:\n%s\n\nARTICLE:\n%s"
+              % (name, "\n".join("%d. %s (%s)" % (i, u, cands[u]) for i, u in enumerate(urls)), item["text"][:6000]))
+
+    def accept(answer):
+        data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", answer.strip()), strict=False)
+        if not isinstance(data, dict) or not isinstance(data.get("ids"), list):
+            raise ValueError("no ids")
+        return data["ids"]
+    ids = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
+    return list(dict.fromkeys(urls[i] for i in ids if type(i) is int and 0 <= i < len(urls)))[:3]
+
+
+def add_app_link(main, name, links):
+    """Every post about an app links to it: if the text has none of its official links, a line with
+    them goes at the end."""
+    if not name or not links or any('"%s"' % html.escape(u, quote=True) in main or '"%s"' % u in main
+                                    or "'%s'" % u in main for u in links):
+        return main
+    parts, used = [], set()
+    for u in links:
+        label = next((n for h, n in LINK_NAMES if host(u) == h), "Official website")
+        if label not in used:
+            used.add(label)
+            parts.append('<a href="%s">%s</a>' % (html.escape(u, quote=True), label))
+    return main + "\n<p><strong>Get %s:</strong> %s</p>" % (html.escape(name), ", ".join(parts))
 
 
 def keep_links(body, allowed):
@@ -1216,6 +1348,9 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         raise ArtworkError("artwork: %s (will retry next run)" % e)
     first = image   # where the picture is without Blogger: the media repo's copy, or its own site
     stored, warn = store_on_blogger(cfg, item, os.path.basename(rel)[:-5])
+    if stored and item["_photo"][1] is None:   # our own artwork is on Blogger now: no copy on GitHub
+        drop_copy(first)
+        first = stored
     image = stored or image
     img = ""
     if image:
@@ -1226,6 +1361,8 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     main = sanitize(scrub_ai(ascii_punct(data["html"])))
     if pillar:
         main = keep_links(main, links)
+        if item.get("_app"):
+            main = add_app_link(main, item.get("_subject"), links)
     # Credits, one to a line in smaller type (.source-credit in m3.css): DynaSage wrote it, then the
     # source article (rel=nofollow), then a picture from another site than the article. (Older posts
     # keep the old "from ... -via DynaSage" line; they are never rewritten.)
@@ -1264,7 +1401,7 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         "author: " + json.dumps(cfg.get("author", "Utsanjan Maity")),
         "image: " + json.dumps(image, ensure_ascii=False),
         "social_image: " + json.dumps(social_image, ensure_ascii=False),
-        # where the lead photo came from, or the media repo's copy of our own artwork: what to go
+        # where the lead photo came from (our own artwork: where it is stored): what to go
         # back to if the Blogger copy ever disappears (not shown on the page)
         "source_image: " + json.dumps(first, ensure_ascii=False),
     ] + ([
@@ -1312,7 +1449,8 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
     repos, stores = page_links(item)
     facts, links = None, []
     if pillar in ("tools", "ai"):
-        repo = main_repo(repos, item) or repo_by_name(item)
+        item = dict(item, _app=True, _subject=name_app(cfg, state, item))
+        repo = main_repo(repos, item) or repo_by_name(item) or repo_of_app(item)
         if repo:
             if repo.lower() in [r.lower() for r in state.get("posted_repos", [])]:
                 return skip("already posted: " + repo)
@@ -1323,6 +1461,10 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
             if facts.get("homepage", "").startswith("http"):
                 links.append(facts["homepage"])
     links += [u for u in stores if u not in links]
+    if item.get("_app"):
+        links = official_links(cfg, state, item, links)
+        if facts and facts["url"] not in links:   # checked above: the project itself
+            links.append(facts["url"])
     if pillar == "alerts":
         links.append("https://cybercrime.gov.in")
     # The picture comes first: a story without a clean, on-topic, high-quality picture is skipped
@@ -1346,6 +1488,8 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
         return skip(str(e))
     if warn:
         run["errors"].append("%s: %s" % (item["title"][:60], warn))
+    if item.get("_app") and not links:
+        run["errors"].append("%s: no official link found for the app" % item["title"][:60])
     if facts:
         state.setdefault("posted_repos", []).append(facts["repo"])
     state["processed"][key] = {"day": today, "file": rel, "ai": pid, "title": item["title"], "pillar": pillar}
