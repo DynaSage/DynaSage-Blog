@@ -2098,38 +2098,69 @@
    "ai": "gemini",
    "title": "I switched from Gboard to HeliBoard on Android for a week, and typing without cloud tracking actually feels better",
    "pillar": "tools"
+  },
+  "https://www.hindustantimes.com/technology/gaming-laptops-under-rs-1-lakh-can-do-more-than-run-games-and-that-is-worth-considering-101798107135218.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/backed-up-1tb-data-under-210gb-kopia/": {
+   "day": "2026-12-27",
+   "skipped": "github kopia/kopia: 15194 stars, over the limit (add it to the allowlist to allow it)",
+   "pillar": "tools"
+  },
+  "https://www.makeuseof.com/offline-tricks-send-messages-without-wi-fi/": {
+   "day": "2026-12-27",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
+  },
+  "https://alternativeto.net/news/2026/12/osmand-5-5-rolls-out-on-ios-with-enhanced-free-version-redesigned-search-and-free-carplay/": {
+   "day": "2026-12-27",
+   "skipped": "github osmandapp/OsmAnd: no release in 12 months",
+   "pillar": "tools"
+  },
+  "https://www.pcworld.com/article/3316373/tired-of-personalized-google-ads-heres-how-to-turn-them-off.html": {
+   "day": "2026-12-27",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
+  },
+  "https://www.pcworld.com/article/3316627/this-free-site-lets-you-hop-aboard-any-live-flight-in-3d.html": {
+   "day": "2026-12-27",
+   "file": "content/posts/2026/12/stowaway-3d-flight-tracker-lets-you.html",
+   "ai": "gemini",
+   "title": "This free site lets you hop aboard any live flight in 3D",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-27",
-   "n": 4,
+   "n": 7,
    "until": 1798280482,
-   "last": 1798349484.6733432
+   "last": 1798354944.2926767
   },
   "gemini#2": {
    "day": "2026-12-27",
-   "n": 4,
+   "n": 7,
    "until": 1798339000,
-   "last": 1798349485.8081474
+   "last": 1798354946.4162352
   },
   "gemini#3": {
    "day": "2026-12-27",
-   "n": 4,
+   "n": 6,
    "until": 1798281385,
-   "last": 1798349487.2893765
+   "last": 1798354927.6753778
   },
   "gemini#4": {
    "day": "2026-12-27",
-   "n": 3,
+   "n": 6,
    "until": 1798281388,
-   "last": 1798349475.5386345
+   "last": 1798354935.2665725
   },
   "gemini#5": {
    "day": "2026-12-27",
-   "n": 3,
+   "n": 6,
    "until": 1798280484,
-   "last": 1798349482.5891557
+   "last": 1798354940.7584696
   }
  },
  "screen": {
@@ -2139,21 +2170,6 @@
    "2026-12-23"
   ],
   "https://www.howtogeek.com/zorin-os-182-recognizes-430-windows-apps-finds-linux-replacement-each/": [
-   "tools",
-   8,
-   "2026-12-24"
-  ],
-  "https://www.pcworld.com/article/3316373/tired-of-personalized-google-ads-heres-how-to-turn-them-off.html": [
-   "tools",
-   8,
-   "2026-12-24"
-  ],
-  "https://www.pcworld.com/article/3316627/this-free-site-lets-you-hop-aboard-any-live-flight-in-3d.html": [
-   "tools",
-   8,
-   "2026-12-24"
-  ],
-  "https://alternativeto.net/news/2026/12/osmand-5-5-rolls-out-on-ios-with-enhanced-free-version-redesigned-search-and-free-carplay/": [
    "tools",
    8,
    "2026-12-24"
@@ -2207,23 +2223,11 @@
    "2026-12-27",
    "GameNative"
   ],
-  "https://www.makeuseof.com/backed-up-1tb-data-under-210gb-kopia/": [
-   "tools",
-   8,
-   "2026-12-27",
-   "Kopia"
-  ],
   "https://www.howtogeek.com/this-hidden-samsung-galaxy-option-saves-your-logins-when-you-remove-apps/": [
    "tools",
    7,
    "2026-12-27",
    "Samsung Galaxy"
-  ],
-  "https://www.makeuseof.com/offline-tricks-send-messages-without-wi-fi/": [
-   "tools",
-   8,
-   "2026-12-27",
-   "Wi-Fi"
   ]
  },
  "slots": {
@@ -2241,12 +2245,13 @@
   "2026-12-27": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
   "day": "2026-12-27",
-  "n": 10
+  "n": 19
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
