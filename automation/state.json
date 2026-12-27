@@ -2129,38 +2129,100 @@
    "ai": "gemini",
    "title": "This free site lets you hop aboard any live flight in 3D",
    "pillar": "tools"
+  },
+  "https://feed.itsfoss.com/link/24361/17577347/train-station-tycoon": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3314355/never-accidentally-delete-a-file-again-with-this-lifetime-recovery-wizard-69-97.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/features/sennheiser-hd-480-pro-video-editing-premiere-pro-one-month-130665.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/artificial-intelligence/ai-chatbots-medical-advice-new-research-study-11022704/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3316545/run-autocad-for-a-full-year-at-289-97.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-reviews/chirp-halo-review-wireless-muscle-stimulator-11022531/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/south-korea-says-suspected-ai-hack-exposes-data-of-860000-travellers-11022521/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/coinbase-says-hackers-exploited-bug-to-steal-corporate-cash-11022522/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/pope-leo-issues-christmas-wake-up-call-over-ai-and-global-wars-11022519/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://indianexpress.com/article/technology/tech-news-technology/have-you-found-these-features-in-your-phones-web-browser-11022506/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/22/ios-27-3-1-mobilebackup-zero-day-fix/": {
+   "day": "2026-12-27",
+   "skipped": "github ssrikanthssk/mobilebackup: no license",
+   "pillar": "tools"
+  },
+  "https://9to5google.com/2026/12/23/this-249-smart-ring-does-everything-i-need-complete-with-google-health-connect-and-no-subscription/": {
+   "day": "2026-12-27",
+   "skipped": "ai: The source is a review of paid physical hardware, which is excluded by the pillar rules.",
+   "pillar": "tools"
+  },
+  "https://www.ghacks.net/2026/12/26/gamenative-prerelease-anti-cheat-rockstar-games-android/": {
+   "day": "2026-12-27",
+   "skipped": "github utkarshdalal/GameNative: 12565 stars, over the limit (add it to the allowlist to allow it)",
+   "pillar": "tools"
+  },
+  "https://www.howtogeek.com/this-hidden-samsung-galaxy-option-saves-your-logins-when-you-remove-apps/": {
+   "day": "2026-12-27",
+   "file": "content/posts/2026/12/how-to-use-samsung-app-archiving-to.html",
+   "ai": "gemini",
+   "title": "This Samsung Galaxy feature lets you remove apps without losing your data or logins",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-27",
-   "n": 7,
+   "n": 9,
    "until": 1798280482,
-   "last": 1798354944.2926767
+   "last": 1798365740.7177105
   },
   "gemini#2": {
    "day": "2026-12-27",
-   "n": 7,
+   "n": 9,
    "until": 1798339000,
-   "last": 1798354946.4162352
+   "last": 1798365752.9187546
   },
   "gemini#3": {
    "day": "2026-12-27",
-   "n": 6,
+   "n": 9,
    "until": 1798281385,
-   "last": 1798354927.6753778
+   "last": 1798365766.8961155
   },
   "gemini#4": {
    "day": "2026-12-27",
-   "n": 6,
+   "n": 9,
    "until": 1798281388,
-   "last": 1798354935.2665725
+   "last": 1798365772.9771106
   },
   "gemini#5": {
    "day": "2026-12-27",
-   "n": 6,
+   "n": 8,
    "until": 1798280484,
-   "last": 1798354940.7584696
+   "last": 1798365738.367679
   }
  },
  "screen": {
@@ -2177,11 +2239,6 @@
   "https://www.howtogeek.com/going-holiday-shopping-turn-on-these-samsung-galaxy-settings-before-you-step-out/": [
    "tools",
    7,
-   "2026-12-24"
-  ],
-  "https://www.ghacks.net/2026/12/22/ios-27-3-1-mobilebackup-zero-day-fix/": [
-   "tools",
-   8,
    "2026-12-24"
   ],
   "https://www.malwarebytes.com/blog/ai/2026/12/fake-muse-apps-stole-facebook-accounts-even-with-2fa-switched-on": [
@@ -2205,29 +2262,11 @@
    "2026-12-26",
    "Google Photos"
   ],
-  "https://9to5google.com/2026/12/23/this-249-smart-ring-does-everything-i-need-complete-with-google-health-connect-and-no-subscription/": [
-   "tools",
-   8,
-   "2026-12-26",
-   "Aivela Ring Pro"
-  ],
   "https://www.gizbot.com/news/whatsapp-sim-binding-alert-users-notification-january-1-what-to-do-130629.html": [
    "alerts",
    9,
    "2026-12-26",
    "WhatsApp"
-  ],
-  "https://www.ghacks.net/2026/12/26/gamenative-prerelease-anti-cheat-rockstar-games-android/": [
-   "tools",
-   7,
-   "2026-12-27",
-   "GameNative"
-  ],
-  "https://www.howtogeek.com/this-hidden-samsung-galaxy-option-saves-your-logins-when-you-remove-apps/": [
-   "tools",
-   7,
-   "2026-12-27",
-   "Samsung Galaxy"
   ]
  },
  "slots": {
@@ -2246,12 +2285,13 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
   "day": "2026-12-27",
-  "n": 19
+  "n": 25
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"

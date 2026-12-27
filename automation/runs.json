@@ -1,5 +1,27 @@
 [
  {
+  "started": "2026-12-27T10:01:29.704579+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/how-to-use-samsung-app-archiving-to.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 2,
+  "tries": 2,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-27T10:03:08.898907+00:00"
+ },
+ {
   "started": "2026-12-27T07:01:18.054361+00:00",
   "result": "partial",
   "created": 1,
