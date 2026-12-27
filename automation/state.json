@@ -2047,38 +2047,89 @@
    "ai": "gemini",
    "title": "Yazio breach exposes deeply personal data of millions of users",
    "pillar": "alerts"
+  },
+  "https://9to5google.com/2026/12/20/samsung-android-xr-display-glasses-report/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/australias-home-affairs-hit-by-cyber-attack-on-online-services/article71839989.ece": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/20/googlebook-linux-apps-lab-feature/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/20/google-antigravity-custom-themes-remote-agents/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/nvidia-board-consulted-us-national-security-officials-before-jensen-huangs-return/article71833963.ece": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/20/motorola-razr-flex-price-release-date-iphone-duo/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-helium-touting-best-in-class-intelligence-for-high-volume-workflows/article71834193.ece": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/20/google-nest-cam-floodlight-2nd-gen-2k-leak/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/anthropic-offers-100-million-in-grants-to-help-prove-hundreds-of-biology-conjectures/article71834299.ece": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/20/2026-was-the-year-google-caught-up/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-switched-from-gboard-to-heliboard-on-my-android-for-a-week-and-typing-without-cloud-tracking-actually-feels-better/": {
+   "day": "2026-12-27",
+   "file": "content/posts/2026/12/heliboard-is-a-private-open-source.html",
+   "ai": "gemini",
+   "title": "I switched from Gboard to HeliBoard on Android for a week, and typing without cloud tracking actually feels better",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-27",
-   "n": 3,
+   "n": 4,
    "until": 1798280482,
-   "last": 1798344082.5792303
+   "last": 1798349484.6733432
   },
   "gemini#2": {
    "day": "2026-12-27",
-   "n": 3,
+   "n": 4,
    "until": 1798339000,
-   "last": 1798344083.922383
+   "last": 1798349485.8081474
   },
   "gemini#3": {
    "day": "2026-12-27",
-   "n": 2,
+   "n": 4,
    "until": 1798281385,
-   "last": 1798338700.7298849
+   "last": 1798349487.2893765
   },
   "gemini#4": {
    "day": "2026-12-27",
-   "n": 2,
+   "n": 3,
    "until": 1798281388,
-   "last": 1798338702.939205
+   "last": 1798349475.5386345
   },
   "gemini#5": {
    "day": "2026-12-27",
-   "n": 2,
+   "n": 3,
    "until": 1798280484,
-   "last": 1798344080.0785344
+   "last": 1798349482.5891557
   }
  },
  "screen": {
@@ -2168,12 +2219,6 @@
    "2026-12-27",
    "Samsung Galaxy"
   ],
-  "https://www.howtogeek.com/i-switched-from-gboard-to-heliboard-on-my-android-for-a-week-and-typing-without-cloud-tracking-actually-feels-better/": [
-   "tools",
-   9,
-   "2026-12-27",
-   "HeliBoard"
-  ],
   "https://www.makeuseof.com/offline-tricks-send-messages-without-wi-fi/": [
    "tools",
    8,
@@ -2195,11 +2240,15 @@
   ],
   "2026-12-27": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
   "day": "2026-12-27",
-  "n": 7
- }
+  "n": 10
+ },
+ "posted_repos": [
+  "HeliBorg/HeliBoard"
+ ]
 }

@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-27T05:31:07.372046+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/heliboard-is-a-private-open-source.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "11:00",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-27T05:31:41.480843+00:00"
+ },
+ {
   "started": "2026-12-27T04:01:16.386787+00:00",
   "result": "partial",
   "created": 1,
