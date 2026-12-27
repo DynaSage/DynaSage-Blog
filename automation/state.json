@@ -1723,38 +1723,203 @@
    "ai": "gemini",
    "title": "1Password Browser Extension Can Still Reveal Saved Emails to Websites on Default Settings",
    "pillar": "tools"
+  },
+  "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/": {
+   "day": "2026-12-27",
+   "skipped": "never: \\bcrypto(currency)?\\b"
+  },
+  "https://www.androidpolice.com/score-this-85-inch-smart-tv-for-just/": {
+   "day": "2026-12-27",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.xda-developers.com/i-ditched-google-photos-keep-and-chrome-for-these-open-source-apps-on-my-pixel/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/gboard-beat-samsung-keyboard-on-my-galaxy-im-not-switching-back/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/asus-proart-gr1x-review/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-replaced-spotifys-app-with-a-winamp-clone-and-it-freed-up-over-450mb-of-ram/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17577156/discontinued-open-source-projects-26": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3070200/i-replaced-netflix-with-blu-rays-for-a-week-it-was-liberating.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/26/samsung-galaxy-s27-ultra-colors-leak/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/your-phone-cannot-run-on-hope-during-a-long-journey-so-explore-these-5-magnetic-power-banks-with-10-000mah-and-more-101798307259578.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/forget-spotify-wrapped-gemini-build-2026-recap/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/ways-to-free-up-android-storage-without-deleting-a-single-photo/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/android-lets-you-control-apps-in-ways-most-people-dont-realize/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/26/openai-eim-1-agents-wedding-daughter-report/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/26/google-store-pixel-11-holiday/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/keeping-a-digital-tyre-inflator-in-your-car-makes-sense-but-choosing-the-right-one-takes-some-thought-101798103157194.html": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/google-search-edits-photos-now-so-i-tested-it-against-google-photos-and-gemini/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-stopped-using-portainer-and-my-homelab-is-simpler-for-it/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/youtube-music-finally-feels-like-a-proper-windows-desktop-app/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/26/samsung-arbitration-opt-out-galaxy-30-days/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/26/you-should-100-change-these-android-settings-right-now-video/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/claude-duet-wrong-use-60-hours-what-not-to-do/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-didnt-buy-a-new-fire-tv-stick-because-my-old-one-still-works-better/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/windows-repair-tools-found-corrupted-files/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/android-auto-offline-apps-road-trip/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/why-a-used-dell-optiplex-micro-is-the-homelab-server-i-recommend/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/the-weirdest-laptops-ever-sold/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/dual-monitor-setup-tool/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/android-settings-i-change-immediately-on-every-new-phone/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/how-to-build-custom-android-widgets-using-claude/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/windows-11-tools-from-dism-to-compactos-that-free-storage/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/frank-herbert-consentiency-dune-sci-fi/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/do-you-need-an-ai-agent/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/samsung-phones-have-an-app-that-makes-the-settings-menu-almost-unnecessary/": {
+   "day": "2026-12-27",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/offline-video-subtitle-editor/": {
+   "day": "2026-12-27",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "ai"
+  },
+  "https://alternativeto.net/news/2026/12/voxtral-3-1-multilingual-transcription-and-cross-language-voice-cloning/": {
+   "day": "2026-12-27",
+   "skipped": "too short",
+   "pillar": "ai"
+  },
+  "https://www.howtogeek.com/i-ditched-windows-phone-link-for-kde-connect-and-its-what-microsoft-shouldve-built/": {
+   "day": "2026-12-27",
+   "file": "content/posts/2026/12/use-kde-connect-as-a-free-open-source.html",
+   "ai": "gemini",
+   "title": "I ditched Windows Phone Link for KDE Connect, and it's what Microsoft should've built",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-26",
-   "n": 5,
+   "day": "2026-12-27",
+   "n": 2,
    "until": 1798280482,
-   "last": 1798281088.128335
+   "last": 1798338696.4595187
   },
   "gemini#2": {
-   "day": "2026-12-26",
-   "n": 4,
-   "until": 1798281383,
-   "last": 1798281081.9751258
+   "day": "2026-12-27",
+   "n": 2,
+   "until": 1798339000,
+   "last": 1798338698.4326112
   },
   "gemini#3": {
-   "day": "2026-12-26",
-   "n": 4,
+   "day": "2026-12-27",
+   "n": 2,
    "until": 1798281385,
-   "last": 1798281083.9988112
+   "last": 1798338700.7298849
   },
   "gemini#4": {
-   "day": "2026-12-26",
-   "n": 4,
+   "day": "2026-12-27",
+   "n": 2,
    "until": 1798281388,
-   "last": 1798281086.9020152
+   "last": 1798338702.939205
   },
   "gemini#5": {
-   "day": "2026-12-26",
-   "n": 4,
+   "day": "2026-12-27",
+   "n": 1,
    "until": 1798280484,
-   "last": 1798281085.1673324
+   "last": 1798338693.4498084
   }
  },
  "screen": {
@@ -1819,12 +1984,6 @@
    "2026-12-26",
    "Google Photos"
   ],
-  "https://alternativeto.net/news/2026/12/voxtral-3-1-multilingual-transcription-and-cross-language-voice-cloning/": [
-   "ai",
-   7,
-   "2026-12-26",
-   "Voxtral 3.1"
-  ],
   "https://9to5google.com/2026/12/23/this-249-smart-ring-does-everything-i-need-complete-with-google-health-connect-and-no-subscription/": [
    "tools",
    8,
@@ -1836,12 +1995,27 @@
    9,
    "2026-12-26",
    "WhatsApp"
+  ],
+  "https://www.ghacks.net/2026/12/26/gamenative-prerelease-anti-cheat-rockstar-games-android/": [
+   "tools",
+   7,
+   "2026-12-27",
+   "GameNative"
+  ],
+  "https://www.makeuseof.com/backed-up-1tb-data-under-210gb-kopia/": [
+   "tools",
+   8,
+   "2026-12-27",
+   "Kopia"
+  ],
+  "https://www.howtogeek.com/this-hidden-samsung-galaxy-option-saves-your-logins-when-you-remove-apps/": [
+   "tools",
+   7,
+   "2026-12-27",
+   "Samsung Galaxy"
   ]
  },
  "slots": {
-  "2026-12-23": [
-   "15:30"
-  ],
   "2026-12-24": [
    "08:00",
    "15:30"
@@ -1852,10 +2026,13 @@
   "2026-12-26": [
    "12:30",
    "15:30"
+  ],
+  "2026-12-27": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-26",
-  "n": 10
+  "day": "2026-12-27",
+  "n": 6
  }
 }
