@@ -1,5 +1,20 @@
 [
  {
+  "started": "2026-12-28T07:01:19.835311+00:00",
+  "result": "failed",
+  "created": 0,
+  "files": [],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "12:30",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "note": "nothing good enough for this slot",
+  "finished": "2026-12-28T07:01:31.286512+00:00"
+ },
+ {
   "started": "2026-12-28T05:31:06.490520+00:00",
   "result": "partial",
   "created": 1,

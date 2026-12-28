@@ -2442,6 +2442,43 @@
    "ai": "gemini",
    "title": "I didn’t realize this built-in Mac app could replace multiple paid apps until I clicked around",
    "pillar": "tools"
+  },
+  "https://www.gizbot.com/mobile/news/samsung-galaxy-s27-launch-date-and-colours-leaked-should-you-wait-or-buy-the-s26-now-130693.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-price-in-india-leaked-rs-23999-flipkart-listing-specs-130703.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gaming/news/garena-free-fire-codes-for-december-28-2026-get-free-rewards-and-a-brand-new-update-130699.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/my-2026-journey-map-animation-instagram-trend-google-maps-timeline-export-130697.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/how-are-wearable-makers-experimenting-with-screen-less-gadgets-explained/article71780144.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/why-apple-may-skip-the-iphone-19-and-jump-straight-to-iphone-20-130691.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/powertoys-adds-command-palette-tray-menu-live-performance-charts-and-paste-as-jpg-support/": {
+   "day": "2026-12-28",
+   "skipped": "github microsoft/PowerToys: 143126 stars, over the limit (add it to the allowlist to allow it)",
+   "pillar": "tools"
   }
  },
  "usage": {
@@ -2465,15 +2502,15 @@
   },
   "gemini#4": {
    "day": "2026-12-28",
-   "n": 3,
+   "n": 4,
    "until": 1798281388,
-   "last": 1798435928.3368347
+   "last": 1798441284.19543
   },
   "gemini#5": {
    "day": "2026-12-28",
-   "n": 3,
+   "n": 4,
    "until": 1798280484,
-   "last": 1798435932.2927656
+   "last": 1798441284.8601875
   }
  },
  "screen": {
@@ -2525,12 +2562,6 @@
    "2026-12-28",
    "Android"
   ],
-  "https://alternativeto.net/news/2026/12/powertoys-adds-command-palette-tray-menu-live-performance-charts-and-paste-as-jpg-support/": [
-   "tools",
-   7,
-   "2026-12-28",
-   "Microsoft PowerToys"
-  ],
   "https://www.gizbot.com/apps/that-calculator-app-on-your-iphone-could-be-a-scam-how-to-stay-safe-130689.html": [
    "alerts",
    9,
@@ -2562,7 +2593,8 @@
   "2026-12-28": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
