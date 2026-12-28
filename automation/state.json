@@ -2342,26 +2342,93 @@
    "ai": "gemini",
    "title": "Lost Money To A UPI Scam? From January 1 You Can Claim Up To Rs 25,000, Here Is How",
    "pillar": "alerts"
+  },
+  "https://www.thehindu.com/sci-tech/technology/how-nations-were-hacked-in-2026/article71863880.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-launches-in-india-today-expected-price-design-camera-battery-and-all-we-know-130687.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/is-pangram-a-reliable-ai-text-detector-explained/article71861965.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/telecom/cheapest-plan-to-keep-second-sim-active-jio-airtel-vi-90-day-rule-130677.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/business/Industry/axis-bank-says-it-detected-cybersecurity-incident-but-no-impact-on-operations/article71862963.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/international/amazon-google-infosys-get-most-h-1b-visa-approvals-in-fy-2026-report/article71861311.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-asked-chatgpt-gemini-and-claude-what-they-know-about-me-one-answer-made-me-change-my-settings/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/forget-cd-and-ctrlr-zoxide-fzf-and-tmux-end-retyped-paths-and-lost-ssh-sessions/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/one-prompt-gemini-plan-my-week-never-doing-it-manually-again/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/headscale-replaced-tailscales-cloud-in-my-homelab-and-im-not-going-back/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-tried-out-zorinos-and-im-both-parts-impressed-and-confused/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/android-open-except-one-home-screen-page-i-cant-change/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-froze-54-android-apps-i-never-use-but-it-barely-helped-my-battery-life/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-loaded-my-e-reader-with-free-books-that-cost-money-on-other-platforms/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/foss-app-is-google-maps-frontend-that-needs-no-login-or-play-services/": {
+   "day": "2026-12-28",
+   "file": "content/posts/2026/12/vela-maps-use-google-maps-without.html",
+   "ai": "gemini",
+   "title": "This FOSS app is a Google Maps frontend that needs no login or Play Services",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-28",
-   "n": 1,
+   "n": 2,
    "until": 1798280482,
-   "last": 1798425079.8120944
+   "last": 1798430483.7820733
   },
   "gemini#2": {
    "day": "2026-12-28",
-   "n": 1,
+   "n": 2,
    "until": 1798339000,
-   "last": 1798425094.6104379
+   "last": 1798430494.3854237
   },
   "gemini#3": {
    "day": "2026-12-28",
-   "n": 1,
+   "n": 2,
    "until": 1798281385,
-   "last": 1798425100.3807695
+   "last": 1798430496.3235989
   },
   "gemini#4": {
    "day": "2026-12-28",
@@ -2371,8 +2438,9 @@
   },
   "gemini#5": {
    "day": "2026-12-28",
-   "n": 0,
-   "until": 1798280484
+   "n": 1,
+   "until": 1798280484,
+   "last": 1798430480.625404
   }
  },
  "screen": {
@@ -2424,12 +2492,6 @@
    "2026-12-28",
    "Samsung Labs"
   ],
-  "https://www.howtogeek.com/foss-app-is-google-maps-frontend-that-needs-no-login-or-play-services/": [
-   "tools",
-   9,
-   "2026-12-28",
-   "Google Maps"
-  ],
   "https://www.howtogeek.com/i-replaced-windows-clipboard-history-with-ditto-and-im-not-going-back/": [
    "tools",
    8,
@@ -2441,6 +2503,24 @@
    9,
    "2026-12-28",
    "Android"
+  ],
+  "https://alternativeto.net/news/2026/12/powertoys-adds-command-palette-tray-menu-live-performance-charts-and-paste-as-jpg-support/": [
+   "tools",
+   7,
+   "2026-12-28",
+   "Microsoft PowerToys"
+  ],
+  "https://www.gizbot.com/apps/that-calculator-app-on-your-iphone-could-be-a-scam-how-to-stay-safe-130689.html": [
+   "alerts",
+   9,
+   "2026-12-28",
+   "Apple App Store"
+  ],
+  "https://www.makeuseof.com/i-didnt-realize-this-built-in-mac-app-could-replace-paid-apps/": [
+   "tools",
+   8,
+   "2026-12-28",
+   "Apple Preview"
   ]
  },
  "slots": {
@@ -2459,12 +2539,13 @@
    "15:30"
   ],
   "2026-12-28": [
-   "08:00"
+   "08:00",
+   "09:30"
   ]
  },
  "search": {
   "day": "2026-12-28",
-  "n": 2
+  "n": 4
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"

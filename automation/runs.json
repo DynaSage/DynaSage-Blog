@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-28T04:01:15.959852+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/vela-maps-use-google-maps-without.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "09:30",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-28T04:01:49.764063+00:00"
+ },
+ {
   "started": "2026-12-28T02:31:14.165672+00:00",
   "result": "partial",
   "created": 1,
