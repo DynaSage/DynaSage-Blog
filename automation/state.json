@@ -2191,38 +2191,188 @@
    "ai": "gemini",
    "title": "This Samsung Galaxy feature lets you remove apps without losing your data or logins",
    "pillar": "tools"
+  },
+  "https://www.howtogeek.com/i-put-together-the-perfect-travel-photography-kit-for-smartphones/": {
+   "day": "2026-12-28",
+   "skipped": "promo: \\bunder \\$\\d"
+  },
+  "https://www.androidpolice.com/i-stopped-wasting-10-hours-a-week-thanks-to-overlooked-pixel-feature/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/tested-vibe-coded-music-video-app-plays-genre-channels-schedule-cable/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/27/freenet-1-0-decentralized-web-apps-anonymity/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17577468/yourflix": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3164479/my-phone-ran-skyrim-at-60-fps-and-it-wasnt-even-streaming.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/phones-launching-january-2027-india-iqoo-16-xiaomi-18-pro-redmi-list-130675.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/laptop-accessories-that-can-improve-your-productivity-10-useful-additions-for-a-smarter-more-comfortable-workspace-101798111664627.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/how-i-work-between-claude-chatgpt-and-gemini-without-losing-context/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/windows-11-repetitive-tasks-start-automating-in-2027/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/8gb-vram-can-be-painful-but-it-doesnt-have-to-be-with-these-changes/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/27/whatsapp-post-quantum-encryption-meta-2027/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/27/android-2026-year-in-review/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/news/whatsapp-stop-working-old-phones-2027-list-android-iphone-fact-check-130673.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/your-commute-is-loud-enough-already-so-these-5-anc-earbuds-under-3-500-promise-some-peace-without-muddying-your-music-101798394085631.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/k-9-mail-open-source-app-replace-gmail/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-didnt-expect-a-windows-11-skin-to-nail-liquid-glass-finder-and-siri-this-well/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/27/windows-smb-signing-flaw-adv260003/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/27/walmart-adds-google-pay-in-apps-following-tap-to-pay-rollout-in-stores/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/happy-new-year-2027-ai-images-prompts-gemini-chatgpt-meta-ai-whatsapp-130671.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/the-best-premium-android-smartwatches-right-now-ranked-by-who-actually-needs-them-101798107196197.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/claude-obsidian-personal-knowledge-note-taking/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/netflix-movies-thrillers-watch-this-week-december-28/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/use-your-phone-as-a-security-key-instead-of-yubikey/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/27/opengoal-jak-x-beta-pc-port-split-screen/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/libauto-desk-android-auto-setup/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/old-gaming-laptop-makes-better-homelab-than-raspberry-pi-5-now/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/delayed-playstation-6-might-be-the-best-thing-sony-could-do-for-gamers/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/samsung-phones-losing-security-updates-2027-galaxy-s22-s21-fe-list-130667.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/video/this-phone-makes-ultras-obsolete-video/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/turned-thousands-of-excel-rows-into-a-summary-can-expand-with-one-click/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/samsungs-lock-screen-protection-beats-googles-new-pixel-version/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/sci-fi-movies-feel-like-tv-series-minority-report-akira-everything-everywhere/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/rbi-fraud-compensation-rs-25000-how-to-claim-upi-scam-january-2027-130669.html": {
+   "day": "2026-12-28",
+   "file": "content/posts/2026/12/new-rbi-rules-allow-upi-scam-victims-to.html",
+   "ai": "gemini",
+   "title": "Lost Money To A UPI Scam? From January 1 You Can Claim Up To Rs 25,000, Here Is How",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-27",
-   "n": 9,
+   "day": "2026-12-28",
+   "n": 1,
    "until": 1798280482,
-   "last": 1798365740.7177105
+   "last": 1798425079.8120944
   },
   "gemini#2": {
-   "day": "2026-12-27",
-   "n": 9,
+   "day": "2026-12-28",
+   "n": 1,
    "until": 1798339000,
-   "last": 1798365752.9187546
+   "last": 1798425094.6104379
   },
   "gemini#3": {
-   "day": "2026-12-27",
-   "n": 9,
+   "day": "2026-12-28",
+   "n": 1,
    "until": 1798281385,
-   "last": 1798365766.8961155
+   "last": 1798425100.3807695
   },
   "gemini#4": {
-   "day": "2026-12-27",
-   "n": 9,
+   "day": "2026-12-28",
+   "n": 1,
    "until": 1798281388,
-   "last": 1798365772.9771106
+   "last": 1798425102.7542706
   },
   "gemini#5": {
-   "day": "2026-12-27",
-   "n": 8,
-   "until": 1798280484,
-   "last": 1798365738.367679
+   "day": "2026-12-28",
+   "n": 0,
+   "until": 1798280484
   }
  },
  "screen": {
@@ -2267,13 +2417,33 @@
    9,
    "2026-12-26",
    "WhatsApp"
+  ],
+  "https://www.makeuseof.com/samsung-apps-hidden-menus/": [
+   "tools",
+   8,
+   "2026-12-28",
+   "Samsung Labs"
+  ],
+  "https://www.howtogeek.com/foss-app-is-google-maps-frontend-that-needs-no-login-or-play-services/": [
+   "tools",
+   9,
+   "2026-12-28",
+   "Google Maps"
+  ],
+  "https://www.howtogeek.com/i-replaced-windows-clipboard-history-with-ditto-and-im-not-going-back/": [
+   "tools",
+   8,
+   "2026-12-28",
+   "Ditto"
+  ],
+  "https://www.gizbot.com/how-to/tips-tricks/android-scam-detection-india-fake-calls-messages-how-to-turn-on-130679.html": [
+   "alerts",
+   9,
+   "2026-12-28",
+   "Android"
   ]
  },
  "slots": {
-  "2026-12-24": [
-   "08:00",
-   "15:30"
-  ],
   "2026-12-25": [
    "08:00"
   ],
@@ -2287,11 +2457,14 @@
    "11:00",
    "12:30",
    "15:30"
+  ],
+  "2026-12-28": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-27",
-  "n": 25
+  "day": "2026-12-28",
+  "n": 2
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"

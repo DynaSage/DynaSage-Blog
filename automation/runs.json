@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-28T02:31:14.165672+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/new-rbi-rules-allow-upi-scam-victims-to.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "08:00",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "alerts": 1
+  },
+  "finished": "2026-12-28T02:32:24.468293+00:00"
+ },
+ {
   "started": "2026-12-27T10:01:29.704579+00:00",
   "result": "ok",
   "created": 1,
