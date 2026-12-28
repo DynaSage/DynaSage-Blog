@@ -2479,14 +2479,50 @@
    "day": "2026-12-28",
    "skipped": "github microsoft/PowerToys: 143126 stars, over the limit (add it to the allowlist to allow it)",
    "pillar": "tools"
+  },
+  "https://feed.itsfoss.com/link/24361/17577649/ubuntu-stories-2026": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/distrobox-2-0-has-arrived-as-a-complete-go-rewrite-with-backward-compatibility-intact/": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3316742/game-and-work-on-one-pc-with-windows-11-pro-and-office-2024-for-44-97.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-launched-in-india-at-rs-23-999-check-price-specs-and-all-details-130709.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/article71864387.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/i-like-leaving-my-phone-behind-during-workouts-and-these-smartwatches-let-me-take-my-music-along-101798444863266.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-december-21-december-27-2": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/moto-g88-and-moto-g68-new-leaks-what-to-expect-130695.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/realme-india-distributor-dispute-17000-jobs-rs-8000-crore-aimra-130705.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-28",
-   "n": 4,
+   "n": 5,
    "until": 1798436239,
-   "last": 1798435937.9567351
+   "last": 1798452082.33143
   },
   "gemini#2": {
    "day": "2026-12-28",
@@ -2594,7 +2630,8 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
