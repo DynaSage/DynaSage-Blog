@@ -1,5 +1,30 @@
 [
  {
+  "started": "2026-12-28T05:31:06.490520+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/how-apple-preview-replaces-paid-pdf-and.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden",
+   "I didn’t realize this built-in Mac app could replace multipl: no official link found for the app"
+  ],
+  "skipped_feeds": [],
+  "slot": "11:00",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 2,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-28T05:32:35.267271+00:00"
+ },
+ {
   "started": "2026-12-28T04:01:15.959852+00:00",
   "result": "partial",
   "created": 1,

@@ -2409,38 +2409,71 @@
    "ai": "gemini",
    "title": "This FOSS app is a Google Maps frontend that needs no login or Play Services",
    "pillar": "tools"
+  },
+  "https://www.thehindu.com/sci-tech/technology/frances-mistral-says-security-incident-hit-sandboxes/article71863864.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/ai-is-helping-junior-hires-do-more-so-why-are-they-losing-ground-on-pay-101798430884445.html": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/electrolux-says-cyberattack-on-australian-online-stores-may-impact-18000-customers/article71863867.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks/article71863863.ece": {
+   "day": "2026-12-28",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/samsung-apps-hidden-menus/": {
+   "day": "2026-12-28",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
+  },
+  "https://www.howtogeek.com/i-replaced-windows-clipboard-history-with-ditto-and-im-not-going-back/": {
+   "day": "2026-12-28",
+   "skipped": "github sabrogden/Ditto: no release in 12 months",
+   "pillar": "tools"
+  },
+  "https://www.makeuseof.com/i-didnt-realize-this-built-in-mac-app-could-replace-paid-apps/": {
+   "day": "2026-12-28",
+   "file": "content/posts/2026/12/how-apple-preview-replaces-paid-pdf-and.html",
+   "ai": "gemini",
+   "title": "I didn’t realize this built-in Mac app could replace multiple paid apps until I clicked around",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-28",
-   "n": 2,
-   "until": 1798280482,
-   "last": 1798430483.7820733
+   "n": 4,
+   "until": 1798436239,
+   "last": 1798435937.9567351
   },
   "gemini#2": {
    "day": "2026-12-28",
-   "n": 2,
+   "n": 4,
    "until": 1798339000,
-   "last": 1798430494.3854237
+   "last": 1798435939.3298388
   },
   "gemini#3": {
    "day": "2026-12-28",
-   "n": 2,
+   "n": 4,
    "until": 1798281385,
-   "last": 1798430496.3235989
+   "last": 1798435943.5229492
   },
   "gemini#4": {
    "day": "2026-12-28",
-   "n": 1,
+   "n": 3,
    "until": 1798281388,
-   "last": 1798425102.7542706
+   "last": 1798435928.3368347
   },
   "gemini#5": {
    "day": "2026-12-28",
-   "n": 1,
+   "n": 3,
    "until": 1798280484,
-   "last": 1798430480.625404
+   "last": 1798435932.2927656
   }
  },
  "screen": {
@@ -2486,18 +2519,6 @@
    "2026-12-26",
    "WhatsApp"
   ],
-  "https://www.makeuseof.com/samsung-apps-hidden-menus/": [
-   "tools",
-   8,
-   "2026-12-28",
-   "Samsung Labs"
-  ],
-  "https://www.howtogeek.com/i-replaced-windows-clipboard-history-with-ditto-and-im-not-going-back/": [
-   "tools",
-   8,
-   "2026-12-28",
-   "Ditto"
-  ],
   "https://www.gizbot.com/how-to/tips-tricks/android-scam-detection-india-fake-calls-messages-how-to-turn-on-130679.html": [
    "alerts",
    9,
@@ -2516,11 +2537,11 @@
    "2026-12-28",
    "Apple App Store"
   ],
-  "https://www.makeuseof.com/i-didnt-realize-this-built-in-mac-app-could-replace-paid-apps/": [
-   "tools",
-   8,
+  "https://www.gizbot.com/how-to/tips-tricks/protect-parents-phone-from-scams-whatsapp-upi-calls-checklist-130681.html": [
+   "alerts",
+   10,
    "2026-12-28",
-   "Apple Preview"
+   "WhatsApp"
   ]
  },
  "slots": {
@@ -2540,12 +2561,13 @@
   ],
   "2026-12-28": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
   "day": "2026-12-28",
-  "n": 4
+  "n": 9
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
