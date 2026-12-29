@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-29T04:01:20.639327+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/turn-on-these-built-in-android-settings.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "09:30",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 2,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-29T04:02:18.739716+00:00"
+ },
+ {
   "started": "2026-12-29T02:31:09.813810+00:00",
   "result": "partial",
   "created": 1,
