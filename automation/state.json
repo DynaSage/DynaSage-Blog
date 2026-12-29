@@ -2515,38 +2515,215 @@
   "https://www.gizbot.com/mobile/news/realme-india-distributor-dispute-17000-jobs-rs-8000-crore-aimra-130705.html": {
    "day": "2026-12-28",
    "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/remove-fire-tv-ads/": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\bsponsored\\b"
+  },
+  "https://lifehacker.com/tech/sonys-65-inch-bravia-7-tv-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\bon sale\\b"
+  },
+  "https://www.androidpolice.com/anker-nano-charger-neo-16-deal/": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/bose-quietcomfort-ultra-headphones-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/apple-watch-se-3-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/bose-soundlink-micro-speaker-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://www.howtogeek.com/for-gamers-and-nas-owners-d-links-7-port-unmanaged-multi-gigabit-gaming-switch-is-40-off/": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.makeuseof.com/bootable-open-source-backup-tool/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/28/macos-27-raspberry-pi-5-malum-pectin/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17577994/kitty-drop-down-terminal": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/zerotier-urges-network-migration-after-security-incident/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/gen-alpha-gen-z-slang-that-defined-2026?utm_medium=RSS": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3296181/i-turned-a-kindle-into-a-weather-display-with-ai-and-learned-6-hard-lessons-along-the-way.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/28/december-2026-google-system-updates/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/features/nothing-phone-4c-alternatives-rs-23999-poco-x7-pro-oppo-k13-lava-virat-curve-130721.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/cert-in-warns-of-apple-vulnerability-for-second-time-in-a-week/article71865753.ece": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/xiaomi-may-be-preparing-a-new-way-to-unlock-phones-but-how-different-is-3d-face-unlock-101798468011539.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/2026-the-year-cybercriminals-hired-an-ai-workforce": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/claude-duet-is-my-new-note-taking-app-that-i-talk-to/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/turned-windows-terminal-into-control-center-multiple-linux-distributions/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/28/gemini-cryptanalysis-safeguards-carbon-neon-encryption/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17577948/iximiuz-labs-lifetime": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3182402/the-best-pc-games-of-2026-that-dont-need-a-graphics-card.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/28/samsungs-latest-200mp-camera-sensor-is-40-larger-than-the-one-in-the-galaxy-s26-ultra/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/2026-vs-2027-ai-photo-trend-handshake-prompt-gemini-chatgpt-130719.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/bigscreen-experience-travel-friendly-design-compact-tablets-i-d-shortlist-for-reading-on-the-go-101798461034066.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/samsung-isocell-hpu-200mp-camera-specs-release-date/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/ways-i-use-my-android-phone-as-the-perfect-home-assistant-companion/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/customizing-samsung-keyboard-with-keys-cafe-gboard-lacks/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/28/vim-flaw-modeline-text-file-commands/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/dav1d-1-6-0-speeds-up-av1-decoding-with-new-scheduler/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/best-deals-on-earbuds-and-headphones-right-now?utm_medium=RSS": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3320758/this-year-was-rough-for-cybersecurity-its-only-going-to-get-worse.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/28/galaxy-z-fold-9-seems-likely-to-revive-s-pen-support-samsung-app-hints/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/samsung-galaxy-studio-rumors-airpods-max-2-rival/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/netflix-movies-to-watch-this-week-december-28/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/added-mcp-claude-make-real-phone-calls/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/28/playstation-privacy-policy-sony-ai-training/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/asahi-linux-improves-trackpad-input-and-adds-m3-kvm-support/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3299184/the-secret-weapon-for-being-your-familys-go-to-tech-support.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/protect-parents-phone-from-scams-whatsapp-upi-calls-checklist-130681.html": {
+   "day": "2026-12-29",
+   "file": "content/posts/2026/12/how-to-protect-your-parents-phone.html",
+   "ai": "gemini",
+   "title": "Set Up Your Parents' Phone Against Scams In 15 Minutes: WhatsApp, Calls And UPI Checklist",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-28",
-   "n": 5,
+   "day": "2026-12-29",
+   "n": 1,
    "until": 1798436239,
-   "last": 1798452082.33143
+   "last": 1798511473.5515325
   },
   "gemini#2": {
-   "day": "2026-12-28",
-   "n": 4,
+   "day": "2026-12-29",
+   "n": 1,
    "until": 1798339000,
-   "last": 1798435939.3298388
+   "last": 1798511483.9138496
   },
   "gemini#3": {
-   "day": "2026-12-28",
-   "n": 4,
+   "day": "2026-12-29",
+   "n": 1,
    "until": 1798281385,
-   "last": 1798435943.5229492
+   "last": 1798511487.0488822
   },
   "gemini#4": {
-   "day": "2026-12-28",
-   "n": 4,
-   "until": 1798281388,
-   "last": 1798441284.19543
+   "day": "2026-12-29",
+   "n": 0,
+   "until": 1798281388
   },
   "gemini#5": {
-   "day": "2026-12-28",
-   "n": 4,
-   "until": 1798280484,
-   "last": 1798441284.8601875
+   "day": "2026-12-29",
+   "n": 0,
+   "until": 1798280484
   }
  },
  "screen": {
@@ -2604,17 +2781,32 @@
    "2026-12-28",
    "Apple App Store"
   ],
-  "https://www.gizbot.com/how-to/tips-tricks/protect-parents-phone-from-scams-whatsapp-upi-calls-checklist-130681.html": [
+  "https://www.androidpolice.com/used-google-maps-without-internet-connection-for-week/": [
+   "tools",
+   8,
+   "2026-12-29",
+   "Google Maps"
+  ],
+  "https://www.howtogeek.com/the-hidden-android-home-screen-trick/": [
+   "tools",
+   8,
+   "2026-12-29",
+   "Android"
+  ],
+  "https://alternativeto.net/news/2026/12/organic-maps-adds-saved-area-management-unpaved-road-avoidance-when-walking-and-more/": [
+   "tools",
+   8,
+   "2026-12-29",
+   "Organic Maps"
+  ],
+  "https://www.gizbot.com/how-to/tips-tricks/truecaller-privacy-settings-hide-last-seen-call-status-remove-number-130683.html": [
    "alerts",
-   10,
-   "2026-12-28",
-   "WhatsApp"
+   9,
+   "2026-12-29",
+   "Truecaller"
   ]
  },
  "slots": {
-  "2026-12-25": [
-   "08:00"
-  ],
   "2026-12-26": [
    "12:30",
    "15:30"
@@ -2632,11 +2824,14 @@
    "11:00",
    "12:30",
    "15:30"
+  ],
+  "2026-12-29": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-28",
-  "n": 9
+  "day": "2026-12-29",
+  "n": 1
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
