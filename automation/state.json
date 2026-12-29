@@ -2885,38 +2885,53 @@
    "ai": "gemini",
    "title": "I used Google Maps without an internet connection for a week; here's what surprised me",
    "pillar": "tools"
+  },
+  "https://www.howtogeek.com/free-tool-windows-11-windows-xp-era-hardware/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-vs-phone-4b-price-specs-and-what-you-get-for-rs-4-000-more-130731.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/the-hidden-android-home-screen-trick/": {
+   "day": "2026-12-29",
+   "file": "content/posts/2026/12/use-android-app-shortcuts-to-speed-up.html",
+   "ai": "gemini",
+   "title": "The hidden Android home screen trick: Turn Google Keep, Calendar, and WhatsApp into one-tap shortcuts",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-29",
-   "n": 4,
+   "n": 6,
    "until": 1798436239,
-   "last": 1798522288.032782
+   "last": 1798527725.4663398
   },
   "gemini#2": {
    "day": "2026-12-29",
-   "n": 4,
-   "until": 1798339000,
-   "last": 1798522290.4625304
+   "n": 5,
+   "until": 1798528019,
+   "last": 1798527714.4318752
   },
   "gemini#3": {
    "day": "2026-12-29",
-   "n": 3,
+   "n": 5,
    "until": 1798281385,
-   "last": 1798522273.2347393
+   "last": 1798527719.4283864
   },
   "gemini#4": {
    "day": "2026-12-29",
-   "n": 3,
-   "until": 1798281388,
-   "last": 1798522280.6239936
+   "n": 5,
+   "until": 1798528023,
+   "last": 1798527721.5599716
   },
   "gemini#5": {
    "day": "2026-12-29",
-   "n": 3,
+   "n": 5,
    "until": 1798280484,
-   "last": 1798522286.4708686
+   "last": 1798527723.1200645
   }
  },
  "screen": {
@@ -2973,12 +2988,6 @@
    9,
    "2026-12-28",
    "Apple App Store"
-  ],
-  "https://www.howtogeek.com/the-hidden-android-home-screen-trick/": [
-   "tools",
-   8,
-   "2026-12-29",
-   "Android"
   ],
   "https://alternativeto.net/news/2026/12/organic-maps-adds-saved-area-management-unpaved-road-avoidance-when-walking-and-more/": [
    "tools",
@@ -3039,12 +3048,13 @@
   "2026-12-29": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
   "day": "2026-12-29",
-  "n": 9
+  "n": 12
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
