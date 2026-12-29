@@ -2846,38 +2846,77 @@
    "ai": "gemini",
    "title": "Turn on these 8 Android settings before your phone gets stolen",
    "pillar": "tools"
+  },
+  "https://www.gizbot.com/news/whatsapp-sim-binding-bank-sms-and-aadhaar-3-things-changing-on-your-phone-from-january-1-2027-130729.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/formeropenai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/article71867349.ece": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/polymarket-bets-placed-before-us-strikes-on-cuba-report-says/article71867350.ece": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/28/gmail-will-keep-send-as-feature-as-gmailify-shutdown-approaches/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/28/wyze-muscle-scale-glp-1-users/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/news/samsung-data-breach-exposes-over-1-600-staff-phone-numbers-heres-how-hackers-got-in-130711.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/news/ces-2027-tcl-to-show-worlds-first-sqd-mini-led-monitor-here-is-what-that-actually-means-130701.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/deal-of-the-day/samsung-galaxy-s26-available-for-rs-87-999-but-conditions-apply-130707.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/used-google-maps-without-internet-connection-for-week/": {
+   "day": "2026-12-29",
+   "file": "content/posts/2026/12/how-to-use-google-maps-offline-for.html",
+   "ai": "gemini",
+   "title": "I used Google Maps without an internet connection for a week; here's what surprised me",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-29",
-   "n": 3,
+   "n": 4,
    "until": 1798436239,
-   "last": 1798516924.799782
+   "last": 1798522288.032782
   },
   "gemini#2": {
    "day": "2026-12-29",
-   "n": 2,
+   "n": 4,
    "until": 1798339000,
-   "last": 1798516896.9702144
+   "last": 1798522290.4625304
   },
   "gemini#3": {
    "day": "2026-12-29",
-   "n": 2,
+   "n": 3,
    "until": 1798281385,
-   "last": 1798516903.396178
+   "last": 1798522273.2347393
   },
   "gemini#4": {
    "day": "2026-12-29",
-   "n": 2,
+   "n": 3,
    "until": 1798281388,
-   "last": 1798516914.167873
+   "last": 1798522280.6239936
   },
   "gemini#5": {
    "day": "2026-12-29",
-   "n": 2,
+   "n": 3,
    "until": 1798280484,
-   "last": 1798516922.6905894
+   "last": 1798522286.4708686
   }
  },
  "screen": {
@@ -2935,12 +2974,6 @@
    "2026-12-28",
    "Apple App Store"
   ],
-  "https://www.androidpolice.com/used-google-maps-without-internet-connection-for-week/": [
-   "tools",
-   8,
-   "2026-12-29",
-   "Google Maps"
-  ],
   "https://www.howtogeek.com/the-hidden-android-home-screen-trick/": [
    "tools",
    8,
@@ -2976,6 +3009,12 @@
    8,
    "2026-12-29",
    "Chromecast Audio"
+  ],
+  "https://www.gizbot.com/how-to/tips-tricks/samsung-scam-detection-india-how-to-turn-on-galaxy-one-ui-9-130685.html": [
+   "alerts",
+   9,
+   "2026-12-29",
+   "Scam Detection"
   ]
  },
  "slots": {
@@ -2999,12 +3038,13 @@
   ],
   "2026-12-29": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
   "day": "2026-12-29",
-  "n": 6
+  "n": 9
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
