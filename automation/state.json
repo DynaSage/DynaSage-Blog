@@ -2900,38 +2900,93 @@
    "ai": "gemini",
    "title": "The hidden Android home screen trick: Turn Google Keep, Calendar, and WhatsApp into one-tap shortcuts",
    "pillar": "tools"
+  },
+  "https://www.pcworld.com/article/3317388/test-prompts-on-gpt-claude-and-gemini-side-by-side-for-27-97-for-life.html": {
+   "day": "2026-12-29",
+   "skipped": "promo: \\$\\d[\\d,.]* (for life|cheaper)\\b"
+  },
+  "https://www.gizbot.com/gaming/news/free-fire-max-redeem-codes-for-december-29-heres-what-you-can-still-claim-130735.html": {
+   "day": "2026-12-29",
+   "skipped": "never: \\bredeem codes?\\b"
+  },
+  "https://www.androidpolice.com/the-galaxy-s27-ultra-could-make-you-miss-samsungs-worst-camera/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17578270/linux-man-pages-maintainer-stops-work": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/droppy-17-puts-the-phone-the-menu-bar-and-the-notch-at-the-center-of-the-mac/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/oppo-reno17-series-confirmed-to-launch-in-india-on-this-date-details-here-130741.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/4k-vs-2k-dashcam-is-higher-resolution-always-better-for-your-car-101798455953962.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/galaxy-z-fold-9-could-fix-one-of-samsung-biggest-foldable-mistakes/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/iphones-may-get-costlier-by-up-to-rs-20-000-in-india-buy-now-or-wait-for-the-iphone-18-130737.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/news/sbi-data-breach-records-of-4-280-customers-found-on-dark-web-government-confirms-130733.html": {
+   "day": "2026-12-29",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/organic-maps-adds-saved-area-management-unpaved-road-avoidance-when-walking-and-more/": {
+   "day": "2026-12-29",
+   "file": "content/posts/2026/12/organic-maps-update-adds-saved-area.html",
+   "ai": "gemini",
+   "title": "Organic Maps adds saved area management, unpaved road avoidance when walking, and more",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-29",
-   "n": 6,
+   "n": 8,
    "until": 1798436239,
-   "last": 1798527725.4663398
+   "last": 1798538518.0313148
   },
   "gemini#2": {
    "day": "2026-12-29",
-   "n": 5,
+   "n": 7,
    "until": 1798528019,
-   "last": 1798527714.4318752
+   "last": 1798538511.7313
   },
   "gemini#3": {
    "day": "2026-12-29",
-   "n": 5,
+   "n": 7,
    "until": 1798281385,
-   "last": 1798527719.4283864
+   "last": 1798538512.6090608
   },
   "gemini#4": {
    "day": "2026-12-29",
-   "n": 5,
-   "until": 1798528023,
-   "last": 1798527721.5599716
+   "n": 6,
+   "until": 1798538803,
+   "last": 1798538502.0189083
   },
   "gemini#5": {
    "day": "2026-12-29",
-   "n": 5,
-   "until": 1798280484,
-   "last": 1798527723.1200645
+   "n": 7,
+   "until": 1798538818,
+   "last": 1798538516.530191
   }
  },
  "screen": {
@@ -2989,12 +3044,6 @@
    "2026-12-28",
    "Apple App Store"
   ],
-  "https://alternativeto.net/news/2026/12/organic-maps-adds-saved-area-management-unpaved-road-avoidance-when-walking-and-more/": [
-   "tools",
-   8,
-   "2026-12-29",
-   "Organic Maps"
-  ],
   "https://www.gizbot.com/how-to/tips-tricks/truecaller-privacy-settings-hide-last-seen-call-status-remove-number-130683.html": [
    "alerts",
    9,
@@ -3049,12 +3098,13 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
   "day": "2026-12-29",
-  "n": 12
+  "n": 15
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
