@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-30T02:31:04.291973+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/samsung-scam-detection-in-india-how-to.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "08:00",
+  "size_mb": 130.5,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "alerts": 1
+  },
+  "finished": "2026-12-30T02:31:59.912657+00:00"
+ },
+ {
   "started": "2026-12-29T10:01:18.194008+00:00",
   "result": "partial",
   "created": 1,

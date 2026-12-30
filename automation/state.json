@@ -2955,38 +2955,229 @@
    "ai": "gemini",
    "title": "Organic Maps adds saved area management, unpaved road avoidance when walking, and more",
    "pillar": "tools"
+  },
+  "https://www.androidpolice.com/this-lenovo-100w-charger-with-5-intergrated-usb-c-cables-is-now-20/": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/awol-aetherion-ultra-short-throw-projector-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://www.androidpolice.com/google-nest-wifi-pro-brings-great-coverage-at-a-affordable-price/": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/65-inch-tcl-qm8l-qled-tv-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/29/baseus-qi2-slim-battery-goes-on-sale/": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/tile-bluetooth-tracker-four-packs-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://lifehacker.com/tech/samsung-32-inch-oled-g80sh-gaming-monitor-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://9to5google.com/2026/12/29/the-galaxy-z-fold-8-returns-to-black-friday-pricing-with-this-new-years-deal/": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\bblack friday\\b"
+  },
+  "https://www.androidpolice.com/camera-coach-missing-on-the-pixel-10-and-pixel-11/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/5-free-open-source-apps-every-new-windows-pc-needs-first/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/windows-supports-function-keys-f13-to-f24/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/29/federal-sweepstakes-law-ftc-safe-bet-act": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17578361/best-foss-linux-apps-2026": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/mistral-ai-confirms-intrusion-into-vibe-sandboxes-exposed-customer-code-and-session-data/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3124175/i-attempted-peak-productivity-and-i-went-too-far.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/29/pixel-10-11-camera-coach/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/features/gizbot-smartwatch-awards-2026-our-picks-for-the-best-smartwatches-of-the-year-130749.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/the-smartwatch-you-want-may-not-be-the-one-you-need-so-check-these-5-practical-features-before-buying-101798565666767.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/mobile/2026/12/if-your-phone-is-lost-or-stolen-do-these-5-things-first": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/this-free-open-source-app-gave-my-phone-camera-manual-controls-it-never-had/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/apps-still-stop-me-from-leaving-windows-11-for-linux/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/someone-showed-how-amazon-fire-tv-remote-can-spy-on-you/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/29/how-to-read-sweepstakes-casino-official-rules-amoe-eligibility": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3266419/valve-escaped-windows-now-steam-is-breaking-free-from-the-pc-itself.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/29/google-pixel-best-buy-year-end-sale/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/features/looking-for-the-best-upcoming-flagship-phone-around-rs-60-000-in-india-in-2027-start-with-the-iqoo-130747.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/used-waze-instead-google-maps-for-month-went-back-for-one-thing/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/youtube-premium-features-youre-paying-for-but-probably-not-using/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/29/starlink-dish-exploit-40c3-tu-wien/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/ladybird-s-latest-alpha-greatly-enhances-extension-capabilities-and-web-compatibility/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/eegoread-a4-ereader-review?utm_medium=RSS": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3320647/pc-gamings-next-golden-age-might-run-on-your-old-pc.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/29/samsungs-latest-galaxy-buds-pro-update-introduces-hearing-aid-support/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gaming/news/did-sony-warn-playstation-users-that-their-data-can-train-ai-what-we-know-130745.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/replaced-google-search-with-gemini-on-android-for-month-the-experiment-surprised-me/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/underrated-hbo-max-shows-to-watch-this-week-december-28/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/asus-tells-owners-of-239-older-laptop-models-to-stop-using-them-because-of-a-touchpad-driver-flaw/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/29/claude-desktop-umber-finch-device-check/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/freenet-releases-version-1-0-pitching-a-server-free-alternative-to-the-world-wide-web/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3310669/streaming-is-turning-ad-free-tv-into-a-luxury.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/29/pixel-watch-5-long-term-review-maybe-this-aint-for-me-anymore-video/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/samsung-scam-detection-india-how-to-turn-on-galaxy-one-ui-9-130685.html": {
+   "day": "2026-12-30",
+   "file": "content/posts/2026/12/samsung-scam-detection-in-india-how-to.html",
+   "ai": "gemini",
+   "title": "Samsung Phones In India Can Now Warn You During Scam Calls: How To Check If Yours Has It",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-29",
-   "n": 8,
+   "day": "2026-12-30",
+   "n": 2,
    "until": 1798436239,
-   "last": 1798538518.0313148
+   "last": 1798597883.0400007
   },
   "gemini#2": {
-   "day": "2026-12-29",
-   "n": 7,
+   "day": "2026-12-30",
+   "n": 1,
    "until": 1798528019,
-   "last": 1798538511.7313
+   "last": 1798597872.1470382
   },
   "gemini#3": {
-   "day": "2026-12-29",
-   "n": 7,
+   "day": "2026-12-30",
+   "n": 1,
    "until": 1798281385,
-   "last": 1798538512.6090608
+   "last": 1798597875.2203143
   },
   "gemini#4": {
-   "day": "2026-12-29",
-   "n": 6,
-   "until": 1798538803,
-   "last": 1798538502.0189083
+   "day": "2026-12-30",
+   "n": 1,
+   "until": 1798598182,
+   "last": 1798597881.2548027
   },
   "gemini#5": {
-   "day": "2026-12-29",
-   "n": 7,
-   "until": 1798538818,
-   "last": 1798538516.530191
+   "day": "2026-12-30",
+   "n": 1,
+   "until": 1798598183,
+   "last": 1798597882.326174
   }
  },
  "screen": {
@@ -3068,18 +3259,20 @@
    "2026-12-29",
    "Chromecast Audio"
   ],
-  "https://www.gizbot.com/how-to/tips-tricks/samsung-scam-detection-india-how-to-turn-on-galaxy-one-ui-9-130685.html": [
-   "alerts",
-   9,
-   "2026-12-29",
-   "Scam Detection"
+  "https://alternativeto.net/news/2026/12/obsidian-1-16-brings-native-mobile-interface-date-pickers-formatting-keyboard-and-more/": [
+   "tools",
+   7,
+   "2026-12-30",
+   "Obsidian"
+  ],
+  "https://lifehacker.com/tech/youtube-may-doxx-you-when-you-share-links?utm_medium=RSS": [
+   "tools",
+   8,
+   "2026-12-30",
+   "YouTube"
   ]
  },
  "slots": {
-  "2026-12-26": [
-   "12:30",
-   "15:30"
-  ],
   "2026-12-27": [
    "08:00",
    "09:30",
@@ -3100,11 +3293,14 @@
    "11:00",
    "12:30",
    "15:30"
+  ],
+  "2026-12-30": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-29",
-  "n": 15
+  "day": "2026-12-30",
+  "n": 2
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
