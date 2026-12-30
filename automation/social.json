@@ -2,7 +2,7 @@
  "accounts": {
   "facebook": {
    "ok": true,
-   "at": "2026-12-30T05:38:06Z",
+   "at": "2026-12-30T05:41:10Z",
    "org": "67fb7efe5aef1b04ce5817ba",
    "id": "68c55b2b76363a8367bd5fe1",
    "name": "DynaSage",
@@ -14,7 +14,22 @@
      "name": "DynaSage"
     }
    ]
+  },
+  "x": {
+   "ok": true,
+   "at": "2026-12-30T05:41:09Z",
+   "org": "65e35939948cdcf4fb676191",
+   "id": "65e359568c1abf9aa2a698e8",
+   "name": "dyna_sage",
+   "type": "profile",
+   "paused": false,
+   "choices": [
+    {
+     "id": "65e359568c1abf9aa2a698e8",
+     "name": "dyna_sage"
+    }
+   ]
   }
  },
- "checked": "2026-12-30T05:38:06Z"
+ "checked": "2026-12-30T05:41:10Z"
 }
