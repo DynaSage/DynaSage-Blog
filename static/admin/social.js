@@ -79,74 +79,67 @@ function socialWire(c, ai, d, saveConf) {
   };
   $$('[data-soc-again]').forEach(b => b.onclick = e => { e.preventDefault(); const f = b.dataset.f, n = b.dataset.socAgain;
     socialRun({ action: 'retry', post: f, network: n }, 'Trying again, about a minute…', x => ((((x.posts || {})[f] || {})[n] || {}).status === 'failed' ? 'It failed again' : 'Shared on ' + SOC[n][0])); });
-  if (socBack) { const b = socBack; socBack = null; socialBack(b, ai); }
+  if (socBack) { const b = socBack; socBack = null; socialBack(b); }
 }
 
 /* the Buffer app every network is connected to */
 const socHome = () => location.origin + '/admin/';
-async function socialApp(c, ai, saveConf, why) {
+async function socialApp(c, ai, saveConf, connecting) {
   const s = socConf(c), has = !!(ai.secrets && ai.secrets.has('BUFFER_APP_SECRET')); let v = null;
-  const ok = await dialog({ title: 'Buffer app', body: `${why ? `<p class="dtxt">${esc(why)}</p>` : ''}<p class="dtxt">Make it once, in any one of your Buffer accounts: <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer → Settings → API</a> → App Clients → New Client. Choose <b>Private</b>, any name without the word Buffer, and allow account (read), posts (read, write) and assets (read, write). All your Buffer accounts can then connect to it.</p>`
+  const ok = await dialog({ title: 'Buffer app', body: `<p class="dtxt">Make it once, in any one of your Buffer accounts: <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer → Settings → API</a> → App Clients → New Client. Choose <b>Private</b>, any name without the word Buffer, and allow account (read), posts (read, write) and assets (read, write). All your Buffer accounts can then connect to it.</p>`
     + mfHTML('sa-uri', 'Redirect address: copy this into Buffer', socHome()) + mfHTML('sa-id', 'Client ID', s.app)
-    + mfHTML('sa-key', 'Client secret' + (has && !why ? ' (saved, leave empty to keep)' : ''), '', { type: 'password' }),
+    + mfHTML('sa-key', 'Client secret' + (has ? ' (saved, leave empty to keep)' : ''), '', { type: 'password' }),
     actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
       v = { app: $('#sa-id', sc).value.trim(), key: $('#sa-key', sc).value.trim() };
       if (!/^[\w.-]{6,}$/.test(v.app)) { snack('Paste the client ID from Buffer', 4000, null, 'warn'); return false; }
-      if (v.key ? /\s/.test(v.key) || v.key.length < 16 : !has || why) { snack('Paste the client secret from Buffer', 4000, null, 'warn'); return false; }
+      if (v.key ? /\s/.test(v.key) || v.key.length < 16 : !has) { snack('Paste the client secret from Buffer', 4000, null, 'warn'); return false; }
       return true; } }], onOpen: sc => { wireFields(sc); const u = $('#sa-uri', sc); u.readOnly = true; u.onfocus = () => u.select(); } });
   if (!ok || (v.key && !(await aiPutSecret('BUFFER_APP_SECRET', v.key)))) return false;
+  aiKeep('BUFFER_APP_SECRET', ''); /* only the workflow needs it */
   if (v.key && ai.secrets) ai.secrets.set('BUFFER_APP_SECRET', new Date().toISOString());
-  if (v.app !== s.app) { const old = s.app; s.app = v.app; s.who = me.login; /* named in the notice when a login ends */ if (!(await saveConf('Buffer app'))) { s.app = old; return false; } } else if (!why) automationView();
+  if (v.app !== s.app) { const old = s.app; s.app = v.app; s.who = me.login; /* named in the notice when a login ends */ if (!(await saveConf('Buffer app'))) { s.app = old; return false; } } else if (!connecting) automationView();
   return true;
 }
 
-/* Connect a network: over to Buffer's page and back here with a code, which is traded for a login. The login is
-   sealed into a GitHub secret; nothing of it stays in this browser. */
+/* Connect a network: over to Buffer's page and back here with a code. Buffer lets no web page trade it for a login,
+   so it goes to the workflow, sealed as a GitHub secret. It is of use once, for about a minute. */
 const SOC_GO = 'dsadmin.buffer';
 const socB64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const socRandom = () => socB64(crypto.getRandomValues(new Uint8Array(32)));
 async function socialConnect(n, c, ai, saveConf) {
   const s = socConf(c);
   if (!ai.secrets) return snack('Your GitHub token cannot see the saved secrets. Give it the permission Secrets: Read and write', 8000, null, 'error');
-  if (!s.app || !aiCopy('BUFFER_APP_SECRET', ai)) { if (!(await socialApp(c, ai, saveConf, s.app ? 'This browser does not have the client secret any more. Paste it again to connect.' : ''))) return; }
-  const secret = aiCopy('BUFFER_APP_SECRET', ai);
-  if (!secret) return snack('This browser could not keep the client secret. Allow it to store data, then try again', 8000, null, 'error');
+  if (!s.app || !ai.secrets.has('BUFFER_APP_SECRET')) { if (!(await socialApp(c, ai, saveConf, true))) return; }
   /* the key the workflow locks the renewed logins with; made once, a new one would end every login */
   if (!ai.secrets.has('SOCIAL_BOX_KEY')) {
     if (!(await aiPutSecret('SOCIAL_BOX_KEY', socRandom()))) return;
     aiKeep('SOCIAL_BOX_KEY', ''); ai.secrets.set('SOCIAL_BOX_KEY', new Date().toISOString());
   }
-  const go = { n, state: socRandom(), verifier: socRandom(), app: s.app, secret, at: Date.now() };
+  aiKeep('BUFFER_APP_SECRET', ''); /* a copy an earlier version left here */
+  const go = { n, state: socRandom(), verifier: socRandom(), at: Date.now() };
   sessionStorage.setItem(SOC_GO, JSON.stringify(go));
   location.assign('https://auth.buffer.com/auth?' + new URLSearchParams({ client_id: s.app, redirect_uri: socHome(), response_type: 'code',
     scope: 'account:read posts:read posts:write assets:read assets:write offline_access', state: go.state, prompt: 'consent',
     code_challenge: socB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(go.verifier))), code_challenge_method: 'S256' }));
 }
 
-/* Back from Buffer: the code lives for about a minute, so it is traded at once, before the page has even loaded */
+/* Back from Buffer: { n, login } or { error } */
 let socBack = (() => {
   const q = new URLSearchParams(location.search), state = q.get('state'); let go = null;
   if (!state || !(q.get('code') || q.get('error'))) return null;
   history.replaceState(null, '', location.pathname + '#automation'); autoFold.nets = true;
   try { go = JSON.parse(sessionStorage.getItem(SOC_GO)); sessionStorage.removeItem(SOC_GO); } catch (e) { /* none */ }
   if (!go || go.state !== state || Date.now() - go.at > 36e5) return { error: 'This connection was not started here. Press Connect again' };
-  if (q.get('error')) return { n: go.n, error: q.get('error') === 'access_denied' ? 'Not connected: it was not allowed on Buffer’s page' : 'Buffer said: ' + (q.get('error_description') || q.get('error')).slice(0, 200) };
-  const login = fetch('https://auth.buffer.com/token', { method: 'POST', body: new URLSearchParams({ client_id: go.app, client_secret: go.secret,
-    grant_type: 'authorization_code', code: q.get('code'), redirect_uri: socHome(), code_verifier: go.verifier }) })
-    .then(async r => { const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error === 'invalid_client' ? 'Buffer refused the app: check its client ID and secret' : 'Buffer said: ' + String(j.error_description || j.error || 'HTTP ' + r.status).slice(0, 200));
-      if (!j.refresh_token) throw new Error('Buffer gave a login that cannot renew itself. Make sure the app is a Private client');
-      return { login: JSON.stringify({ refresh: j.refresh_token, access: j.access_token, until: Math.floor(Date.now() / 1000) + (+j.expires_in || 3600) }) }; })
-    .catch(e => ({ error: e.message === 'Failed to fetch' ? 'Buffer could not be reached. Press Connect again' : e.message }));
-  return { n: go.n, login };
+  if (q.get('error')) return { error: q.get('error') === 'access_denied' ? 'Not connected: it was not allowed on Buffer’s page' : 'Buffer said: ' + (q.get('error_description') || q.get('error')).slice(0, 200) };
+  return { n: go.n, login: JSON.stringify({ code: q.get('code'), verifier: go.verifier, uri: socHome() }) };
 })();
-async function socialBack(b, ai) {
-  const r = b.error ? b : await b.login;
-  if (r.error) return snack(r.error, 10000, null, 'error');
-  if (!(await aiPutSecret(socLogin(b.n), r.login))) return;
-  aiKeep(socLogin(b.n), ''); if (ai.secrets) ai.secrets.set(socLogin(b.n), new Date().toISOString());
-  socialRun({ action: 'check' }, `${SOC[b.n][0]} is connected. Reading the account, about a minute…`, x => socChecked(b.n, x));
+async function socialBack(b) {
+  if (b.error) return snack(b.error, 10000, null, 'error');
+  if (!(await aiPutSecret(socLogin(b.n), b.login))) return;
+  aiKeep(socLogin(b.n), '');
+  socialRun({ action: 'check' }, `Connecting ${SOC[b.n][0]}, about a minute…`, x => socChecked(b.n, x));
 }
+if (socBack && token) { const b = socBack; socBack = null; socialBack(b); } /* at once: the page need not have loaded */
 const socChecked = (n, x) => { const r = (x.accounts || {})[n] || {}; return r.ok ? `${SOC[n][0]} posts to ${r.name}` : r.message || 'The account could not be read'; };
 
 /* one network: its connection, account and what goes into its posts */

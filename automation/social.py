@@ -7,7 +7,7 @@ Record:   automation/social.json (accounts, what was sent, failures, views).
 
 One Buffer account per network. Each is connected once in admin ("Allow" on Buffer's page) to our Buffer
 app (its ID is "app" in the settings, its secret BUFFER_APP_SECRET). That gives BUFFER_LOGIN_THREADS,
-_X, _FACEBOOK and _INSTAGRAM, which start a login that renews itself: see Logins. A yearly Buffer key
+_X, _FACEBOOK and _INSTAGRAM: a one-time code this script trades for a login that renews itself, see Logins. A yearly Buffer key
 (BUFFER_THREADS, BUFFER_X, ...) works too, for a network without a login.
 
 Nothing is sent twice: before every post, Buffer is asked what it already sent to that account
@@ -97,10 +97,10 @@ def key(net):
 
 
 def seed(net):
-    """What admin saved when the network was connected: {"refresh", "access", "until"}, or None."""
+    """What admin saved when the network was connected: {"code", "verifier", "uri"}, or None."""
     try:
         s = json.loads(os.environ.get(NETS[net][1].replace("BUFFER_", "BUFFER_LOGIN_"), ""))
-        return s if s.get("refresh") else None
+        return s if s.get("code") else None
     except (ValueError, AttributeError):
         return None
 
@@ -114,7 +114,7 @@ def clean(text):
     text = re.sub(r"\s+", " ", str(text or "")).strip()
     private = [key(n) for n in NETS] + [os.environ.get("BUFFER_APP_SECRET", "").strip()]
     for rec in [seed(n) or {} for n in NETS] + list((LOGINS.data or {}).values()):
-        private += [rec.get("access"), rec.get("refresh")]
+        private += [rec.get(k) for k in ("access", "refresh", "code", "verifier")]
     for p in private:
         if p:
             text = text.replace(p, "(key)")
@@ -205,19 +205,21 @@ class Logins:
         start = seed(net)
         if not start:
             return key(net)
-        mark, data = hashlib.sha256(start["refresh"].encode()).hexdigest()[:16], self.load()
+        mark, data = hashlib.sha256(start["code"].encode()).hexdigest()[:16], self.load()
         rec = data.get(net) or {}
         if rec.get("mark") != mark:       # connected (again) in admin since
-            rec = data[net] = {"mark": mark, "refresh": start["refresh"], "access": start.get("access") or "",
-                               "until": start.get("until") or 0, "at": time.time()}
-        lost = LoginLost("Buffer ended the login for %s: connect it again in admin" % NETS[net][0])
+            rec = {}
+        lost = LoginLost(("Buffer ended the login for %s: connect it again in admin" if rec else
+                          "connecting %s was not finished in time: press Connect again in admin") % NETS[net][0])
         if rec.get("dead"):
-            raise lost
-        if not renew and rec["until"] > time.time() + 120:
+            raise LoginLost(rec.get("why") or str(lost))
+        if rec and not renew and rec["until"] > time.time() + 120:
             return rec["access"]
-        status, body = http(LOGIN, urllib.parse.urlencode({
-            "client_id": APP["id"], "client_secret": os.environ.get("BUFFER_APP_SECRET", "").strip(),
-            "grant_type": "refresh_token", "refresh_token": rec["refresh"]}).encode(),
+        give = ({"grant_type": "refresh_token", "refresh_token": rec["refresh"]} if rec else
+                {"grant_type": "authorization_code", "code": start["code"], "redirect_uri": start.get("uri", ""),
+                 "code_verifier": start.get("verifier", "")})
+        status, body = http(LOGIN, urllib.parse.urlencode(dict(give, client_id=APP["id"],
+            client_secret=os.environ.get("BUFFER_APP_SECRET", "").strip())).encode(),
             {"Content-Type": "application/x-www-form-urlencoded"})
         try:
             got = json.loads(body)
@@ -229,12 +231,26 @@ class Logins:
             self.save()
             return data[net]["access"]
         if got.get("error") == "invalid_grant" or status == 200:
-            data[net] = {"mark": mark, "dead": True}
+            data[net] = {"mark": mark, "dead": True, "why": str(lost)}
             self.save()
             raise lost
         if got.get("error") in ("invalid_client", "unauthorized_client"):
             raise SocialError("Buffer refused the app: check its ID and secret in admin")
         raise Unsure("Buffer's login service had a problem (HTTP %d)" % status)
+
+    def start(self):
+        """Trade new codes for logins before anything else: a code lives for about a minute."""
+        for net in NETS:
+            for _ in range(3):
+                try:
+                    if seed(net):
+                        self.token(net)
+                    break
+                except Unsure:
+                    time.sleep(WAIT / 2)
+                except SocialError as e:
+                    print("%s: %s" % (NETS[net][0], e))
+                    break
 
     def keep(self):
         """Renew a login nothing has used for a while."""
@@ -655,6 +671,7 @@ def main():
     APP["id"] = str(conf.get("app") or "").strip()
     state, action = load("social.json", {}), os.environ.get("SOCIAL_ACTION") or "run"
     before, sent = json.dumps(state, sort_keys=True), 0
+    LOGINS.start()
     if action == "check":
         check(state, conf)
     elif action == "draft":
