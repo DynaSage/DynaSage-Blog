@@ -210,7 +210,7 @@ async function readingView() {
 
 /* ====================================================================== Automation (the one addition to Blogger) + staged release */
 let rulesOpen = false; /* the folds stay open across a save (the view redraws) */
-const autoFold = { feeds: false, runs: false, release: false, jump: false }; /* jump: the apps menu asked for Staged release */
+const autoFold = { feeds: false, runs: false, release: false, jump: false, social: false }; /* jump: the apps menu asked for Staged release */
 /* The Picture storage row: what goes to Blogger, and how the last test went (automation/blogger.py) */
 function bloggerLine(c, ai) {
   const mode = c.blogger_pictures || 'own', t = ai.test && ai.test.blogger;
@@ -221,8 +221,8 @@ function bloggerLine(c, ai) {
 }
 async function automationView() {
   loading();
-  const [conf, runsF, ai, runs, idx] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
-    gh(`${R()}/actions/workflows/automation.yml/runs?per_page=10`).catch(() => ({ workflow_runs: [] })), loadIndex()]);
+  const [conf, runsF, ai, runs, idx, soc] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
+    gh(`${R()}/actions/workflows/automation.yml/runs?per_page=10`).catch(() => ({ workflow_runs: [] })), loadIndex(), getFile('automation/social.json').then(f => (f ? JSON.parse(f.text) : {})).catch(() => ({}))]);
   const c = conf ? JSON.parse(conf.text) : { feeds: [] };
   /* the kinds of post (config "pillars"): tools, ai, alerts */
   const P = c.pillars && Object.keys(c.pillars).length ? c.pillars : null, PK = P ? Object.keys(P) : [];
@@ -273,6 +273,7 @@ async function automationView() {
     ${queue.slice(0, 100).map(x => `<div class="crow" style="align-items:center"><label class="radio pick"><input type="checkbox" class="qsel" data-f="${esc(x.f)}"></label><div class="cb2"><div class="who"><a href="#edit/${encodeURIComponent(x.f)}">${esc(x.t)}</a></div><div class="meta">${esc(shortDate(x.d))} · ${esc((x.l || []).join(', '))}</div></div>
       <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}` : ''}
     <div class="set in">
+    ${socialCard(c, ai, soc)}
     <section class="scard"><h3>Feeds</h3>
       <div class="sr opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><div class="txt"><div class="k">Feed list</div><div class="v">${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${autoFold.feeds ? '' : ' hidden'}>
@@ -303,6 +304,7 @@ async function automationView() {
   wireFields($('#main'));
   const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
   aiWire(c, ai, saveConf);
+  socialWire(c, ai, soc, saveConf);
   $$('[data-fold]').forEach(h => aiFold(h, h.nextElementSibling, o => { autoFold[h.dataset.fold] = o; }));
   if (autoFold.jump) { autoFold.jump = false; $('#release').scrollIntoView({ block: 'start' }); }
   if ($('[data-rules-fold]')) aiFold($('[data-rules-fold]'), $('#rulesCard .srsub'), o => { rulesOpen = o; });

@@ -278,7 +278,13 @@ jobs:
           python3 automation/prune_media.py static | while read -r f; do git rm -q --ignore-unmatch -- "$f"; done
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "initial commit" -m "Automation run $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          # another workflow (social posts, a build) may have pushed its own record meanwhile
+          for i in 1 2 3; do
+            git push && break
+            [ "$i" = 3 ] && exit 1
+            sleep 3
+            git pull -q --rebase
+          done
           if [ "$TEST_PROVIDERS" = "true" ]; then exit 0; fi
           # pushes made with GITHUB_TOKEN do not trigger other workflows, so start the site build
           gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

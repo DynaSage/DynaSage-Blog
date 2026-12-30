@@ -380,16 +380,17 @@ def main_repo(repos, item):
 
 def name_app(cfg, state, item):
     """The app or tool a story is about, for the picture search and the official links. The story picker
-    sees only the headline and a short summary, which often hide the name ("this free app replaced..."),
-    so then the whole article is read. Only a name that is really in the article counts; else ""."""
-    known = (item.get("_subject") or "").strip()
-    if known[:1].isupper() and known in item["title"]:
-        return known
+    sees only the headline and a short summary, which often hide the name or give only the rival's ("this
+    app is a Google Maps frontend" is about Vela Maps), so the whole article is always read. Only a name
+    that is really in the article counts; else ""."""
     full = max(item["text"], article_text(fetch_page(item.get("link"))), key=len)   # a feed may cut it short
     text = re.sub(r"\s+", " ", item["title"] + ". " + full)
     prompt = ("Which ONE app, tool, website or feature does this article tell readers to use? Give its exact name as the "
-              "article writes it (for example \"KeePassDX\"), not a description, not a rival it is compared with, and "
-              "not the company unless that is the product's name. If it is a list of several, or no name is given, "
+              "article writes it (for example \"KeePassDX\"), not a description, and "
+              "not the company unless that is the product's name. Never the better-known product it replaces, copies, "
+              "works with or gets its data from: an article headlined \"This app is a YouTube frontend\" is about the "
+              "frontend, so read on for its name. "
+              "If it is a list of several, or no name is given, "
               "answer with an empty name.\nAnswer with JSON only: {\"name\": \"KeePassDX\"}\n\nARTICLE:\n" + text[:12000])
 
     def accept(answer):
@@ -689,6 +690,10 @@ def page_links(item):
             continue
         k = "%s/%s" % (o, n)
         count[k] = count.get(k, 0) + 1
+    for o, n in re.findall(r"(?i)https?://([a-z0-9-]+)\.github\.io/([\w.-]+)", raw):   # a project's own pages
+        if not re.search(r"(?i)\.(?:html?|xml|png|jpe?g|svg|css|js)$", n):
+            k = next((c for c in count if c.lower() == ("%s/%s" % (o, n)).lower()), "%s/%s" % (o, n))
+            count[k] = count.get(k, 0) + 1
     stores = []
     for u in STORE_RE.findall(raw):
         u = u.rstrip(").,;")
@@ -1245,11 +1250,24 @@ NOT_OFFICIAL = re.compile(r"(?i)(^|\.)(x\.com|t\.co|t\.me|youtu\.be|(facebook|tw
                           r"malavida|filehippo|cnet|softpedia|alternativeto|producthunt)\.[a-z.]+)$")
 
 
+def names_app(item, url, words):
+    """Does this address belong to the story's app: is the app's name in the address or in the page's own
+    title (`words`, from the article or the search, when the page has none to read)? Keeps out the page
+    of the product it replaces or is compared with."""
+    flat = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower().replace("+", "plus"))
+    name = flat(item.get("_subject"))
+    if name and name in flat(urllib.parse.unquote(url)):
+        return True
+    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", fetch_page(url))
+    title = html.unescape(m.group(1)).strip() if m else ""
+    return bool(name) and (name in flat(title or words) or about_subject(item, title or words, url))
+
+
 def official_links(cfg, state, item, known):
     """Where readers get or open the app the story is about: up to 3 addresses, best first, or [].
     Candidates are the project and store pages already found (`known`), the links in the article and a
     web search. The AI only chooses among them (rivals, namesakes and download sites are left out), so
-    an address can never be made up."""
+    an address can never be made up, and each one it chooses must carry the app's name (names_app)."""
     name = item.get("_subject") or ""
     if not name:
         return []
@@ -1285,7 +1303,8 @@ def official_links(cfg, state, item, known):
             raise ValueError("no ids")
         return data["ids"]
     ids = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
-    return list(dict.fromkeys(urls[i] for i in ids if type(i) is int and 0 <= i < len(urls)))[:3]
+    picked = list(dict.fromkeys(urls[i] for i in ids if type(i) is int and 0 <= i < len(urls)))[:5]
+    return [u for u in picked if names_app(item, u, cands[u])][:3]
 
 
 def add_app_link(main, name, links):

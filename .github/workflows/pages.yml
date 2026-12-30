@@ -6,7 +6,7 @@ name: Build and deploy
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "docs/**", "automation/state.json", "automation/runs.json", "automation/providers.json", "automation/deployed.json"]
+    paths-ignore: ["README.md", "docs/**", "automation/state.json", "automation/runs.json", "automation/providers.json", "automation/deployed.json", "automation/social.json"]
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:
@@ -27,6 +27,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      social: ${{ steps.social.outputs.on }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -150,6 +152,10 @@ jobs:
         with:
           path: public
 
+      - name: Are social posts on?
+        id: social
+        run: python3 -c 'import json; print("on=%s" % str(bool((json.load(open("automation/config.json")).get("social") or {}).get("on"))).lower())' >> "$GITHUB_OUTPUT"
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -159,3 +165,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The new posts are online now: share them (admin → Automation → Social posts).
+  social:
+    needs: [build, deploy]
+    if: needs.build.outputs.social == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run social.yml --ref main --repo "$GITHUB_REPOSITORY" -f action=run
+        env:
+          GH_TOKEN: ${{ github.token }}

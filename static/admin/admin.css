@@ -832,7 +832,7 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 /* a form or table that opens inside a settings card (Automation: Staged release, Recent runs), lined up with the sub-rows */
 .srsub .srbox{padding:6px 14px 16px 30px}
 .set .sr .v.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.list.runs .meta{color:var(--muted);font-size:13px}
+table.list.runs .meta{color:var(--muted);font-size:13px}table.list.runs .meta.bad{color:var(--danger)}
 .srsub .srbox .fbtn{margin-top:12px}
 /* ... and a box in a dialog, which looks like a field: what is in it is 16px from its edges, like the text and icons of fields */
 .fold{margin:8px 0 20px;border:1px solid var(--muted);border-radius:var(--r);background:var(--surface);overflow:hidden}
