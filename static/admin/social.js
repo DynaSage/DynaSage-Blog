@@ -11,6 +11,8 @@ const socConf = c => { const s = c.social = socFill(c.social || {}, { on: false,
   for (const n in SOC) s.networks[n] = socFill(s.networks[n] || {}, { on: false, since: '', caption: SOC[n][2], link: n !== 'instagram', image: true, channel: '' }); return s; };
 const socLogin = n => SOC[n][1].replace('_', '_LOGIN_');
 const socKey = (n, ai) => !ai.secrets || ai.secrets.has(socLogin(n)) || ai.secrets.has(SOC[n][1]);
+/* still on a Buffer key, which ends after a year at most, not on a login that renews itself */
+const socOld = (n, ai) => !!ai.secrets && ai.secrets.has(SOC[n][1]) && !ai.secrets.has(socLogin(n));
 const socNow = () => new Date().toISOString().slice(0, 19) + 'Z';
 const socDelay = m => (m ? `${m} minutes after the article is online` : 'Right away, once the article is online');
 
@@ -21,7 +23,7 @@ function socialCard(c, ai, d) {
   const linked = all.filter(n => socKey(n, ai)).length, trouble = all.filter(n => wrong(n).length || (s.networks[n].on && !socKey(n, ai))).length;
   const net = n => {
     const o = s.networks[n], a = acc[n] || {}, has = socKey(n, ai), bad = wrong(n);
-    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (o.caption === 'long' ? 'long' : 'short') + ' caption' + (o.link ? ' with link' : ''), ...(o.image ? [] : ['no image'])];
+    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (o.caption === 'long' ? 'long' : 'short') + ' caption' + (o.link ? ' with link' : ''), ...(o.image ? [] : ['no image']), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
     return `<div class="sr" data-soc="${n}"><div class="txt"><div class="k">${SOC[n][0]}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('soc-' + n, o.on)}</div>`;
   };
   return `<section class="scard" id="social"><h3>Social posts</h3>
@@ -151,12 +153,12 @@ const socChecked = (n, x) => { const r = (x.accounts || {})[n] || {}; return r.o
 async function socialDialog(n, c, ai, d, saveConf) {
   const o = socConf(c).networks[n], a = (d.accounts || {})[n] || {}, has = !!ai.secrets && socKey(n, ai), many = (a.choices || []).length > 1; let v = null;
   const read = sc => { v = { caption: $('[name="sk-cap"]:checked', sc).value, link: $('#sk-link', sc).checked, image: n === 'instagram' || $('#sk-img', sc).checked, channel: many ? $('#sk-acc', sc).value : o.channel }; return true; };
-  const ok = await dialog({ title: SOC[n][0], body: `<p class="dtxt">${has ? `Connected${a.ok ? ' to ' + esc(a.name) : ''}. The login renews itself.` : `First sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with the account that has your ${SOC[n][0]}. Then press Connect here, and Allow on Buffer’s page.`}</p>`
+  const ok = await dialog({ title: SOC[n][0], body: `<p class="dtxt">${has ? `Connected${a.ok ? ' to ' + esc(a.name) : ''}. ${socOld(n, ai) ? `This uses a Buffer key, which expires. To never renew it by hand, sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with this account, then press Connect.` : 'The login renews itself.'}` : `First sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with the account that has your ${SOC[n][0]}. Then press Connect here, and Allow on Buffer’s page.`}</p>`
     + (many ? ctlHTML('sk-acc', 'Account to post to', `<select id="sk-acc"><option value="">Choose…</option>${a.choices.map(x => `<option value="${esc(x.id)}"${x.id === (o.channel || a.id) ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : '')
     + '<p class="dtxt">Caption</p>' + radioHTML('sk-cap', 'short', 'Short, with a question', o.caption !== 'long') + radioHTML('sk-cap', 'long', 'Long, with the main points', o.caption === 'long')
     + `<div class="mrow"><span class="lbl">Add the article link</span>${swHTML('sk-link', o.link)}</div>`
     + (n === 'instagram' ? '' : `<div class="mrow"><span class="lbl">Add the social image</span>${swHTML('sk-img', o.image)}</div>`),
-    actions: has ? [{ label: 'Connect again', value: 'connect', left: true, check: read }, { label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: read }]
+    actions: has ? [{ label: socOld(n, ai) ? 'Connect' : 'Connect again', value: 'connect', left: true, check: read }, { label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: read }]
       : [{ label: 'Cancel', value: false }, { label: 'Save', value: true, check: read }, { label: 'Connect', value: 'connect', acc: true, check: read }], onOpen: wireFields });
   if (!ok) return;
   const check = v.channel !== o.channel;
