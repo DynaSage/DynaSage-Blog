@@ -153,8 +153,9 @@ jobs:
           path: public
 
       - name: Are social posts on?
+        # also when only connected: an unused Buffer login is renewed now and then
         id: social
-        run: python3 -c 'import json; print("on=%s" % str(bool((json.load(open("automation/config.json")).get("social") or {}).get("on"))).lower())' >> "$GITHUB_OUTPUT"
+        run: python3 -c 'import json; s = json.load(open("automation/config.json")).get("social") or {}; print("on=" + str(bool(s.get("on") or s.get("app"))).lower())' >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: build

@@ -302,7 +302,7 @@ async function automationView() {
     </section></div>
     </div>`);
   wireFields($('#main'));
-  const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); } catch (e) { snack('Could not save: ' + e.message); } };
+  const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); return true; } catch (e) { snack('Could not save: ' + e.message); return false; } };
   aiWire(c, ai, saveConf);
   socialWire(c, ai, soc, saveConf);
   $$('[data-fold]').forEach(h => aiFold(h, h.nextElementSibling, o => { autoFold[h.dataset.fold] = o; }));

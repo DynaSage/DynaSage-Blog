@@ -5,8 +5,10 @@
 Settings: "social" in automation/config.json (admin -> Automation -> Social posts).
 Record:   automation/social.json (accounts, what was sent, failures, views).
 
-One Buffer account per network, each with its own key, saved as a GitHub secret:
-  BUFFER_THREADS, BUFFER_X, BUFFER_FACEBOOK, BUFFER_INSTAGRAM
+One Buffer account per network. Each is connected once in admin ("Allow" on Buffer's page) to our Buffer
+app (its ID is "app" in the settings, its secret BUFFER_APP_SECRET). That gives BUFFER_LOGIN_THREADS,
+_X, _FACEBOOK and _INSTAGRAM, which start a login that renews itself: see Logins. A yearly Buffer key
+(BUFFER_THREADS, BUFFER_X, ...) works too, for a network without a login.
 
 Nothing is sent twice: before every post, Buffer is asked what it already sent to that account
 since the article came out (whoever sent it, Make included). If that cannot be read, nothing goes out.
@@ -19,13 +21,17 @@ social.json and the logs are public: a key or an email address never gets into t
 """
 import base64
 import glob
+import hashlib
+import hmac
 import json
 import os
 import re
 import socket
+import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -33,6 +39,9 @@ AUTO = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(AUTO)
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
+LOGIN = "https://auth.buffer.com/token"
+BRANCH = "social-login"           # holds only the encrypted logins, always as a single commit
+RENEW_AFTER = 3 * 86400           # an unused login is renewed this often, so it never lapses
 UA = "Mozilla/5.0 (compatible; DynaSageBlog/1.0; +https://blog.dynasage.com/)"
 #        name, secret, Buffer's name for it, longest text
 NETS = {"threads": ("Threads", "BUFFER_THREADS", "threads", 500),
@@ -53,6 +62,10 @@ class SocialError(Exception):
 
 class Unsure(SocialError):
     """Buffer did not answer: the post may have gone out."""
+
+
+class LoginLost(SocialError):
+    """Buffer ended this login: only connecting it again in admin helps."""
 
 
 def now():
@@ -83,12 +96,28 @@ def key(net):
     return os.environ.get(NETS[net][1], "").strip()
 
 
+def seed(net):
+    """What admin saved when the network was connected: {"refresh", "access", "until"}, or None."""
+    try:
+        s = json.loads(os.environ.get(NETS[net][1].replace("BUFFER_", "BUFFER_LOGIN_"), ""))
+        return s if s.get("refresh") else None
+    except (ValueError, AttributeError):
+        return None
+
+
+def ready(net):
+    return bool(seed(net) or key(net))
+
+
 def clean(text):
     """Someone else's error text, made safe for a public file."""
     text = re.sub(r"\s+", " ", str(text or "")).strip()
-    for net in NETS:
-        if key(net):
-            text = text.replace(key(net), "(key)")
+    private = [key(n) for n in NETS] + [os.environ.get("BUFFER_APP_SECRET", "").strip()]
+    for rec in [seed(n) or {} for n in NETS] + list((LOGINS.data or {}).values()):
+        private += [rec.get("access"), rec.get("refresh")]
+    for p in private:
+        if p:
+            text = text.replace(p, "(key)")
     return re.sub(r"[^\s@]+@[^\s@]+\.\w+", "(address)", text)[:180] or "no reason given"
 
 
@@ -110,9 +139,123 @@ def refused(status):
             429: "Buffer's request limit is reached, trying again later"}.get(status)
 
 
-def ask(net, query, variables=None):
+# ----------------------------------------------------------------------------- logins
+def git(*args, given=None):
+    try:
+        r = subprocess.run(("git",) + args, cwd=ROOT, input=given, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        r = None
+    if r is None or r.returncode:
+        raise Unsure("the saved logins could not be reached on GitHub")
+    return r.stdout
+
+
+def box(data, shut):
+    """Encrypt (shut) or decrypt with SOCIAL_BOX_KEY: AES-256, then an HMAC over the result."""
+    env = dict(os.environ, SOCIAL_BOX_KEY=os.environ.get("SOCIAL_BOX_KEY", "").strip())
+    if len(env["SOCIAL_BOX_KEY"]) < 32:
+        raise SocialError("the logins cannot be opened: connect the networks again in admin")
+    mac = hashlib.sha256(b"mac:" + env["SOCIAL_BOX_KEY"].encode()).digest()
+    if not shut:
+        data, sign = data[32:], data[:32]
+        if not hmac.compare_digest(sign, hmac.new(mac, data, hashlib.sha256).digest()):
+            return None
+    r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-pass", "env:SOCIAL_BOX_KEY"]
+                       + ([] if shut else ["-d"]), input=data, capture_output=True, env=env, timeout=30)
+    if r.returncode:
+        raise SocialError("the logins could not be encrypted")
+    return hmac.new(mac, r.stdout, hashlib.sha256).digest() + r.stdout if shut else r.stdout
+
+
+class Logins:
+    """The logins that renew themselves. Buffer replaces both halves of a login at every renewal and
+    cancels it if an old half is ever used again, so the new one is stored before anything else happens.
+    They live encrypted on their own branch, rewritten each time: no history, nothing to conflict with."""
+
+    def __init__(self):
+        self.data, self.unsaved = None, False
+
+    def load(self):
+        if self.data is None:
+            data = {}
+            if git("ls-remote", "--heads", "origin", "refs/heads/" + BRANCH).strip():
+                git("fetch", "-q", "--depth", "1", "origin", "refs/heads/" + BRANCH)
+                opened = box(base64.b64decode(git("show", "FETCH_HEAD:logins")), False)
+                data = json.loads(opened) if opened else {}   # made with an older box key: of no use
+            self.data = data
+        return self.data
+
+    def save(self, tries=6):
+        self.unsaved = True
+        for i in range(tries):
+            try:
+                blob = git("hash-object", "-w", "--stdin",
+                           given=base64.b64encode(box(json.dumps(self.data).encode(), True))).decode().strip()
+                tree = git("mktree", given=("100644 blob %s\tlogins\n" % blob).encode()).decode().strip()
+                commit = git("commit-tree", tree, "-m", "initial commit").decode().strip()
+                git("push", "-q", "--force", "origin", commit + ":refs/heads/" + BRANCH)
+                self.unsaved = False
+                return
+            except Unsure:
+                time.sleep(WAIT * (i + 1))
+        print("::warning::A renewed Buffer login could not be saved yet")
+
+    def token(self, net, renew=False):
+        """A working access token for the network."""
+        start = seed(net)
+        if not start:
+            return key(net)
+        mark, data = hashlib.sha256(start["refresh"].encode()).hexdigest()[:16], self.load()
+        rec = data.get(net) or {}
+        if rec.get("mark") != mark:       # connected (again) in admin since
+            rec = data[net] = {"mark": mark, "refresh": start["refresh"], "access": start.get("access") or "",
+                               "until": start.get("until") or 0, "at": time.time()}
+        lost = LoginLost("Buffer ended the login for %s: connect it again in admin" % NETS[net][0])
+        if rec.get("dead"):
+            raise lost
+        if not renew and rec["until"] > time.time() + 120:
+            return rec["access"]
+        status, body = http(LOGIN, urllib.parse.urlencode({
+            "client_id": APP["id"], "client_secret": os.environ.get("BUFFER_APP_SECRET", "").strip(),
+            "grant_type": "refresh_token", "refresh_token": rec["refresh"]}).encode(),
+            {"Content-Type": "application/x-www-form-urlencoded"})
+        try:
+            got = json.loads(body)
+        except ValueError:
+            got = {}
+        if status == 200 and got.get("access_token") and got.get("refresh_token"):
+            data[net] = {"mark": mark, "refresh": got["refresh_token"], "access": got["access_token"],
+                         "until": time.time() + int(got.get("expires_in") or 3600), "at": time.time()}
+            self.save()
+            return data[net]["access"]
+        if got.get("error") == "invalid_grant" or status == 200:
+            data[net] = {"mark": mark, "dead": True}
+            self.save()
+            raise lost
+        if got.get("error") in ("invalid_client", "unauthorized_client"):
+            raise SocialError("Buffer refused the app: check its ID and secret in admin")
+        raise Unsure("Buffer's login service had a problem (HTTP %d)" % status)
+
+    def keep(self):
+        """Renew a login nothing has used for a while."""
+        for net in NETS:
+            try:
+                if seed(net):
+                    self.token(net)
+                    if time.time() - self.data[net].get("at", 0) > RENEW_AFTER:
+                        self.token(net, renew=True)
+            except SocialError as e:
+                print("%s: %s" % (NETS[net][0], e))
+
+
+WAIT = 5                          # seconds, growing, between two tries to save a login
+APP = {"id": ""}
+LOGINS = Logins()
+
+
+def ask(net, query, variables=None, again=True):
     status, body = http(API, json.dumps({"query": query, "variables": variables or {}}).encode(),
-                        {"Content-Type": "application/json", "Authorization": "Bearer " + key(net)})
+                        {"Content-Type": "application/json", "Authorization": "Bearer " + LOGINS.token(net)})
     try:
         answer = json.loads(body)
     except ValueError:
@@ -121,7 +264,10 @@ def ask(net, query, variables=None):
     if errors:
         first = errors[0] if isinstance(errors, list) and errors and isinstance(errors[0], dict) else {}
         code = (first.get("extensions") or {}).get("code")
-        if code == "UNAUTHORIZED":
+        if code == "UNAUTHORIZED" or status == 401:
+            if seed(net) and again:     # refused, so nothing was done: renew the login and ask again
+                LOGINS.token(net, renew=True)
+                return ask(net, query, variables, False)
             raise SocialError(refused(401))
         if code == "UNEXPECTED" or status >= 500:
             raise Unsure("Buffer had a problem: " + clean(first.get("message")))
@@ -171,16 +317,19 @@ def account(state, net, opts, fresh=False):
     return accounts[net]
 
 
-def upload(net, acc, picture, name):
+def upload(net, acc, picture, name, again=True):
     meta = ",".join("%s %s" % (k, base64.b64encode(v.encode()).decode())
                     for k, v in (("filename", name), ("organizationId", acc["org"])))
     status, body = http(UPLOADS, picture, {
-        "Authorization": "Bearer " + key(net), "Tus-Resumable": "1.0.0", "Upload-Length": str(len(picture)),
+        "Authorization": "Bearer " + LOGINS.token(net), "Tus-Resumable": "1.0.0", "Upload-Length": str(len(picture)),
         "Content-Type": "application/offset+octet-stream", "Upload-Metadata": meta}, 90)
     try:
         answer = json.loads(body)
     except ValueError:
         answer = {}
+    if status == 401 and seed(net) and again:
+        LOGINS.token(net, renew=True)
+        return upload(net, acc, picture, name, False)
     if status not in (200, 201) or not answer.get("id"):
         raise SocialError("picture upload: " + (refused(status) or clean(answer.get("error") or "HTTP %d" % status)))
     return answer["id"]
@@ -316,7 +465,7 @@ def due_networks(conf, state, post, t):
     for net in NETS:
         o = options(conf, net)
         start = parse(o.get("since"))
-        if not o["on"] or not key(net) or not start or post["date"] < start:
+        if not o["on"] or not ready(net) or not start or post["date"] < start:
             continue
         r = ((state.get("posts") or {}).get(post["file"]) or {}).get(net) or {}
         if not r or (r.get("status") == "failed" and r.get("tries", 1) <= int(conf.get("retries", 3))
@@ -349,8 +498,10 @@ def share(state, conf, post, net, picture):
                 rec["due"] = stamp(due)
     except SocialError as e:
         rec["error"] = str(e)
-        if str(e) == refused(401):      # the key changed or was removed: read the account again next time
-            state["accounts"].get(net, {})["ok"] = False
+        if isinstance(e, LoginLost):    # not the post's fault: it goes out once the network is connected again
+            rec["tries"] = old.get("tries", 0)
+        if isinstance(e, LoginLost) or str(e) == refused(401):    # read the account again next time
+            state.setdefault("accounts", {}).setdefault(net, {}).update(ok=False, message=str(e))
     row[net] = rec
     print("%s -> %s: %s%s" % (post["title"][:60], NETS[net][0], rec["status"],
                               " (%s)" % rec["error"] if rec.get("error") else ""))
@@ -361,7 +512,7 @@ def settle(state):
     for row in state.get("posts", {}).values():
         for net in NETS:
             r = row.get(net) or {}
-            if r.get("status") != "sending" or not r.get("id") or not key(net):
+            if r.get("status") != "sending" or not r.get("id") or not ready(net):
                 continue
             if r.get("due") and parse(r["due"]) + timedelta(minutes=1) > now():
                 continue
@@ -383,13 +534,14 @@ def settle(state):
 
 
 def stats(state, conf):
-    """Views, likes and replies of the posts on record, once a day."""
+    """Views, likes and replies of the posts on record, once a day. Buffer gives them only to a personal
+    key, never to an app's login."""
     for net in NETS:
         acc = (state.get("accounts") or {}).get(net) or {}
         last = parse(acc.get("stats"))
         ids = {row[net]["id"]: row[net] for row in state.get("posts", {}).values()
                if (row.get(net) or {}).get("status") == "sent" and row[net].get("id")}
-        if not ids or not acc.get("ok") or not key(net) or (last and now() - last < STATS_EVERY):
+        if not ids or not acc.get("ok") or seed(net) or not key(net) or (last and now() - last < STATS_EVERY):
             continue
         acc["stats"] = stamp()
         try:
@@ -432,7 +584,7 @@ def live(url):
 
 def check(state, conf):
     for net in NETS:
-        if not key(net):
+        if not ready(net):
             state.setdefault("accounts", {}).pop(net, None)
             continue
         try:
@@ -445,7 +597,7 @@ def drafts(state, conf):
     """The newest article as a draft in every Buffer account: shows the real thing, publishes nothing."""
     post = next(iter(recent_posts()), None)
     for net in NETS:
-        if not key(net):
+        if not ready(net):
             continue
         try:
             if not post:
@@ -466,8 +618,8 @@ def retry(state, conf, name, net):
     post = next((p for p in recent_posts() if p["file"] == name), None)
     if net not in NETS or (row.get(net) or {}).get("status") != "failed" or not post:
         raise SystemExit("nothing to try again")
-    if not key(net):
-        raise SystemExit("no Buffer key for " + NETS[net][0])
+    if not ready(net):
+        raise SystemExit(NETS[net][0] + " is not connected")
     row[net]["tries"] = 0
     share(state, conf, post, net, fetch_picture(post))
 
@@ -487,8 +639,20 @@ def run(state, conf):
     return sent
 
 
+def finish(state, conf):
+    """Save what is still unsaved, and tell the workflow which networks must be connected again."""
+    if LOGINS.unsaved:
+        LOGINS.save()
+    lost = [NETS[n][0] for n in NETS if seed(n) and (LOGINS.data or {}).get(n, {}).get("dead") and options(conf, n)["on"]]
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("reconnect=%s\n" % ", ".join(lost))
+    return 1 if LOGINS.unsaved else 0
+
+
 def main():
     conf = load("config.json", {}).get("social") or {}
+    APP["id"] = str(conf.get("app") or "").strip()
     state, action = load("social.json", {}), os.environ.get("SOCIAL_ACTION") or "run"
     before, sent = json.dumps(state, sort_keys=True), 0
     if action == "check":
@@ -500,9 +664,11 @@ def main():
         sent = 1
     elif not conf.get("on"):
         print("Social posts are off")
-        return
+        LOGINS.keep()
+        return finish(state, conf)
     else:
         sent = run(state, conf)
+        LOGINS.keep()
     if sent:
         time.sleep(SETTLE)
         settle(state)
@@ -517,6 +683,7 @@ def main():
         with open(os.path.join(AUTO, "social.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(state, f, ensure_ascii=False, indent=1)
             f.write("\n")
+    return finish(state, conf)
 
 
 if __name__ == "__main__":

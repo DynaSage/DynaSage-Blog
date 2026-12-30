@@ -19,7 +19,8 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: write     # automation/social.json, and the encrypted logins on the branch social-login
+  issues: write       # tells you when a network must be connected again
 
 # one at a time and never cut off half-way
 concurrency:
@@ -37,10 +38,23 @@ jobs:
           fetch-depth: 1
 
       - name: Share
+        id: share
         env:
           SOCIAL_ACTION: ${{ inputs.action }}
           SOCIAL_POST: ${{ inputs.post }}
           SOCIAL_NETWORK: ${{ inputs.network }}
+          # commits on the branch social-login
+          GIT_AUTHOR_NAME: dynasage-automation
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: dynasage-automation
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          BUFFER_APP_SECRET: ${{ secrets.BUFFER_APP_SECRET }}
+          SOCIAL_BOX_KEY: ${{ secrets.SOCIAL_BOX_KEY }}
+          BUFFER_LOGIN_THREADS: ${{ secrets.BUFFER_LOGIN_THREADS }}
+          BUFFER_LOGIN_X: ${{ secrets.BUFFER_LOGIN_X }}
+          BUFFER_LOGIN_FACEBOOK: ${{ secrets.BUFFER_LOGIN_FACEBOOK }}
+          BUFFER_LOGIN_INSTAGRAM: ${{ secrets.BUFFER_LOGIN_INSTAGRAM }}
+          # a yearly Buffer key instead of a login (optional)
           BUFFER_THREADS: ${{ secrets.BUFFER_THREADS }}
           BUFFER_X: ${{ secrets.BUFFER_X }}
           BUFFER_FACEBOOK: ${{ secrets.BUFFER_FACEBOOK }}
@@ -62,3 +76,21 @@ jobs:
             git pull -q --rebase
           done
           exit 1
+
+      - name: Say when a network must be connected again
+        # A new issue names you, so GitHub emails you (Issues must be on in the repository's settings). It closes
+        # itself once everything is connected.
+        if: always() && steps.share.outcome == 'success' && (steps.share.outputs.reconnect != '' || inputs.action == 'check')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOST: ${{ steps.share.outputs.reconnect }}
+        run: |
+          title="Social posts: connect Buffer again"
+          open=$(gh issue list --state open --limit 100 --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1) || open=""
+          if [ -n "$LOST" ] && [ -z "$open" ]; then
+            who=$(jq -r '.social.who // empty' automation/config.json)
+            gh issue create --title "$title" --body "${who:+@$who }Buffer ended the login for: $LOST. New posts are not shared there until it is connected again: admin → Automation → Social posts → the network → Connect again. Posts from the last 24 hours are then sent by themselves." \
+              || echo "::error::Buffer ended the login for $LOST: connect it again in admin. (No email: Issues are off in the repository's settings.)"
+          elif [ -z "$LOST" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Connected again."
+          fi
