@@ -248,5 +248,5 @@ async function aiTest() {
     const now = await read();
     if (now && now !== before) { if ($('#aiCard')) { await automationView(); snack('Test finished'); } else $$('.snack.k-busy').forEach(s => s.remove()); return; }
   }
-  snack('The test is taking long. Look at Recent runs.', 8000, null, 'warn');
+  snack('The test is taking long. Look at History, under Automation runs.', 8000, null, 'warn');
 }

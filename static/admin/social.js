@@ -4,7 +4,7 @@
 'use strict';
 
 /*              name, secret, caption used at first */
-const SOC = { threads: ['Threads', 'BUFFER_THREADS', 'short'], x: ['X', 'BUFFER_X', 'short'], facebook: ['Facebook', 'BUFFER_FACEBOOK', 'short'], instagram: ['Instagram', 'BUFFER_INSTAGRAM', 'long'] };
+const SOC = { threads: ['Threads', 'BUFFER_THREADS', 'short'], x: ['TwitterX', 'BUFFER_X', 'short'], facebook: ['Facebook', 'BUFFER_FACEBOOK', 'short'], instagram: ['Instagram', 'BUFFER_INSTAGRAM', 'long'] };
 /* fills in what is missing, in place: open dialogs and switches all hold the same object */
 const socFill = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; return o; };
 const socConf = c => { const s = c.social = socFill(c.social || {}, { on: false, app: '', since: '', posts: 'all', delay_min: 0, retries: 3, networks: {} });
@@ -15,31 +15,39 @@ const socNow = () => new Date().toISOString().slice(0, 19) + 'Z';
 const socDelay = m => (m ? `${m} minutes after the article is online` : 'Right away, once the article is online');
 
 function socialCard(c, ai, d) {
-  const s = socConf(c), acc = d.accounts || {}, on = Object.keys(SOC).filter(n => s.networks[n].on), rows = Object.entries(d.posts || {});
-  const failed = rows.reduce((k, [, p]) => k + Object.keys(SOC).filter(n => (p[n] || {}).status === 'failed').length, 0);
+  const s = socConf(c), acc = d.accounts || {}, on = Object.keys(SOC).filter(n => s.networks[n].on);
+  const all = Object.keys(SOC), wrong = n => { const a = acc[n] || {}, t = a.draft;
+    return !socKey(n, ai) ? [] : [a.ok === false && a.message && a.message[0].toUpperCase() + a.message.slice(1), a.paused && 'Its queue is paused in Buffer', t && !t.ok && 'Test failed: ' + t.message].filter(Boolean); };
+  const linked = all.filter(n => socKey(n, ai)).length, trouble = all.filter(n => wrong(n).length || (s.networks[n].on && !socKey(n, ai))).length;
   const net = n => {
-    const o = s.networks[n], a = acc[n] || {}, has = socKey(n, ai), t = a.draft;
+    const o = s.networks[n], a = acc[n] || {}, has = socKey(n, ai), bad = wrong(n);
     const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (o.caption === 'long' ? 'long' : 'short') + ' caption' + (o.link ? ' with link' : ''), ...(o.image ? [] : ['no image'])];
-    const bad = !has ? [] : [a.ok === false && a.message && a.message[0].toUpperCase() + a.message.slice(1), a.paused && 'Its queue is paused in Buffer', t && !t.ok && 'Test failed: ' + t.message].filter(Boolean);
     return `<div class="sr" data-soc="${n}"><div class="txt"><div class="k">${SOC[n][0]}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('soc-' + n, o.on)}</div>`;
   };
-  const line = (f, p, n) => { const r = p[n]; if (!r) return '';
-    const said = r.status === 'sent' ? (r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">sent</a>` : 'sent') + (r.n ? esc(` · ${r.n.views.toLocaleString()} views · ${r.n.likes} likes · ${r.n.replies} ${r.n.replies === 1 ? 'reply' : 'replies'}`) : '')
-      : r.status === 'sending' ? (r.due && Date.parse(r.due) > Date.now() ? 'waiting until ' + esc(new Date(r.due).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : 'handed to Buffer') : esc(r.error || 'failed');
-    return `<div class="meta${r.status === 'failed' ? ' bad' : ''}">${SOC[n][0]}: ${said}${r.status === 'failed' ? ` · <a href="#" data-soc-again="${n}" data-f="${esc(f)}">Try again</a>` : ''}</div>`; };
   return `<section class="scard" id="social"><h3>Social posts</h3>
     <div class="sr" data-soc-app><div class="txt"><div class="k">Buffer app</div><div class="v">${s.app ? 'Set up' : 'Set this up first, once'}</div></div></div>
     <div class="sr" data-soc-main><div class="txt"><div class="k">Share new posts</div><div class="v">${s.on ? (on.length ? 'On for ' + on.map(n => SOC[n][0]).join(', ') : 'On, but no network is switched on') : 'Off: nothing is shared from here'}</div></div>${swHTML('soc-on', s.on)}</div>
-    ${Object.keys(SOC).map(net).join('')}
+    <div class="sr opens" data-fold="nets" role="button" tabindex="0" aria-expanded="${autoFold.nets}"><div class="txt"><div class="k">Social networks</div><div class="v${trouble ? ' warn' : ''}">${linked ? `${linked} of ${all.length} connected` : 'None connected yet'}${trouble ? ` · ${trouble} need${trouble > 1 ? '' : 's'} attention` : ''}</div></div>${ic('expand_more', 'chev')}</div>
+    <div class="srsub"${autoFold.nets ? '' : ' hidden'}>${all.map(net).join('')}</div>
     <div class="sr" data-soc-set="delay"><div class="txt"><div class="k">When to post</div><div class="v">${socDelay(+s.delay_min)}</div></div></div>
     <div class="sr" data-soc-set="posts"><div class="txt"><div class="k">Which posts</div><div class="v">${s.posts === 'auto' ? 'Automated posts only' : 'Every new post, also the ones you write'}</div></div></div>
     <div class="sr" data-soc-set="retries"><div class="txt"><div class="k">If a post fails</div><div class="v">${+s.retries ? `Try again up to ${+s.retries} time${+s.retries > 1 ? 's' : ''}` : 'Do not try again'}</div></div></div>
     <div class="sr" data-soc-test><div class="txt"><div class="k lnk">Send a test</div><div class="v">Saves the newest post as a draft in each Buffer account. Nothing is published</div></div></div>
-    <div class="sr opens" data-fold="social" role="button" tabindex="0" aria-expanded="${autoFold.social}"><div class="txt"><div class="k">History</div><div class="v${failed ? ' warn' : ''}">${rows.length ? `${rows.length} post${rows.length > 1 ? 's' : ''}${failed ? ` · ${failed} not sent` : ''}` : 'Nothing shared yet'}</div></div>${ic('expand_more', 'chev')}</div>
+  </section>`;
+}
+
+/* what was shared where: shown in the History card */
+function socialHistory(d) {
+  const rows = Object.entries(d.posts || {});
+  const failed = rows.reduce((k, [, p]) => k + Object.keys(SOC).filter(n => (p[n] || {}).status === 'failed').length, 0);
+  const line = (f, p, n) => { const r = p[n]; if (!r) return '';
+    const said = r.status === 'sent' ? (r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">sent</a>` : 'sent') + (r.n ? esc(` · ${r.n.views.toLocaleString()} views · ${r.n.likes} likes · ${r.n.replies} ${r.n.replies === 1 ? 'reply' : 'replies'}`) : '')
+      : r.status === 'sending' ? (r.due && Date.parse(r.due) > Date.now() ? 'waiting until ' + esc(new Date(r.due).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : 'handed to Buffer') : esc(r.error || 'failed');
+    return `<div class="meta${r.status === 'failed' ? ' bad' : ''}">${SOC[n][0]}: ${said}${r.status === 'failed' ? ` · <a href="#" data-soc-again="${n}" data-f="${esc(f)}">Try again</a>` : ''}</div>`; };
+  return `<div class="sr opens" data-fold="social" role="button" tabindex="0" aria-expanded="${autoFold.social}"><div class="txt"><div class="k">Social posts</div><div class="v${failed ? ' warn' : ''}">${rows.length ? `${rows.length} post${rows.length > 1 ? 's' : ''}${failed ? ` · ${failed} not sent` : ''}` : 'Nothing shared yet'}</div></div>${ic('expand_more', 'chev')}</div>
     <div class="srsub"${autoFold.social ? '' : ' hidden'}><div class="srbox">${rows.length ? `<table class="list runs"><tr><th>Published</th><th>Post</th><th>Shared</th></tr>
       ${rows.slice(0, 20).map(([f, p]) => `<tr><td data-label="Published">${esc(new Date(p.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</td><td data-label="Post"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td data-label="Shared"><div>${Object.keys(SOC).map(n => line(f, p, n)).join('')}</div></td></tr>`).join('')}</table>`
-      : '<p class="dtxt">Posts shared from here are listed with their link, views and any error.</p>'}</div></div>
-  </section>`;
+      : '<p class="dtxt">Posts shared from here are listed with their link and any error.</p>'}</div></div>`;
 }
 
 function socialWire(c, ai, d, saveConf) {
@@ -117,7 +125,7 @@ async function socialConnect(n, c, ai, saveConf) {
 let socBack = (() => {
   const q = new URLSearchParams(location.search), state = q.get('state'); let go = null;
   if (!state || !(q.get('code') || q.get('error'))) return null;
-  history.replaceState(null, '', location.pathname + '#automation');
+  history.replaceState(null, '', location.pathname + '#automation'); autoFold.nets = true;
   try { go = JSON.parse(sessionStorage.getItem(SOC_GO)); sessionStorage.removeItem(SOC_GO); } catch (e) { /* none */ }
   if (!go || go.state !== state || Date.now() - go.at > 36e5) return { error: 'This connection was not started here. Press Connect again' };
   if (q.get('error')) return { n: go.n, error: q.get('error') === 'access_denied' ? 'Not connected: it was not allowed on Buffer’s page' : 'Buffer said: ' + (q.get('error_description') || q.get('error')).slice(0, 200) };

@@ -210,7 +210,7 @@ async function readingView() {
 
 /* ====================================================================== Automation (the one addition to Blogger) + staged release */
 let rulesOpen = false; /* the folds stay open across a save (the view redraws) */
-const autoFold = { feeds: false, runs: false, release: false, jump: false, social: false }; /* jump: the apps menu asked for Staged release */
+const autoFold = { feeds: false, runs: false, release: false, jump: false, social: false, nets: false }; /* jump: the apps menu asked for Staged release */
 /* The Picture storage row: what goes to Blogger, and how the last test went (automation/blogger.py) */
 function bloggerLine(c, ai) {
   const mode = c.blogger_pictures || 'own', t = ai.test && ai.test.blogger;
@@ -292,13 +292,14 @@ async function automationView() {
       <div class="mrow"><span class="lbl">Dry run (only report what would change)</span>${swHTML('rdry', true)}</div>
       <button class="fbtn" id="rgo">${ic('rocket_launch')}Run</button></div></div>
     </section>
-    <section class="scard"><h3>Recent runs</h3>
-      <div class="sr opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><div class="txt"><div class="k">Run history</div><div class="v ${health.k}">${esc(health.t)}</div></div>${ic('expand_more', 'chev')}</div>
+    <section class="scard"><h3>History</h3>
+      <div class="sr opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><div class="txt"><div class="k">Automation runs</div><div class="v ${health.k}">${esc(health.t)}</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${autoFold.runs ? '' : ' hidden'}><div class="srbox">
     <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
       ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
       </div></div>
+      ${socialHistory(soc)}
     </section></div>
     </div>`);
   wireFields($('#main'));

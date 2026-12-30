@@ -372,7 +372,7 @@ table.list tr:last-child td{border-bottom:0}
 table.list th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.1px}
 table.list td.r,table.list th.r{text-align:right;font-variant-numeric:tabular-nums}
 table.list a{color:var(--text)}table.list a:hover{color:var(--accent)}
-/* Recent runs: too many columns for a phone; stack each row as a labelled card */
+/* History: too many columns for a phone; stack each row as a labelled card */
 @media (max-width:600px){
   table.list.runs tr:first-child{display:none}
   table.list.runs,table.list.runs tbody,table.list.runs tr{display:block}
@@ -782,7 +782,7 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 .pghead h1,.pghead h3{flex:1;min-width:0;margin:0}
 .pghead .ib,.pghead .mbtn{margin-top:-2px;margin-bottom:-2px}
 .pghead.sub{margin-bottom:12px}.pghead.sub h3{font:400 20px/28px var(--head)}.pghead.sub h3 span{color:var(--muted)}
-/* a section heading that opens and closes what is under it (Automation: Feeds, Recent runs), with the chevron of a settings row */
+/* a section heading that opens and closes what is under it (Automation: Feeds, History), with the chevron of a settings row */
 .pghead.opens{cursor:pointer}.pghead.sub.opens{flex-wrap:nowrap}.pghead.sub.opens h3{flex:1}
 .pghead.opens .chev{flex:none;width:24px;height:24px;margin-right:12px;color:var(--muted)}
 .pghead.opens:focus-visible{outline-offset:4px}
@@ -829,7 +829,7 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 .srsub .sr .gico.letter{color:var(--text2);font:500 15px/1 var(--head)}
 .set .sr .v.bad,.meta.bad{color:var(--danger)}
 .set .sr .v.warn{color:var(--warn)}.set .sr .v.ok{color:var(--accent)}
-/* a form or table that opens inside a settings card (Automation: Staged release, Recent runs), lined up with the sub-rows */
+/* a form or table that opens inside a settings card (Automation: Staged release, History), lined up with the sub-rows */
 .srsub .srbox{padding:6px 14px 16px 30px}
 .set .sr .v.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.list.runs .meta{color:var(--muted);font-size:13px}table.list.runs .meta.bad{color:var(--danger)}

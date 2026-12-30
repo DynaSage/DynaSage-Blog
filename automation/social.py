@@ -45,7 +45,7 @@ RENEW_AFTER = 3 * 86400           # an unused login is renewed this often, so it
 UA = "Mozilla/5.0 (compatible; DynaSageBlog/1.0; +https://blog.dynasage.com/)"
 #        name, secret, Buffer's name for it, longest text
 NETS = {"threads": ("Threads", "BUFFER_THREADS", "threads", 500),
-        "x": ("X", "BUFFER_X", "twitter", 280),
+        "x": ("TwitterX", "BUFFER_X", "twitter", 280),
         "facebook": ("Facebook", "BUFFER_FACEBOOK", "facebook", 5000),
         "instagram": ("Instagram", "BUFFER_INSTAGRAM", "instagram", 2200)}
 MAX_AGE = timedelta(hours=24)     # an older article is no longer news: never sent
