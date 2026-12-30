@@ -2,7 +2,7 @@
  "accounts": {
   "facebook": {
    "ok": true,
-   "at": "2026-12-30T05:42:35Z",
+   "at": "2026-12-30T05:45:25Z",
    "org": "67fb7efe5aef1b04ce5817ba",
    "id": "68c55b2b76363a8367bd5fe1",
    "name": "DynaSage",
@@ -17,7 +17,7 @@
   },
   "x": {
    "ok": true,
-   "at": "2026-12-30T05:42:35Z",
+   "at": "2026-12-30T05:45:25Z",
    "org": "65e35939948cdcf4fb676191",
    "id": "65e359568c1abf9aa2a698e8",
    "name": "dyna_sage",
@@ -32,7 +32,7 @@
   },
   "instagram": {
    "ok": true,
-   "at": "2026-12-30T05:42:35Z",
+   "at": "2026-12-30T05:45:26Z",
    "org": "679bf3768522000d9701178a",
    "id": "6b26a3edb77058c040258020",
    "name": "thedynasage",
@@ -44,7 +44,22 @@
      "name": "thedynasage"
     }
    ]
+  },
+  "threads": {
+   "ok": true,
+   "at": "2026-12-30T05:45:25Z",
+   "org": "66b58f7f88167189f1afe82e",
+   "id": "67961b5ba31978b79c9c974d",
+   "name": "thedynasage",
+   "type": "profile",
+   "paused": false,
+   "choices": [
+    {
+     "id": "67961b5ba31978b79c9c974d",
+     "name": "thedynasage"
+    }
+   ]
   }
  },
- "checked": "2026-12-30T05:42:36Z"
+ "checked": "2026-12-30T05:45:26Z"
 }
