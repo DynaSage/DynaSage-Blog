@@ -1,5 +1,61 @@
 [
  {
+  "started": "2026-12-30T10:01:28.585246+00:00",
+  "result": "failed",
+  "created": 0,
+  "files": [],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "note": "nothing good enough for this slot",
+  "finished": "2026-12-30T10:01:33.675691+00:00"
+ },
+ {
+  "started": "2026-12-30T07:01:21.823111+00:00",
+  "result": "failed",
+  "created": 0,
+  "files": [],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "12:30",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "note": "nothing good enough for this slot",
+  "finished": "2026-12-30T07:01:40.238822+00:00"
+ },
+ {
+  "started": "2026-12-30T05:31:09.286180+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/obsidian-1-16-update-brings-native.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "11:00",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "pictures": 2,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-30T05:32:22.296959+00:00"
+ },
+ {
   "started": "2026-12-30T04:01:25.171580+00:00",
   "result": "partial",
   "created": 1,

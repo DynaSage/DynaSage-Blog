@@ -1,0 +1,81 @@
+{
+ "accounts": {
+  "facebook": {
+   "ok": true,
+   "at": "2026-12-30T10:03:56Z",
+   "org": "67fb7efe5aef1b04ce5817ba",
+   "id": "68c55b2b76363a8367bd5fe1",
+   "name": "DynaSage",
+   "type": "page",
+   "paused": false,
+   "choices": [
+    {
+     "id": "68c55b2b76363a8367bd5fe1",
+     "name": "DynaSage"
+    }
+   ],
+   "draft": {
+    "ok": true,
+    "at": "2026-12-30T10:03:57Z"
+   }
+  },
+  "x": {
+   "ok": true,
+   "at": "2026-12-30T10:03:54Z",
+   "org": "65e35939948cdcf4fb676191",
+   "id": "65e359568c1abf9aa2a698e8",
+   "name": "dyna_sage",
+   "type": "profile",
+   "paused": false,
+   "choices": [
+    {
+     "id": "65e359568c1abf9aa2a698e8",
+     "name": "dyna_sage"
+    }
+   ],
+   "draft": {
+    "ok": true,
+    "at": "2026-12-30T10:03:56Z"
+   }
+  },
+  "instagram": {
+   "ok": true,
+   "at": "2026-12-30T10:03:57Z",
+   "org": "679bf3768522000d9701178a",
+   "id": "6b26a3edb77058c040258020",
+   "name": "thedynasage",
+   "type": "business",
+   "paused": false,
+   "choices": [
+    {
+     "id": "6b26a3edb77058c040258020",
+     "name": "thedynasage"
+    }
+   ],
+   "draft": {
+    "ok": true,
+    "at": "2026-12-30T10:03:58Z"
+   }
+  },
+  "threads": {
+   "ok": true,
+   "at": "2026-12-30T10:03:52Z",
+   "org": "66b58f7f88167189f1afe82e",
+   "id": "67961b5ba31978b79c9c974d",
+   "name": "thedynasage",
+   "type": "profile",
+   "paused": false,
+   "choices": [
+    {
+     "id": "67961b5ba31978b79c9c974d",
+     "name": "thedynasage"
+    }
+   ],
+   "draft": {
+    "ok": true,
+    "at": "2026-12-30T10:03:54Z"
+   }
+  }
+ },
+ "checked": "2026-12-30T10:03:58Z"
+}
