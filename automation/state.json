@@ -3310,38 +3310,55 @@
    "ai": "gemini",
    "title": "Obsidian 1.16 brings native mobile interface, date pickers, formatting keyboard, and more",
    "pillar": "tools"
+  },
+  "https://www.hindustantimes.com/technology/i-would-not-rush-into-a-laptop-purchase-before-checking-these-year-end-deals-101798527500873.html": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.gizbot.com/artificial-intelligence/google-gemini-may-soon-work-without-internet-130757.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/google-says-hacker-accessed-code-from-two-ai-models/article71871462.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/btop-is-the-modern-replacement-for-top-and-its-better-than-task-manager/": {
+   "day": "2026-12-30",
+   "skipped": "ai: The tool btop is a command line interface program that runs in a terminal, and the pillar rules require skipping tools that need a command line to ins",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-30",
-   "n": 5,
+   "n": 6,
    "until": 1798436239,
-   "last": 1798608724.0255957
+   "last": 1798614093.9291992
   },
   "gemini#2": {
    "day": "2026-12-30",
-   "n": 5,
+   "n": 6,
    "until": 1798528019,
-   "last": 1798608728.565231
+   "last": 1798614096.6380494
   },
   "gemini#3": {
    "day": "2026-12-30",
-   "n": 4,
+   "n": 5,
    "until": 1798281385,
-   "last": 1798608709.4274006
+   "last": 1798614084.5436683
   },
   "gemini#4": {
    "day": "2026-12-30",
-   "n": 4,
+   "n": 5,
    "until": 1798598182,
-   "last": 1798608715.9082456
+   "last": 1798614085.3952663
   },
   "gemini#5": {
    "day": "2026-12-30",
-   "n": 4,
+   "n": 5,
    "until": 1798598183,
-   "last": 1798608721.4016118
+   "last": 1798614087.9098685
   }
  },
  "screen": {
@@ -3422,12 +3439,6 @@
    8,
    "2026-12-29",
    "Chromecast Audio"
-  ],
-  "https://www.howtogeek.com/btop-is-the-modern-replacement-for-top-and-its-better-than-task-manager/": [
-   "tools",
-   7,
-   "2026-12-30",
-   "btop"
   ]
  },
  "slots": {
@@ -3455,12 +3466,13 @@
   "2026-12-30": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
   "day": "2026-12-30",
-  "n": 11
+  "n": 14
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
