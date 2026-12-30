@@ -3277,38 +3277,71 @@
    "ai": "gemini",
    "title": "YouTube Might Doxx You When You Share Links, but You Can Stop It",
    "pillar": "tools"
+  },
+  "https://www.gizbot.com/gaming/news/these-games-are-leaving-playstation-plus-catalog-soon-last-chance-to-play-130755.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/us-regulator-expands-tesla-door-handle-probe-to-37-million-vehicles/article71871211.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/ive-controlled-my-android-phone-from-my-laptop-for-weeks-now-its-hard-to-go-back/": {
+   "day": "2026-12-30",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
+  },
+  "https://www.howtogeek.com/inkscape-is-free-illustrator-alternative-id-recommend-to-every-beginner/": {
+   "day": "2026-12-30",
+   "skipped": "github inkscape/inkscape: no license",
+   "pillar": "tools"
+  },
+  "https://alternativeto.net/news/2026/12/obsidian-1-16-brings-native-mobile-interface-date-pickers-formatting-keyboard-and-more/": {
+   "day": "2026-12-30",
+   "file": "content/posts/2026/12/obsidian-1-16-update-brings-native.html",
+   "ai": "gemini",
+   "title": "Obsidian 1.16 brings native mobile interface, date pickers, formatting keyboard, and more",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-30",
-   "n": 3,
+   "n": 5,
    "until": 1798436239,
-   "last": 1798603317.0569513
+   "last": 1798608724.0255957
   },
   "gemini#2": {
    "day": "2026-12-30",
-   "n": 2,
+   "n": 5,
    "until": 1798528019,
-   "last": 1798603288.3654807
+   "last": 1798608728.565231
   },
   "gemini#3": {
    "day": "2026-12-30",
-   "n": 2,
+   "n": 4,
    "until": 1798281385,
-   "last": 1798603290.5095706
+   "last": 1798608709.4274006
   },
   "gemini#4": {
    "day": "2026-12-30",
-   "n": 2,
+   "n": 4,
    "until": 1798598182,
-   "last": 1798603302.6281717
+   "last": 1798608715.9082456
   },
   "gemini#5": {
    "day": "2026-12-30",
-   "n": 2,
+   "n": 4,
    "until": 1798598183,
-   "last": 1798603313.210614
+   "last": 1798608721.4016118
   }
  },
  "screen": {
@@ -3390,29 +3423,11 @@
    "2026-12-29",
    "Chromecast Audio"
   ],
-  "https://alternativeto.net/news/2026/12/obsidian-1-16-brings-native-mobile-interface-date-pickers-formatting-keyboard-and-more/": [
-   "tools",
-   7,
-   "2026-12-30",
-   "Obsidian"
-  ],
-  "https://www.androidpolice.com/ive-controlled-my-android-phone-from-my-laptop-for-weeks-now-its-hard-to-go-back/": [
-   "tools",
-   8,
-   "2026-12-30",
-   "Android"
-  ],
   "https://www.howtogeek.com/btop-is-the-modern-replacement-for-top-and-its-better-than-task-manager/": [
    "tools",
    7,
    "2026-12-30",
    "btop"
-  ],
-  "https://www.howtogeek.com/inkscape-is-free-illustrator-alternative-id-recommend-to-every-beginner/": [
-   "tools",
-   8,
-   "2026-12-30",
-   "Inkscape"
   ]
  },
  "slots": {
@@ -3439,12 +3454,13 @@
   ],
   "2026-12-30": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
   "day": "2026-12-30",
-  "n": 5
+  "n": 11
  },
  "posted_repos": [
   "HeliBorg/HeliBoard"
