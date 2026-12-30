@@ -3327,6 +3327,62 @@
    "day": "2026-12-30",
    "skipped": "ai: The tool btop is a command line interface program that runs in a terminal, and the pillar rules require skipping tools that need a command line to ins",
    "pillar": "tools"
+  },
+  "https://www.hindustantimes.com/technology/5-tablet-deals-on-amazon-that-could-be-worth-checking-out-before-the-year-end-sale-wraps-up-101798542557387.html": {
+   "day": "2026-12-30",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/": {
+   "day": "2026-12-30",
+   "skipped": "never: \\bcrypto(currency)?\\b"
+  },
+  "https://www.gizbot.com/gaming/news/free-fire-max-redeem-codes-for-december-30-2026-are-sakura-and-hip-hop-elite-passes-coming-back-130761.html": {
+   "day": "2026-12-30",
+   "skipped": "never: \\bredeem codes?\\b"
+  },
+  "https://www.androidpolice.com/google-preparing-android-for-security-threat-thats-years-away/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17578671/linux-distros-2026": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/gitea-29-released-with-merge-queues-code-suggestions-actions-oidc-and-150-security-fixes/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3317443/set-up-office-on-a-parents-pc-for-24-97-with-no-account-to-manage.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/government-issues-fresh-warning-for-iphone-users-in-india-check-if-your-phone-is-affected-130775.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871925.ece": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/news/whatsapp-user-verification-india-meity-online-safety-paper-aadhaar-explained-130767.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/iphone-18-iphone-18e-and-iphone-air-2-launch-may-be-closer-than-you-think-130759.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/2026-in-pictures-trend-how-to-make-zoom-out-reel-instagram-without-capcut-130765.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/deal-of-the-day/pixel-11-price-hike-january-1-512gb-flipkart-rs-94999-which-model-to-buy-130763.html": {
+   "day": "2026-12-30",
+   "skipped": "off-topic"
   }
  },
  "usage": {
@@ -3344,15 +3400,15 @@
   },
   "gemini#3": {
    "day": "2026-12-30",
-   "n": 5,
-   "until": 1798281385,
-   "last": 1798614084.5436683
+   "n": 6,
+   "until": 1798625192,
+   "last": 1798624892.1257977
   },
   "gemini#4": {
    "day": "2026-12-30",
-   "n": 5,
+   "n": 6,
    "until": 1798598182,
-   "last": 1798614085.3952663
+   "last": 1798624892.5990303
   },
   "gemini#5": {
    "day": "2026-12-30",
@@ -3467,7 +3523,8 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
