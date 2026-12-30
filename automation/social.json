@@ -1,0 +1,20 @@
+{
+ "accounts": {
+  "facebook": {
+   "ok": true,
+   "at": "2026-12-30T05:38:06Z",
+   "org": "67fb7efe5aef1b04ce5817ba",
+   "id": "68c55b2b76363a8367bd5fe1",
+   "name": "DynaSage",
+   "type": "page",
+   "paused": false,
+   "choices": [
+    {
+     "id": "68c55b2b76363a8367bd5fe1",
+     "name": "DynaSage"
+    }
+   ]
+  }
+ },
+ "checked": "2026-12-30T05:38:06Z"
+}
