@@ -2,7 +2,7 @@
  "accounts": {
   "facebook": {
    "ok": true,
-   "at": "2026-12-30T05:41:10Z",
+   "at": "2026-12-30T05:42:35Z",
    "org": "67fb7efe5aef1b04ce5817ba",
    "id": "68c55b2b76363a8367bd5fe1",
    "name": "DynaSage",
@@ -17,7 +17,7 @@
   },
   "x": {
    "ok": true,
-   "at": "2026-12-30T05:41:09Z",
+   "at": "2026-12-30T05:42:35Z",
    "org": "65e35939948cdcf4fb676191",
    "id": "65e359568c1abf9aa2a698e8",
    "name": "dyna_sage",
@@ -29,7 +29,22 @@
      "name": "dyna_sage"
     }
    ]
+  },
+  "instagram": {
+   "ok": true,
+   "at": "2026-12-30T05:42:35Z",
+   "org": "679bf3768522000d9701178a",
+   "id": "6b26a3edb77058c040258020",
+   "name": "thedynasage",
+   "type": "business",
+   "paused": false,
+   "choices": [
+    {
+     "id": "6b26a3edb77058c040258020",
+     "name": "thedynasage"
+    }
+   ]
   }
  },
- "checked": "2026-12-30T05:41:10Z"
+ "checked": "2026-12-30T05:42:36Z"
 }
