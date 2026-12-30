@@ -399,7 +399,7 @@
         "channel": ""
       },
       "x": {
-        "on": true,
+        "on": false,
         "since": "2026-12-30T05:46:01Z",
         "caption": "short",
         "link": true,
