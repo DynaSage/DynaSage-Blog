@@ -3925,38 +3925,178 @@
    "ai": "gemini",
    "title": "Zoho reports data breach, says customer passwords not exposed",
    "pillar": "alerts"
+  },
+  "https://www.pcworld.com/article/3317513/get-claude-chatgpt-and-more-for-life-for-64-97.html": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\bfor life\\b"
+  },
+  "https://www.androidpolice.com/chatgpt-beats-gemini-at-its-own-game-on-android/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17579237/linux-predictions-2026-came-true": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/reviews/ninja-creami-review-india-130803.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/australias-woolworths-reveals-massive-sales-hit-after-cyberattack/article71876068.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/infopark-retains-crisil-astable-rating-for-fourth-consecutive-year/article71876096.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/apps/whatsapp-groups-may-soon-ask-you-questions-before-letting-you-in-heres-how-it-may-work-130799.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/india-it-companies-face-weak-demand-flat-growth-in-december-quarter/article71875712.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/nothing-phone-4c-vs-phone-3a-lite-which-one-should-you-buy-check-price-display-and-specs-130793.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/rbis-proactive-warnings-put-banks-on-alert-as-ai-driven-cyberattacks-test-resilience/article71865573.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/fix-liability-for-ai-harm-experts-tell-centre/article71865768.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/iimk-live-launches-accelerator-programme-to-connect-startups-with-over-50-investors/article71865233.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/it-min-meets-meta-over-arbitrary-fb-instagram-takedowns-asks-co-to-fix-its-systems-sources/article71864937.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/the-great-split-how-ai-silent-layoffs-reshaped-indias-2026-job-market/article71864369.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/government-has-highest-priority-to-cybersecurity-across-sectors-meity/article71864592.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/vodafone-says-it-was-hit-by-cyberattack-before-christmas/article71864514.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/apple-flaw-being-actively-exploited-says-cert-in-second-high-severity-alert-in-a-week/article71864472.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/singapore-prosecutors-charge-megaspeed-in-case-linked-to-nvidia-chips/article71863906.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-progress-must-be-judged-by-real-world-impact-not-model-benchmarks-satya-nadella/article71863845.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/trump-says-he-wont-sign-chips-export-control-bill-but-it-will-become-law-without-him/article71863810.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/we-are-working-to-support-at-least-two-players-to-build-one-trillion-parameter-ai-models-meity-secretary/article71861711.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026/article71861529.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-powered-hack-hits-over-50-chinese-payment-firms/article71861368.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/amazon-google-infosys-get-most-h-1b-visa-approvals-in-fy-2026-nfap/article71861298.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/news/national/bescom-reports-lockbit-ransomware-attack-on-application-server/article71861292.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/news/interoperability-could-level-messaging-app-competition-say-global-industry-players/article71859339.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/centre-summons-meta-on-monday-to-discuss-on-takedown-notices/article71859004.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-pushes-global-2026-venture-capital-mega-rounds-to-record-410-billion-sp-global/article71859019.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/money-and-banking/banks-face-race-to-build-ai-powered-interfaces-as-57-of-customers-open-to-third-party-financial-agents-mckinsey/article71858955.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/mapmyindia-accuses-whatsapp-of-preference-to-google-apple-maps/article71858650.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-still-miss-my-chromecast-audio-so-i-replaced-it-with-an-open-source-alternative/": {
+   "day": "2026-12-31",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
+  },
+  "https://www.androidpolice.com/android-file-picker-preview/": {
+   "day": "2026-12-31",
+   "file": "content/posts/2026/12/android-file-picker-preview-feature.html",
+   "ai": "gemini",
+   "title": "Android finally previews files without switching apps",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-31",
-   "n": 5,
-   "until": 1798436239,
-   "last": 1798700531.1565218
+   "n": 7,
+   "until": 1798711645,
+   "last": 1798711343.1870804
   },
   "gemini#2": {
    "day": "2026-12-31",
-   "n": 5,
+   "n": 8,
    "until": 1798528019,
-   "last": 1798700535.1624255
+   "last": 1798711353.5026073
   },
   "gemini#3": {
    "day": "2026-12-31",
-   "n": 4,
+   "n": 7,
    "until": 1798684586,
-   "last": 1798695088.9039044
+   "last": 1798711347.638225
   },
   "gemini#4": {
    "day": "2026-12-31",
-   "n": 4,
-   "until": 1798598182,
-   "last": 1798700496.1207342
+   "n": 6,
+   "until": 1798711631,
+   "last": 1798711330.2259374
   },
   "gemini#5": {
    "day": "2026-12-31",
-   "n": 4,
+   "n": 7,
    "until": 1798598183,
-   "last": 1798700526.8703642
+   "last": 1798711352.0299468
   }
  },
  "screen": {
@@ -4051,19 +4191,6 @@
     "categories": []
    }
   ],
-  "https://www.androidpolice.com/android-file-picker-preview/": [
-   "tools",
-   8,
-   "2026-12-29",
-   "Android",
-   {
-    "feed": "https://www.androidpolice.com/feed/",
-    "title": "Android finally previews files without switching apps",
-    "image": "https://static0.anpoimages.com/wordpress/wp-content/uploads/2025/01/android-bugdroid-bush-16-9jpg.jpg?w=1600&h=900&fit=crop",
-    "published": "2026-12-28T17:28:02+00:00",
-    "categories": []
-   }
-  ],
   "https://www.howtogeek.com/stop-digging-through-windows-11-settings-use-these-run-commands-instead/": [
    "tools",
    7,
@@ -4074,19 +4201,6 @@
     "title": "Stop digging through Windows 11 settings, use these 20 Run commands instead",
     "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/pxl_20261225_114319305-2.avif?w=1600&h=900&fit=crop",
     "published": "2026-12-28T21:01:20+00:00",
-    "categories": []
-   }
-  ],
-  "https://www.androidpolice.com/i-still-miss-my-chromecast-audio-so-i-replaced-it-with-an-open-source-alternative/": [
-   "tools",
-   8,
-   "2026-12-29",
-   "Chromecast Audio",
-   {
-    "feed": "https://www.androidpolice.com/feed/",
-    "title": "I still miss my Chromecast Audio, so I replaced it with an open source alternative",
-    "image": "https://static0.anpoimages.com/wordpress/wp-content/uploads/wm/2026/12/home-assistant-connext-aux-2-front-controls.jpeg?w=1600&h=900&fit=crop",
-    "published": "2026-12-28T16:00:10+00:00",
     "categories": []
    }
   ],
@@ -4164,6 +4278,19 @@
      "Money & Banking"
     ]
    }
+  ],
+  "https://www.gizbot.com/artificial-intelligence/government-employees-asked-to-keep-confidential-files-away-from-ai-chatbots-like-chatgpt-and-claude-130797.html": [
+   "alerts",
+   7,
+   "2026-12-31",
+   "ChatGPT",
+   {
+    "feed": "https://www.gizbot.com/rss/gizbot-fb.xml",
+    "title": "Government Employees Asked To Keep Confidential Files Away From AI Chatbots Like ChatGPT And Claude: Here's Why",
+    "image": "",
+    "published": "2026-12-31T13:25:09+05:30",
+    "categories": []
+   }
   ]
  },
  "slots": {
@@ -4192,12 +4319,13 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
   "day": "2026-12-31",
-  "n": 10
+  "n": 16
  },
  "posted_repos": [
   "HeliBorg/HeliBoard",
