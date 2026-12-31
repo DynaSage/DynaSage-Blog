@@ -1,22 +1,48 @@
-// This blog had a PWA offline page registered years ago (back when it still used the "DopeSatan"
-// branding, before the DynaSage theme). That old service worker is still installed in some
-// visitors' browsers and keeps serving its stale cached /offline.html on any network hiccup —
-// an old blue page with a "Retry" link to the old domain, dopesatan.in. It could never update
-// itself, because its precache list included /offline.html, which no longer exists, so every
-// install attempt failed and the browser kept the years-old version forever.
+// The offline page: when a page can't be loaded, readers see /offline.html instead of the browser's error.
+// Nothing else is saved. Pages always come from the network, so nobody gets stuck on an old version.
 //
-// This file replaces it with a no-op "kill switch": any browser still running the old worker
-// will fetch this (new bytes = triggers an update), install it, then immediately unregister
-// itself, clear every cache this origin owns, and reload any open tab. After that, the site is
-// no longer controlled by any service worker and loads normally, like any other page.
-self.addEventListener('install', () => self.skipWaiting());
+// layouts/baseof.html loads this file as /serviceworker.js?v=<hash of offline.html>, so a changed offline page
+// is saved again by itself. FILES must match what offline.html uses.
+//
+// Keep this file's name and place. Years ago (as "DopeSatan") the blog had a worker here that showed an old
+// blue page linking to dopesatan.in. Browsers that still have it look for updates at this address: this file
+// replaces it, deletes what it saved and reloads the tabs it controlled.
+const CACHE = 'offline-' + (new URL(self.location).searchParams.get('v') || '0');
+const PAGE = '/offline.html';
+const FILES = [PAGE, '/brand/android-icon-192x192.png?offline', '/fonts/google-sans-latin-normal.woff2?offline'];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.map((k) => caches.delete(k)));
-    await self.registration.unregister();
-    const clientList = await self.clients.matchAll({ type: 'window' });
-    clientList.forEach((client) => client.navigate(client.url));
+    const old = (await caches.keys()).filter((k) => k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    // the browser asks for the page while this worker is still starting: no delay for readers
+    if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();
+    await self.clients.claim();
+    if (old.some((k) => !k.startsWith('offline-'))) {
+      const tabs = await self.clients.matchAll({ type: 'window' });
+      tabs.forEach((tab) => tab.navigate(tab.url).catch(() => {}));
+    }
   })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.mode === 'navigate' && request.destination === 'document') {
+    event.respondWith((async () => {
+      try {
+        return (await event.preloadResponse) || (await fetch(request));
+      } catch (e) {
+        return (await caches.match(PAGE)) || Response.error();
+      }
+    })());
+  } else if (url.search === '?offline' && FILES.includes(url.pathname + url.search)) {
+    event.respondWith(caches.match(url.pathname + url.search).then((r) => r || fetch(request)));
+  }
 });

@@ -3,47 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#1ABC9C">
 <title>You're offline — DynaSage.</title>
+<!-- Shown by /serviceworker.js when a page can't be loaded. It has to work without a connection: only the
+     two files with ?offline are used, and the worker saves them together with this page (FILES in there). -->
 <style>
-  /* Matches the live site's dark theme (static/css/skin.css: .dark-mode background #1e1e1e,
-     secondary surface #2d2d30, accent #1ABC9C, light text #fefefe). Self-contained: no
-     external fonts, images or scripts, since this page must render with no network. */
-  /* Google Sans, if the browser has it cached from the site; otherwise the system font */
-  @font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(/fonts/google-sans-latin-normal.woff2) format("woff2")}
-  html,body{height:100%;margin:0}
+  @font-face{font-family:"Google Sans";font-weight:400 700;font-display:swap;src:url(/fonts/google-sans-latin-normal.woff2?offline) format("woff2")}
+  :root{--bg:#fafafc;--title:#161617;--text:#48525c;--line:#989b9f}
+  .dark{--bg:#1e1e1e;--title:#fefefe;--text:#989b9f;--line:#767676;color-scheme:dark}
+  html{height:100%;background:var(--bg)}
   body{
-    display:flex;align-items:center;justify-content:center;
-    background:#1e1e1e;color:#fefefe;
-    font-family:"Google Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    text-align:center;padding:24px;box-sizing:border-box;
+    display:flex;min-height:100%;margin:0;padding:24px;box-sizing:border-box;
+    color:var(--text);text-align:center;-webkit-font-smoothing:antialiased;
+    font:400 15px/1.6 "Google Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   }
-  .card{max-width:420px}
-  .logo{font-size:1.4rem;font-weight:700;margin-bottom:28px}
-  .logo .dot{color:#1ABC9C}
-  .icon{width:64px;height:64px;margin:0 auto 20px;opacity:.85}
-  h1{font-size:1.3rem;margin:0 0 10px;font-weight:700}
-  p{color:#989b9f;line-height:1.5;margin:0 0 26px}
-  button{
-    font:inherit;font-weight:500;font-size:.95rem;letter-spacing:.1px;
-    background:#1ABC9C;color:#161617;border:0;border-radius:20px;
-    padding:10px 24px;min-height:40px;cursor:pointer;
+  main{max-width:400px;margin:auto}
+  .logo{display:block;width:96px;height:96px;margin:0 auto 32px}
+  h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;font-size:24px;line-height:1.3;font-weight:600;color:var(--title)}
+  h1 svg{flex:none;width:30px;height:30px;fill:#1ABC9C}
+  p{margin:0 0 28px}
+  .buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .buttons > *{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:130px;min-height:44px;padding:0 22px;
+    box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:none;color:var(--title);
+    font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;
   }
-  button:hover{background:#17a98c}
-  a{display:block;margin-top:16px;color:#1ABC9C;text-decoration:none;font-size:.9rem}
-  a:hover{text-decoration:underline}
+  .buttons button{border-color:#1ABC9C;background:#1ABC9C;color:#fefefe}
+  .buttons svg{width:20px;height:20px;fill:currentColor}
+  .buttons > :focus-visible{outline:2px solid #1ABC9C;outline-offset:3px}
 </style>
+<script>
+  // as on the site: dark, unless the reader chose light (stored as "darkmode")
+  try{var light=localStorage.getItem('mode')==='darkmode'}catch(e){}
+  if(!light)document.documentElement.className='dark';
+</script>
 </head>
 <body>
-<div class="card">
-  <div class="logo">DynaSage<span class="dot">.</span></div>
-  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1ABC9C" stroke-width="1.5">
-    <path d="M12 18h.01M8.5 14.5a5 5 0 0 1 7 0M5.5 11.5a9 9 0 0 1 13 0M2.5 8.5a13 13 0 0 1 19 0" stroke-linecap="round"/>
-  </svg>
-  <h1>You're offline</h1>
-  <p>This page couldn't load because there's no internet connection. Check your connection and try again.</p>
-  <button onclick="location.reload()">Retry</button>
-  <a href="/">Go to the homepage</a>
-</div>
+<main>
+  <img class="logo" src="/brand/android-icon-192x192.png?offline" alt="DynaSage" width="96" height="96">
+  <h1><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M260-180q-83.92 0-141.96-58.04Q60-296.08 60-380q0-75.08 48.27-130.46 48.27-55.39 118.65-65.85 1.85-11.46 7.16-26.27 5.31-14.8 11.77-27.27L106.31-769.39q-8.31-8.3-8.5-20.88-.19-12.58 8.5-21.27t21.08-8.69q12.38 0 21.07 8.69l677.69 677.69q8.31 8.31 8.81 20.58.5 12.27-8.89 21.66-8.61 8.61-20.68 8.92-12.08.3-21.39-8.39L695.23-180H260Zm0-60h374.46L291.69-582.77q-5.46 13.69-8.57 29.85Q280-536.77 280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41Zm202.69-171.77Zm387.46 187.92L806.77-266q16.23-14.38 24.73-32.77Q840-317.15 840-340q0-42-29-71t-71-29h-60v-80q0-83-58.5-141.5T480-720q-27 0-52 6.5T380-693l-43.38-43.77q35-22.46 69.5-32.84Q440.62-780 480-780q108.64 0 184.32 75.68Q740-628.64 740-520v20h12.31q63.23 4.92 105.46 50.85Q900-403.23 900-340q0 33.23-12.5 62.88-12.5 29.66-37.35 53.27ZM593.38-479Z"/></svg><span id="title">You're offline</span></h1>
+  <p id="text">There's no internet connection. This page opens by itself as soon as you're back online.</p>
+  <div class="buttons">
+    <button type="button" onclick="location.reload()"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M481.54-180q-125.63 0-212.81-87.17-87.19-87.17-87.19-212.77 0-125.6 87.19-212.83Q355.91-780 481.54-780q70.15 0 132.77 31.19 62.61 31.2 104.15 88.04V-750q0-12.75 8.63-21.37 8.63-8.63 21.38-8.63 12.76 0 21.37 8.63 8.62 8.62 8.62 21.37v178.46q0 15.37-10.39 25.76-10.4 10.39-25.76 10.39H563.85q-12.75 0-21.38-8.62-8.62-8.63-8.62-21.39 0-12.75 8.62-21.37 8.63-8.61 21.38-8.61h128q-31.62-57.93-87.7-91.27Q548.08-720 481.54-720q-100 0-170 70t-70 170q0 100 70 170t170 70q69.73 0 127.67-36.62 57.94-36.61 87.79-97.69 5.69-10.92 16.73-15.27 11.04-4.34 22.5-.5 12.23 3.85 17.12 16 4.88 12.16-.81 23.08-37.16 77.69-109.7 124.34Q570.3-180 481.54-180Z"/></svg>Retry</button>
+    <a href="/">Homepage</a>
+  </div>
+</main>
+<script>
+  if(navigator.onLine){   // connected as far as the browser knows (a VPN also counts), but the site didn't answer
+    document.title="Can't reach DynaSage.";
+    document.getElementById('title').textContent="Can't reach DynaSage";
+    document.getElementById('text').textContent="This page didn't load. Check your connection, or try again in a moment.";
+  }
+  addEventListener('online',function(){location.reload()});
+</script>
 </body>
 </html>

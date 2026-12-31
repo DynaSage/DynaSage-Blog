@@ -17,15 +17,6 @@ document.onmouseup=new Function ("return false");
 </div>
 <script src='/js/theme/fb-chat.js?v=ffcacf73'></script>
 <amp-install-serviceworker data-iframe-src='/offline.html' layout='nodisplay' src='/serviceworker.js'></amp-install-serviceworker>
-<script type='text/javascript'>
-  //
-  if('serviceWorker' in navigator) {
-    navigator.serviceWorker
-               .register('/serviceworker.js')
-                          .then(function() { console.log("Service Worker Registered"); });
-                          }
-  // 
-  </script>
 <script type='text/javascript'>$(window).load(function(){$("#loader").fadeOut();
 $("#preloader").delay(350).fadeOut("slow");$("body").delay(350).css({overflow:"visible"})});
 </script>

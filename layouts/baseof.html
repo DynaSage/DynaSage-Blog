@@ -74,5 +74,8 @@
 {{- end }}
 {{ block "scripts" (dict "p" . "v" $v) }}{{ end }}
 {{- end }}
+{{- if hugo.IsProduction }}
+<script>'serviceWorker' in navigator&&addEventListener('load',function(){navigator.serviceWorker.register('/serviceworker.js?v={{ substr (readFile "static/offline.html" | md5) 0 8 }}').catch(function(){})})</script>
+{{- end }}
 </body>
 </html>
