@@ -252,6 +252,7 @@ async function automationView() {
       ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, lead picture, tools and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${rulesOpen ? '' : ' hidden'}>
       <div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
+      <div class="sr" data-a="looks"><div class="txt"><div class="k">Quiet check (IST)</div><div class="v">${(c.look_times || []).length ? esc(c.look_times.join(' · ')) + ': reads and scores new stories, posts nothing' : 'Off'}</div></div></div>
       <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%`).join(' · '))}${P.alerts && P.alerts.max_per_day ? esc(`, at most ${P.alerts.max_per_day} alert a day`) : ''}</div></div></div>
       <div class="sr" data-a="pillar"><div class="txt"><div class="k">What each kind of post covers</div><div class="v">${esc(PK.map(k => `${pName(k)} (${P[k].label || k})`).join(' · '))}: topics, image tag and how each is written</div></div></div>
       <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>
@@ -316,9 +317,13 @@ async function automationView() {
     if (a === 'enabled') { $('#a-enabled').checked = !$('#a-enabled').checked; $('#a-enabled').onchange({ target: $('#a-enabled') }); }
     if (a === 'mode') { const v = await choiceDialog('New posts', [['review', 'Save as drafts for review'], ['publish', 'Publish automatically']], c.mode || 'review'); if (v) { c.mode = v; saveConf('mode ' + v); } }
     if (a === 'cap') { const v = await textDialog('Posts per day (maximum)', String(c.daily_cap), { type: 'number' }); if (v != null && parseInt(v, 10) >= 0) { c.daily_cap = parseInt(v, 10); saveConf('daily cap ' + v); } }
+    const timesOk = x => (x.split(',').map(t => t.trim()).filter(Boolean).every(t => /^([01]?\d|2[0-3]):[0-5]\d$/.test(t)) ? '' : 'Use 24-hour times like 08:00, 15:30'),
+      timesOf = v => [...new Set(v.split(',').map(t => t.trim()).filter(Boolean).map(t => t.padStart(5, '0')))].sort();
+    if (a === 'looks') { const v = await textDialog('Quiet check (IST)', (c.look_times || []).join(', '), { ph: '22:00', intro: 'At these times (24-hour, separated by commas) the automation only reads the feeds and remembers the good stories. Nothing is posted. Some feeds let a story go after 10 hours, so without an evening check many are never seen. Leave empty to turn it off.', validate: timesOk });
+      if (v != null) { c.look_times = timesOf(v); saveConf('quiet check ' + (c.look_times.join(' ') || 'off')); } }
     if (a === 'times') { const v = await textDialog('Posting times (IST)', (c.post_times || []).join(', '), { ph: '08:00, 12:30, 18:00', intro: 'One post at each time, in India time (24-hour, separated by commas). A time stays due for 2½ hours, so a late or failed run still posts.',
-      validate: x => x.split(',').map(t => t.trim()).filter(Boolean).every(t => /^([01]?\d|2[0-3]):[0-5]\d$/.test(t)) ? '' : 'Use 24-hour times like 08:00, 15:30' });
-      if (v != null) { c.post_times = [...new Set(v.split(',').map(t => t.trim()).filter(Boolean).map(t => t.padStart(5, '0')))].sort(); saveConf('posting times ' + c.post_times.join(' ')); } }
+      validate: timesOk });
+      if (v != null) { c.post_times = timesOf(v); saveConf('posting times ' + c.post_times.join(' ')); } }
     if (a === 'mix') { let out = null;
       const ok = await dialog({ title: 'Content mix', body: '<p class="dtxt">Share of posts for each kind, in percent (adds up to 100). Each slot goes to the kind furthest behind its share over the last 20 posts.</p>'
         + PK.map(k => mfHTML('mx-' + k, pName(k) + ' (%)', String(P[k].share || 0), { type: 'number' })).join('')

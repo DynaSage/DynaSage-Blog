@@ -2,7 +2,9 @@
 """RSS -> AI rewrite -> Hugo post. Replaces the Make.com scenario.
 
 Runs in GitHub Actions (.github/workflows/automation.yml) every 15 minutes, but posts only at the
-posting times in config.json (post_times, IST). Standard library (+ Pillow for the artwork).
+posting times in config.json (post_times, IST). At the look_times it does steps 1 to 3 and posts
+nothing: stories that would leave their feed before the next posting time are found and remembered.
+Standard library (+ Pillow for the artwork).
   1. Read automation/config.json (editable from the admin panel)
   2. Fetch enabled feeds, skip items already in automation/state.json (dedupe by link/guid).
      A feed that cannot be read is only noted (skipped_feeds); the run fails if none can be
@@ -267,15 +269,18 @@ def parse_feed(raw):
 
 
 # ----------------------------------------------------------------------------- schedule
-def due_slot(cfg, now, state):
+def due_slot(cfg, now, state, name="post_times"):
     """The posting time (IST "HH:MM" from config post_times) that is due now and not done yet
     today, or None. A slot stays due for 150 minutes, so a late or failed check still posts;
     after that it is let go (no burst of catch-up posts in the evening). Without post_times the
-    old behaviour stays: a run every 3 hours."""
-    times = [t for t in cfg.get("post_times") or [] if re.fullmatch(r"\d{1,2}:\d{2}", str(t))]
+    old behaviour stays: a run every 3 hours. The same for look_times, the times to look for
+    stories without posting (none = off; only with pillars, the old news mode remembers nothing)."""
+    times = [t for t in cfg.get(name) or [] if re.fullmatch(r"\d{1,2}:\d{2}", str(t))]
+    if name == "look_times" and not pillars(cfg):
+        return None
     nowi = now.astimezone(IST)
     if not times:
-        return "legacy" if nowi.hour % 3 == 0 and nowi.minute < 15 else None
+        return "legacy" if name == "post_times" and nowi.hour % 3 == 0 and nowi.minute < 15 else None
     done = state.get("slots", {}).get(nowi.date().isoformat(), [])
     for t in sorted(times, key=lambda x: [int(n) for n in x.split(":")], reverse=True):
         h, m = (int(n) for n in t.split(":"))
@@ -297,6 +302,7 @@ def mark_slot(state, now, slot):
 # ----------------------------------------------------------------------------- pillars
 MAX_TRIES = 4  # rewrite calls per posting time at most (the AI may skip stories it finds unfit)
 MAX_PICTURES = 8  # stories whose pictures are checked per posting time at most
+LOOK_BATCHES = 4  # AI calls (of screen_max stories each) to sort what a look finds, at most
 PILLAR_NAMES = {"tools": "Free tools and tips", "ai": "Free AI tools", "alerts": "Security alerts"}
 
 
@@ -1571,7 +1577,7 @@ def main():
     run_now = os.environ.get("RUN_NOW") == "true"
     if "--due" in sys.argv:
         # Cheap check for the workflow, which runs every 15 minutes: is a posting time due?
-        due = bool(cfg.get("enabled")) and due_slot(cfg, now, state) is not None
+        due = bool(cfg.get("enabled")) and bool(due_slot(cfg, now, state) or due_slot(cfg, now, state, "look_times"))
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a") as f:
@@ -1586,6 +1592,8 @@ def main():
         return
     force = os.environ.get("FORCE_RUN") == "true"
     slot = None if run_now or force else due_slot(cfg, now, state)
+    look = not (run_now or force or slot) and due_slot(cfg, now, state, "look_times")  # read and sort, post nothing
+    slot = slot or look or None
     if not (run_now or force or slot):
         print("No posting time is due")
         return
@@ -1623,6 +1631,8 @@ def main():
         on = pillars(cfg)
         done_today = sum(1 for v in state["processed"].values() if v.get("day") == today and v.get("file"))
         budget = min(int(cfg.get("daily_cap", 5)) - done_today, 1 if on else int(cfg.get("max_per_run", 2)))
+        if look:  # nothing is posted, so the day's maximum does not matter
+            budget = 1
         cutoff = now - timedelta(days=int(cfg.get("max_age_days", 7)))
         dup_thresh = float(cfg.get("dup_similarity", 0.5))
         recent_cut = (now.astimezone(IST).date() - timedelta(days=int(cfg.get("dup_window_days", 3)))).isoformat()
@@ -1688,20 +1698,17 @@ def main():
             cache = state.setdefault("screen", {})
             for k in [k for k, v in cache.items() if v[2] < cutoff.date().isoformat()]:
                 del cache[k]
-            fresh = [c for c in cands if c[0] not in cache][:int(cfg.get("screen_max", 40))]
+            size, min_score = max(1, int(cfg.get("screen_max", 40))), int(cfg.get("min_score", 6))
+            fresh = [c for c in cands if c[0] not in cache][:size * (LOOK_BATCHES if look else 1)]
             recent = [v["title"] for v in state["processed"].values() if v.get("file") and v.get("title")]
             try:
-                if fresh:
-                    for k, (pil, score, why, subject) in screen(cfg, state, fresh, recent).items():
+                for n in range(0, len(fresh), size):
+                    for k, (pil, score, why, subject) in screen(cfg, state, fresh[n:n + size], recent).items():
                         if pil:
                             cache[k] = [pil, score, today, subject]
                         else:
                             state["processed"][k] = {"day": today, "skipped": "off-topic"}
-                min_score = int(cfg.get("min_score", 6))
-                for k, feed, item, _ in cands:
-                    if len(cache.get(k, [])) == 4 and cache[k][1] >= min_score:
-                        cache[k].append(story_copy(feed, item))
-                for pillar in pillar_order(cfg, state, today):
+                for pillar in [] if look else pillar_order(cfg, state, today):
                     picks = sorted([c for c in cands if c[0] in cache and cache[c[0]][0] == pillar
                                     and cache[c[0]][1] >= min_score and c[0] not in state["processed"]],
                                    key=lambda c: -cache[c[0]][1])
@@ -1731,11 +1738,17 @@ def main():
                             break
                     if budget <= 0 or run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
                         break
-                if not run["created"]:
+                if look:
+                    good = sum(1 for c in fresh if cache.get(c[0], ["", 0])[1] >= min_score)
+                    run["note"] = "looked for stories only: %d new, %d good enough to keep" % (len(fresh), good)
+                elif not run["created"]:
                     run["note"] = "nothing good enough for this slot"
             except providers.NoProvider as e:  # stories stay queued; the slot is tried again
                 run["errors"].append("no AI provider available, stopping: %s" % e)
                 stalled = True
+            for k, feed, item, _ in cands:  # the good stories still waiting: remembered from now on
+                if len(cache.get(k, [])) == 4 and cache[k][1] >= min_score:
+                    cache[k].append(story_copy(feed, item))
         for key, feed, item, _ in (cands if budget > 0 and not on else []):
             if budget <= 0:
                 break
