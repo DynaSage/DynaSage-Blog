@@ -3745,38 +3745,75 @@
    "ai": "gemini",
    "title": "Steamletter Sends Alerts When Steam, Epic Games Store or GOG Games Become Free to Keep",
    "pillar": "tools"
+  },
+  "https://www.gizbot.com/gaming/news/free-fire-max-redeem-codes-for-december-31-why-you-should-log-in-by-january-7-for-a-free-evo-gun-130795.html": {
+   "day": "2026-12-31",
+   "skipped": "never: \\bredeem codes?\\b"
+  },
+  "https://www.gizbot.com/gaming/news/ghost-of-yotei-is-coming-to-ps-plus-in-january-but-there-is-a-catch-130787.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen/article71875152.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/international/after-weeks-of-speculation-nsa-identifies-vulnerablecryptographic-algorithms/article71875218.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/motorola-razr-27-series-reboot-leak/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/windows-hidden-control-panel-cpl-files-explained/": {
+   "day": "2026-12-31",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-31",
-   "n": 3,
+   "n": 4,
    "until": 1798436239,
-   "last": 1798689702.5291967
+   "last": 1798695083.0440016
   },
   "gemini#2": {
    "day": "2026-12-31",
-   "n": 3,
+   "n": 4,
    "until": 1798528019,
-   "last": 1798689708.3364305
+   "last": 1798695085.4397488
   },
   "gemini#3": {
    "day": "2026-12-31",
-   "n": 2,
+   "n": 4,
    "until": 1798684586,
-   "last": 1798689681.6081753
+   "last": 1798695088.9039044
   },
   "gemini#4": {
    "day": "2026-12-31",
-   "n": 2,
+   "n": 3,
    "until": 1798598182,
-   "last": 1798689685.4289265
+   "last": 1798695067.0745056
   },
   "gemini#5": {
    "day": "2026-12-31",
-   "n": 2,
+   "n": 3,
    "until": 1798598183,
-   "last": 1798689686.5749948
+   "last": 1798695068.8163073
   }
  },
  "screen": {
@@ -3852,12 +3889,6 @@
    8,
    "2026-12-29",
    "Chromecast Audio"
-  ],
-  "https://www.makeuseof.com/windows-hidden-control-panel-cpl-files-explained/": [
-   "tools",
-   8,
-   "2026-12-31",
-   "mmsys.cpl"
   ]
  },
  "slots": {
@@ -3884,12 +3915,13 @@
   ],
   "2026-12-31": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
   "day": "2026-12-31",
-  "n": 5
+  "n": 8
  },
  "posted_repos": [
   "HeliBorg/HeliBoard",
