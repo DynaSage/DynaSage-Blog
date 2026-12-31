@@ -8,6 +8,7 @@ posting times in config.json (post_times, IST). Standard library (+ Pillow for t
      A feed that cannot be read is only noted (skipped_feeds); the run fails if none can be
   3. Pillar mode (config "pillars"): one AI call sorts the new stories into the pillars (free tools
      and tips, free AI tools, security alerts); the pillar furthest behind its share gets the slot.
+     A good story that gets no slot is remembered for max_age_days, also after it left its feed.
      Open-source projects are checked on GitHub (stars, license, activity) before writing.
   4. Rewrite with the AI providers that are on, sharing the work between them (providers.py)
   5. Write content/posts/YYYY/MM/<slug>.html with a "Written by DynaSage" line and a visible, nofollow source credit
@@ -361,6 +362,29 @@ def screen(cfg, state, cands, recent):
     return out
 
 
+def story_copy(feed, item):
+    """What is remembered of a good story, because some feeds let a story go within 10 hours. Never
+    its text: that is read from the article when its turn comes."""
+    d = item.get("published")
+    return {"feed": feed["url"], "title": item["title"], "image": item.get("image") or "",
+            "published": d.isoformat() if d else "", "categories": item.get("categories", [])}
+
+
+def remembered(cfg, state, here):
+    """[(feed, item)] of the good stories from earlier posting times that are no longer in their feed
+    (`here`: the stories that are), newest first. Stories of a feed switched off since stay out."""
+    feeds = {f["url"]: f for f in cfg.get("feeds", []) if f.get("enabled")}
+    out = []
+    for key, v in reversed(list(state.get("screen", {}).items())):
+        c = v[4] if len(v) > 4 else {}
+        if key in here or not key.startswith("http") or c.get("feed") not in feeds:
+            continue
+        out.append((feeds[c["feed"]], {"id": key, "link": key, "title": c["title"], "text": "", "html": "",
+                                       "image": c["image"], "published": parse_date(c["published"]), "author": "",
+                                       "categories": c["categories"], "_kept": v[2]}))
+    return out
+
+
 # ----------------------------------------------------------------------------- GitHub
 def gh_api(path):
     head = {"Accept": "application/vnd.github+json"}
@@ -527,8 +551,13 @@ def instagram_text(raw, fallback, labels):
 
 # ----------------------------------------------------------------------------- AI
 def rewrite(cfg, item, feed, state, pillar=None, facts=None, links=()):
-    prompt = "%s\n\nSOURCE: %s\nSOURCE TITLE: %s\nSOURCE TEXT:\n%s" % (
-        cfg["prompt"], feed["name"], item["title"], item["text"][:12000])
+    # The story may have been picked days ago (remembered): has the same thing been posted since?
+    posted = [v["title"] for v in state["processed"].values() if v.get("file") and v.get("title")][-40:] if pillar else []
+    done = ("\n\nALREADY POSTED. If the source tells the same story as one of these, or is about the same small tool, "
+            'answer ONLY {"skip": "already posted"}. Another tip or feature of a big app (WhatsApp, Google Photos, '
+            "Windows...) is fine.\n" + "\n".join("- " + t for t in posted)) if posted else ""
+    prompt = "%s%s\n\nSOURCE: %s\nSOURCE TITLE: %s\nSOURCE TEXT:\n%s" % (
+        cfg["prompt"], done, feed["name"], item["title"], item["text"][:12000])
     if pillar:
         pv = pillars(cfg).get(pillar, {})
         prompt += "\n\nPILLAR: %s (%s)\n%s" % (pillar, PILLAR_NAMES.get(pillar, pillar), pv.get("instructions", ""))
@@ -1630,6 +1659,8 @@ def main():
             for feed, items in feeds_items:
                 if i < len(items):
                     queue.append((feed, items[i]))
+        if budget > 0 and on:  # after the feeds' own: of two stories with the same score the newer one goes first
+            queue += remembered(cfg, state, {it["link"] or it["id"] for _, it in queue})
         pool = [it for _, it in queue]  # every story of this run: the same story elsewhere may have a better picture
         cands = []
         for feed, item in queue:
@@ -1667,6 +1698,9 @@ def main():
                         else:
                             state["processed"][k] = {"day": today, "skipped": "off-topic"}
                 min_score = int(cfg.get("min_score", 6))
+                for k, feed, item, _ in cands:
+                    if len(cache.get(k, [])) == 4 and cache[k][1] >= min_score:
+                        cache[k].append(story_copy(feed, item))
                 for pillar in pillar_order(cfg, state, today):
                     picks = sorted([c for c in cands if c[0] in cache and cache[c[0]][0] == pillar
                                     and cache[c[0]][1] >= min_score and c[0] not in state["processed"]],
@@ -1691,6 +1725,9 @@ def main():
                             run["files"].append(rel)
                             run["created"] += 1
                             budget -= 1
+                            if item.get("_kept"):
+                                run["note"] = "a good story remembered from %s" % (
+                                    datetime.fromisoformat(item["_kept"]).strftime("%d %b").lstrip("0"))
                             break
                     if budget <= 0 or run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
                         break
