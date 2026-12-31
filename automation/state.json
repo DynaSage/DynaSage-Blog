@@ -3383,46 +3383,236 @@
   "https://www.gizbot.com/deal-of-the-day/pixel-11-price-hike-january-1-512gb-flipkart-rs-94999-which-model-to-buy-130763.html": {
    "day": "2026-12-30",
    "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/planning-a-smartphone-upgrade-here-are-5-year-end-deals-id-shortlist-before-buying-101798624922599.html": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/jbl-charge-5-teal-100-promotion/": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/grab-a-moto-g-play-2026-year-of-mint-mobile-260/": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/amazon-echo-studio-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\b\\d+% off\\b"
+  },
+  "https://9to5google.com/2026/12/30/three-of-garmins-best-budget-watches-are-still-50-off-this-week/": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://www.howtogeek.com/65-inch-mini-led-4k-tv-for-998-sonys-bravia-7-is-41-off/": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/echo-show-11-deal-december-2026?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/apple-watch-series-12-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://lifehacker.com/tech/eufycam-security-kit-s4-sale-december-2026?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://www.xda-developers.com/i-replaced-outlook-with-a-free-rust-app-that-uses-almost-no-ram/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/youtube-shorts-skipping-videos-without-reason/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/why-every-3d-printer-owner-needs-a-second-build-plate/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/the-developers-behind-scrcpy-made-another-ridiculously-useful-android-tool/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/30/amcastealer-chrome-app-bound-encryption-bypass/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17578837/local-ai-weekly-16": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/alibaba-s-qwen-image-3-5-promises-pixel-level-stability-through-hundreds-of-edits/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/top-memes-of-2026?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3320513/20-ways-pcs-got-ridiculously-cooler-in-just-five-years.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/gmail-settings-redesign-android/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/telecom/starlink-india-licence-confirmed-government-spectrum-pending-launch-date-price-130785.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/this-holiday-season-i-let-the-cp-plus-ezycam-cp-e35q-security-camera-keep-an-eye-on-my-home-and-it-gave-me-peace-of-mind-101798628037254.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/ai/2026/12/5-hard-lessons-in-cybersecurity-from-2026": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/google-play-app-safety-checks/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/flatpak-already-beat-snap-on-linux-desktop-ubuntu-is-the-last-to-admit-it/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/30/apple-account-age-confirmation-california/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/ladybird-browser-arrives-on-windows-with-native-x64-build/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/health/best-fitness-devices-i-tested-in-2026?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3316299/the-5-biggest-ai-bombshells-of-2026-ranked.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/google-antigravity-million-downloads/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/features/phones-launch-price-vs-price-today-india-vivo-y31-nothing-4a-v70-hike-130773.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/chinas-push-to-bring-robots-into-everyday-life/article71873825.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/5-tool-organization-hacks/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/samsung-could-give-the-galaxy-s28-ultra-a-200mp-zoom-camera/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/30/galaxy-buds-hearing-aid-us-buds4-pro/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/kagi-search-arrives-on-iphone-and-ipad/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3134051/i-tested-a-7-year-old-laptop-now-im-questioning-pc-upgrade-cycles.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/galaxy-watch-reading-incorrect-hrv-for-some-because-of-a-confirmed-bug-fix-coming/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/gadgets/features/best-gadgets-i-used-in-2026-india-130777.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/canceled-otter-ai-for-whisper-qwen-35-never-paying-transcription-again/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/ssd-hdd-blu-ray-and-usb-storage-ranked-by-how-well-they-preserve-your-files/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/30/gemini-4-hydrogen-carbon-code-stolen/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/google-reports-gemini-model-code-theft-from-testing-environment/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/home/how-to-insulate-your-windows-for-winter-without-replacing-them?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/maglev-downloader-open-source/": {
+   "day": "2026-12-31",
+   "file": "content/posts/2026/12/maglev-app-free-android-downloader-for.html",
+   "ai": "gemini",
+   "title": "Maglev downloads almost anything from the internet, plus it's open source",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-30",
-   "n": 6,
+   "day": "2026-12-31",
+   "n": 2,
    "until": 1798436239,
-   "last": 1798614093.9291992
+   "last": 1798684301.8806093
   },
   "gemini#2": {
-   "day": "2026-12-30",
-   "n": 6,
+   "day": "2026-12-31",
+   "n": 2,
    "until": 1798528019,
-   "last": 1798614096.6380494
+   "last": 1798684305.5748565
   },
   "gemini#3": {
-   "day": "2026-12-30",
-   "n": 6,
-   "until": 1798625192,
-   "last": 1798624892.1257977
+   "day": "2026-12-31",
+   "n": 1,
+   "until": 1798684586,
+   "last": 1798684285.7487247
   },
   "gemini#4": {
-   "day": "2026-12-30",
-   "n": 6,
+   "day": "2026-12-31",
+   "n": 1,
    "until": 1798598182,
-   "last": 1798624892.5990303
+   "last": 1798684286.0407104
   },
   "gemini#5": {
-   "day": "2026-12-30",
-   "n": 5,
+   "day": "2026-12-31",
+   "n": 1,
    "until": 1798598183,
-   "last": 1798614087.9098685
+   "last": 1798684299.4159255
   }
  },
  "screen": {
-  "https://www.pcworld.com/article/3318968/all-pcs-lacking-this-certificate-face-the-risk-of-being-blocked-from-upgrading-to-windows-11.html": [
-   "tools",
-   8,
-   "2026-12-23"
-  ],
   "https://www.howtogeek.com/zorin-os-182-recognizes-430-windows-apps-finds-linux-replacement-each/": [
    "tools",
    8,
@@ -3495,16 +3685,15 @@
    8,
    "2026-12-29",
    "Chromecast Audio"
+  ],
+  "https://www.makeuseof.com/windows-hidden-control-panel-cpl-files-explained/": [
+   "tools",
+   8,
+   "2026-12-31",
+   "mmsys.cpl"
   ]
  },
  "slots": {
-  "2026-12-27": [
-   "08:00",
-   "09:30",
-   "11:00",
-   "12:30",
-   "15:30"
-  ],
   "2026-12-28": [
    "08:00",
    "09:30",
@@ -3525,13 +3714,17 @@
    "11:00",
    "12:30",
    "15:30"
+  ],
+  "2026-12-31": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-30",
-  "n": 14
+  "day": "2026-12-31",
+  "n": 3
  },
  "posted_repos": [
-  "HeliBorg/HeliBoard"
+  "HeliBorg/HeliBoard",
+  "Kaos599/Maglev"
  ]
 }

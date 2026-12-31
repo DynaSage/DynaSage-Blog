@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-31T02:31:07.517283+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/maglev-app-free-android-downloader-for.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "08:00",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-31T02:32:04.760555+00:00"
+ },
+ {
   "started": "2026-12-30T10:01:28.585246+00:00",
   "result": "failed",
   "created": 0,
