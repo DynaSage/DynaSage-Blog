@@ -1,5 +1,18 @@
 [
  {
+  "started": "2026-12-31T16:31:05.927469+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "22:00",
+  "size_mb": 130.6,
+  "deployed_mb": 491.0,
+  "note": "looked for stories only: 56 new, 7 good enough to keep",
+  "finished": "2026-12-31T16:31:16.144216+00:00"
+ },
+ {
   "started": "2026-12-31T10:01:28.521307+00:00",
   "result": "ok",
   "created": 1,
