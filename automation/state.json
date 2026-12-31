@@ -3782,20 +3782,163 @@
    "day": "2026-12-31",
    "skipped": "no clean, on-topic picture of at least 1600px",
    "pillar": "tools"
+  },
+  "https://feed.itsfoss.com/link/24361/17579179/linux-laptop-company-erik": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/iqoo-16-xiaomi-18-pro-oppo-reno-17-and-more-launch-on-january-7-which-one-should-you-wait-for-130791.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/how-ai-fake-news-can-shape-our-health-system-if-we-let-it/article71875327.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/110-chip-design-start-ups-msmes-receive-support-under-semiconductor-incentive-scheme-govt/article71875255.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/from-google-to-samsung-tracking-cyberattacks-web-outages/article71875091.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-safety-takes-centre-stage-as-anthropic-microsoft-ceos-call-for-stronger-safeguards/article71875089.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875077.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/musk-says-spacexs-anthropic-access-restored-after-dispute/article71875074.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/we-want-to-create-a-structure-where-citizens-have-a-voice-ashwini-vaishnaw/article71873396.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/new-rbi-rules-to-allow-smartphones-to-be-locked-in-case-of-missed-emis/article71871888.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/india-dc-capacity-to-reach-39-gw-by-2029-spurred-by-hyperscale-demand-icra/article71873216.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/indias-tech-hiring-outlook-brightens-2027-growth-pegged-at-15/article71873173.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/we-want-it-to-be-fully-decentralised-vaishnaw-on-online-safety-proposed-rules/article71873100.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/article71872245.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ecms-clears-118-projects-across-16-states-expects-81755-direct-jobs/article71872204.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/south-koreas-sk-hynix-to-buy-duv-scanners-from-asml-for-69-billion/article71872226.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/bbbs-to-process-satellite-imagery-in-space-with-ai-secures-50-crore-under-tdb-scheme/article71871999.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/economy/indias-tech-workforce-net-additions-fall-135-to-257-lakh-in-2026/article71871677.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/news/variety/millions-turn-to-ai-chatbots-for-mental-health-support-but-are-they-safe/article71871320.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/delhi-cyber-fraud-network-busted-23-arrested-suspected-8000-crore-usdt-trail-exposed/article71871306.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/economy/twitter-india-to-get-unutilised-itc-refunds-for-providing-marketing-support-to-singapore-entity-rules-gstat/article71871278.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips/article71871244.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-could-surpass-human-intelligence-by-end-2027-says-microsoft-ai-ceo-mustafa-suleyman/article71871176.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/malware-becomes-more-affordable-at-5-for-an-identity-scam/article71869359.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ojanvu-launches-quantum-computer-on-cloud/article71869448.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/money-and-banking/fintech-industry-hold-back-on-mdr-push-amid-cyber-risks/article71869009.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/indias-data-centre-capacity-to-more-than-double-to-385-390-gw-by-march-2029-icra/article71868404.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/eyerov-completes-47-crore-indian-navy-order-for-indigenous-underwater-rovs/article71868344.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/safe-digital-space-must-protect-citizens-privacy-and-freedom-says-ashwini-vaishnaw/article71868038.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/stronger-rupee-weak-demand-to-weigh-on-indias-it-sector-performance-in-q3fy27-report/article71867951.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ant-group-founded-ai-firm-robbyantraises-840-million-in-funding-round/article71867858.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/hcltech-sees-rising-demand-to-scale-ai-adoption-across-global-enterprises/article71865877.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/money-and-banking/tgcsb-bureau-asks-banks-to-step-up-security-amid-spate-of-cyber-attacks/article71866041.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/money-and-banking/all-banks-should-implement-cyber-security-guidelines-issued-by-govt-says-finmin/article71866005.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/business/Industry/zoho-reports-data-breach-says-customer-passwords-not-exposed/article71875439.ece": {
+   "day": "2026-12-31",
+   "file": "content/posts/2026/12/zoho-data-breach-what-users-must-know.html",
+   "ai": "gemini",
+   "title": "Zoho reports data breach, says customer passwords not exposed",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-31",
-   "n": 4,
+   "n": 5,
    "until": 1798436239,
-   "last": 1798695083.0440016
+   "last": 1798700531.1565218
   },
   "gemini#2": {
    "day": "2026-12-31",
-   "n": 4,
+   "n": 5,
    "until": 1798528019,
-   "last": 1798695085.4397488
+   "last": 1798700535.1624255
   },
   "gemini#3": {
    "day": "2026-12-31",
@@ -3805,15 +3948,15 @@
   },
   "gemini#4": {
    "day": "2026-12-31",
-   "n": 3,
+   "n": 4,
    "until": 1798598182,
-   "last": 1798695067.0745056
+   "last": 1798700496.1207342
   },
   "gemini#5": {
    "day": "2026-12-31",
-   "n": 3,
+   "n": 4,
    "until": 1798598183,
-   "last": 1798695068.8163073
+   "last": 1798700526.8703642
   }
  },
  "screen": {
@@ -3946,6 +4089,81 @@
     "published": "2026-12-28T16:00:10+00:00",
     "categories": []
    }
+  ],
+  "https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece": [
+   "alerts",
+   9,
+   "2026-12-31",
+   "Zoho",
+   {
+    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
+    "title": "Zoho discloses security incident involving customer information",
+    "image": "https://bl-i.thgim.com/public/incoming/16wx4a/article71875212.ece/alternates/LANDSCAPE_1200/Zoho_Logo.jpg",
+    "published": "2026-12-31T08:54:53+05:30",
+    "categories": [
+     "Info-tech"
+    ]
+   }
+  ],
+  "https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece": [
+   "alerts",
+   9,
+   "2026-12-31",
+   "Jio Payments Bank",
+   {
+    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
+    "title": "Jio ⁠Payments Bank unit hit by cyber incident, Jio Financial Services says",
+    "image": "https://bl-i.thgim.com/public/incoming/963jqh/article71871755.ece/alternates/LANDSCAPE_1200/IMG_FILE_PHOTO__People_s_2_1_31DGB7P5.jpg",
+    "published": "2026-12-30T15:11:53+05:30",
+    "categories": [
+     "Money & Banking"
+    ]
+   }
+  ],
+  "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece": [
+   "alerts",
+   8,
+   "2026-12-31",
+   "Google Gemini",
+   {
+    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
+    "title": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks",
+    "image": "https://bl-i.thgim.com/public/incoming/9x1oqs/article71871203.ece/alternates/LANDSCAPE_1200/2026-11-03T104322Z_1179742223_RC2JHMAFAXRS_RTRMADP_3_EU-GOOGLE-AI-COPYRIGHT.JPG",
+    "published": "2026-12-30T08:51:06+05:30",
+    "categories": [
+     "Info-tech"
+    ]
+   }
+  ],
+  "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-models-hit-by-cyberattack-code-copies-stolen/article71870171.ece": [
+   "alerts",
+   8,
+   "2026-12-31",
+   "Google Gemini",
+   {
+    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
+    "title": "Google Gemini AI models hit by cyberattack, code copies stolen",
+    "image": "https://bl-i.thgim.com/public/incoming/2jbiju/article71870448.ece/alternates/LANDSCAPE_1200/2026-08-25T120003Z_2023830736_RC2UNLARTDCK_RTRMADP_3_ALPHABET-CLOUD-LEGAL-AI.JPG",
+    "published": "2026-12-30T04:55:33+05:30",
+    "categories": [
+     "Info-tech"
+    ]
+   }
+  ],
+  "https://www.thehindubusinessline.com/money-and-banking/bandhan-bank-detects-cybersecurity-incident-says-banking-operations-remain-unaffected/article71867616.ece": [
+   "alerts",
+   9,
+   "2026-12-31",
+   "Bandhan Bank",
+   {
+    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
+    "title": "Bandhan Bank detects cybersecurity incident, says banking operations remain unaffected",
+    "image": "https://bl-i.thgim.com/public/incoming/rhit8z/article71439965.ece/alternates/LANDSCAPE_1200/Bandhan-Bank-Q4G4LFTNPLS.8.jpg.jpg",
+    "published": "2026-12-29T11:15:32+05:30",
+    "categories": [
+     "Money & Banking"
+    ]
+   }
   ]
  },
  "slots": {
@@ -3973,12 +4191,13 @@
   "2026-12-31": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
   "day": "2026-12-31",
-  "n": 8
+  "n": 10
  },
  "posted_repos": [
   "HeliBorg/HeliBoard",

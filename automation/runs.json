@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-31T07:01:33.381008+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/zoho-data-breach-what-users-must-know.html"
+  ],
+  "errors": [
+   "Zoho reports data breach, says customer passwords not expose: picture not stored on Blogger: Blogger changed the picture's size or quality"
+  ],
+  "skipped_feeds": [],
+  "slot": "12:30",
+  "size_mb": 130.6,
+  "deployed_mb": 493.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "alerts": 1
+  },
+  "finished": "2026-12-31T07:02:51.990541+00:00"
+ },
+ {
   "started": "2026-12-31T05:31:01.980900+00:00",
   "result": "failed",
   "created": 0,
