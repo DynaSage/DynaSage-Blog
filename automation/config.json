@@ -416,24 +416,24 @@
         "channel": ""
       },
       "x": {
-        "on": false,
-        "since": "2026-12-30T05:46:01Z",
+        "on": true,
+        "since": "2026-12-31T13:14:39Z",
         "caption": "short",
         "link": true,
         "image": true,
         "channel": ""
       },
       "facebook": {
-        "on": false,
-        "since": "2026-12-30T05:46:00Z",
+        "on": true,
+        "since": "2026-12-31T13:16:46Z",
         "caption": "short",
         "link": true,
         "image": true,
         "channel": ""
       },
       "instagram": {
-        "on": false,
-        "since": "2026-12-30T05:46:00Z",
+        "on": true,
+        "since": "2026-12-31T13:17:56Z",
         "caption": "long",
         "link": false,
         "image": true,
