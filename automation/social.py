@@ -73,7 +73,7 @@ def now():
 
 
 def stamp(t=None):
-    return (t or now()).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (t or now()).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")   # articles carry India time
 
 
 def parse(s):

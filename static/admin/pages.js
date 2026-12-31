@@ -238,7 +238,7 @@ async function automationView() {
     const since = lastPost ? Math.round((Date.now() - new Date(lastPost.started)) / 36e5) : null;
     const fails = log.slice(0, 5).filter(r => r.result === 'failed' || r.result === 'stalled').length;
     const parts = [lastPost ? `Last post ${since < 1 ? 'under an hour' : since + 'h'} ago` : 'No posts yet'];
-    if (fails) parts.push(`${fails} of the last 5 runs made no post`);
+    if (fails) parts.push(`${fails} of the last 5 runs had a problem`);
     const bad = fails >= 3 || (lastPost && since > 48) || (!lastPost && log.length >= 3);
     const warn = !bad && (fails >= 1 || (lastPost && since > 26));
     return { k: bad ? 'bad' : warn ? 'warn' : 'ok', t: parts.join(' · ') };
@@ -296,7 +296,7 @@ async function automationView() {
       <div class="sr opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><div class="txt"><div class="k">Automation runs</div><div class="v ${health.k}">${esc(health.t)}</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${autoFold.runs ? '' : ' hidden'}><div class="srbox">
     <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
-      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result">${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}</td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result"><div>${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}${(r.skipped_feeds || []).length ? `<div class="meta">${esc('Feed not read: ' + r.skipped_feeds.join('; '))}</div>` : ''}</div></td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
     <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
       </div></div>
       ${socialHistory(soc)}
@@ -393,7 +393,7 @@ async function automationView() {
           const bad = out.allow.find(x => !/^[\w.-]+\/[\w.-]+$/.test(x)); if (bad) { snack('Not owner/repo: ' + bad, 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
       if (ok) { c.max_stars = out.stars; c.tool_allowlist = out.allow; saveConf('tool rules'); } }
-    if (a === 'never') { const v = await textDialog('Never post', (c.never_patterns || []).join('\n'), { textarea: true, rows: 12, wide: true, mono: true, intro: 'A story whose title or text matches any of these is never posted (one pattern per line, case does not matter; \\b marks a word edge).',
+    if (a === 'never') { const v = await textDialog('Never post', (c.never_patterns || []).join('\n'), { textarea: true, rows: 12, wide: true, mono: true, intro: 'A story whose headline matches any of these is never posted. For free tools and AI tools, the finished article\'s own headline is checked too. One pattern per line, case does not matter; \\b marks a word edge.',
       validate: x => { for (const l of x.split('\n').map(y => y.trim()).filter(Boolean)) { try { new RegExp(l); } catch (err) { return 'Not a valid pattern: ' + l; } } return ''; } });
       if (v != null) { c.never_patterns = v.split('\n').map(y => y.trim()).filter(Boolean); saveConf('never-post list'); } }
     if (a === 'prompt') { const k = 'prompt' in c ? 'prompt' : 'rewrite_prompt'; const v = await textDialog('Rewrite prompt', c[k] || '', { textarea: true, rows: 10, wide: true }); if (v != null) { c[k] = v; saveConf('rewrite prompt'); } }

@@ -4,7 +4,8 @@
 Runs in GitHub Actions (.github/workflows/automation.yml) every 15 minutes, but posts only at the
 posting times in config.json (post_times, IST). Standard library (+ Pillow for the artwork).
   1. Read automation/config.json (editable from the admin panel)
-  2. Fetch enabled feeds, skip items already in automation/state.json (dedupe by link/guid)
+  2. Fetch enabled feeds, skip items already in automation/state.json (dedupe by link/guid).
+     A feed that cannot be read is only noted (skipped_feeds); the run fails if none can be
   3. Pillar mode (config "pillars"): one AI call sorts the new stories into the pillars (free tools
      and tips, free AI tools, security alerts); the pillar furthest behind its share gets the slot.
      Open-source projects are checked on GitHub (stars, license, activity) before writing.
@@ -1453,6 +1454,17 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     return rel, warn
 
 
+def never_hit(cfg, text):
+    """The never-post pattern (config "never_patterns") this text matches, or ""."""
+    for p in cfg.get("never_patterns", []):
+        try:
+            if re.search(p, text, re.I):
+                return p
+        except re.error:
+            pass  # reported once per run, where main() reads the list
+    return ""
+
+
 def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=()):
     """Write one post for a pillar. Returns the file path, or None after marking the item skipped."""
     def skip(why):
@@ -1501,6 +1513,12 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
     data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
     if data.get("skip"):
         return skip("ai: " + str(data["skip"])[:150])
+    # A source headline can hide what an app does, so the finished headline and picture line go
+    # through the never-post list as well, before anything is stored. Not for alerts: a warning
+    # may have to name the very thing the list keeps out.
+    hit = item.get("_app") and never_hit(cfg, "%s\n%s" % (data["title"], data.get("hook") or ""))
+    if hit:
+        return skip("never: " + hit)
     try:
         rel, warn = write_post(cfg, item, feed, data, now, state, pillar, links)
     except NoImage as e:
@@ -1603,8 +1621,10 @@ def main():
                     continue
                 try:
                     feeds_items.append((feed, parse_feed(http(feed["url"], timeout=30))))
-                except Exception as e:
-                    run["errors"].append("%s: feed error: %s" % (feed["name"], e))
+                except Exception as e:  # one site not answering is no failed run: the others have stories
+                    run["skipped_feeds"].append("%s: %s" % (feed["name"], e))
+            if run["skipped_feeds"] and not feeds_items:
+                run["errors"].append("no feed could be read")
         queue = []
         for i in range(max((len(items) for _, items in feeds_items), default=0)):
             for feed, items in feeds_items:
