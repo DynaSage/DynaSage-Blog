@@ -416,8 +416,8 @@
         "channel": ""
       },
       "x": {
-        "on": false,
-        "since": "2026-12-30T05:46:01Z",
+        "on": true,
+        "since": "2026-12-31T13:14:39Z",
         "caption": "short",
         "link": true,
         "image": true,
