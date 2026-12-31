@@ -3578,38 +3578,205 @@
    "ai": "gemini",
    "title": "Maglev downloads almost anything from the internet, plus it's open source",
    "pillar": "tools"
+  },
+  "https://www.androidpolice.com/garmin-forerunner-70-200-deal/": {
+   "day": "2026-12-31",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.gizbot.com/mobile/news/samsung-to-unveil-galaxy-s27-series-on-february-17-says-report-130789.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/mobile-data-tile-keeps-disappearing-in-pixel-quick-settings/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/gadgets/vivo-v80-fe-review-prioritises-design-display-and-battery-endurance/article71872172.ece": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3320037/your-search-game-is-mid-try-this-browser-trick-instead.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/motorola-razr-flex-cases-qi2-leak/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/hp-omnibook-ultra-14-2026-review/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/someone-just-got-gta-running-on-a-3d-printer/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/30/asus-touchpad-driver-flaw-239-laptops/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/codex-cloud-adds-live-iphone-app-previews-without-xcode/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/home/is-smart-thermostat-worth-it?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/samsung-galaxy-s28-ultra-gets-a-major-telephoto-camera-upgrade-report/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/new-years-eve-phone-theft-protection-settings-android-iphone-remote-lock-130771.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-ditched-paid-ai-image-upscalers-for-repixel-a-free-open-source-app-that-runs-on-my-gpu/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/google-maps-road-trip-checklist/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/sony-can-now-use-playstation-player-data-to-train-ai-models-updated-privacy-policy-shows/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/the-honor-800-and-honor-magic-v7-leak-and-both-are-looking-nice-and-wide/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/google-is-saying-goodbye-to-this-pixel-11-feature-details-here-130781.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/samsung-galaxy-watch-hrv-bug-fix/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/5-usb-c-specs-you-need-to-know-when-buying-a-cable/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/nova-lake-zen-6-could-bring-npu-overclocking-for-the-first-time/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/openssh-10-7-lands-with-record-bug-fix-haul-and-first-post-quantum-cryptography-defaults/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/entertainment/movies-like-murder-of-jonbenet-ramsey?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/features/iqoo-16s-detailed-performance-and-gaming-review-130783.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/ethernet-switch-cable-test/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://alternativeto.net/news/2026/12/dietpi-10-10-ships-new-self-hosted-software-and-closes-privilege-escalation-vulnerabilities/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/samsungs-galaxy-s27-launch-could-be-set-for-mid-february-leak-suggests/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/whatsapp-disco-ball-new-year-2027-how-to-trigger-schedule-midnight-message-130769.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/gboard-sign-to-text/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-finally-left-x11-behind-and-fully-embraced-wayland/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/samsung-notes-audio-recording-sync/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/how-to-turn-off-apple-intelligence-on-your-iphone?utm_medium=RSS": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/30/android-quantum-era-security-updates/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/news/your-jio-airtel-or-vi-plan-may-look-different-from-january-1-what-changes-for-4g-and-5g-users-130779.html": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/withings-reverses-grapheneos-block/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/home-assistant-projects-to-try-this-weekend-jan-1-3/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/what-hdmi-cables-do-besides-carry-audio-and-video/": {
+   "day": "2026-12-31",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/30/steamletter-free-game-alerts-android/": {
+   "day": "2026-12-31",
+   "file": "content/posts/2026/12/steamletter-app-alerts-you-when-pc.html",
+   "ai": "gemini",
+   "title": "Steamletter Sends Alerts When Steam, Epic Games Store or GOG Games Become Free to Keep",
+   "pillar": "tools"
   }
  },
  "usage": {
   "gemini": {
    "day": "2026-12-31",
-   "n": 2,
+   "n": 3,
    "until": 1798436239,
-   "last": 1798684301.8806093
+   "last": 1798689702.5291967
   },
   "gemini#2": {
    "day": "2026-12-31",
-   "n": 2,
+   "n": 3,
    "until": 1798528019,
-   "last": 1798684305.5748565
+   "last": 1798689708.3364305
   },
   "gemini#3": {
    "day": "2026-12-31",
-   "n": 1,
+   "n": 2,
    "until": 1798684586,
-   "last": 1798684285.7487247
+   "last": 1798689681.6081753
   },
   "gemini#4": {
    "day": "2026-12-31",
-   "n": 1,
+   "n": 2,
    "until": 1798598182,
-   "last": 1798684286.0407104
+   "last": 1798689685.4289265
   },
   "gemini#5": {
    "day": "2026-12-31",
-   "n": 1,
+   "n": 2,
    "until": 1798598183,
-   "last": 1798684299.4159255
+   "last": 1798689686.5749948
   }
  },
  "screen": {
@@ -3716,12 +3883,13 @@
    "15:30"
   ],
   "2026-12-31": [
-   "08:00"
+   "08:00",
+   "09:30"
   ]
  },
  "search": {
   "day": "2026-12-31",
-  "n": 3
+  "n": 5
  },
  "posted_repos": [
   "HeliBorg/HeliBoard",

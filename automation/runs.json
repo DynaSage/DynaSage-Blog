@@ -1,5 +1,29 @@
 [
  {
+  "started": "2026-12-31T04:01:15.587381+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2026/12/steamletter-app-alerts-you-when-pc.html"
+  ],
+  "errors": [
+   "Indian Express tech: feed error: HTTP Error 403: Forbidden"
+  ],
+  "skipped_feeds": [],
+  "slot": "09:30",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "tools": 1
+  },
+  "finished": "2026-12-31T04:02:06.000783+00:00"
+ },
+ {
   "started": "2026-12-31T02:31:07.517283+00:00",
   "result": "partial",
   "created": 1,
