@@ -3,7 +3,8 @@
 
 Put a small text file in automation/new-pictures/, named like the post's file (<post>.json), and push.
 It says where the picture comes from, so no picture is ever kept in this repository:
-  {"icon": "https://.../icon.png"}       our artwork, drawn from the app's icon ("scene", "seed" optional)
+  {"icon": "https://.../icon.png"}       our artwork, drawn from the app's icon ("scene", "seed" optional;
+                                         "wide": true for a wide logo on white: its empty margin is evened out)
   {"picture": "https://.../photo.jpg"}   that picture as it is
 .github/workflows/store-pictures.yml then runs this: each picture is uploaded with the admin's
 Picture storage details (automation/blogger.py), the post's old picture link is replaced by the new
@@ -42,6 +43,22 @@ def old_link(text):
     return link
 
 
+def on_tile(logo, side=1024):
+    """A wide logo on white, centred on a white square with an even margin."""
+    from PIL import Image, ImageChops, ImageOps
+    logo = logo.convert("RGBA")
+    flat = Image.new("RGBA", logo.size, "white")
+    flat.alpha_composite(logo)
+    flat = flat.convert("RGB")
+    ink = ImageChops.difference(flat, Image.new("RGB", flat.size, "white")).convert("L").point(lambda v: 255 * (v > 12))
+    if not ink.getbbox():
+        raise ValueError("the logo is empty")
+    mark = ImageOps.contain(flat.crop(ink.getbbox()), (round(side * 0.76),) * 2, Image.LANCZOS)
+    tile = Image.new("RGB", (side, side), "white")
+    tile.paste(mark, ((side - mark.width) // 2, (side - mark.height) // 2))
+    return tile
+
+
 def picture(path):
     """The picture a request file asks for, as bytes."""
     with open(path, encoding="utf-8") as f:
@@ -53,6 +70,8 @@ def picture(path):
     import brandart
     from PIL import Image
     icon = Image.open(io.BytesIO(http(want["icon"], timeout=40)))
+    if want.get("wide"):
+        icon = on_tile(icon)
     return brandart.jpeg(brandart.icon_art(icon, scene=want.get("scene", "gradient"), seed=int(want.get("seed", 1))), 90)
 
 

@@ -751,14 +751,21 @@ def watermarked(url):
 
 
 def good_image(b, min_width):
-    """A photo that can lead a post: decodes, landscape, at least min_width pixels wide."""
+    """A photo that can lead a post: decodes, landscape, at least min_width pixels wide, not see-through
+    (a transparent logo loses its black or white parts on the site's dark or light background)."""
     import io
     import brandart
     from PIL import Image
     if not brandart.usable(b):
         return False
-    w, h = Image.open(io.BytesIO(b)).size
-    return w >= min_width and w >= 1.25 * h
+    im = Image.open(io.BytesIO(b))
+    w, h = im.size
+    if w < min_width or w < 1.25 * h:
+        return False
+    if "A" not in im.getbands() and "transparency" not in im.info:
+        return True
+    clear = sum(im.convert("RGBA").getchannel("A").histogram()[:250])
+    return clear <= 0.01 * w * h
 
 
 GENERIC_IMG = re.compile(r"(?i)(?:^|[/_.-])(?:default|placeholder|fallback|og[-_]?default|share[-_]?default)(?:[-_.]|$)")
@@ -845,7 +852,9 @@ For each picture answer:
   another product, related or generic; 0: unrelated).
 - "quality": 0-10, how good it would look as a large blog header (10: crisp, professional photo or render; low:
   blurry, small details, busy collage).
-- "kind": one of photo, render, logo_art, screenshot, illustration, text_card, collage, other.
+- "kind": one of photo, render, logo_art, screenshot, illustration, text_card, collage, other. A logo drawn with guide
+  lines, a grid, measurements or clear-space marks (a page from a brand's design guide), or shown several times or in
+  several versions, is "other", never logo_art.
 - "focus_x": 0 to 1, where the main subject's centre is across the picture (0 left edge, 0.5 middle, 1 right edge),
   so a narrow crop keeps it in view.
 - "bottom_y": 0 to 1, how far down the main subject reaches (0 top edge, 1 bottom edge; 1 if it is cut off by the
