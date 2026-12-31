@@ -432,8 +432,8 @@
         "channel": ""
       },
       "instagram": {
-        "on": false,
-        "since": "2026-12-30T05:46:00Z",
+        "on": true,
+        "since": "2026-12-31T13:17:56Z",
         "caption": "long",
         "link": false,
         "image": true,
