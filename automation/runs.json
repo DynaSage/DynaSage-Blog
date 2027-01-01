@@ -1,5 +1,28 @@
 [
  {
+  "started": "2027-01-01T10:01:15.843493+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2027/01/anx-reader-adds-built-in-ai-to-your.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "15:30",
+  "size_mb": 130.6,
+  "deployed_mb": 491.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "ai": 1
+  },
+  "note": "an app found on GitHub on 1 Jan; GitHub: 40 projects read, 13 can be recommended",
+  "finished": "2027-01-01T10:02:51.681985+00:00"
+ },
+ {
   "started": "2027-01-01T07:01:15.151625+00:00",
   "result": "ok",
   "created": 1,

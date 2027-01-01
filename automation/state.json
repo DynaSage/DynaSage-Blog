@@ -5084,38 +5084,251 @@
    "title": "AlterSend: Send files directly between devices over the internet - no cloud storage, no size limits.",
    "pillar": "apps",
    "kind": "file sharing"
+  },
+  "https://github.com/espeak-ng/espeak-ng": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/argmaxinc/argmax-oss-swift": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/HuLaSpark/HuLa": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/AdAway/AdAway": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/techjarves/Portable-Local-Studio": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/denizsafak/abogen": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/jhaizhou-ops/d2r-mobile": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/liuzhao1225/YouDub-Desktop": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/dsh-tauri/deepseek-harness-desktop": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/Keys-Wasserman/Imagination-Studio-by-keys-Wasserman": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/remsky/Kokoro-FastAPI": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/OpenMOSS/MOSS-TTS-Nano": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/kksimp/Mac.apk": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/OpenMOSS/MOSS-TTS": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/everettjf/PocketNT": {
+   "day": "2027-01-01",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-24"
+  },
+  "https://github.com/n4ze3m/tiny-voca": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/collabora/WhisperLive": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/kivy/python-for-android": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/IAHispano/Applio": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/pnnbao97/VieNeu-TTS": {
+   "day": "2027-01-01",
+   "skipped": "github: 1495 downloads, 4146 stars, 1201 forks: too little sign of real use, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/KoljaB/RealtimeTTS": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/rsxdalv/TTS-WebUI": {
+   "day": "2027-01-01",
+   "skipped": "github: 757 downloads, 3341 stars, 335 forks: too little sign of real use, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/appleboy/gorush": {
+   "day": "2027-01-01",
+   "skipped": "github: 420 downloads, 8812 stars, 886 forks: too little sign of real use, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/Tencent/Hippy": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/sgl-project/sglang-omni": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/margelo/react-native-mmkv": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/nateshmbhat/pyttsx3": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://www.pcworld.com/article/3317563/double-your-export-speed-with-vsdc-video-editor-pro-25-for-life.html": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\$\\d[\\d,.]* (for life|cheaper)\\b"
+  },
+  "https://www.makeuseof.com/use-android-phone-as-offline-flight-tracker/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://feed.itsfoss.com/link/24361/17580132/rising-distros-watch-2027": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/how-sim-binding-will-change-the-way-india-messages/article71813230.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/lt-technology-services-secures-6862-million-deal-to-deploy-engineering-intelligence-across-industrial-operations/article71879394.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/planning-a-long-road-trip-these-6-portable-tyre-inflators-can-come-in-handy-for-cars-and-bikes-101798639638541.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/whatsapp-down-january-1-sim-binding-rules-explained-how-does-it-affect-users/article71786312.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/ai-reached-new-heights-last-year-here-are-4-expert-predictions-for-what-will-happen-in-2027/article71879318.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/article71879385.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/why-is-the-government-seeking-citizens-inputs-on-online-safety-explained/article71879375.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://github.com/oinkvm/oink": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Splode/pomotroid": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/SimoHypers/limusic": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/nyosegawa/speech.cpp": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/jimuzhe/tiez-clipboard": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/webosbrew/dev-manager-desktop": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Hao0321/Editkin": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Anxcye/anx-reader": {
+   "day": "2027-01-01",
+   "file": "content/posts/2027/01/anx-reader-adds-built-in-ai-to-your.html",
+   "ai": "gemini",
+   "title": "Anx Reader: Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused.",
+   "pillar": "ai",
+   "kind": "ebook reader"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-01",
-   "n": 8,
+   "n": 9,
    "until": 1798711645,
-   "last": 1798786921.8848574
+   "last": 1798797743.1472654
   },
   "gemini#2": {
    "day": "2027-01-01",
-   "n": 8,
+   "n": 9,
    "until": 1798528019,
-   "last": 1798786929.3416796
+   "last": 1798797746.505631
   },
   "gemini#3": {
    "day": "2027-01-01",
-   "n": 8,
+   "n": 9,
    "until": 1798684586,
-   "last": 1798786932.653247
+   "last": 1798797749.3321307
   },
   "gemini#4": {
    "day": "2027-01-01",
-   "n": 7,
+   "n": 9,
    "until": 1798711631,
-   "last": 1798786914.5756466
+   "last": 1798797752.2512288
   },
   "gemini#5": {
    "day": "2027-01-01",
-   "n": 7,
+   "n": 9,
    "until": 1798598183,
-   "last": 1798786918.550065
+   "last": 1798797758.0711591
   }
  },
  "screen": {
@@ -5482,23 +5695,165 @@
     ]
    }
   ],
-  "https://github.com/Anxcye/anx-reader": [
-   "ai",
+  "https://github.com/peetzweg/opendisplay": [
+   "apps",
    8,
    "2027-01-01",
-   "Anx Reader",
+   "OpenDisplay",
    {
     "feed": "https://github.com/search",
-    "title": "Anx Reader: Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused.",
+    "title": "OpenDisplay: Turn any screen into a second monitor: use an iPhone, iPad, Android device or spare laptop as a true extended display for your Mac or Linux computer.",
     "image": "",
     "published": "",
     "categories": [
-     "dart",
-     "ebook reader",
-     "flutter"
+     "android",
+     "duet display",
+     "external display",
+     "ipad",
+     "iphone",
+     "linux",
+     "macos",
+     "screen extension",
+     "screencapturekit",
+     "second monitor",
+     "sidecar",
+     "swift",
+     "videotoolbox",
+     "virtual display"
     ],
-    "kind": "ebook reader",
+    "kind": "second monitor",
     "stores": 2
+   }
+  ],
+  "https://github.com/caamer20/Telegram-Drive": [
+   "apps",
+   8,
+   "2027-01-01",
+   "Telegram Drive",
+   {
+    "feed": "https://github.com/search",
+    "title": "Telegram Drive: Turn your Telegram account into an unlimited, secure cloud storage drive. An Open-source desktop app built with Tauri, Rust, and React.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "open source",
+     "react",
+     "rust",
+     "tauri",
+     "telegram",
+     "telegramapi",
+     "typescript"
+    ],
+    "kind": "cloud storage"
+   }
+  ],
+  "https://github.com/net-merge/net-merge": [
+   "apps",
+   9,
+   "2027-01-01",
+   "net-merge",
+   {
+    "feed": "https://github.com/search",
+    "title": "net-merge: Use all your internet connections at once on Windows, macOS, Linux and Android: per-connection load balancing over Wi-Fi, Ethernet, mobile data and phone tethers",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "bandwidth aggregation",
+     "downloader",
+     "golang",
+     "linux",
+     "load balancing",
+     "macos",
+     "net merge",
+     "networking",
+     "tethering",
+     "tun",
+     "wifi",
+     "windows",
+     "wintun"
+    ],
+    "kind": "network booster"
+   }
+  ],
+  "https://github.com/wquguru/cicada": [
+   "apps",
+   9,
+   "2027-01-01",
+   "Cicada",
+   {
+    "feed": "https://github.com/search",
+    "title": "Cicada: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "linux",
+     "live captions",
+     "macos",
+     "meeting notes",
+     "menubar app",
+     "simultaneous interpretation",
+     "speech recognition",
+     "subtitles",
+     "swift",
+     "swiftui",
+     "translation",
+     "windows"
+    ],
+    "kind": "live subtitles"
+   }
+  ],
+  "https://github.com/codeforreal1/compressO": [
+   "apps",
+   8,
+   "2027-01-01",
+   "CompressO",
+   {
+    "feed": "https://github.com/search",
+    "title": "CompressO: Convert any video/image/audio into a tiny size. 100% free & open-source. Available for Mac, Windows & Linux.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "ffmpeg",
+     "image processing",
+     "rust",
+     "tauri",
+     "typescript",
+     "v",
+     "video",
+     "vite"
+    ],
+    "kind": "file compressor"
+   }
+  ],
+  "https://github.com/YashwanthKamireddi/Skykeep": [
+   "apps",
+   9,
+   "2027-01-01",
+   "SkyKeep",
+   {
+    "feed": "https://github.com/search",
+    "title": "SkyKeep: iCloud on Windows, Linux and Android: Apple Notes, Reminders, Calendar, Contacts, iCloud Drive and Photos as native Rust apps. Free and open source.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "apple notes",
+     "apple reminders",
+     "icloud",
+     "icloud calendar",
+     "icloud drive",
+     "icloud photos",
+     "iphone",
+     "linux",
+     "offline first",
+     "rust",
+     "tauri",
+     "windows"
+    ],
+    "kind": "icloud client",
+    "stores": 1
    }
   ]
  },
@@ -5529,7 +5884,8 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
@@ -5541,13 +5897,14 @@
   "Kaos599/Maglev",
   "amicalhq/amical",
   "plainhub/plain-app",
-  "denislupookov/altersend"
+  "denislupookov/altersend",
+  "Anxcye/anx-reader"
  ],
  "finds": {
-  "turn": 9
+  "turn": 12
  },
  "drawn": {
   "day": "2027-01-01",
-  "n": 3
+  "n": 6
  }
 }
