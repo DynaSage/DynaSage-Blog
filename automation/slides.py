@@ -226,15 +226,15 @@ def _screen(im, shot, kind, part, below, turn, platforms=()):
         angle = (-6, 5, 6, -5)[turn % 4]
         which = devices.pick(shot, kind, platforms)
         thing, at = devices.draw(shot, which, 2 * 660, "silver")
-        high = thing.height / 2 / 660
+        high, end = thing.height / 2 / 660, devices.short_of(shot, at)
         top, bottom = (at[1] + (at[3] - at[1]) * v for v in (top, bottom))
-        w = next((w for w in range(660, 579, -10) if below + 10 + bottom * high * w <= H - 24), 660)
+        w = next((w for w in range(660, 579, -10) if below + 10 + bottom * high * w <= H - 24), 660) if not end else 660
         if w < 660:
             thing, _ = devices.draw(shot, which, 2 * w, "silver")
         x = (W - w) / 2 + (46, -24, -40, 30)[turn % 4]
     else:
         angle = (-2.5, 2, 2.5, -2)[turn % 4]
-        w = round(max(W - 2 * M, min(1640, shot.width * 1.25, (W - 2 * M) / max(0.3, right - left))))
+        w, end = round(max(W - 2 * M, min(1640, shot.width * 1.25, (W - 2 * M) / max(0.3, right - left)))), None
         thing = brandart._window(shot, 2 * w)
         x = min(M, max(W - M - w, W / 2 - (left + right) / 2 * w))
     h, y = thing.height / 2, below + (10 if kind == "phone" else 24)
@@ -242,6 +242,8 @@ def _screen(im, shot, kind, part, below, turn, platforms=()):
         y = below + (H - below - h) / 2
     elif y + bottom * h > H - 24:                # what tells the most would be cut off: up
         y = max(H - 60 - h, min(y, max(H - 40 - bottom * h, below + 190 - top * h)))
+    if end:                                      # a screen whose lower part is missing runs off the slide before that
+        y = max(y, H + w / 2 * math.sin(math.radians(abs(angle))) - end * h)
     thing = _tilted(thing, angle)
     x, y = round(x + w / 2 - thing.width / 2), round(y + h / 2 - thing.height / 2)
     alpha = thing.getchannel("A")
@@ -271,8 +273,8 @@ def _head(im, d, name, icon):
     im.paste((255, 255, 255), (x, 68), pill.point([v * 14 // 100 for v in range(256)]))
     ring = Image.composite(Image.new("L", (w, 64)), pill, _inset(brandart._rounded((w - 3, 61), 30), (w, 64)))
     im.paste((255, 255, 255), (x, 68), ring.point([v * 24 // 100 for v in range(256)]))
-    ic = brandart.app_icon(icon, 126).resize((42, 42), Image.LANCZOS)
-    im.paste(ic, (x + 12, 79), ic)
+    ic = brandart.round_icon(icon, 48)          # as round as the pill's end, with the same room on all sides
+    im.paste(ic, (x + 8, 76), ic)
     d.text((x + 68, 100), name, font=f, fill=PAPER, anchor="lm")
 
 

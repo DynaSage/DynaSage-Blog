@@ -9,6 +9,7 @@ import math
 import random
 
 import brandart
+import cutout
 import devices
 import places
 import slides
@@ -28,6 +29,8 @@ LAYOUTS = {
     "window": lambda phones, windows: windows and not phones,
     "close": lambda phones, windows: windows and not phones,
 }
+WHOLE = ("fan", "wall", "row")              # phones are seen down to their lower end: none whose lower part is missing (cutout.py)
+LARGE = {"giant": 640, "detail": 760}       # px: a screen of less than that looks soft so large
 
 
 # ----------------------------------------------------------------------------- backgrounds
@@ -278,7 +281,11 @@ def ground(c, rnd, pattern="soft", size=(W, H)):
 
 # ----------------------------------------------------------------------------- layouts
 def _put(im, thing, cx, cy, angle=0, shade=0.5, drop=46, blur=44):
-    """A thing drawn twice as large (a device, a card), turned a little, with its middle at (cx, cy) and a soft shadow."""
+    """A thing drawn twice as large (a device, a card), turned a little, with its middle at (cx, cy) and a soft shadow. A phone
+    whose screen is not all there stands lower, so that the picture ends before what is missing."""
+    if thing.info.get("end"):
+        a, w, h = math.radians(angle), thing.width / 2, thing.height / 2
+        cy = max(cy, im.height + 4 + w / 2 * abs(math.sin(a)) - (thing.info["end"] - 0.5) * h * math.cos(a))
     thing = (thing.rotate(angle, Image.BICUBIC, expand=True) if angle else thing).reduce(2)
     x, y, k = round(cx - thing.width / 2), round(cy - thing.height / 2), 6
     alpha = thing.getchannel("A")
@@ -313,6 +320,9 @@ def _calm(shot, y, reach):
 
 def _part(shot, box):
     """The part of a phone's screen that tells the most, in a good shape for a card (1.1 to 1.9 times as wide as high)."""
+    share = cutout.real(shot)
+    if share < 1:
+        shot, box = shot.crop((0, 0, shot.width, round(shot.height * share))), (box[0], box[1] / share, box[2], min(1, box[3] / share))
     sw, sh = shot.size
     left, top, right, bottom = box[0] * sw, box[1] * sh, box[2] * sw, box[3] * sh
     w = max(right - left, 0.72 * sw)
@@ -331,8 +341,11 @@ def _tall(shot, w, most):
 
 def layouts(shots):
     """The layouts that work with these screens. shots: [(picture, "phone" or "window", part)], the best one first."""
-    phones = sum(s[1] == "phone" for s in shots)
-    return [k for k, fits in LAYOUTS.items() if fits(phones, len(shots) - phones)]
+    phones = [s[0] for s in shots if s[1] == "phone"]
+    whole, windows = sum(cutout.real(p) == 1 for p in phones), len(shots) - len(phones)
+    some = len(phones) if whole == len(phones) else min(3, len(phones))         # not enough whole ones: the layouts for a few
+    fit = [k for k, fits in LAYOUTS.items() if fits(whole if k in WHOLE else some, windows)]
+    return [k for k in fit if not phones or phones[0].width >= LARGE.get(k, 0)] or fit
 
 
 def draw(shots, icon=None, layout="", seed=1, platforms=(), pattern="soft", mood="", place=None):
@@ -343,13 +356,16 @@ def draw(shots, icon=None, layout="", seed=1, platforms=(), pattern="soft", mood
     layout = layout if layout in layouts(shots) else layouts(shots)[0]
     flip = -1 if rnd.random() < 0.5 else 1
     phones, windows = ([s for s in shots if s[1] == kind] for kind in ("phone", "window"))
+    phones = [s for s in phones if cutout.real(s[0]) == 1] if layout in WHOLE else phones
     pics = [s[0] for s in shots[:3]]
     mood = mood or rnd.choice(moods(pics[0], pattern))
     c, tone = palette(icon, pics, mood), rnd.choice(("graphite", "natural", "graphite") if mood == "light" else ("natural", "silver", "silver"))
     im = places.behind(place, (W, H), seed) if place else ground(c, rnd, pattern)
 
     def device(s, w, which=""):
-        return devices.draw(s[0], which or devices.pick(s[0], s[1], platforms), 2 * round(w), tone, c["glow"])
+        thing, box = devices.draw(s[0], which or devices.pick(s[0], s[1], platforms), 2 * round(w), tone, c["glow"])
+        thing.info["end"] = devices.short_of(s[0], box) if s[1] == "phone" else None
+        return thing, box
 
     def high(s, most, w):
         """The same, but not higher than `most`."""

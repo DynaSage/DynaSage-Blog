@@ -53,6 +53,7 @@ STORES = (("play.google.com/store/apps/details", "Google Play", "android"),
           ("f-droid.org/", "F-Droid", "android"),
           ("chromewebstore.google.com/", "Chrome Web Store", "browser"),
           ("addons.mozilla.org/", "Firefox Add-ons", "browser"),
+          ("?mt=12", "Mac App Store", "mac"),       # so Apple itself marks the address of an app that is for Macs only (own_stores)
           ("apps.apple.com/", "App Store", "iphone"),
           ("flathub.org/", "Flathub", "linux"))
 STORE_LINK = re.compile(r"""(?i)https?://(?:play\.google\.com/store/apps/details\?id=[\w.]+|"""
@@ -248,8 +249,11 @@ def called(repo):
 
 
 def store_page(url, page):
-    """(what the store says about the app, the app's title there). Mozilla has an interface for programs like this
-    one; the other stores are read as pages."""
+    """(what the store says about the app, the app's title there). Apple and Mozilla have an interface for programs like
+    this one; the other stores are read as pages."""
+    d = apple(url, page) if "apps.apple.com" in url else {}
+    if d:
+        return json.dumps(d), d.get("trackName") or ""
     m = MOZILLA.search(url)
     if not m:
         body = page(url)
@@ -272,6 +276,7 @@ def own_stores(text, names, page):
     out = []
     text = OLD_CHROME.sub(r"https://chromewebstore.google.com/detail/\1", OLD_MS.sub(r"https://apps.microsoft.com/detail/\1 ", text))
     for u in dict.fromkeys(html.unescape(u).rstrip(".") for u in STORE_LINK.findall(text)):
+        u += "?mt=12" if "apps.apple.com" in u and apple(u, page).get("kind") == "mac-software" else ""
         name = store_of(u)
         if not name or any(name[0] == store_of(o)[0] for o, _ in out):
             continue
@@ -341,6 +346,16 @@ def store_facts(url, body):
         if (d.get("ratings") or {}).get("count", 0) >= 5:
             out["rating"] = "%.1f" % d["ratings"]["average"]
         words = said(d.get("description")) or said(d.get("summary"))
+    elif "apps.apple.com" in url:
+        try:
+            d = json.loads(body)
+        except ValueError:      # Apple's interface did not answer: what its page says of the price is not sure
+            d = {}
+        if "price" in d:
+            out["paid"] = bool(d["price"])
+        if (d.get("userRatingCount") or 0) >= 5:
+            out["rating"] = "%.1f" % (d.get("averageUserRating") or 0)
+        words = html.escape(d.get("description") or "")
     elif "f-droid.org" in url:
         m = re.search(r"""(?is)<div class="package-description"[^>]*>(.*?)</div>""", body)
         words = m.group(1) if m else ""
@@ -521,7 +536,7 @@ def look(cfg, state, now, today, api, readme_of, page, blocked, posted, limit):
 # ----------------------------------------------------------------------------- writing
 def links(facts):
     """Where readers get the app, best first: the store pages where it is free (up to two), the page with the
-    installers if the app for a phone or PC is only free there, its browser add-on, the App Store, then a store
+    installers if the app for a phone or PC is only free there, its browser add-on, Apple's stores, then a store
     that charges for it, the project and its own website."""
     main, free, rest = ("android", "windows"), free_stores(facts), only_there(facts)
     get = [facts["url"] + "/releases/latest"]
@@ -529,7 +544,7 @@ def links(facts):
     out += get if set(rest) & set(main) else []
     out += [u for u in free if store_of(u)[1] == "browser"][:1]
     out += get if rest and not set(rest) & set(main) else []
-    out += [u for u in free if store_of(u)[1] == "iphone"][:1]
+    out += [u for u in facts["stores"] if store_of(u)[1] in ("iphone", "mac")]        # also if it costs money there: the article says so
     out = out or free[:2]
     out += [u for u in facts["stores"] if u not in free and store_of(u)[1] in main][:1]
     out.append(facts["url"])
@@ -548,6 +563,8 @@ def tell(facts):
     other = [PLATFORM_NAMES[p] for p in ("windows", "mac", "linux") if p in facts["platforms"] and p not in rest
              and p not in {p for p, _ in shops}]
     paid = [n for n, w in shop_words(facts) if "costs money" in w]
+    free = ["in " + " and ".join(n for n, _ in shop_words(facts) if n not in paid)] * (len(facts["stores"]) > len(paid))
+    free += ["from the project's page on GitHub"] * bool(rest)
     return "\n".join(x for x in (
         "Name: %s. Open source (%s license), %s GitHub stars, started in %s%s." % (
             facts["name"], facts["license"], "{:,}".format(facts["stars"]), when(facts["started"] + "T00:00:00Z").strftime("%B %Y"),
@@ -557,8 +574,8 @@ def tell(facts):
         "We found no page for it in an official store. Do not write that it is in no store, only where people get it.",
         "No store page found for %s: name no store there, people get it from the app's website or its page on GitHub."
         % " and ".join(other) if where and other else "",
-        "It costs money in the %s, but the same app is free from the project's page on GitHub: say both, and call it "
-        "free only there." % " and the ".join(paid) if paid and rest else
+        "It costs money in the %s, but the same app is free %s: say both, and call it free only there." % (
+            " and the ".join(paid), " and ".join(free)) if paid and free else
         "It costs money in the %s: say so, and do not call the app free." % " and the ".join(paid) if paid else "",
         "Ads or in-app purchases: tell the reader." if any("shows ads" in w or "purchases" in w for _, w in shop_words(facts)) else "",
         "For %s people download it %sfrom the project's page on GitHub (newest files: %s). Say so, name the file for "
@@ -585,10 +602,24 @@ def pictures(facts):
     return list(dict.fromkeys(out))
 
 
+def apple(url, page):
+    """What Apple tells programs about an app in the App Store, {} if nothing."""
+    m = re.search(r"/id(\d+)", url)
+    try:
+        return json.loads(page("https://itunes.apple.com/lookup?id=" + m.group(1)))["results"][0]
+    except (AttributeError, ValueError, KeyError, IndexError, TypeError):
+        return {}
+
+
 def store_pictures(facts, page):
     """(screens, icons) from the app's store pages, each [(address, page it is on)]."""
     screens, icons = [], []
     for u in facts["stores"]:
+        if "apps.apple.com" in u:   # asked for larger than any screen, a picture comes in the size it was uploaded in
+            d, full = apple(u, page), lambda x, size: re.sub(r"/\d+x\d+\w*\.\w+$", "/%dx%dbb.png" % (size, size), x)
+            icons += [(full(d["artworkUrl512"], 1024), u)] if d.get("artworkUrl512") else []
+            screens += [(full(x, 3000), u) for x in d.get("screenshotUrls") or d.get("ipadScreenshotUrls") or []]
+            continue
         body = store_page(u, page)[0]
         if "f-droid.org" in u:
             screens += [(x, u) for x in re.findall(r"""https://f-droid\.org/repo/[^"' ]+/phoneScreenshots/[^"' ]+""", body)]
@@ -611,11 +642,13 @@ def store_pictures(facts, page):
 
 
 def screens(facts, page):
-    """Pictures that may show the app at work, plain ones first: F-Droid's are the app's screens as they are,
-    those on Google Play often come with a headline and a drawn phone."""
+    """Pictures that may show the app at work. An app that runs on an iPhone is shown on one (devices.py), so its pictures
+    in the App Store come first. Then plain ones: F-Droid's are the app's screens as they are, those on Google Play often
+    come with a headline and a drawn phone."""
     shop, _ = store_pictures(facts, page)
-    plain = [x for x in shop if "play-lh." not in x[0]]
-    return plain + [(u, facts["url"]) for u in pictures(facts)] + [x for x in shop if x not in plain]
+    ours = [x for x in shop if "apps.apple.com" in x[1]]
+    last = [x for x in shop if "play-lh." in x[0]]
+    return ours + [x for x in shop if x not in ours + last] + [(u, facts["url"]) for u in pictures(facts)] + last
 
 
 def icons(facts, page):

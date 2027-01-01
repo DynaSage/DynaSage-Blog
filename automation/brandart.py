@@ -437,8 +437,9 @@ def stand(shot, kind, platforms=(), tone="silver", colour=(70, 90, 160)):
     """(the device with the screen on it, x, y, where its screen is: left, top, right, bottom): how it stands in the upper part
     of a social image, 1080 x 1000."""
     thing, scr = devices.draw(shot, devices.pick(shot, kind, platforms), 2 * (506 if kind == "phone" else 1000), tone, colour)
-    thing = thing.reduce(2)
+    thing, end = thing.reduce(2), devices.short_of(shot, scr)
     x, y = (1080 - thing.width) // 2, 70 if kind == "phone" else max(60, (880 - thing.height) // 2)
+    y += max(0, round(860 - 70 - end * thing.height)) if end else 0         # what is missing of it lies under the text
     return thing, x, y, tuple(round(at + v * size) for at, v, size in zip((x, y) * 2, scr, thing.size * 2))
 
 
@@ -523,20 +524,46 @@ def _tile(im, icon, x, y, turn):
     return out.convert("RGB")
 
 
+def _tile_for(icon, side):
+    """An empty app tile for a see-through logo: white, or dark for a light logo, so that it stands out."""
+    vis = [p for p in _dots(icon) if p[3] > 128]
+    light = vis and sum(sum(p[:3]) for p in vis) / (3 * len(vis)) > 200
+    top, low = ((48, 48, 52), (20, 20, 22)) if light else ((255, 255, 255), (236, 236, 241))
+    return Image.composite(Image.new("RGB", (side, side), low), Image.new("RGB", (side, side), top),
+                           Image.linear_gradient("L").resize((side, side))).convert("RGBA")
+
+
+def _seen_part(icon):
+    """A logo without its own empty margin."""
+    return icon.crop(icon.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox())
+
+
+def round_icon(icon, side):
+    """An app's icon as a circle, as many Android phones show it: for a place with round ends, such as the pill with its name."""
+    icon, big = _seen_part(icon.convert("RGBA")), 4 * side
+    tile = _tile_for(icon, big)
+    full = ImageStat.Stat(icon.getchannel("A")).mean[0] / 255 > 0.76 and 0.9 <= icon.width / icon.height <= 1.11
+    if full:        # an icon with a ground of its own, square or round: it fills the circle
+        icon = ImageOps.fit(icon, tile.size, Image.LANCZOS)
+        if icon.getchannel("A").getextrema()[0] >= 250 and _edge_light(icon):
+            icon = _fill_edge(icon, 0.94)
+    else:
+        icon = ImageOps.contain(icon, (round(big * 0.60), round(big * 0.60)), Image.LANCZOS)
+    tile.alpha_composite(icon, ((big - icon.width) // 2, (big - icon.height) // 2))
+    mask = Image.new("L", tile.size)
+    ImageDraw.Draw(mask).ellipse((0, 0, big - 1, big - 1), fill=255)
+    ImageDraw.Draw(tile).ellipse((0, 0, big - 1, big - 1), outline=(255, 255, 255, 255), width=1)
+    tile.putalpha(mask)
+    return tile.resize((side, side), Image.LANCZOS)
+
+
 def app_icon(icon, side):
     """An app's icon as it looks on a phone, side pixels large: the shape of an iOS app icon, its glass, and a tile
     behind a see-through logo."""
     icon = icon.convert("RGBA")
     clear = 1 - ImageStat.Stat(icon.getchannel("A")).mean[0] / 255
     if clear > 0.12:
-        # a see-through logo: on an app tile (white, or dark for a light logo) so it stands out
-        vis = [p for p in _dots(icon) if p[3] > 128]
-        light = vis and sum(sum(p[:3]) for p in vis) / (3 * len(vis)) > 200
-        top, low = ((48, 48, 52), (20, 20, 22)) if light else ((255, 255, 255), (236, 236, 241))
-        tile = Image.composite(Image.new("RGB", (side, side), low), Image.new("RGB", (side, side), top),
-                               Image.linear_gradient("L").resize((side, side))).convert("RGBA")
-        # its own empty margin goes first, so every logo fills the tile alike
-        icon = icon.crop(icon.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox())
+        tile, icon = _tile_for(icon, side), _seen_part(icon)       # so every logo fills the tile alike
         mark = ImageOps.contain(icon, (round(side * 0.64), round(side * 0.64)), Image.LANCZOS)
         _raised(tile, mark, ((side - mark.width) // 2, (side - mark.height) // 2))
         icon = tile

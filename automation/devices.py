@@ -5,6 +5,7 @@ Which one (pick) follows from where the app runs: readers who see an iPhone look
 import functools
 import math
 
+import cutout
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps, ImageStat
 
 # metal: where the light falls on it, its own colour, its shadow side
@@ -87,15 +88,24 @@ def _case(w, h, model, tone):
 
 
 def _own_camera(s):
-    """Does the screenshot itself show the hole of a camera, a black dot in the middle of its upper edge?"""
+    """Does the screenshot itself show a camera in the middle of its upper edge, a black dot or an iPhone's pill?"""
     w = s.width
-    g = s.crop((round(w * 0.38), 0, round(w * 0.62), round(w * 0.11))).convert("L").resize((48, 22), Image.BOX)
+    g = s.crop((round(w * 0.25), 0, round(w * 0.75), round(w * 0.14))).convert("L").resize((100, 28), Image.BOX)
     px = g.load()
-    dark = [(x, y) for y in range(22) for x in range(48) if px[x, y] < 22]
-    if not 20 <= len(dark) <= 260:
+    dark = {(x, y) for y in range(28) for x in range(100) if px[x, y] < 22}
+    spot, todo = set(), [p for p in ((50, y) for y in range(28)) if p in dark][:1]       # what hangs together with the first dark place
+    while todo:
+        x, y = p = todo.pop()
+        if p not in spot:
+            spot.add(p)
+            todo += [q for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if q in dark and q not in spot]
+    if not spot:
         return False
-    xs, ys = [p[0] for p in dark], [p[1] for p in dark]
-    return max(xs) - min(xs) < 20 and abs((max(xs) + min(xs)) / 2 - 23.5) < 4 and len(dark) > 0.55 * (max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1)
+    xs, ys = [p[0] for p in spot], [p[1] for p in spot]
+    wide, high = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+    if any((x, y) in spot for x in (min(xs), max(xs)) for y in (min(ys), max(ys))):       # it has corners: a title, a button
+        return False
+    return 5 <= high <= 23 and 0.7 * high <= wide <= 84 and abs((max(xs) + min(xs)) / 2 - 49.5) < 4 and len(spot) > 0.55 * wide * high and max(ys) < 27
 
 
 def _with_room(s, wide, deep):
@@ -269,3 +279,10 @@ def draw(shot, which, w, tone="natural", colour=(70, 90, 160)):
     if which in ("macbook", "laptop"):
         return _laptop(shot, w, which == "macbook", tone, colour)
     return _monitor(shot, w, tone, colour) if which == "display" else _tablet(shot, w, tone)
+
+
+def short_of(shot, scr):
+    """How far down a device's picture (0 to 1) its screen is the app's own, None if all of it is. One cut out of an advert can
+    lack its lower part (cutout.screen): our picture has to end before that. scr: where the screen is, as draw gives it."""
+    share = cutout.real(shot)
+    return scr[1] + (scr[3] - scr[1]) * share if share < 1 else None

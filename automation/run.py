@@ -1053,10 +1053,13 @@ def related_items(item, pool):
 
 
 def look_copy(b):
-    """A copy small enough to send for a look (1024px wide JPEG): small watermarks stay visible."""
+    """A copy small enough to send for a look (1024px wide JPEG): small watermarks stay visible. Of a screen cut out of an
+    advert only what is real."""
     import io
+    import cutout
     from PIL import Image
     im = Image.open(io.BytesIO(b)).convert("RGB")
+    im = im.crop((0, 0, im.width, round(im.height * cutout.real(im))))
     im.thumbnail((1024, 1024))
     out = io.BytesIO()
     im.save(out, "JPEG", quality=82)
@@ -1331,13 +1334,13 @@ def app_screens(cfg, state, item, facts):
         return None
     import app_art
     import brandart
-    shots = [(brandart._open(b), kind, part) for b, kind, _, part in [item["_screen"]] + item.get("_more", [])]
+    shots = [(brandart._open(b), kind, part) for b, kind, _, part, _ in [item["_screen"]] + item.get("_more", [])]
     place = app_place(cfg, state, item, facts)
     layout, pattern, mood = app_look(item, shots)
     item["_art"] = dict({"layout": layout}, **(item["_where"] if place else {"pattern": pattern, "mood": mood}))
     item["_credit"] = "Screenshots" if len(shots) > 1 else "Screenshot"
     art = app_art.draw(shots, own_icon(item), layout, zlib.crc32(item["link"].encode("utf-8")), facts["platforms"], pattern, mood, place)
-    return brandart.jpeg(art, 95), None, "https://github.com/" + facts["repo"], 0.5, "", None
+    return brandart.jpeg(art, 95), None, item["_screen"][4], 0.5, "", None
 
 
 def story_picture(cfg, state, item, no_photo=False):
@@ -1580,6 +1583,7 @@ For each picture answer:
 - "plain": true only if the whole picture is one screenshot of this app itself, edge to edge, on a phone, computer or
   in a browser, or a photo before and after this app improved it. False if a phone, laptop or frame is drawn around it, if a headline, slogan or advert text was added,
   if several screens are put together, if it is a logo, banner, drawing, diagram or photo, or shows another product.
+- "on": "computer" if it is a window or page on a computer (buttons to close it, a taskbar, a mouse pointer), else "phone".
 - "english": true if the words on the screen are English, or there are hardly any.
 - "private": true if it shows what looks like a real person's own things: their face, phone number, email address,
   private chat, account or home address.
@@ -1588,9 +1592,15 @@ For each picture answer:
 - "looks": 0-10, how good it looks large in a feed (10: colourful, clear, full of life; low: blurry, bare, crowded
   with tiny text).
 
-Answer with JSON only: {"images": [{"id": 0, "shows": "...", "plain": true, "english": true, "private": false, "tells": 8, "looks": 7}]}"""
-SCREEN_TRIES = 14      # pictures downloaded at most to find a good screen
-SCREEN_LOOKS = 2       # AI looks (of LOOK_MAX pictures each) at most
+Answer with JSON only: {"images": [{"id": 0, "shows": "...", "plain": true, "on": "phone", "english": true, "private": false, "tells": 8, "looks": 7}]}"""
+SCREEN_TRIES = 20      # pictures downloaded at most to find a good screen
+SCREEN_LOOKS = 2       # AI looks (of LOOK_MAX pictures each) at most; one more at each kind if they found too little
+# asked as well about screens cut out of adverts
+SCREEN_CUT = """
+
+These pictures were cut out of adverts for the app, where each screen stood on a drawn phone or in a window. So "plain" is
+also false if a piece of that phone, of a headline or of anything that stood over the screen is still to be seen, or if it is
+only a part of a screen: a dialog, a menu, a card."""
 # asked as well when the post may become a carousel
 SCREEN_MORE = """
 
@@ -1649,10 +1659,17 @@ def box(v):
 
 def choose_screens(cfg, state, item, facts, slides=False):
     """Real screens of the app, chosen by an AI that can see: (the one for the social image, [more for the lead picture and
-    a carousel]). Each is (bytes, "phone" or "window", what it shows, the part that tells the most). Without a good one
-    (None, []): then the social image shows the lead picture, as for other posts. More are only looked for with `slides`."""
-    phone, wide, seen, prints = [], [], 0, set()
-    for url, _ in finds.screens(facts, fetch_page):
+    a carousel]). Each is (bytes, "phone" or "window", what it shows, the part that tells the most, the page it is from).
+    Many apps show hardly more than adverts in the stores: if there are too few plain screens, the ones on the phones and in
+    the windows drawn there are cut out (cutout.py). Without a good one (None, []): then the social image shows the lead
+    picture, as for other posts. More are only looked for with `slides`."""
+    import io
+    import cutout
+    from PIL import Image
+    mark, on = zlib.crc32, set(facts["platforms"])
+    shapes = ("phone",) * bool(on & {"android", "iphone"}) + ("window",) * bool(on - {"android", "iphone"})
+    phone, wide, odd, pages, cuts, seen = [], [], [], {}, {}, 0      # cuts: the screens in a picture that shows a device
+    for url, page in finds.screens(facts, fetch_page):
         if seen >= SCREEN_TRIES:
             break
         if watermarked(url):
@@ -1660,24 +1677,35 @@ def choose_screens(cfg, state, item, facts, slides=False):
         seen += 1
         try:
             b = http(url, timeout=25)
+            if mark(b) in pages:
+                continue
+            pages[mark(b)], cuts[mark(b)] = page, []
+            kind = screen_shape(b)
+            if kind == "phone" and on and not on & {"android", "iphone", "browser"}:
+                kind = ""           # a program's tall window: on a phone it would be wrong, on a computer there is no room for it
+            (phone if kind == "phone" else wide if kind else odd).append((b, kind))
+            cuts[mark(b)] = cutout.cut(b, shapes)
         except Exception:
             continue
-        kind, mark = screen_shape(b), zlib.crc32(b)
-        if kind and mark not in prints:
-            prints.add(mark)
-            (phone if kind == "phone" else wide).append((b, kind))
+        for c, _ in cuts[mark(b)]:
+            pages.setdefault(mark(c), page)         # the same one in two stores: the first counts, as for whole pictures
     pics = phone + wide if "android" in facts["platforms"][:1] else wide + phone
     if slides:
         pics = unlike(pics)
-    good, best = [], None      # good: [points, fit for the social image, screen]
-    for n in range(0, min(len(pics), SCREEN_LOOKS * LOOK_MAX), LOOK_MAX):
-        part = pics[n:n + LOOK_MAX]
-        prompt = SCREEN_PROMPT % (len(part) - 1, facts["name"], (facts["about"] or item["title"])[:300])
+    pics.sort(key=lambda p: any(k == "phone" for _, k in cuts[mark(p[0])]))         # a phone in it: hardly a plain screen, last
+    good, plain = [], set()     # good: [points, fit for the social image, screen]; plain: pictures that are screens themselves
+
+    def enough(n):
+        return len(good) >= n and any(g[1] for g in good)
+
+    def judge(part, more=""):
+        """One look at up to LOOK_MAX pictures. False if it brought no answer: a screen is worth having, never worth losing the post over."""
+        ask, answer = (SCREEN_PROMPT % (len(part) - 1, facts["name"], (facts["about"] or item["title"])[:300])).rsplit("\n\nAnswer with", 1)
+        ask += more
         if slides:
             before = "; ".join("%s: %s" % (chr(65 + i), g[2][2][:80]) for i, g in enumerate(good))
-            ask, answer = prompt.rsplit("\n\nAnswer with", 1)
-            prompt = ask + SCREEN_MORE % (" or the letter of one of these from before (%s)" % before if before else "") + "\n\nAnswer with" \
-                + answer.replace('"looks": 7', '"looks": 7, "part": [120, 40, 560, 960], "same_as": null')
+            ask += SCREEN_MORE % (" or the letter of one of these from before (%s)" % before if before else "")
+            answer = answer.replace('"looks": 7', '"looks": 7, "part": [120, 40, 560, 960], "same_as": null')
 
         def accept(text):
             data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
@@ -1686,28 +1714,49 @@ def choose_screens(cfg, state, item, facts, slides=False):
                 raise ValueError("no images list")
             return rows
         try:
-            rows = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat(),
+            rows = providers.run(http, cfg, state, ask + "\n\nAnswer with" + answer, accept, day=datetime.now(IST).date().isoformat(),
                                  images=[look_copy(b) for b, _ in part])[0]
-        except Exception as e:   # a screen is worth having, never worth losing the post over
+        except Exception as e:
             print("screens: %s" % str(e)[:160])
-            break
+            return False
         here = {chr(65 + i) for i in range(len(good))}   # the pictures a later one can be the same as
         for r in rows:
             try:
                 i, tells, looks = int(r.get("id")), int(r.get("tells", 0)), int(r.get("looks", 0))
             except (TypeError, ValueError, AttributeError):
                 continue
-            print("screen %s: %s | plain=%s english=%s private=%s tells=%s looks=%s%s" % (
-                i, str(r.get("shows", ""))[:60], r.get("plain"), r.get("english"), r.get("private"), tells, looks,
+            print("screen %s%s: %s | plain=%s on=%s english=%s private=%s tells=%s looks=%s%s" % (
+                i, " cut out" if more else "", str(r.get("shows", ""))[:60], r.get("plain"), r.get("on"), r.get("english"), r.get("private"), tells, looks,
                 " same_as=%s part=%s" % (r.get("same_as"), r.get("part")) if slides else ""))
-            if (0 <= i < len(part) and r.get("plain") is True and r.get("english") is True and r.get("private") is False
+            if not 0 <= i < len(part):
+                continue
+            b, kind = part[i]
+            if r.get("plain") is not False:
+                plain.add(mark(b))
+            if (r.get("plain") is True and r.get("english") is True and r.get("private") is False
+                    and not (kind == "phone" and r.get("on") == "computer")         # a tall window is no phone's screen
                     and min(tells, looks) >= (5 if slides else 6) and str(r.get("same_as")) not in here):
                 here.add(str(i))
-                good.append((2 * tells + looks, min(tells, looks) >= 6, part[i] + (
-                    re.sub(r"\s+", " ", str(r.get("shows") or "")).strip()[:200], box(r.get("part")))))
-        best = max((g for g in good if g[1]), key=lambda g: g[0], default=None)
-        if best and (not slides or len(good) > SLIDES_MANY):
+                page, share = pages[mark(b)], cutout.real(Image.open(io.BytesIO(b)))
+                x0, y0, x1, y1 = box(r.get("part"))
+                # an iPhone is what we draw then: its own screens first; one that is not all there only if the others tell less
+                points = 2 * tells + looks + 3 * ("apps.apple.com" in page and kind == "phone") - 2 * (share < 1)
+                good.append((points, min(tells, looks) >= 6, (b, kind, re.sub(r"\s+", " ", str(r.get("shows") or "")).strip()[:200],
+                                                              (x0, y0 * share, x1, y1 * share), page)))
+        return True
+    some, many = (SLIDES_FEW + 1, SLIDES_MANY + 1) if slides else (1, 1)
+    last = SCREEN_LOOKS * LOOK_MAX
+    answered = True
+    for n in range(0, min(len(pics), last + LOOK_MAX), LOOK_MAX):
+        if enough(many if n < last else some) or not answered:
             break
+        answered = judge(pics[n:n + LOOK_MAX])
+    if answered and not enough(some):
+        out = unlike([c for b, _ in pics + odd if mark(b) not in plain for c in cuts[mark(b)]])
+        for n in range(0, min(len(out), last), LOOK_MAX):
+            if enough(some) or not judge(out[n:n + LOOK_MAX], SCREEN_CUT):
+                break
+    best = max((g for g in good if g[1]), key=lambda g: g[0], default=None)
     if not best:
         return None, []
     more = [g[2] for g in sorted(good, key=lambda g: -g[0]) if g is not best][:SLIDES_MANY + 1]
@@ -1775,13 +1824,13 @@ def carousels(cfg):
 
 def where_to_get(facts):
     """The last slide's words, by the checked facts: ("Get Trail Sense", "free on Google Play")."""
-    names = {"Microsoft Store": "the Microsoft Store", "Chrome Web Store": "the Chrome Web Store", "App Store": "the App Store"}
+    names = {n: "the " + n for n in ("Microsoft Store", "Chrome Web Store", "App Store", "Mac App Store")}
     ours = [u for u in finds.free_stores(facts) if finds.store_of(u)[1] in ("android", "windows", "browser")]
     place = (finds.store_of(ours[0])[0] if ours else "GitHub" if finds.only_there(facts) or not facts["stores"] else
              finds.store_of((finds.free_stores(facts) or facts["stores"])[0])[0])
     free = place == "GitHub" or finds.free_stores(facts)
-    # the app is shown on an iPhone then (devices.pick)
-    both = place == "Google Play" and any(finds.store_of(u)[1] == "iphone" for u in finds.free_stores(facts))
+    # the app is shown on an iPhone then (devices.pick); only if Apple says that it costs nothing there
+    both = place == "Google Play" and ((facts.get("shop") or {}).get("App Store") or {}).get("paid") is False
     return "Get " + facts["name"], ("free on " if free else "on ") + names.get(place, place) + (" and the App Store" if both else "")
 
 
@@ -2015,7 +2064,7 @@ def add_app_link(main, name, links):
         return main
     parts, used = [], set()
     for u in links:
-        label = next((n for h, n in LINK_NAMES if host(u) == h), "Official website")
+        label = (finds.store_of(u) or [next((n for h, n in LINK_NAMES if host(u) == h), "Official website")])[0]
         if label not in used:
             used.add(label)
             parts.append('<a href="%s">%s</a>' % (html.escape(u, quote=True), label))
