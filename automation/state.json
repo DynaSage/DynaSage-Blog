@@ -4446,38 +4446,252 @@
    "ai": "gemini",
    "title": "Got A 'Happy New Year' File On WhatsApp? Check These 3 Letters Before You Tap",
    "pillar": "alerts"
+  },
+  "https://github.com/lordnordic-debug/StradaOS": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/GeneralZyonix/morphe-download-helper": {
+   "day": "2027-01-01",
+   "skipped": "github: one finished version so far, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/Buggo404/RID-Uninstaller": {
+   "day": "2027-01-01",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-22"
+  },
+  "https://github.com/senapati484/teledrive": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/nisrulz/app-privacy-policy-generator": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/Renakoni/VoiceBag": {
+   "day": "2027-01-01",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-13"
+  },
+  "https://github.com/juzzlin/Heimer": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/Acclorite/book-story": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://www.gizbot.com/mobile/news/whatsapp-sim-check-upi-alerts-fake-discounts-5-new-rules-that-change-things-for-you-from-today-130819.html": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\bdiscount(ed|s)?\\b"
+  },
+  "https://www.gizbot.com/news/aadhaar-email-update-gets-new-deadline-check-new-last-date-and-how-to-do-it-on-your-phone-130821.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/why-meta-ai-glasses-are-banned-in-the-netherlands-explained/article71875912.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/no-social-media-ban-in-india-govt-proposes-algorithm-transparency-for-child-safety/article71878967.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/article71878943.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://github.com/Mahmud0808/TeleDrive": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/InlitX/streak": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Droid-ify/client": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Jasonzhu1207/ZenConverter": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/moonlight-stream/moonlight-android": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/1Remote/1Remote": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/shardulvs/xnotes-android": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/TeamAmaze/AmazeFileManager": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/cosmictaserdev-creator/Convx": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/drl990114/MarkFlowy": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/choganhq/chogan": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/spieglt/FlyingCarpet": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Earendel-lab/Tapbar": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/ransome1/sleek": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/gokadzev/Musify": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/celzero/rethink-app": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/bonfiglioalessio/openLauncher": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Nain57/Smart-AutoClicker": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/streetcomplete/StreetComplete": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/ItzSkyeYT/InterTune": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Taiizor/Sucrose": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/CatimaLoyalty/Android": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Beaver-Notes/Beaver-Notes": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Arcticons-Team/Arcticons": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/vivizzz007/vivi-music": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Pool-Of-Tears/Myne": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/cinnyapp/cinny-desktop": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/mpv-android/mpv-android": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/mokshablr/gander": {
+   "day": "2027-01-01",
+   "skipped": "ai: already posted",
+   "pillar": "apps"
+  },
+  "https://github.com/amicalhq/amical": {
+   "day": "2027-01-01",
+   "file": "content/posts/2027/01/amical-free-voice-typing-app-works.html",
+   "ai": "gemini",
+   "title": "Amical: Free, open source voice typing for macOS and Windows. Local speech-to-text with Whisper and Parakeet, also offline.",
+   "pillar": "apps",
+   "kind": "voice typing"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-01",
-   "n": 2,
+   "n": 4,
    "until": 1798711645,
-   "last": 1798770695.1630335
+   "last": 1798776135.2149043
   },
   "gemini#2": {
    "day": "2027-01-01",
-   "n": 2,
+   "n": 4,
    "until": 1798528019,
-   "last": 1798770699.852697
+   "last": 1798776137.9761925
   },
   "gemini#3": {
    "day": "2027-01-01",
-   "n": 2,
+   "n": 4,
    "until": 1798684586,
-   "last": 1798770708.5916874
+   "last": 1798776141.012809
   },
   "gemini#4": {
    "day": "2027-01-01",
-   "n": 2,
+   "n": 4,
    "until": 1798711631,
-   "last": 1798770711.452516
+   "last": 1798776144.1927695
   },
   "gemini#5": {
    "day": "2027-01-01",
-   "n": 2,
+   "n": 4,
    "until": 1798598183,
-   "last": 1798770713.255973
+   "last": 1798776146.7339945
   }
  },
  "screen": {
@@ -4792,6 +5006,78 @@
      "Windows"
     ]
    }
+  ],
+  "https://github.com/plainhub/plain-app": [
+   "apps",
+   8,
+   "2027-01-01",
+   "PlainApp",
+   {
+    "feed": "https://github.com/search",
+    "title": "PlainApp: 🔥 PlainApp is an open-source app that lets you securely manage your phone from a web browser. Access files, media, contacts, SMS, calls, and more through a simple, easy-to-use interface on y",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "android app",
+     "compose",
+     "compose ui",
+     "f droid",
+     "fdroid",
+     "filemanager",
+     "graphql",
+     "jetpack compose",
+     "ktor",
+     "learning",
+     "material you",
+     "music player",
+     "note taking",
+     "privacy protection",
+     "productivity",
+     "rss",
+     "rss reader",
+     "screen mirroring",
+     "web"
+    ],
+    "kind": "device manager",
+    "stores": 2
+   }
+  ],
+  "https://github.com/HerRei/local-upscale": [
+   "ai",
+   8,
+   "2027-01-01",
+   "LocalSR",
+   {
+    "feed": "https://github.com/search",
+    "title": "LocalSR: Free, open-source desktop app for offline AI image and video upscaling, denoising and restoration. Runs entirely on your machine: macOS (Metal), Windows and Linux. Tauri + Svelte host, PyTorc",
+    "image": "",
+    "published": "",
+    "categories": [
+     "apple silicon",
+     "coreml",
+     "image denoising",
+     "image restoration",
+     "image upscaling",
+     "ios app",
+     "linux app",
+     "macos app",
+     "neural engine",
+     "offline first",
+     "photo restoration",
+     "real esrgan",
+     "super resolution",
+     "tauri",
+     "topaz alternative",
+     "upscaler",
+     "video enhancement",
+     "video restoration",
+     "video upscaling",
+     "windows app"
+    ],
+    "kind": "image upscaler",
+    "stores": 1
+   }
   ]
  },
  "slots": {
@@ -4818,7 +5104,8 @@
    "22:00"
   ],
   "2027-01-01": [
-   "08:00"
+   "08:00",
+   "09:30"
   ]
  },
  "search": {
@@ -4827,6 +5114,10 @@
  },
  "posted_repos": [
   "HeliBorg/HeliBoard",
-  "Kaos599/Maglev"
- ]
+  "Kaos599/Maglev",
+  "amicalhq/amical"
+ ],
+ "finds": {
+  "turn": 3
+ }
 }
