@@ -2033,6 +2033,27 @@ def keep_links(body, allowed):
     return re.sub(r"(?is)<a\b([^>]*)>(.*?)</a>", fix, body)
 
 
+def link_stores(body, links):
+    """Where the text names a store the app is in ("the Microsoft Store") without a link, the first mention gets the one to
+    the app's page there. Headings stay plain, and the "Mac App Store" is another shop than the one for phones."""
+    for u in links:
+        name = (finds.store_of(u) or ("",))[0]
+        if not name or html.escape(u, quote=True) in body or u in body:
+            continue
+        inside, parts = 0, re.split(r"(<[^>]+>)", body)
+        for n, p in enumerate(parts):
+            if p.startswith("<"):
+                if re.match(r"(?i)</?(?:a|h\d)\b", p):
+                    inside += -1 if p.startswith("</") else 1
+                continue
+            m = None if inside else re.search(r"(?<!Mac )(?<![\w-])%s(?![\w-])" % re.escape(name), p)
+            if m:
+                parts[n] = '%s<a href="%s">%s</a>%s' % (p[:m.start()], html.escape(u, quote=True), name, p[m.end():])
+                body = "".join(parts)
+                break
+    return body
+
+
 def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     """Write the post. Returns (path, warning or None)."""
     publish = cfg.get("mode") == "publish"
@@ -2088,7 +2109,7 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
                % (html.escape(image, quote=True), html.escape(item.get("_alt") or title, quote=True)))
     main = sanitize(scrub_ai(ascii_punct(data["html"])))
     if pillar:
-        main = keep_links(main, links)
+        main = link_stores(keep_links(main, links), links)
         if item.get("_app"):
             main = add_app_link(main, item.get("_subject"), links)
     # Credits, one to a line in smaller type (.source-credit in m3.css): DynaSage wrote it, then the
@@ -2097,11 +2118,10 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     pic_page = item.get("_photo_page") or ""
     own_art = bool(item.get("_photo")) and not item["_photo"][1]  # our artwork: the official icon, screens, or a story on a phone
     kind = item.get("_credit") if own_art and item.get("_credit") else "Logo" if own_art else "Image"
-    with_ai = ", background made with AI" if own_art and item.get("_place") else ""
-    pic_credit = ("<br>\nIllustration: DynaSage" + with_ai if kind == "Illustration" else
-                  "<br>\n%s: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s"
-                  % (kind, html.escape(pic_page, quote=True), html.escape(host(pic_page)), with_ai)
-                  if pic_page and (kind == "Logo" or with_ai or host(pic_page) != host(item["link"])) else "")
+    pic_credit = ("<br>\nIllustration: DynaSage" if kind == "Illustration" else
+                  "<br>\n%s: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
+                  % (kind, html.escape(pic_page, quote=True), html.escape(host(pic_page)))
+                  if pic_page and (kind == "Logo" or host(pic_page) != host(item["link"])) else "")
     body = img + main + (
         "\n<div class='source-credit'><br>\nWritten by <a href=\"https://blog.dynasage.com\">DynaSage</a><br>\n"
         "Source: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s</div>\n"

@@ -543,7 +543,10 @@ def tell(facts):
     """The checked facts for the writer, in words."""
     rest = only_there(facts)
     files = ", ".join("%s: %s" % (PLATFORM_NAMES[p], facts["installers"][p]) for p in rest)
-    where = "; ".join("%s (%s)" % x if x[1] else x[0] for x in shop_words(facts))
+    shops = [(store_of(u)[1], x) for u, x in zip(facts["stores"], shop_words(facts))]
+    where = "; ".join("%s for %s%s" % (n, "browsers" if p == "browser" else PLATFORM_NAMES[p], " (%s)" % w if w else "") for p, (n, w) in shops)
+    other = [PLATFORM_NAMES[p] for p in ("windows", "mac", "linux") if p in facts["platforms"] and p not in rest
+             and p not in {p for p, _ in shops}]
     paid = [n for n, w in shop_words(facts) if "costs money" in w]
     return "\n".join(x for x in (
         "Name: %s. Open source (%s license), %s GitHub stars, started in %s%s." % (
@@ -552,6 +555,8 @@ def tell(facts):
         "Runs on: %s." % ", ".join(PLATFORM_NAMES[p] for p in facts["platforms"]),
         "Official store pages: %s." % where if where else
         "We found no page for it in an official store. Do not write that it is in no store, only where people get it.",
+        "No store page found for %s: name no store there, people get it from the app's website or its page on GitHub."
+        % " and ".join(other) if where and other else "",
         "It costs money in the %s, but the same app is free from the project's page on GitHub: say both, and call it "
         "free only there." % " and the ".join(paid) if paid and rest else
         "It costs money in the %s: say so, and do not call the app free." % " and the ".join(paid) if paid else "",
