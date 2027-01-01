@@ -79,6 +79,39 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/plainapp-lets-you-control-your-android.html": {
+   "title": "PlainApp lets you control your Android phone from a PC browser",
+   "url": "https://blog.dynasage.com/2027/01/plainapp-lets-you-control-your-android.html",
+   "at": "2027-01-01T05:31:01Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T05:37:31Z",
+    "id": "6b373b9f7dc5efb2730e6353",
+    "link": "https://www.threads.com/@thedynasage/post/DhpEWoXjcWI"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T05:37:45Z",
+    "id": "6b373bab85d68a419c091c78",
+    "link": "https://x.com/1400974825347174404/status/2138872296605438107"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T05:37:48Z",
+    "id": "6b373bad1ce30ac4b7dbcca8",
+    "link": "https://facebook.com/103246805316934_1477616764543635"
+   },
+   "instagram": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T05:37:54Z",
+    "id": "6b373bb357624d7ef7932756",
+    "link": "https://www.instagram.com/p/DhpEZAvkRtp/"
+   }
+  },
   "content/posts/2027/01/amical-free-voice-typing-app-works.html": {
    "title": "Amical Free Voice Typing App Works Completely Offline on Mac and Windows",
    "url": "https://blog.dynasage.com/2027/01/amical-free-voice-typing-app-works.html",
