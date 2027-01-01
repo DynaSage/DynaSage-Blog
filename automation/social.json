@@ -105,10 +105,11 @@
     "link": "https://facebook.com/103246805316934_1477822684523043"
    },
    "instagram": {
-    "status": "sending",
+    "status": "sent",
     "tries": 1,
     "at": "2027-01-01T10:07:53Z",
-    "id": "6b377af97dc5efb273270602"
+    "id": "6b377af97dc5efb273270602",
+    "link": "https://www.instagram.com/p/Dhpjm5dI2J_/"
    }
   },
   "content/posts/2027/01/altersend-send-any-large-file-between.html": {
