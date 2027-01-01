@@ -1,5 +1,27 @@
 [
  {
+  "started": "2027-01-01T02:31:01.970713+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2027/01/watch-out-for-fake-new-year-whatsapp.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "08:00",
+  "size_mb": 130.6,
+  "deployed_mb": 491.0,
+  "pictures": 3,
+  "tries": 2,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "alerts": 1
+  },
+  "finished": "2027-01-01T02:32:30.831862+00:00"
+ },
+ {
   "started": "2026-12-31T16:31:05.927469+00:00",
   "result": "ok",
   "created": 0,

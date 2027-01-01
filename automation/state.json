@@ -4285,61 +4285,202 @@
   "https://www.makeuseof.com/i-figured-out-why-ssd-crawls-during-big-transfers-the-fix-is-simple/": {
    "day": "2026-12-31",
    "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/motorola-moto-buds-loop-open-ear-earbuds-drop-to-a-historic-low/": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.hindustantimes.com/technology/dont-miss-out-on-these-year-end-deals-on-air-purifiers-from-qubo-xiaomi-and-more-up-to-40-off-101798723944954.html": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.androidpolice.com/level-up-your-video-projects-with-the-elgato-prompter/": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://lifehacker.com/tech/my-favorite-bose-anc-earbuds-deal-december-2026?utm_medium=RSS": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\$\\d[\\d,.]* off\\b"
+  },
+  "https://www.androidpolice.com/samsung-galaxy-smarttag3-4-pack-comes-in-at-its-lowest-price-yet/": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\bdeals\\b"
+  },
+  "https://www.howtogeek.com/home-assistant-blueprints-the-community-swears-by-in-winter/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/blu-ray-not-just-watching-movies/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2026/12/31/intel-computing-improvement-program-ssd-writes/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/health/how-to-find-how-much-an-empty-gym-machine-weighs?utm_medium=RSS": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2026/12/31/honor-confirms-its-wide-foldable-will-debut-at-mwc-2027/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/cities/Delhi/delhi-hc-directs-meta-to-remove-instagram-reel-alleging-maggots-in-ketchup/article71877227.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/institutional-foreign-investors-acquire-8-stake-in-tac-infosec/article71877377.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/preview-2027-at-the-dawn-of-an-ai-world-101798767184358.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/5-google-photos-settings-change-on-new-android-phone/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/make-android-look-like-eink/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://lifehacker.com/tech/sonos-arc-ultra-soundbar-sale-december-2026?utm_medium=RSS": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/my-minivans-carplay-screen-now-has-a-home-assistant-button-for-the-garage-door/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/placing-your-phone-near-your-laptop-can-turn-off-the-screen/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/netflix-shows-watch-this-weekend-january-1/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/things-iphone-can-do-dead-battery/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/gemini-live-background-tasks/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/repurposed-old-android-gaming-handheld-results-surprising/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/gemini-live-android-app-control/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/the-first-thing-i-uninstall-on-every-new-pc-is-the-computer-makers-software/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/kindle-paperwhite-security-updates-ending/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/ghost-mode-call-blocking/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/blackmere-netlifx-black-mirror-2027/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-swapped-pixel-launcher-for-this-minimalist-alternative-and-my-phone-is-less-addictive/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/windows-11-laptops-sleep-differently-one-command-shows-battery-cost/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/video/i-stopped-tracking-my-life-video/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/the-nest-app-shuts-down-january-25-do-these-things-first/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/pixel-level-voice-typing-samsung-galaxy/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/samsung-galaxy-z-trifold-2-design/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/784986/how-to-find-your-windows-11-product-key/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/why-dns-servers-sometimes-use-expired-records/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/upi-payment-failed-money-deducted-rbi-rs-100-per-day-refund-rule-130811.html": {
+   "day": "2027-01-01",
+   "skipped": "ai: not a security alert or scam, it is about standard UPI technical failure refund rules",
+   "pillar": "alerts"
+  },
+  "https://www.thehindubusinessline.com/info-tech/social-media/bl-explainer-sim-binding-rule-kicks-off-from-friday-why-is-it-important/article71876998.ece": {
+   "day": "2027-01-01",
+   "skipped": "no clean, on-topic picture of at least 1600px",
+   "pillar": "alerts"
+  },
+  "https://www.gizbot.com/how-to/tips-tricks/happy-new-year-whatsapp-apk-file-scam-check-before-you-tap-130807.html": {
+   "day": "2027-01-01",
+   "file": "content/posts/2027/01/watch-out-for-fake-new-year-whatsapp.html",
+   "ai": "gemini",
+   "title": "Got A 'Happy New Year' File On WhatsApp? Check These 3 Letters Before You Tap",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2026-12-31",
-   "n": 8,
+   "day": "2027-01-01",
+   "n": 2,
    "until": 1798711645,
-   "last": 1798734675.159232
+   "last": 1798770695.1630335
   },
   "gemini#2": {
-   "day": "2026-12-31",
-   "n": 8,
+   "day": "2027-01-01",
+   "n": 2,
    "until": 1798528019,
-   "last": 1798711353.5026073
+   "last": 1798770699.852697
   },
   "gemini#3": {
-   "day": "2026-12-31",
-   "n": 7,
+   "day": "2027-01-01",
+   "n": 2,
    "until": 1798684586,
-   "last": 1798711347.638225
+   "last": 1798770708.5916874
   },
   "gemini#4": {
-   "day": "2026-12-31",
-   "n": 7,
+   "day": "2027-01-01",
+   "n": 2,
    "until": 1798711631,
-   "last": 1798734671.3997478
+   "last": 1798770711.452516
   },
   "gemini#5": {
-   "day": "2026-12-31",
-   "n": 7,
+   "day": "2027-01-01",
+   "n": 2,
    "until": 1798598183,
-   "last": 1798711352.0299468
+   "last": 1798770713.255973
   }
  },
  "screen": {
-  "https://www.howtogeek.com/zorin-os-182-recognizes-430-windows-apps-finds-linux-replacement-each/": [
-   "tools",
-   8,
-   "2026-12-24"
-  ],
-  "https://www.howtogeek.com/going-holiday-shopping-turn-on-these-samsung-galaxy-settings-before-you-step-out/": [
-   "tools",
-   7,
-   "2026-12-24"
-  ],
-  "https://www.malwarebytes.com/blog/ai/2026/12/fake-muse-apps-stole-facebook-accounts-even-with-2fa-switched-on": [
-   "alerts",
-   9,
-   "2026-12-24"
-  ],
-  "https://www.androidpolice.com/youtube-music-pin-to-library/": [
-   "tools",
-   7,
-   "2026-12-24"
-  ],
   "https://www.androidpolice.com/pixel-4a-alibi-dashcam-app-open-source/": [
    "tools",
    8,
@@ -4529,34 +4670,6 @@
     ]
    }
   ],
-  "https://www.gizbot.com/how-to/tips-tricks/upi-payment-failed-money-deducted-rbi-rs-100-per-day-refund-rule-130811.html": [
-   "alerts",
-   9,
-   "2026-12-31",
-   "UPI",
-   {
-    "feed": "https://www.gizbot.com/rss/gizbot-fb.xml",
-    "title": "UPI Payment Failed But Money Gone? Your Bank May Owe You Rs 100 A Day",
-    "image": "",
-    "published": "2026-12-31T19:00:18+05:30",
-    "categories": []
-   }
-  ],
-  "https://www.thehindubusinessline.com/info-tech/social-media/bl-explainer-sim-binding-rule-kicks-off-from-friday-why-is-it-important/article71876998.ece": [
-   "alerts",
-   9,
-   "2026-12-31",
-   "SIM-binding",
-   {
-    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
-    "title": "SIM-binding rule kicks in on Friday: Why is it important?",
-    "image": "https://bl-i.thgim.com/public/incoming/c1em5y/article71877154.ece/alternates/LANDSCAPE_1200/SIM-binding-movGTOGTUB8C.4.jpg.jpg",
-    "published": "2026-12-31T20:01:07+05:30",
-    "categories": [
-     "Social Media"
-    ]
-   }
-  ],
   "https://www.makeuseof.com/mirror-android-phone-in-a-browser-tab-without-installing-anything-on-pc/": [
    "tools",
    8,
@@ -4572,19 +4685,6 @@
      "Android Apps",
      "Screen Sharing"
     ]
-   }
-  ],
-  "https://www.gizbot.com/how-to/tips-tricks/happy-new-year-whatsapp-apk-file-scam-check-before-you-tap-130807.html": [
-   "alerts",
-   9,
-   "2026-12-31",
-   "WhatsApp",
-   {
-    "feed": "https://www.gizbot.com/rss/gizbot-fb.xml",
-    "title": "Got A 'Happy New Year' File On WhatsApp? Check These 3 Letters Before You Tap",
-    "image": "",
-    "published": "2026-12-31T17:00:15+05:30",
-    "categories": []
    }
   ],
   "https://www.makeuseof.com/chrome-saved-passwords-easy-to-read/": [
@@ -4623,16 +4723,78 @@
      "automation"
     ]
    }
+  ],
+  "https://www.howtogeek.com/system-informer-free-open-source-task-manager-windows-11-should-ship-with/": [
+   "tools",
+   9,
+   "2027-01-01",
+   "System Informer",
+   {
+    "feed": "https://www.howtogeek.com/feed/",
+    "title": "System Informer is the free, open-source Task Manager Windows 11 should ship with",
+    "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/system-informer-on-windows-11-2cf68105482fbdc68d99732297df0e06.png",
+    "published": "2027-01-01T00:00:19+00:00",
+    "categories": [
+     "Windows",
+     "Windows 11"
+    ]
+   }
+  ],
+  "https://www.howtogeek.com/windows-11-has-a-built-in-ssd-health-check-and-most-people-never-find-it/": [
+   "tools",
+   8,
+   "2027-01-01",
+   "Windows 11",
+   {
+    "feed": "https://www.howtogeek.com/feed/",
+    "title": "Windows 11 has a built-in SSD health check, and most people never find it",
+    "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/20261231_0211493-681fc43dcc7cec86c1f0b4018b84aa27.jpg",
+    "published": "2026-12-31T22:30:20+00:00",
+    "categories": [
+     "Storage",
+     "SSD",
+     "Windows 11",
+     "Windows"
+    ]
+   }
+  ],
+  "https://www.howtogeek.com/i-moved-my-2fa-codes-to-an-old-android-phone-that-stays-offline-with-aegis/": [
+   "tools",
+   9,
+   "2027-01-01",
+   "Aegis",
+   {
+    "feed": "https://www.howtogeek.com/feed/",
+    "title": "I moved my 2FA codes to an old Android phone that stays offline with Aegis",
+    "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/login_splash-153b8443cc7e7ee4e271c2579c737334.jpg",
+    "published": "2026-12-31T21:31:20+00:00",
+    "categories": [
+     "Android",
+     "2fa",
+     "Cybersecurity",
+     "Android Phones & Tablets"
+    ]
+   }
+  ],
+  "https://www.makeuseof.com/rustyfiles-made-me-realize-how-slow-windows-file-explorer-feels/": [
+   "tools",
+   8,
+   "2027-01-01",
+   "rustyfiles",
+   {
+    "feed": "https://www.makeuseof.com/feed/",
+    "title": "rustyfiles made me realize how slow Windows File Explorer feels",
+    "image": "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/rustyfiles-hero.jpg",
+    "published": "2026-12-31T18:30:20+00:00",
+    "categories": [
+     "Windows",
+     "Windows Apps",
+     "Windows"
+    ]
+   }
   ]
  },
  "slots": {
-  "2026-12-28": [
-   "08:00",
-   "09:30",
-   "11:00",
-   "12:30",
-   "15:30"
-  ],
   "2026-12-29": [
    "08:00",
    "09:30",
@@ -4654,11 +4816,14 @@
    "12:30",
    "15:30",
    "22:00"
+  ],
+  "2027-01-01": [
+   "08:00"
   ]
  },
  "search": {
-  "day": "2026-12-31",
-  "n": 16
+  "day": "2027-01-01",
+  "n": 6
  },
  "posted_repos": [
   "HeliBorg/HeliBoard",
