@@ -676,7 +676,7 @@ icon, and people should wonder which app that is. So for this post:
   Windows PC can have a Dynamic Island too", "Control your phone from any browser on your PC", "Type with your voice, even with no
   internet".
 - Line 1 of "threads_caption" does not name it either, for example "A free #Android app that plays every video and song on your
-  phone, with no ads and no account." The pipeline adds the name at the end.
+  phone, even in rare formats." The pipeline adds the name at the end.
 - "title", "meta_description", "social_caption", "instagram_caption" and "html" do name it."""
 
 
@@ -1830,7 +1830,8 @@ def where_to_get(facts):
              finds.store_of((finds.free_stores(facts) or facts["stores"])[0])[0])
     free = place == "GitHub" or finds.free_stores(facts)
     # the app is shown on an iPhone then (devices.pick); only if Apple says that it costs nothing there
-    both = place == "Google Play" and ((facts.get("shop") or {}).get("App Store") or {}).get("paid") is False
+    both = (place == "Google Play" and ((facts.get("shop") or {}).get("App Store") or {}).get("paid") is False
+            and "App Store" in [finds.store_of(u)[0] for u in finds.free_stores(facts)])
     return "Get " + facts["name"], ("free on " if free else "on ") + names.get(place, place) + (" and the App Store" if both else "")
 
 
@@ -2246,11 +2247,13 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
 def image_note(facts, kind=""):
     """What stands next to the label on the social image of an open-source app: (stars, words). Stars only from
     1,000 up (1571 -> "1.6K", as GitHub writes it), a small number says little to someone scrolling by. The words name
-    two systems it runs on, those of the device it is shown on first (kind: "phone" or "window")."""
+    two systems it runs on, those of the device it is shown on first (kind: "phone" or "window"). They stand next to "Free App",
+    so a system on which it costs money is not one of them."""
     n = facts["stars"]
     stars = "" if n < 1000 else ("%.1fK" % (n / 1000)).replace(".0K", "K") if n < 99950 else "%dK" % round(n / 1000)
     order = ("windows", "mac", "browser", "android", "iphone") if kind == "window" else ("android", "iphone", "windows", "browser", "mac")
-    ours = [finds.PLATFORM_NAMES[p] for p in order if p in facts.get("platforms", [])][:2]
+    there = finds.free_on(facts) if facts.get("stores") else facts.get("platforms", [])
+    ours = [finds.PLATFORM_NAMES[p] for p in order if p in there][:2]
     return stars, "Open source" + (" \u00b7 " + " & ".join(ours) if ours else "")
 
 

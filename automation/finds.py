@@ -32,11 +32,16 @@ RELEASE_DAYS = 365    # the installer is not older than this
 TOPICS_PER_RUN = 3    # each asked twice (new, older): 6 of the 30 searches a minute GitHub allows
 FOUND_DAYS = 60       # a good app nobody has written about yet stays good this long
 FEW = 100             # users or downloads in a store: with fewer, being in the store proves nothing
+VOTES = 50            # an average of fewer ratings says little (Anx Reader: 2.5 of 5 in the App Store, from ten people)
 ENOUGH = 60           # good apps waiting for their turn (two weeks of posts): with that many only FEW_NEW are read each time
 FEW_NEW = 10
 KEEP = 100            # good apps kept waiting at most, the best ones
 KIND_REST = 14        # days before another app of the same kind goes to the front of the line again
 
+# an in-app purchase that is only a present for the makers ("LocalSend Donation")
+GIFT = re.compile(r"(?i)\b(?:donat(?:e|ions?)|tips?|coffee)\b")
+# and one that is the app itself: free to download, but it stops without it (Anx Reader: after seven days)
+WHOLE = re.compile(r"(?i)\b(?:full (?:access|version|app|unlock)|unlock (?:the )?app|activation)\b")
 # file names of ready-made installers
 INSTALLERS = (("android", re.compile(r"(?i)\.apk$")),
               ("windows", re.compile(r"(?i)\.(?:exe|msi|msix|msixbundle|appinstaller)$|\bwin(?:dows|32|64)?\b.*\.zip$")),
@@ -306,17 +311,54 @@ def amount(s):
     return int(float(m.group(1).replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)]) if m else 0
 
 
+def rated(stars, votes):
+    """What people in a store think of the app, and how many they are. Nothing if they are too few."""
+    return {"rating": "%.1f" % float(stars or 0), "votes": "{:,}".format(amount(votes))} if amount(votes) >= VOTES else {}
+
+
+def sold(body):
+    """What an app sells inside itself, as its page in the App Store lists it: ["Permanent Full Access Rs 499"], [] for nothing,
+    None if this is no such page."""
+    if '"$kind":"Annotation"' not in body:
+        return None
+    m, things = re.search(r'"title":"In-App Purchases","summary":"[^"]*","items":', body), {}
+    if not m:
+        return []
+    try:
+        for x in json.JSONDecoder().raw_decode(body, m.end())[0]:
+            name, price = (re.sub(r"\s+", " ", (x.get(k) or "").replace("\u20b9", "Rs ")).strip() for k in ("leadingText", "trailingText"))
+            if name and price:
+                things.setdefault(name, []).append(price)
+    except (ValueError, AttributeError, TypeError):
+        pass
+    return ["%s %s" % (name, " or ".join(dict.fromkeys(p))) for name, p in things.items()] or ["something without a name"]
+
+
+def shop_facts(url, page):
+    """store_facts of a store page. What an app in the App Store sells inside itself stands only on the page for people
+    (Anx Reader, 1 January 2027: free to download, full access Rs 499), first as readers in India see it."""
+    out = store_facts(url, store_page(url, page)[0])
+    m = re.search(r"apps\.apple\.com/.*?/id(\d+)", url)
+    if m:
+        sells = sold(page("https://apps.apple.com/in/app/id%s%s" % (m.group(1), "?mt=12" if url.endswith("?mt=12") else "")))
+        sells = sold(page(url)) if sells is None else sells
+        out.update(buys=None if sells is None else bool(sells), sold=sells or [], whole=any(WHOLE.search(x) for x in sells or []))
+    return out
+
+
 def store_facts(url, body):
-    """What an official store's own page says about the app: {"paid", "ads", "buys", "downloads", "rating", "text"},
+    """What an official store's own page says about the app: {"paid", "ads", "buys", "downloads", "rating", "votes", "text"},
     only what is really there. A GitHub project can be free there and cost money in a store."""
     out, words = {}, ""
     if "play.google.com" in url:
         price = re.search(r"""itemprop="price" content="([^"]*)\"""", body)
         out.update(paid=bool(price and re.search(r"[1-9]", price.group(1))), ads=">Contains ads<" in body, buys=">In-app purchases<" in body)
-        for key, pattern in (("downloads", r">([\d.,]+[KMB]?\+)</div><div[^>]*>Downloads"), ("rating", r"Rated (\d\.\d) stars out of five")):
-            m = re.search(pattern, body)
-            if m:
-                out[key] = m.group(1)
+        m = re.search(r">([\d.,]+[KMB]?\+)</div><div[^>]*>Downloads", body)
+        if m:
+            out["downloads"] = m.group(1)
+        # with the number of reviews: an app without a rating of its own has the ones of similar apps further down its page
+        m = re.search(r"(?s)Rated (\d\.\d) stars out of five(?:(?!Rated \d).){0,300}?>([\d.,]+[KMB]?) reviews?<", body)
+        out.update(rated(*m.groups()) if m else {})
         m = re.search(r"""(?is)data-g-id="description"[^>]*>(.*?)</div>""", body)
         words = m.group(1) if m else ""
     elif "apps.microsoft.com" in url:
@@ -333,8 +375,7 @@ def store_facts(url, body):
         if m:
             out["users"] = m.group(1)
         m, n = re.search(r"Average rating (\d\.\d) out of 5", body), re.search(r">([\d,.]+K?) ratings?<", body)
-        if m and n and amount(n.group(1)) >= 5:
-            out["rating"] = m.group(1)
+        out.update(rated(m.group(1), n.group(1)) if m and n else {})
         m = re.search(r"(?s)>Overview(?=<)(.*?)</section>", body)
         words = m.group(1) if m else ""
     elif "addons.mozilla.org" in url:
@@ -343,8 +384,7 @@ def store_facts(url, body):
         except ValueError:
             d = {}
         out.update(paid=bool(d.get("requires_payment")), users="{:,}".format(d.get("average_daily_users") or 0))
-        if (d.get("ratings") or {}).get("count", 0) >= 5:
-            out["rating"] = "%.1f" % d["ratings"]["average"]
+        out.update(rated((d.get("ratings") or {}).get("average"), str((d.get("ratings") or {}).get("count") or 0)))
         words = said(d.get("description")) or said(d.get("summary"))
     elif "apps.apple.com" in url:
         try:
@@ -353,12 +393,18 @@ def store_facts(url, body):
             d = {}
         if "price" in d:
             out["paid"] = bool(d["price"])
-        if (d.get("userRatingCount") or 0) >= 5:
-            out["rating"] = "%.1f" % (d.get("averageUserRating") or 0)
+        out.update(rated(d.get("averageUserRating"), str(d.get("userRatingCount") or 0)))
         words = html.escape(d.get("description") or "")
     elif "f-droid.org" in url:
         m = re.search(r"""(?is)<div class="package-description"[^>]*>(.*?)</div>""", body)
         words = m.group(1) if m else ""
+        if m:       # F-Droid marks the apps that show ads or follow what people do, and says how: "Promote paid version on Google Play."
+            block = re.search(r"""(?s)class="package-anti-features".*?</ul>""", body)
+            marks = dict(re.findall(r"""(?s)Anti-Features/#(\w+)".*?class="anti-feature-text">(.*?)</div>""", block.group(0) if block else ""))
+            out.update(ads="Ads" in marks, tracks="Tracking" in marks)
+            if out["ads"] or out["tracks"]:
+                notes = [[x.strip() for x in readable(marks[k]).split("\n") if x.strip()] for k in ("Ads", "Tracking") if k in marks]
+                out["how"] = " ".join(": ".join(x) for x in notes)
     out["text"] = readable(re.sub(r"\n", "<br>", words))[:4000]
     return out
 
@@ -426,7 +472,7 @@ def vet(r, cfg, now, api, readme_of, page):
     for u in own_pages(site, readme, own):   # "Also on iOS" often leads to a page of its own with the store link (Amical)
         own += "\n" + page(u)
     stores = own_stores(" ".join((readme, site, own)), names, page)
-    shop = {store_of(u)[0]: store_facts(u, store_page(u, page)[0]) for u, _ in stores}
+    shop = {store_of(u)[0]: shop_facts(u, page) for u, _ in stores}
     for where in list(shop)[:2]:   # what the app does, in the words made for people who install it
         said = shop[where].get("text") or ""
         if len(said) > 200 and said[:120] not in text:
@@ -471,7 +517,7 @@ def vet(r, cfg, now, api, readme_of, page):
 
 
 def shop_words(facts):
-    """[(store, what its page says about money and use)], e.g. ("Google Play", "10K+ downloads, rated 4.8 of 5, shows ads")."""
+    """[(store, what its page says about money and use)], e.g. ("Google Play", "10K+ downloads, rated 4.8 of 5 by 654 people")."""
     out = []
     for u in facts["stores"]:
         name = store_of(u)[0]
@@ -479,14 +525,23 @@ def shop_words(facts):
         out.append((name, ", ".join(x for x in (
             "costs money there" if f.get("paid") else "", f["downloads"] + " downloads" if f.get("downloads") else "",
             f["users"] + " users" if f.get("users") else "",
-            "rated %s of 5" % f["rating"] if f.get("rating") else "", "shows ads" if f.get("ads") else "",
-            "has in-app purchases" if f.get("buys") else "") if x)))
+            "rated %s of 5 by %s people" % (f["rating"], f["votes"]) if f.get("rating") else "",
+            "warning: " + f["how"] if f.get("how") else "shows ads" if f.get("ads") else "",
+            "has in-app purchases" + (": " + ", ".join(f["sold"][:3]) + " and more" * (len(f["sold"]) > 3) if f.get("sold") else "")
+            if f.get("buys") else "") if x)))
     return out
 
 
 def free_stores(facts):
-    """The app's store pages where it costs nothing."""
-    return [u for u in facts["stores"] if not ((facts.get("shop") or {}).get(store_of(u)[0]) or {}).get("paid")]
+    """The app's store pages where it costs nothing, neither to download nor to go on using it."""
+    shop = facts.get("shop") or {}
+    return [u for u in facts["stores"] if not any((shop.get(store_of(u)[0]) or {}).get(k) for k in ("paid", "whole"))]
+
+
+def free_on(facts):
+    """The systems on which people can have the app for nothing, from a store or as a file from its page on GitHub."""
+    have = {store_of(u)[1] for u in free_stores(facts)} | set(facts["installers"])
+    return [p for p in facts["platforms"] if p in have]
 
 
 def only_there(facts):
@@ -554,6 +609,36 @@ def links(facts):
     return out
 
 
+def costs(facts):
+    """What the writer has to know about money and ads, store by store."""
+    shop = {store_of(u)[0]: (facts.get("shop") or {}).get(store_of(u)[0]) or {} for u in facts["stores"]}
+
+    def those(key, value=True):
+        return [n for n in shop if shop[n].get(key, 0) is value]
+    paid, rest, nothing = those("paid"), only_there(facts), [store_of(u)[0] for u in free_stores(facts)]
+    free = ["in " + " and ".join(nothing)] * bool(nothing) + ["from the project's page on GitHub"] * bool(rest)
+    whole = [n for n in those("whole") if n not in paid]
+    gifts = [n for n in those("buys") if shop[n].get("sold") and all(GIFT.search(x) for x in shop[n]["sold"])]
+    buys, hidden = [n for n in those("buys") if n not in gifts + whole], [n for n in those("buys", None) if n not in paid]
+    return [x for x in (
+        "It costs money in the %s, but the same app is free %s: say both, and call it free only there." % (
+            " and the ".join(paid), " and ".join(free)) if paid and free else
+        "It costs money in the %s: say so, and do not call the app free." % " and the ".join(paid) if paid else "",
+        "In the %s only the download is free, to go on using the app people have to buy it (the price stands above). Say so wherever "
+        "you name this store or its system, with the price, and call the app free only %s." % (
+            " and the ".join(whole), " and ".join(free) if free else "to download") if whole else "",
+        "It sells something inside itself in the %s: tell the reader what, with the price if it stands above, and never call "
+        "the app completely free." % " and the ".join(buys) if buys else "",
+        "In the %s it only takes donations, nothing in it has to be paid for." % " and the ".join(gifts) if gifts else "",
+        "Whether it sells something inside itself in the %s could not be read: call it free to download there, not completely free."
+        % " and the ".join(hidden) if hidden else "",
+        "It shows ads in the %s: tell the reader." % " and the ".join(n for n in those("ads") if n != "F-Droid") if set(those("ads")) - {"F-Droid"} else
+        "" if those("ads") else
+        "No ads, by its page in the %s." % " and the ".join(those("ads", False)) if those("ads", False) else "",
+        "F-Droid warns of it: \"%s\" Tell the reader what that means." % shop["F-Droid"]["how"] if those("tracks") or "F-Droid" in those("ads") else "",
+        "Write \"no ads\", \"no account\" or \"completely free\" only if the source or a line here says so.") if x]
+
+
 def tell(facts):
     """The checked facts for the writer, in words."""
     rest = only_there(facts)
@@ -563,8 +648,6 @@ def tell(facts):
     other = [PLATFORM_NAMES[p] for p in ("windows", "mac", "linux") if p in facts["platforms"] and p not in rest
              and p not in {p for p, _ in shops}]
     paid = [n for n, w in shop_words(facts) if "costs money" in w]
-    free = ["in " + " and ".join(n for n, _ in shop_words(facts) if n not in paid)] * (len(facts["stores"]) > len(paid))
-    free += ["from the project's page on GitHub"] * bool(rest)
     return "\n".join(x for x in (
         "Name: %s. Open source (%s license), %s GitHub stars, started in %s%s." % (
             facts["name"], facts["license"], "{:,}".format(facts["stars"]), when(facts["started"] + "T00:00:00Z").strftime("%B %Y"),
@@ -574,15 +657,15 @@ def tell(facts):
         "We found no page for it in an official store. Do not write that it is in no store, only where people get it.",
         "No store page found for %s: name no store there, people get it from the app's website or its page on GitHub."
         % " and ".join(other) if where and other else "",
-        "It costs money in the %s, but the same app is free %s: say both, and call it free only there." % (
-            " and the ".join(paid), " and ".join(free)) if paid and free else
-        "It costs money in the %s: say so, and do not call the app free." % " and the ".join(paid) if paid else "",
-        "Ads or in-app purchases: tell the reader." if any("shows ads" in w or "purchases" in w for _, w in shop_words(facts)) else "",
+        *costs(facts),
         "For %s people download it %sfrom the project's page on GitHub (newest files: %s). Say so, name the file for "
-        "each system, and say that %s will show a warning because it does not come from a store, so it should only be "
+        "each system, and say that %s may show a warning because it does not come from a store, so it should only be "
         "taken from that page." % (" and ".join(PLATFORM_NAMES[p] for p in rest), "for free " if paid else "", files,
                                    " or ".join(PLATFORM_NAMES[p] for p in rest)) if rest else
-        "" if facts["stores"] else "People download it from the project's releases page on GitHub.") if x)
+        "" if facts["stores"] else "People download it from the project's releases page on GitHub.",
+        "If the app, or the part of it the hook is about, needs something people have to bring or pay for (an own AI key, a "
+        "subscription, a second device), the article says so, and so do one of the lines 2 to 4 of \"threads_caption\" and one line "
+        "of \"instagram_caption\", in plain words such as \"The AI needs your own key\".") if x)
 
 
 def pictures(facts):

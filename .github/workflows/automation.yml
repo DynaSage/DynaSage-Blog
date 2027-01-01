@@ -53,6 +53,24 @@ jobs:
             python3 automation/run.py --due
           fi
 
+      - name: Is an article missing online, or not shared yet?
+        # Between the posting times the quarter-hour check looks after the last articles: one that is not online although its
+        # time has come (a scheduled one, or a build that failed) gets a build, and one that a network has not got, or that
+        # Buffer has not confirmed, gets another round of social.yml. See todo in automation/social.py.
+        if: steps.due.outputs.due != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          todo=$(python3 automation/social.py --todo)
+          echo "To do: ${todo:-nothing}"
+          if [ "$todo" = share ]; then
+            gh workflow run social.yml --ref main -f action=run
+          elif [ "$todo" = build ]; then
+            busy=$(gh run list --workflow pages.yml --limit 10 --json status -q 'map(select(.status != "completed")) | length')
+            if [ "$busy" = 0 ]; then gh workflow run pages.yml --ref main; else echo "A build is on its way"; fi
+          fi
+
       - name: Install Pillow (post artwork)
         if: steps.due.outputs.due == 'true'
         # automation/brandart.py draws each post's 3:4 social image. Without Pillow a post

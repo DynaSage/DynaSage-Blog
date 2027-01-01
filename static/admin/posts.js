@@ -498,7 +498,7 @@ async function editView(f) {
   $('#pubBtn').onclick = async () => {
     collect();
     const verb = $('#pubLbl').textContent;
-    if (verb !== 'Update' && !await confirmBox(verb === 'Schedule' ? `Schedule this ${kind}? It goes live on ${longStamp(fromLocalInput(vals.date))} (with the next hourly build).` : `Publish this ${kind}?`, 'Confirm')) return;
+    if (verb !== 'Update' && !await confirmBox(verb === 'Schedule' ? `Schedule this ${kind}? It goes live on ${longStamp(fromLocalInput(vals.date))} or up to 20 minutes later.` : `Publish this ${kind}?`, 'Confirm')) return;
     $('#pubBtn').disabled = true;
     const ok = await save(true);
     $('#pubBtn').disabled = false;

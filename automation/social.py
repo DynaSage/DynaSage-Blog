@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Share new posts on Threads, X, Facebook and Instagram through Buffer (replaces Make.com).
 
-.github/workflows/social.yml runs this after every deploy (and so every hour, for retries).
+.github/workflows/social.yml runs this after every deploy, and between the posting times if something is left to do (todo).
 Settings: "social" in automation/config.json (admin -> Automation -> Social posts).
 Record:   automation/social.json (accounts, what was sent, failures, views).
 
@@ -49,7 +49,8 @@ NETS = {"threads": ("Threads", "BUFFER_THREADS", "threads", 500),
         "facebook": ("Facebook", "BUFFER_FACEBOOK", "facebook", 5000),
         "instagram": ("Instagram", "BUFFER_INSTAGRAM", "instagram", 2200)}
 MAX_AGE = timedelta(hours=24)     # an older article is no longer news: never sent
-PAUSE = timedelta(minutes=10)     # between two tries
+PAUSES = [timedelta(minutes=m) for m in (10, 60, 240)]     # before the next try, longer each time: an outage can last
+MISSED = timedelta(hours=1)       # an article that is not online this long after its time: a build is started (todo)
 SETTLE = 20                       # seconds before asking Buffer whether the posts went out
 KEEP = 60                         # articles kept in the record
 PER_RUN = 5                       # articles in one run
@@ -429,13 +430,13 @@ def slide_list(text):
     return got if isinstance(got, list) and 2 <= len(got) <= 10 and all(str(u).startswith("https://") for u in got) else []
 
 
-def read_post(path, base):
-    """A published article with its social image, or None."""
+def read_post(path, base, bare=False):
+    """A published article with its social image, or None. bare: also one without that image."""
     with open(path, encoding="utf-8") as f:
         m = re.match(r"(?s)---\r?\n(.*?)\r?\n---", f.read(20000))
     fm = m.group(1) if m else ""
     date, image = parse(field(fm, "date")), field(fm, "social_image")
-    if (not date or date > now() or not image or "true" in (field(fm, "draft"), field(fm, "trashed"))
+    if (not date or date > now() or not (image or bare) or "true" in (field(fm, "draft"), field(fm, "trashed"))
             or field(fm, "release") not in ("", "published", "noindex")):
         return None
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
@@ -447,12 +448,12 @@ def read_post(path, base):
             "slides": slide_list(field(fm, "social_slides"))}
 
 
-def recent_posts():
+def recent_posts(bare=False):
     """This month's and last month's articles, newest first."""
     t, base = now() + timedelta(hours=6), base_url()   # the folders follow India time
     out = []
     for d in {t.strftime("%Y/%m"), (t.replace(day=1) - timedelta(days=1)).strftime("%Y/%m")}:
-        out += [read_post(p, base) for p in glob.glob(os.path.join(ROOT, "content/posts", d, "*"))
+        out += [read_post(p, base, bare) for p in glob.glob(os.path.join(ROOT, "content/posts", d, "*"))
                 if p.endswith((".html", ".md"))]
     return sorted((p for p in out if p), key=lambda p: p["date"], reverse=True)
 
@@ -501,8 +502,8 @@ def options(conf, net):
     return d
 
 
-def due_networks(conf, state, post, t):
-    """The networks this article still has to go to."""
+def due_networks(conf, state, post, t, able=None):
+    """The networks this article still has to go to. able(net): is it connected?"""
     since, out = parse(conf.get("since")), []
     if not since or post["date"] < since or t - post["date"] > MAX_AGE:
         return out
@@ -511,11 +512,12 @@ def due_networks(conf, state, post, t):
     for net in NETS:
         o = options(conf, net)
         start = parse(o.get("since"))
-        if not o["on"] or not ready(net) or not start or post["date"] < start:
+        if not o["on"] or not (able or ready)(net) or not start or post["date"] < start:
             continue
         r = ((state.get("posts") or {}).get(post["file"]) or {}).get(net) or {}
+        pause = PAUSES[min(max(r.get("tries", 1), 1), len(PAUSES)) - 1]
         if not r or (r.get("status") == "failed" and r.get("tries", 1) <= int(conf.get("retries", 3))
-                     and t - (parse(r.get("at")) or t - PAUSE) >= PAUSE):
+                     and t - (parse(r.get("at")) or t - pause) >= pause):
             out.append(net)
     return out
 
@@ -662,6 +664,36 @@ def live(url):
         return False
 
 
+def missing(url):
+    """Is this page not online? No answer at all is no proof. Asked with an ending of its own, so that no "not found" is
+    remembered for the address itself."""
+    try:
+        return http(url + "?" + stamp(), timeout=20)[0] == 404
+    except SocialError:
+        return False
+
+
+def todo(state, conf):
+    """What the check every quarter of an hour (automation.yml) has to start. "build": an article's time came within the last hour and
+    it is not online (a scheduled one, or the build failed). "share": a network still has to get an article, or Buffer has not
+    confirmed one yet. The site's hourly build was to do this, but GitHub starts it just 3 to 5 times a day."""
+    t = now()
+    if any(missing(p["url"]) for p in recent_posts(bare=True) if t - p["date"] < MISSED):
+        return "build"
+    if not conf.get("on"):
+        return ""
+
+    def able(net):      # the logins are not at hand here, but what the last run found out is
+        return ((state.get("accounts") or {}).get(net) or {}).get("ok")
+    if any(due_networks(conf, state, p, t, able) for p in recent_posts()):
+        return "share"
+    for row in state.get("posts", {}).values():
+        for r in (row.get(n) or {} for n in NETS):
+            if r.get("status") == "sending" and r.get("id") and not (r.get("due") and parse(r["due"]) + timedelta(minutes=1) > t):
+                return "share"
+    return ""
+
+
 def check(state, conf):
     for net in NETS:
         if not ready(net):
@@ -732,6 +764,9 @@ def finish(state, conf):
 
 def main():
     conf = load("config.json", {}).get("social") or {}
+    if "--todo" in sys.argv:    # only a look, for the other workflow
+        print(todo(load("social.json", {}), conf))
+        return 0
     APP["id"] = str(conf.get("app") or "").strip()
     state, action = load("social.json", {}), os.environ.get("SOCIAL_ACTION") or "run"
     before, sent = json.dumps(state, sort_keys=True), 0

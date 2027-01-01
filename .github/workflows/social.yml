@@ -1,6 +1,7 @@
 # New posts -> Buffer -> Threads, X, Facebook, Instagram (replaces Make.com). See automation/social.py.
-# Settings and keys: admin → Automation → Social posts. Started by pages.yml once a deploy is live
-# (that is also every hour, for retries), and by the buttons in admin.
+# Settings and keys: admin → Automation → Social posts. Started by pages.yml once a deploy is live, by
+# automation.yml between the posting times if a post is not confirmed yet or has to be tried again, and by
+# the buttons in admin.
 name: Social posts
 
 on:

@@ -1,6 +1,6 @@
 # Build the Hugo site and deploy it to GitHub Pages.
-# Runs on every push to main (every admin-panel save is a commit), every hour (publishes
-# scheduled posts when their time arrives) and on demand. Not for the automation's own files and settings:
+# Runs on every push to main (every admin-panel save is a commit), every hour (GitHub starts only 3-5 of
+# these a day, so automation.yml starts one when a scheduled post's time has come) and on demand. Not for the automation's own files and settings:
 # nothing on the site is made from them, and a build started for them would cancel the one of a new post.
 name: Build and deploy
 
