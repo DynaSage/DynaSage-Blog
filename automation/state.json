@@ -4660,38 +4660,260 @@
    "title": "Amical: Free, open source voice typing for macOS and Windows. Local speech-to-text with Whisper and Parakeet, also offline.",
    "pillar": "apps",
    "kind": "voice typing"
+  },
+  "https://github.com/apache/seatunnel": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/TalAter/UpUp": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/ethereum-lists/chains": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/mayneyao/eidos": {
+   "day": "2027-01-01",
+   "skipped": "github: 816 downloads, 3225 stars, 138 forks: too little sign of real use, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/firebase/quickstart-android": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/adventists-ai/sophon-realtime": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/atlas-vtt/atlas-vtt": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/florisboard/florisboard": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/kanriapp/kanri": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/Clash-Projects/LastWave-Desktop": {
+   "day": "2027-01-01",
+   "skipped": "github: 43047 downloads, 5011 stars, 82 forks: too little sign of real use, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/ranuts/document": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/pubkey/broadcast-channel": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/NarYuki/Droidmony": {
+   "day": "2027-01-01",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-26"
+  },
+  "https://github.com/skydoves/Pokedex": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/texpile/texpile": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/peteonrails/voxtype": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/SukiSU-Nova/SukiSU-Nova": {
+   "day": "2027-01-01",
+   "skipped": "github: one finished version so far, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://www.gizbot.com/mobile/news/iphone-air-2-dummy-units-show-two-rear-cameras-but-it-may-not-be-as-slim-as-the-first-iphone-air-130823.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-background/article71878906.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/meta-to-pay-texas-150-million-over-cambridge-analytica-scandal/article71878905.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/hackers-race-to-weaponise-recently-discovered-ios-vulnerabilities-researchers-say/article71878919.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://github.com/harry0703/MangoDisk": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/TeamBitChord/BitChord": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/zhanghai/MaterialFiles": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/bitwarden/android": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Clash-Projects/LastWave-Native": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/timoncool/YuE2-Studio": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/rukamori/ArchiveTune": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/OxygenCobalt/Auxio": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/OffGridPete/Fieldwatch": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/grapedjuice/aeri": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/crmne/zapfast": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/kylecorry31/Trail-Sense": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/rushiranpise/Shizuku-Next": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/anmolkapil/plexo": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/chinchang/web-maker": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/flectar/mail": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/d4rken-org/sdmaid-se": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/ibrahimqureshae/mdflux": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/AmintaCCCP/GithubStarsManager": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/EchoMusicApp/Echo-Music": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/wxxsfxyzm/InstallerX-Revived": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/molenzwiebel/Deceive": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/samolego/Canta": {
+   "day": "2027-01-01",
+   "skipped": "ai: already posted",
+   "pillar": "apps"
+  },
+  "https://github.com/plainhub/plain-app": {
+   "day": "2027-01-01",
+   "file": "content/posts/2027/01/plainapp-lets-you-control-your-android.html",
+   "ai": "gemini",
+   "title": "PlainApp: 🔥 PlainApp is an open-source app that lets you securely manage your phone from a web browser. Access files, media, contacts, SMS, calls, and more through a simple, easy-to-use interface on y",
+   "pillar": "apps",
+   "kind": "device manager"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-01",
-   "n": 4,
+   "n": 7,
    "until": 1798711645,
-   "last": 1798776135.2149043
+   "last": 1798781551.633349
   },
   "gemini#2": {
    "day": "2027-01-01",
-   "n": 4,
+   "n": 6,
    "until": 1798528019,
-   "last": 1798776137.9761925
+   "last": 1798781535.1055837
   },
   "gemini#3": {
    "day": "2027-01-01",
-   "n": 4,
+   "n": 6,
    "until": 1798684586,
-   "last": 1798776141.012809
+   "last": 1798781538.7906394
   },
   "gemini#4": {
    "day": "2027-01-01",
-   "n": 4,
+   "n": 6,
    "until": 1798711631,
-   "last": 1798776144.1927695
+   "last": 1798781544.9611058
   },
   "gemini#5": {
    "day": "2027-01-01",
-   "n": 4,
+   "n": 6,
    "until": 1798598183,
-   "last": 1798776146.7339945
+   "last": 1798781547.932468
   }
  },
  "screen": {
@@ -5007,42 +5229,6 @@
     ]
    }
   ],
-  "https://github.com/plainhub/plain-app": [
-   "apps",
-   8,
-   "2027-01-01",
-   "PlainApp",
-   {
-    "feed": "https://github.com/search",
-    "title": "PlainApp: 🔥 PlainApp is an open-source app that lets you securely manage your phone from a web browser. Access files, media, contacts, SMS, calls, and more through a simple, easy-to-use interface on y",
-    "image": "",
-    "published": "",
-    "categories": [
-     "android",
-     "android app",
-     "compose",
-     "compose ui",
-     "f droid",
-     "fdroid",
-     "filemanager",
-     "graphql",
-     "jetpack compose",
-     "ktor",
-     "learning",
-     "material you",
-     "music player",
-     "note taking",
-     "privacy protection",
-     "productivity",
-     "rss",
-     "rss reader",
-     "screen mirroring",
-     "web"
-    ],
-    "kind": "device manager",
-    "stores": 2
-   }
-  ],
   "https://github.com/HerRei/local-upscale": [
    "ai",
    8,
@@ -5105,7 +5291,8 @@
   ],
   "2027-01-01": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
@@ -5115,9 +5302,10 @@
  "posted_repos": [
   "HeliBorg/HeliBoard",
   "Kaos599/Maglev",
-  "amicalhq/amical"
+  "amicalhq/amical",
+  "plainhub/plain-app"
  ],
  "finds": {
-  "turn": 3
+  "turn": 6
  }
 }

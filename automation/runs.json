@@ -1,5 +1,28 @@
 [
  {
+  "started": "2027-01-01T05:31:01.033786+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2027/01/plainapp-lets-you-control-your-android.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "11:00",
+  "size_mb": 130.6,
+  "deployed_mb": 491.0,
+  "pictures": 2,
+  "tries": 2,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "apps": 1
+  },
+  "note": "an app found on GitHub on 1 Jan; GitHub: 40 projects read, 23 can be recommended",
+  "finished": "2027-01-01T05:32:44.863525+00:00"
+ },
+ {
   "started": "2027-01-01T04:01:28.741451+00:00",
   "result": "ok",
   "created": 1,
