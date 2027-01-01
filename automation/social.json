@@ -79,6 +79,39 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/altersend-send-any-large-file-between.html": {
+   "title": "AlterSend: Send any large file between devices without cloud",
+   "url": "https://blog.dynasage.com/2027/01/altersend-send-any-large-file-between.html",
+   "at": "2027-01-01T07:01:15Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T07:06:59Z",
+    "id": "6b37509785d68a419c111502",
+    "link": "https://www.threads.com/@thedynasage/post/DhpOl2SFiGS"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T07:07:11Z",
+    "id": "6b3750a185d68a419c111f52",
+    "link": "https://x.com/1400974825347174404/status/2138894804410929531"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T07:07:15Z",
+    "id": "6b3750a485d68a419c112a56",
+    "link": "https://facebook.com/103246805316934_1477688817869763"
+   },
+   "instagram": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T07:07:20Z",
+    "id": "6b3750a9bb0f54f22d4ab377",
+    "link": "https://www.instagram.com/p/DhpOoDDjqOQ/"
+   }
+  },
   "content/posts/2027/01/plainapp-lets-you-control-your-android.html": {
    "title": "PlainApp lets you control your Android phone from a PC browser",
    "url": "https://blog.dynasage.com/2027/01/plainapp-lets-you-control-your-android.html",
