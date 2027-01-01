@@ -453,7 +453,7 @@ def screen_art(shot, kind, icon=None, seed=1, platforms=(), look=(), place=None)
     if place:
         import app_art
         import places
-        im, glow = places.behind(place, (W, H), seed).convert("RGBA"), app_art.palette(icon, [shot])["glow"]
+        glow = app_art.palette(icon, [shot])["glow"]
     elif look:
         import app_art
         c = app_art.palette(icon, [shot], look[1])
@@ -465,6 +465,13 @@ def screen_art(shot, kind, icon=None, seed=1, platforms=(), look=(), place=None)
         im = _grain(scenes.draw("gradient", W, H, 0.62 if h is None else h, rnd), 4).convert("RGBA")
         glow = tuple(round(255 * v) for v in colorsys.hsv_to_rgb(0.62 if h is None else h, 0.6, 0.7))
     thing, x, y, scr = stand(shot, kind, platforms, "graphite" if look and look[1] == "light" else "silver", glow)
+    if place:
+        def on(im):
+            im.paste(0, (x, y), thing.getchannel("A"))
+            if icon and kind == "phone":        # the app's icon will be here, give or take a little (_icon_place)
+                left = x + thing.width + 27 - TILE // 2
+                im.paste(0, (left, 480, left + TILE, 480 + TILE))
+        im = places.behind(place, (W, H), seed, seen=places.free(on, (W, H), 0.85)).convert("RGBA")     # the headline comes below
     sh = Image.new("L", (W, H))
     sh.paste(thing.getchannel("A").point(lambda v: 255 * (v > 128) * 150 // 255), (x, y + 22))
     dark = Image.new("RGBA", (W, H), (4, 6, 20, 0))
@@ -592,13 +599,13 @@ def icon_art(icon, size=None, scene="gradient", seed=1, place=None):
     h = _hue(icon)
     h = 0.70 if h is None else h
 
+    x0, y0 = (W - icon.width) // 2, (H - icon.height) // 2
     # a little grain: no banding in the smooth parts
     if place:
         import places
-        im = places.behind(place, (W, H), seed).convert("RGBA")
+        im = places.behind(place, (W, H), seed, seen=places.free(lambda im: im.paste(0, (x0, y0), alpha), (W, H))).convert("RGBA")
     else:
         im = _grain(scenes.draw(scene, W, H, h, random.Random(seed)), 4).convert("RGBA")
-    x0, y0 = (W - icon.width) // 2, (H - icon.height) // 2
     sh = Image.new("L", (W, H), 0)
     sh.paste(alpha.point(lambda v: v * 120 // 255), (x0, y0 + round(H * 0.025)))
     shadow = Image.new("RGBA", (W, H), (10, 6, 30, 0))

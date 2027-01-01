@@ -360,7 +360,6 @@ def draw(shots, icon=None, layout="", seed=1, platforms=(), pattern="soft", mood
     pics = [s[0] for s in shots[:3]]
     mood = mood or rnd.choice(moods(pics[0], pattern))
     c, tone = palette(icon, pics, mood), rnd.choice(("graphite", "natural", "graphite") if mood == "light" else ("natural", "silver", "silver"))
-    im = places.behind(place, (W, H), seed) if place else ground(c, rnd, pattern)
 
     def device(s, w, which=""):
         thing, box = devices.draw(s[0], which or devices.pick(s[0], s[1], platforms), 2 * round(w), tone, c["glow"])
@@ -371,68 +370,72 @@ def draw(shots, icon=None, layout="", seed=1, platforms=(), pattern="soft", mood
         """The same, but not higher than `most`."""
         d = device(s, w)
         return d if d[0].height <= 2 * most else device(s, w * 2 * most / d[0].height)
-    if layout == "fan":
-        for i, (dx, dy, a, k) in ((1, (-430, 62, 9, 0.9)), (2, (430, 62, -9, 0.9)), (0, (0, 0, 0, 1.0))):
-            _put(im, device(phones[i], _tall(phones[i][0], 380, 830) * k)[0], W / 2 + dx, H / 2 + 8 + dy, a)
-    elif layout == "pair":
-        w = _tall(phones[0][0], 470, 1040)
-        _put(im, device(phones[1], w * 0.9)[0], W / 2 + flip * 262, H / 2 + 140, -8 * flip)
-        _put(im, device(phones[0], w)[0], W / 2 - flip * 232, H / 2 + 92, 6 * flip)
-    elif layout == "wall":
-        w, a, n = 330, -14 * flip, 0
-        things = [device(s, w)[0] for s in phones]
-        step, t = max(p.height for p in things) / 2 + 44, math.radians(-a)
-        for col in (0, -1, 1, -2, 2, -3, 3):          # the best screens in the middle
-            for row in (0, 1, -1):
-                u, v = col * (w + 44), row * step + (col % 2) * step * 0.42 - 60
-                x, y = W / 2 + u * math.cos(t) - v * math.sin(t), H / 2 + u * math.sin(t) + v * math.cos(t)
-                if -w < x < W + w and -step / 1.6 < y < H + step / 1.6:
-                    _put(im, things[n % len(things)], x, y, a, 0.42)
-                    n += 1
-    elif layout == "row":
-        n = min(5, len(phones))
-        w = 345 if n == 4 else 335
-        for i, k in enumerate((1, 0, 2, 3) if n == 4 else (3, 1, 0, 2, 4)):
-            _put(im, device(phones[k], w)[0], W / 2 + (i - (n - 1) / 2) * (w + 38), H / 2 + (-64 if (n - i) % 2 else 64) + 6, 0, 0.45)
-    elif layout == "detail":
-        s = phones[0]
-        _put(im, device(s, _tall(s[0], 450, 1040))[0], W / 2 - flip * 420, H / 2 + 110, 7 * flip)
-        card = _part(s[0], s[2])
-        _put(im, brandart._window(card, 2 * round(min(850, 620 * card.width / card.height))), W / 2 + flip * 235, H / 2 - 10, -3 * flip)
-    elif layout == "giant":
-        s, a = phones[0], 16 * flip
-        thing, box = device(s, 800)
-        v = box[1] + (box[3] - box[1]) * (s[2][1] + s[2][3]) / 2 - 0.5      # what tells the most, from its middle
-        v = max(-0.5 + 410 / (thing.height / 2), min(0.5 - 410 / (thing.height / 2), v)) * thing.height / 2
-        _put(im, thing, W / 2 - v * math.sin(math.radians(a)), H / 2 - v * math.cos(math.radians(a)), a)
-    elif layout == "both":
-        _put(im, high(windows[0], 760, 1250)[0], W / 2 - flip * 120, H / 2 - 24)
-        _put(im, device(phones[0], _tall(phones[0][0], 300, 660))[0], W / 2 + flip * 482, H / 2 + 92)
-    elif devices.pick(windows[0][0], "window", platforms) not in ("macbook", "laptop"):      # a tablet, a phone on its side
-        if layout == "desk":
-            _put(im, high(windows[1], 700, 1040)[0], W / 2 + flip * 290, H / 2 - 120, -6 * flip)
-            _put(im, high(windows[0], 700, 1120)[0], W / 2 - flip * 190, H / 2 + 90, 4 * flip)
+
+    def on(im):
+        if layout == "fan":
+            for i, (dx, dy, a, k) in ((1, (-430, 62, 9, 0.9)), (2, (430, 62, -9, 0.9)), (0, (0, 0, 0, 1.0))):
+                _put(im, device(phones[i], _tall(phones[i][0], 380, 830) * k)[0], W / 2 + dx, H / 2 + 8 + dy, a)
+        elif layout == "pair":
+            w = _tall(phones[0][0], 470, 1040)
+            _put(im, device(phones[1], w * 0.9)[0], W / 2 + flip * 262, H / 2 + 140, -8 * flip)
+            _put(im, device(phones[0], w)[0], W / 2 - flip * 232, H / 2 + 92, 6 * flip)
+        elif layout == "wall":
+            w, a, n = 330, -14 * flip, 0
+            things = [device(s, w)[0] for s in phones]
+            step, t = max(p.height for p in things) / 2 + 44, math.radians(-a)
+            for col in (0, -1, 1, -2, 2, -3, 3):          # the best screens in the middle
+                for row in (0, 1, -1):
+                    u, v = col * (w + 44), row * step + (col % 2) * step * 0.42 - 60
+                    x, y = W / 2 + u * math.cos(t) - v * math.sin(t), H / 2 + u * math.sin(t) + v * math.cos(t)
+                    if -w < x < W + w and -step / 1.6 < y < H + step / 1.6:
+                        _put(im, things[n % len(things)], x, y, a, 0.42)
+                        n += 1
+        elif layout == "row":
+            n = min(5, len(phones))
+            w = 345 if n == 4 else 335
+            for i, k in enumerate((1, 0, 2, 3) if n == 4 else (3, 1, 0, 2, 4)):
+                _put(im, device(phones[k], w)[0], W / 2 + (i - (n - 1) / 2) * (w + 38), H / 2 + (-64 if (n - i) % 2 else 64) + 6, 0, 0.45)
+        elif layout == "detail":
+            s = phones[0]
+            _put(im, device(s, _tall(s[0], 450, 1040))[0], W / 2 - flip * 420, H / 2 + 110, 7 * flip)
+            card = _part(s[0], s[2])
+            _put(im, brandart._window(card, 2 * round(min(850, 620 * card.width / card.height))), W / 2 + flip * 235, H / 2 - 10, -3 * flip)
+        elif layout == "giant":
+            s, a = phones[0], 16 * flip
+            thing, box = device(s, 800)
+            v = box[1] + (box[3] - box[1]) * (s[2][1] + s[2][3]) / 2 - 0.5      # what tells the most, from its middle
+            v = max(-0.5 + 410 / (thing.height / 2), min(0.5 - 410 / (thing.height / 2), v)) * thing.height / 2
+            _put(im, thing, W / 2 - v * math.sin(math.radians(a)), H / 2 - v * math.cos(math.radians(a)), a)
+        elif layout == "both":
+            _put(im, high(windows[0], 760, 1250)[0], W / 2 - flip * 120, H / 2 - 24)
+            _put(im, device(phones[0], _tall(phones[0][0], 300, 660))[0], W / 2 + flip * 482, H / 2 + 92)
+        elif devices.pick(windows[0][0], "window", platforms) not in ("macbook", "laptop"):      # a tablet, a phone on its side
+            if layout == "desk":
+                _put(im, high(windows[1], 700, 1040)[0], W / 2 + flip * 290, H / 2 - 120, -6 * flip)
+                _put(im, high(windows[0], 700, 1120)[0], W / 2 - flip * 190, H / 2 + 90, 4 * flip)
+            else:
+                _put(im, high(windows[0], 780, 1240 if layout == "window" else 1400)[0], W / 2, H / 2, (-5 if layout == "window" else 9) * flip)
+        elif layout == "desk":
+            back, _ = device(windows[1], 1130, "display")
+            front = high(windows[0], 640, 1010)[0]
+            _put(im, back, W / 2 + 205, 46 + back.height / 4)         # the laptop on the left: the blog's mark is on the right
+            _put(im, front, W / 2 - 262, H - 42 - front.height / 4, 0, 0.62)
+        elif layout == "close":
+            s = windows[0]
+            wide = s[2][2] - s[2][0]
+            w = min(2150, 1420 / (0.84 * max(0.3, wide)))
+            thing, box = device(s, max(1500, w))
+            tw, th = thing.width / 2, thing.height / 2
+            at = lambda i, k: box[i] + (box[i + 2] - box[i]) * (s[2][i] + s[2][i + 2]) / 2 * k
+            x, y = at(0, 1) * tw, at(1, 1) * th
+            # the nearer corner of the laptop stays in view, and what tells the most is never cut off
+            left = 90 if x < tw / 2 else W - 90 - tw
+            left = min(max(left, 70 - (box[0] + (box[2] - box[0]) * s[2][0]) * tw), W - 70 - (box[0] + (box[2] - box[0]) * s[2][2]) * tw)
+            top = 70 if y < th * 0.55 else H - 60 - th
+            _put(im, thing, left + tw / 2, top + th / 2)
         else:
-            _put(im, high(windows[0], 780, 1240 if layout == "window" else 1400)[0], W / 2, H / 2, (-5 if layout == "window" else 9) * flip)
-    elif layout == "desk":
-        back, _ = device(windows[1], 1130, "display")
-        front = high(windows[0], 640, 1010)[0]
-        _put(im, back, W / 2 + 205, 46 + back.height / 4)         # the laptop on the left: the blog's mark is on the right
-        _put(im, front, W / 2 - 262, H - 42 - front.height / 4, 0, 0.62)
-    elif layout == "close":
-        s = windows[0]
-        wide = s[2][2] - s[2][0]
-        w = min(2150, 1420 / (0.84 * max(0.3, wide)))
-        thing, box = device(s, max(1500, w))
-        tw, th = thing.width / 2, thing.height / 2
-        at = lambda i, k: box[i] + (box[i + 2] - box[i]) * (s[2][i] + s[2][i + 2]) / 2 * k
-        x, y = at(0, 1) * tw, at(1, 1) * th
-        # the nearer corner of the laptop stays in view, and what tells the most is never cut off
-        left = 90 if x < tw / 2 else W - 90 - tw
-        left = min(max(left, 70 - (box[0] + (box[2] - box[0]) * s[2][0]) * tw), W - 70 - (box[0] + (box[2] - box[0]) * s[2][2]) * tw)
-        top = 70 if y < th * 0.55 else H - 60 - th
-        _put(im, thing, left + tw / 2, top + th / 2)
-    else:
-        thing = high(windows[0], 800, 1340)[0]
-        _put(im, thing, W / 2, H / 2 + 4)
+            thing = high(windows[0], 800, 1340)[0]
+            _put(im, thing, W / 2, H / 2 + 4)
+    im = places.behind(place, (W, H), seed, seen=places.free(on, (W, H))) if place else ground(c, rnd, pattern)
+    on(im)
     return im

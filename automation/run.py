@@ -1278,11 +1278,30 @@ def draws(cfg):
     return cfg.get("drawn_places", True) and drawings.ready()
 
 
+def best_place(cfg, state, place, light, drawn):
+    """The one of these drawings (bytes) that makes the best background, or None. An AI looks at them as readers will see them
+    (places.sample, drawings.choose_question). When none can look now, places.py goes by light, colours and contrast."""
+    import brandart
+    import places
+    pics = [p for p in map(brandart._open, drawn) if p]
+    marks = [places.worth(p) for p in pics]
+    print("place (%s): %s | worth %s" % (light, place[:90], ", ".join("%d" % m for m in marks)))
+    fit = [p for p, m in zip(pics, marks) if m >= places.WORTH]      # a wall, a sky or fog is not even looked at
+    if not fit:
+        return None
+    try:
+        good, shows, no = providers.run(http, cfg, state, *drawings.choose_question(place, light, len(fit)), day=datetime.now(IST).date().isoformat(),
+                                        images=[brandart.jpeg(places.sample(p, light)) for p in fit])[0]
+        print("drawings: %s | not good: %s" % ("taken: " + shows[good[0]] if good else "none can be used", "; ".join(no.values()) or "none"))
+        return fit[good[0]] if good else None
+    except Exception as e:       # whatever it was, they are drawn already
+        print("drawings not looked at: %s" % str(e)[:120])
+        return fit[places.best(fit)]
+
+
 def drawn_place(cfg, state, item, place, light):
     """The place behind a picture of ours as the image model draws it (drawings.py), or None: no key, the day's share is
     used up, or nothing good came. Then a pattern stands there."""
-    import brandart
-    import places
     today, drawn = datetime.now(IST).date().isoformat(), state.setdefault("drawn", {})
     if drawn.get("day") != today:
         drawn.update(day=today, n=0)
@@ -1291,11 +1310,9 @@ def drawn_place(cfg, state, item, place, light):
             raise drawings.DrawError("%d drawn today, that is the most we make" % drawn["n"])
         drawn["n"] += drawings.ROUND
         pics = drawings.draw_round(http, drawings.prompt(place, light), zlib.crc32(item["link"].encode("utf-8")) % 10 ** 9)
-        pics = [p for p in map(brandart._open, pics) if p]
-        best = places.best(pics)
-        print("place (%s): %s | worth %s" % (light, place[:90], ", ".join("%d" % places.worth(p) for p in pics)))
-        if best is not None:
-            pic = pics[best].convert("RGB")
+        pic = best_place(cfg, state, place, light, pics)
+        if pic:
+            pic = pic.convert("RGB")
             pic.info["light"] = light       # places.py gives it the colours of this light
             return pic
     except drawings.DrawError as e:

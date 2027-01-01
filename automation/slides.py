@@ -85,10 +85,13 @@ def _ground(n, c):
 
 
 def _there(place, ground, seed):
-    """The last slide stands where the first one does: the place above, behind the icon, and the plain background below,
+    """The last slide stands where the first one does: the place above, beside the icon, and the plain background below,
     behind the words."""
-    im = places.behind(place, (W, H), seed, bright=88)
-    return Image.composite(ground, im, places.slope((W, H), 90).point([round(255 * min(1, max(0, (v / 255 - 0.28) / 0.20))) for v in range(256)]))
+    high, side, top = round(0.48 * H), 380, 124         # the icon is where _last puts it
+    seen = places.free(lambda im: im.paste(0, ((W - side) // 2, top, (W + side) // 2, top + side)), (W, high))
+    im = places.behind(place, (W, high), seed, seen=seen)
+    ground.paste(im, (0, 0), places.slope((W, high), 90).point([round(255 * min(1, (255 - v) / 255 / 0.42)) for v in range(256)]))
+    return ground
 
 
 # ----------------------------------------------------------------------------- the ribbon

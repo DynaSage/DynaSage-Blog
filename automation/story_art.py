@@ -239,15 +239,16 @@ def _ring(size, box, seed, thick, colour):
 
 
 def _under(size, boxes, seed, thick, colour):
-    """A line drawn by hand under each of `boxes`."""
+    """A line drawn by hand under each of `boxes`. Under small letters everything about it is smaller: it would run through them, and
+    what we advise would look crossed out."""
     m = Image.new("L", (size[0] * 2, size[1] * 2))
     d, r = ImageDraw.Draw(m), random.Random(seed)
     for left, up, right, low in boxes:
-        bow, p = r.uniform(6, 11), r.uniform(0, 1)
+        bow, p, s = r.uniform(6, 11), r.uniform(0, 1), min(1, (low - up) / 100)
         for i in range(700):
             t = i / 700
-            x, y = 2 * (left - 8 + (right - left + 16) * t), 2 * (low + 0.27 * (low - up) - bow * math.sin(math.pi * t) + 5 * math.sin(5 * t + p))
-            w = thick * (0.55 + 0.45 * math.sin(math.pi * min(1, t * 0.9 + 0.16)))
+            x, y = 2 * (left - 8 + (right - left + 16) * t), 2 * (low + 0.27 * (low - up) - s * (bow * math.sin(math.pi * t) - 5 * math.sin(5 * t + p)))
+            w = thick * s ** 0.5 * (0.55 + 0.45 * math.sin(math.pi * min(1, t * 0.9 + 0.16)))
             d.ellipse((x - w, y - w, x + w, y + w), fill=245)
     out = Image.new("RGBA", size, tuple(colour) + (0,))
     out.putalpha(m.reduce(2))
@@ -413,17 +414,23 @@ def draw(idea, layout="right", seed=1, place=None, which="galaxy", size=WIDE):
     layout = "over" if size != WIDE and layout != "stack" else layout
     flip = -1 if layout == "left" or (layout in ("over", "stack") and rnd.random() < 0.5) else 1
     colours = drawings.LIGHTS[idea["light"]][2]
-    if place:
-        im = places.behind(place, size, seed, {"right": "left", "left": "right"}.get(layout, ""), idea["light"])
-    else:
+    if not place:
         im = app_art.ground(app_art.palette(Image.new("RGB", (64, 64), colours[0]), (), "deep"), rnd, rnd.choice(("silk", "glass", "hills", "aurora", "soft")), size)
-    if layout == "stack":
-        return im, _stack(im, idea, seed, flip, h if size == WIDE else h * TALL_END) / h
     dark, tone = kind in ("message", "setting", "ai") and rnd.random() < 0.3, rnd.choice(("natural", "silver", "graphite"))
-    if layout == "over":
-        return im, _over(im, idea, which, flip, tone, colours[0], dark, seed) / h
-    _stand(im, screens.KINDS[kind](c, dark)[0], which, 505, w / 2 + 430 * flip, h - 24 - _phone(which, 505)[0] if kind == "install" else 112, -6 * flip, tone, colours[0])
-    return im, _group(im, idea, _pieces(idea, 860, 420), w / 2 - 300 * flip, h * (0.51 + rnd.uniform(-0.02, 0.02)), 3 * flip, seed, 0.75 * flip) / h
+    middle = h * (0.51 + rnd.uniform(-0.02, 0.02))
+
+    def on(im):
+        """Everything in front of the background. Returns where it ends."""
+        if layout == "stack":
+            return _stack(im, idea, seed, flip, h if size == WIDE else h * TALL_END)
+        if layout == "over":
+            return _over(im, idea, which, flip, tone, colours[0], dark, seed)
+        _stand(im, screens.KINDS[kind](c, dark)[0], which, 505, w / 2 + 430 * flip, h - 24 - _phone(which, 505)[0] if kind == "install" else 112, -6 * flip, tone, colours[0])
+        return _group(im, idea, _pieces(idea, 860, 420), w / 2 - 300 * flip, middle, 3 * flip, seed, 0.75 * flip)
+    if place:
+        seen = places.free(on, size, 1.0 if size == WIDE else 0.85)
+        im = places.behind(place, size, seed, {"right": "left", "left": "right"}.get(layout, ""), idea["light"], seen=seen)
+    return im, on(im) / h
 
 
 # ----------------------------------------------------------------------------- the last look
@@ -445,7 +452,6 @@ For each picture answer:
 
 Answer with JSON only: {"images": [{"id": 0, "shows": "...", "clean": true, "tells": 9, "wrong": "", "real": ""}]}"""
 MIN_TELLS = 6
-NOTHING = ("", "none", "no", "nothing", "n/a", "false", "null")
 
 
 def check_question(title, text, count):
@@ -463,7 +469,7 @@ def check_question(title, text, count):
                 tells = float(r.get("tells"))
             except (TypeError, ValueError):
                 tells = 0
-            out.append("words covered or cut off" if r.get("clean") is not True else wrong if wrong.lower() not in NOTHING else
-                       "a real name: " + real if real.lower() not in NOTHING else "does not tell the story" if tells < MIN_TELLS else "")
+            out.append("words covered or cut off" if r.get("clean") is not True else wrong if wrong.lower() not in drawings.NOTHING else
+                       "a real name: " + real if real.lower() not in drawings.NOTHING else "does not tell the story" if tells < MIN_TELLS else "")
         return out
     return CHECK % (count, count - 1, title, re.sub(r"\s+", " ", text or "")[:900]), accept

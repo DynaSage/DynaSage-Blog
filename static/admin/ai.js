@@ -90,7 +90,7 @@ function drawRow(c, d) {
 }
 async function drawDialog(d) {
   const has = n => !!(d.secrets && d.secrets.has(n)); let out = [];
-  const ok = await dialog({ title: AI.cloudflare[0], body: '<p class="dtxt">It writes no articles. It draws what is behind the phones and computers in our pictures: a place that suits the story, out of focus, such as a kitchen in the evening, a market or a desk at a window. Each place is drawn three times and the best one is used. The free plan covers about 100 drawings a day. We make at most ' + DRAW_MAX + ', so it never costs anything. Without a key a pattern takes its place.</p>'
+  const ok = await dialog({ title: AI.cloudflare[0], body: '<p class="dtxt">It writes no articles. It draws what is behind the phones and computers in our pictures: a place that suits the story, out of focus, such as a kitchen in the evening, a market or a desk at a window. Each place is drawn six times and the best one is used. The free plan covers about 95 drawings a day. We make at most ' + DRAW_MAX + ', so it never costs anything. Without a key a pattern takes its place.</p>'
     + '<p class="dtxt">Get the key at <a href="https://dash.cloudflare.com/?to=/:account/ai/workers-ai" target="_blank" rel="noopener">Cloudflare → Workers AI</a>: Use REST API → Create a Workers AI API Token. The account ID is on the same page. Both are saved as GitHub secrets.' + (DRAW.some(x => has(x[0])) ? ' Leave a saved field empty to keep it.' : '') + '</p>'
     + DRAW.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved)' : ''), '', { type })).join(''),
     actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
