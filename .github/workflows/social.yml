@@ -50,6 +50,8 @@ jobs:
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: dynasage-automation
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          # only to read the slides of a carousel when GitHub limits unknown callers
+          GITHUB_TOKEN: ${{ github.token }}
           BUFFER_APP_SECRET: ${{ secrets.BUFFER_APP_SECRET }}
           SOCIAL_BOX_KEY: ${{ secrets.SOCIAL_BOX_KEY }}
           BUFFER_LOGIN_THREADS: ${{ secrets.BUFFER_LOGIN_THREADS }}

@@ -6,6 +6,7 @@ It says where the picture comes from, so no picture is ever kept in this reposit
   {"icon": "https://.../icon.png"}       our artwork, drawn from the app's icon ("scene", "seed" optional;
                                          "wide": true for a wide logo on white: its empty margin is evened out)
   {"picture": "https://.../photo.jpg"}   that picture as it is
+Both get the blog's round DS mark (admin -> Automation -> Lead picture), unless the file says "mark": false.
 .github/workflows/store-pictures.yml then runs this: each picture is uploaded with the admin's
 Picture storage details (automation/blogger.py), the post's old picture link is replaced by the new
 one, and the file is removed from the folder. A picture that fails stays there, its post unchanged,
@@ -22,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blogger  # noqa: E402
-from run import http  # noqa: E402
+from run import http, load  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -61,18 +62,19 @@ def on_tile(logo, side=1024):
 
 def picture(path):
     """The picture a request file asks for, as bytes."""
-    with open(path, encoding="utf-8") as f:
-        want = json.load(f)
-    if want.get("picture"):
-        return http(want["picture"], timeout=40)
-    if not want.get("icon"):
-        raise ValueError("the file names no icon or picture")
     import brandart
     from PIL import Image
+    with open(path, encoding="utf-8") as f:
+        want = json.load(f)
+    mark = brandart.sealed if want.get("mark", load("config.json", {}).get("picture_mark", True)) else lambda b: b
+    if want.get("picture"):
+        return mark(http(want["picture"], timeout=40))
+    if not want.get("icon"):
+        raise ValueError("the file names no icon or picture")
     icon = Image.open(io.BytesIO(http(want["icon"], timeout=40)))
     if want.get("wide"):
         icon = on_tile(icon)
-    return brandart.jpeg(brandart.icon_art(icon, scene=want.get("scene", "gradient"), seed=int(want.get("seed", 1))), 90)
+    return mark(brandart.jpeg(brandart.icon_art(icon, scene=want.get("scene", "gradient"), seed=int(want.get("seed", 1))), 90))
 
 
 def store(path):

@@ -23,6 +23,8 @@ import re
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps, ImageStat
 
+import devices
+
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 FONT = os.path.join(ASSETS, "Poppins-Bold.ttf")
 LOGO = os.path.join(ASSETS, "logo.png")
@@ -34,6 +36,9 @@ PAPER = (254, 254, 254)     # #fefefe
 SITE = "blog.dynasage.com"
 ICON = 0.56                             # our own artwork: the icon's height, as a share of the picture's
 ICON_BOTTOM = 0.5 + ICON / 2            # where that icon ends (portrait: `bottom`)
+TILE = 216                              # the app's icon on the social image of an app, in pixels (72 points on a phone)
+SEAL, SEAL_GAP = 0.042, 0.022            # the round mark on lead pictures: its size and its distance from the edges,
+                                        # as shares of the width (14 px on a phone, 32 px on a computer)
 
 
 def _font(size):
@@ -43,7 +48,7 @@ def _font(size):
 def _picture(photo, w, h, focus=0.5, as_is=False):
     """Colour photo, cropped to fill, contrast stretched (hues kept), a little more saturation.
     focus: where the main subject is across the photo (0 left, 0.5 middle, 1 right); the crop
-    keeps it in view. as_is: its colours stay as they are (a screen of an app)."""
+    keeps it in view. as_is: its colours stay as they are (a picture of our own)."""
     if photo is None:
         return _glow(w, h)
     if as_is:
@@ -91,8 +96,9 @@ def _grain(im, amount=9):
 
 
 def _words(text):
-    """The words of a title; a number and its unit ("229 MB", "2 lakh") count as one, so no line ends between them."""
-    unit = r"(?<=\d) (?=(?:[KMGT]B|[MG]bps|[MG]Hz|fps|km|cm|mm|kg|mAh|lakh|crore|million|billion)\b)"
+    """The words of a title; a number and its unit ("229 MB", "2 lakh", "Rs 500") count as one, so no line ends between them."""
+    unit = (r"(?<=\d) (?=(?:[KMGT]B|[MG]bps|[MG]Hz|fps|km|cm|mm|kg|mAh|lakh|crore|million|billion)\b)"
+            r"|(?<=\bRs) (?=\d)|(?<=\bRs\.) (?=\d)|(?<=\u20b9) (?=\d)")
     return [w.replace("\0", " ") for w in re.sub(unit, "\0", text).split()]
 
 
@@ -130,7 +136,8 @@ def _split(d, words, font, n, maxw):
 def _fit(d, text, maxw, max_lines, sizes, min_lines=1):
     """Largest size that fits in max_lines, then the narrowest width that keeps that line
     count, so lines come out even (no single word left alone on the last line). A short title
-    is spread over at least min_lines lines (as many as it has words) at the same size."""
+    is spread over at least min_lines lines (as many as it has words) at the same size.
+    None if it does not fit at any size."""
     for s in sizes:
         f = _font(s)
         lines = _wrap(d, text, f, maxw)
@@ -138,7 +145,7 @@ def _fit(d, text, maxw, max_lines, sizes, min_lines=1):
             words = _words(text)
             want = max(len(lines), min(min_lines, max_lines, len(words)))
             return f, _split(d, words, f, want, maxw) or lines
-    return f, lines[:max_lines]
+    return None
 
 
 def _logo(height):
@@ -221,12 +228,29 @@ def _note(im, x, y, stars, text):
     d.text((x, y), text, font=f, fill=(176, 178, 184), anchor="lm")
 
 
-def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False):
-    """The 3:4 social image. note: (stars, words) shown next to the label, for an open-source project."""
+def _swipe(im, x, y):
+    """"Swipe" and an arrow, ending at x, in the corner of a carousel's first slide."""
+    k = 4                                            # drawn larger and scaled down: smooth edges
+    big = Image.new("L", (40 * k, 32 * k))
+    d = ImageDraw.Draw(big)
+    for line in (((3, 16), (36, 16)), ((24, 4), (36, 16), (24, 28))):
+        d.line([(a * k, b * k) for a, b in line], fill=255, width=round(4.6 * k), joint="curve")
+        for a, b in line:
+            d.ellipse(((a - 2.3) * k, (b - 2.3) * k, (a + 2.3) * k, (b + 2.3) * k), fill=255)
+    im.paste(GREEN, (x - 40, y - 16), big.resize((40, 32), Image.LANCZOS))
+    ImageDraw.Draw(im).text((x - 54, y), "Swipe", font=_font(32), fill=GREEN, anchor="rm")
+
+
+def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False, swipe=False, icon=None):
+    """The 3:4 social image. note: (stars, words) shown next to the label, for an open-source project.
+    swipe: as the first slide of a carousel, with "Swipe" in the place of the site's address. icon: (an app's icon, what tells
+    the most on its screen) for a picture of screen_art: it stands on the device and makes people wonder which app this is."""
     W, H, ph = 1080, 1440, 1000             # photo runs under the panel
     im = Image.new("RGB", (W, H), INK)
     m = 72
-    f, lines = _fit(ImageDraw.Draw(im), title, W - 2 * m, 4, range(84, 50, -2), min_lines=3)
+    # three lines, so that the picture stays free: a long headline gets smaller letters, and a fourth line only as the last way out
+    f, lines = next(fit for most, least in ((3, 50), (4, 40), (99, 38)) if (
+        fit := _fit(ImageDraw.Draw(im), title, W - 2 * m, most, range(84, least, -2), min_lines=3)))
     lh = int(f.size * 1.14)
     # Equal space (G) above and below the headline, measured optically: from the label pill to
     # the capitals' top, and from the last line's baseline to the logo row (descenders hang into it)
@@ -241,7 +265,11 @@ def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False
     if note:    # the words next to the label need the dark behind them as well: at least 90%
         top = max(ph - 560, min(top, round((first - cap - G - 22 - 0.75 * ph) / 0.25)))
     im.paste(Image.new("RGB", (W, ph - top), INK), (0, top), _fade(W, ph - top))
-    im = _grain(_leak(im, reach=0.5, strength=90))   # a faint hint of brand green for the feed
+    im = _leak(im, reach=0.5, strength=90)           # a faint hint of brand green for the feed
+    if not as_is:       # a picture of ours has its grain behind the phone or the icon already, and they stay clean
+        im = _grain(im)
+    if icon and photo.info.get("stand"):    # over the fade: always bright
+        im = _tile(im, icon[0], *_icon_place(photo, icon[1], first - cap - G - 44 if label else first - cap))
     d = ImageDraw.Draw(im)
     if label:
         lf = _font(24)
@@ -254,7 +282,10 @@ def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False
     for i, ln in enumerate(lines):
         d.text((m, first + i * lh), ln, font=f, fill=PAPER, anchor="ls")
     im.paste(lg, (m, H - 72 - lg.height), lg)
-    d.text((W - m, H - 72 - lg.height // 2), SITE, font=_font(24), fill=GREEN, anchor="rm")
+    if swipe:
+        _swipe(im, W - m, H - 72 - lg.height // 2)
+    else:
+        d.text((W - m, H - 72 - lg.height // 2), SITE, font=_font(24), fill=GREEN, anchor="rm")
     return im
 
 
@@ -367,10 +398,16 @@ def _raised(tile, mark, xy):
     tile.alpha_composite(lit, xy)
 
 
+def _dots(im):
+    """A picture's colours, 64 x 64 of them: [(red, green, blue, opacity)]."""
+    b = im.convert("RGBA").resize((64, 64)).tobytes()
+    return list(zip(b[::4], b[1::4], b[2::4], b[3::4]))
+
+
 def _hue(im, least=0):
     """A picture's own colour (0..1), from its most colourful visible pixels; None if it is grey, white or
     has many colours, or if less than `least` (0..1) of it is colourful at all."""
-    px = [p for p in im.convert("RGBA").resize((64, 64)).getdata() if p[3] > 200]
+    px = [p for p in _dots(im) if p[3] > 200]
     px.sort(key=lambda p: max(p[:3]) - min(p[:3]), reverse=True)
     top = [p for p in px[: max(1, len(px) // 4)] if max(p[:3]) - min(p[:3]) > 40]
     hues = [colorsys.rgb_to_hsv(*(v / 255 for v in p[:3]))[0] * 2 * math.pi for p in top]
@@ -386,18 +423,6 @@ def _rounded(size, r):
     return m.resize(size, Image.LANCZOS)
 
 
-def _phone(shot, w):
-    """The screenshot on a plain dark phone, w pixels wide."""
-    b, r = round(w * 0.028), round(w * 0.135)
-    s = shot.convert("RGB").resize((w - 2 * b, round(shot.height * (w - 2 * b) / shot.width)), Image.LANCZOS)
-    size = (w, s.height + 2 * b)
-    out = Image.new("RGBA", size)
-    out.paste((74, 76, 84, 255), (0, 0), _rounded(size, r))
-    out.paste((8, 8, 10, 255), (2, 2), _rounded((w - 4, size[1] - 4), r - 2))
-    out.paste(s, (b, b), _rounded(s.size, r - b))
-    return out
-
-
 def _window(shot, w):
     """The screenshot as a window: softly rounded corners and a hairline round the edge."""
     s = shot.convert("RGB").resize((w, round(shot.height * w / shot.width)), Image.LANCZOS)
@@ -408,24 +433,37 @@ def _window(shot, w):
     return out
 
 
-def screen_art(shot, kind, W=1080, H=1000, icon=None, seed=1):
-    """(picture, where the screen ends in it, 0 top to 1 bottom): a real screen of an app, large, on a background
-    in the app's own colour, on a phone or as a window ("window") for a computer program. As the upper part of
-    the social image (1080x1000) the phone runs on under the text; wider, as a blog picture, all of it is in
-    view. No text, no second screen."""
-    import scenes
-    wide = W > 1.3 * H
-    if kind == "phone":
-        w = round(min(0.42 * W, (H * 0.9 - 32) * shot.width / shot.height)) if wide else 500
-        thing = _phone(shot, w)
+def stand(shot, kind, platforms=(), tone="silver", colour=(70, 90, 160)):
+    """(the device with the screen on it, x, y, where its screen is: left, top, right, bottom): how it stands in the upper part
+    of a social image, 1080 x 1000."""
+    thing, scr = devices.draw(shot, devices.pick(shot, kind, platforms), 2 * (506 if kind == "phone" else 1000), tone, colour)
+    thing = thing.reduce(2)
+    x, y = (1080 - thing.width) // 2, 70 if kind == "phone" else max(60, (880 - thing.height) // 2)
+    return thing, x, y, tuple(round(at + v * size) for at, v, size in zip((x, y) * 2, scr, thing.size * 2))
+
+
+def screen_art(shot, kind, icon=None, seed=1, platforms=(), look=(), place=None):
+    """(picture, where the screen ends in it, 0 top to 1 bottom): a real screen of an app, large, on a device it runs on
+    (devices.py), as the upper part of the social image (1080 x 1000; a phone runs on under the text). Behind it is what the
+    blog picture has behind it (app_art.py): the drawn place, or a pattern and a mood (look); without them a gradient in the
+    app's colour. No text, no second screen."""
+    W, H = 1080, 1000
+    rnd = random.Random(seed)
+    if place:
+        import app_art
+        import places
+        im, glow = places.behind(place, (W, H), seed).convert("RGBA"), app_art.palette(icon, [shot])["glow"]
+    elif look:
+        import app_art
+        c = app_art.palette(icon, [shot], look[1])
+        im, glow = app_art.ground(c, rnd, look[0], (W, H)).convert("RGBA"), c["glow"]
     else:
-        w = round(min((W * 0.84), H * 0.84 * shot.width / shot.height, shot.width * 1.25)) if wide else W - 2 * 56
-        thing = _window(shot, w)
-    x = (W - thing.width) // 2
-    y = (H - thing.height) // 2 if wide else 70 if kind == "phone" else max(60, (880 - thing.height) // 2)
-    h = _hue(icon) if icon else None
-    h = _hue(shot, 0.015) if h is None else h     # not from one little green dot on a black screen
-    im = _grain(scenes.draw("gradient", W, H, 0.62 if h is None else h, random.Random(seed)), 4).convert("RGBA")
+        import scenes
+        h = _hue(icon) if icon else None
+        h = _hue(shot, 0.015) if h is None else h     # not from one little green dot on a black screen
+        im = _grain(scenes.draw("gradient", W, H, 0.62 if h is None else h, rnd), 4).convert("RGBA")
+        glow = tuple(round(255 * v) for v in colorsys.hsv_to_rgb(0.62 if h is None else h, 0.6, 0.7))
+    thing, x, y, scr = stand(shot, kind, platforms, "graphite" if look and look[1] == "light" else "silver", glow)
     sh = Image.new("L", (W, H))
     sh.paste(thing.getchannel("A").point(lambda v: 255 * (v > 128) * 150 // 255), (x, y + 22))
     dark = Image.new("RGBA", (W, H), (4, 6, 20, 0))
@@ -434,21 +472,65 @@ def screen_art(shot, kind, W=1080, H=1000, icon=None, seed=1):
     layer = Image.new("RGBA", (W, H))
     layer.paste(thing, (x, y))
     im.alpha_composite(layer)
-    return im.convert("RGB"), 0.8 if kind == "phone" and not wide else min(1.0, (y + thing.height) / H)
+    im = im.convert("RGB")
+    im.info["stand"] = (x, y, x + thing.width, y + thing.height), scr      # for the icon on it (portrait)
+    return im, 0.8 if kind == "phone" else min(1.0, (y + thing.height) / H)
 
 
-def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
-    """Blog lead artwork from an app's or project's official icon, used only when no good picture
-    of the subject could be found to link to. Like the artwork on Apple news sites: the icon large
-    in the middle (a square, solid icon gets an app tile's rounded corners) with a soft shadow, on a
-    background in the icon's own colour that suits the story (`scene`, see scenes.py). No text."""
-    import scenes   # only needed here: the social images never depend on it
+def _icon_place(im, tells, low):
+    """(x, y, turn) of the app's icon on the device in a picture of screen_art, x and y its middle: half over the edge of a phone,
+    on a corner of a computer, above `low`. It covers as little as it can of what tells the most on the screen (tells: left, top,
+    right, bottom, 0 to 1) and of small things. On the right if nothing speaks against it: words begin on the left."""
+    (left, top, right, bottom), scr = im.info["stand"]
+    half, floor = TILE // 2, low - TILE // 2 - 34
+    if right - left < 700:
+        spots = [(x, y, turn, abs(y - 600) / 1500 + more) for x, turn, more in ((right + 27, -8, 0), (left - 27, 8, 0.08))
+                 for y in range(420, max(421, min(700, floor) + 1), 20)]
+    else:
+        up, down = max(top + 40, half + 26), min(bottom - 90, floor)
+        spots = [(right - 135, down, -8, 0), (left + 135, down, 8, 0.08), (right - 135, up, 8, 0.12), (left + 135, up, -8, 0.16)]
+    best = [round(a + (b - a) * v) for a, b, v in zip(scr[:2] * 2, scr[2:] * 2, tells)]
+    edges = im.convert("L").filter(ImageFilter.FIND_EDGES)
+
+    def cost(spot):
+        x, y, _, more = spot
+        on = max(scr[0], x - half), max(scr[1], y - half), min(scr[2], x + half), min(scr[3], y + half)     # what it covers of the screen
+        if on[2] <= on[0] or on[3] <= on[1]:
+            return more
+        over = max(0, min(on[2], best[2]) - max(on[0], best[0])) * max(0, min(on[3], best[3]) - max(on[1], best[1]))
+        area = (on[2] - on[0]) * (on[3] - on[1])
+        return more + (0.8 * over + 2.5 * area * ImageStat.Stat(edges.crop(on)).mean[0] / 255) / TILE ** 2
+    return min(spots, key=cost)[:3]
+
+
+def _tile(im, icon, x, y, turn):
+    """The app's icon like a sticker on the picture: the shape of an app icon, a little turned, with a shadow of its own."""
+    big, pad = app_icon(icon, 2 * TILE), TILE
+    card = Image.new("RGBA", (2 * (TILE + pad),) * 2)
+    card.paste(big, (pad, pad))
+    card = card.rotate(turn, Image.BICUBIC).reduce(2)
+    x, y = x - card.width // 2, y - card.height // 2
+    out = im.convert("RGBA")
+    for drop, soft, much in ((round(TILE * 0.10), TILE * 0.13, 0.60), (4, 7, 0.35)):
+        sh = Image.new("L", im.size)
+        sh.paste(card.getchannel("A"), (x, y + drop))
+        dark = Image.new("RGBA", im.size, (4, 6, 20, 0))
+        dark.putalpha(sh.filter(ImageFilter.GaussianBlur(soft)).point(lambda v: round(v * much)))
+        out.alpha_composite(dark)
+    layer = Image.new("RGBA", im.size)
+    layer.paste(card, (x, y))
+    out.alpha_composite(layer)
+    return out.convert("RGB")
+
+
+def app_icon(icon, side):
+    """An app's icon as it looks on a phone, side pixels large: the shape of an iOS app icon, its glass, and a tile
+    behind a see-through logo."""
     icon = icon.convert("RGBA")
-    side = round(H * ICON)
     clear = 1 - ImageStat.Stat(icon.getchannel("A")).mean[0] / 255
     if clear > 0.12:
         # a see-through logo: on an app tile (white, or dark for a light logo) so it stands out
-        vis = [p for p in icon.resize((64, 64)).getdata() if p[3] > 128]
+        vis = [p for p in _dots(icon) if p[3] > 128]
         light = vis and sum(sum(p[:3]) for p in vis) / (3 * len(vis)) > 200
         top, low = ((48, 48, 52), (20, 20, 22)) if light else ((255, 255, 255), (236, 236, 241))
         tile = Image.composite(Image.new("RGB", (side, side), low), Image.new("RGB", (side, side), top),
@@ -466,13 +548,29 @@ def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
     # the iOS app icon: its glass and its shape (continuous-corner squircle)
     icon = _glass(icon)
     icon.putalpha(_squircle(side))
+    return icon
+
+
+def icon_art(icon, size=None, scene="gradient", seed=1, place=None):
+    """Blog lead artwork from an app's or project's official icon, used only when no good picture
+    of the subject could be found to link to. Like the artwork on Apple news sites: the icon large
+    in the middle (a square, solid icon gets an app tile's rounded corners) with a soft shadow, in front of a
+    drawn place out of focus (`place`), or on a background in the icon's own colour that suits the story
+    (`scene`, see scenes.py). No text. size: 1600x900 in front of a place (its grain makes a larger file heavy), else 2400x1350."""
+    import scenes   # only needed here: the social images never depend on it
+    W, H = size or ((1600, 900) if place else (2400, 1350))
+    icon = app_icon(icon, round(H * ICON))
     alpha = icon.getchannel("A")
     # one clear colour: shades around it; grey, white or many colours: blue to violet to pink
     h = _hue(icon)
     h = 0.70 if h is None else h
 
     # a little grain: no banding in the smooth parts
-    im = _grain(scenes.draw(scene, W, H, h, random.Random(seed)), 4).convert("RGBA")
+    if place:
+        import places
+        im = places.behind(place, (W, H), seed).convert("RGBA")
+    else:
+        im = _grain(scenes.draw(scene, W, H, h, random.Random(seed)), 4).convert("RGBA")
     x0, y0 = (W - icon.width) // 2, (H - icon.height) // 2
     sh = Image.new("L", (W, H), 0)
     sh.paste(alpha.point(lambda v: v * 120 // 255), (x0, y0 + round(H * 0.025)))
@@ -481,6 +579,58 @@ def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
     im.alpha_composite(shadow)
     im.alpha_composite(icon, (x0, y0))
     return im.convert("RGB")
+
+
+def seal(im):
+    """The blog's round DS mark on a finished lead picture, at the bottom right: white, on a disc of the picture itself,
+    blurred and darkened like glass, so it reads on light and dark pictures alike. It stands inside the part that a
+    16:9 crop from the middle keeps, because the cards on the home page show only that part."""
+    im = im.convert("RGB")
+    w, h = min(im.width, im.height * 16 / 9), min(im.height, im.width * 9 / 16)
+    side, gap = round(w * SEAL), round(w * SEAL_GAP)
+    x, y = round((im.width + w) / 2) - gap - side, round((im.height + h) / 2) - gap - side
+    pad = side // 2
+    part = im.crop((x - pad, y - pad, x + side + pad, y + side + pad))
+    sh = Image.new("L", part.size)
+    ImageDraw.Draw(sh).ellipse((pad, pad + side * 0.06, pad + side, pad + side * 1.06), fill=80)
+    part.paste((0, 0, 0), mask=sh.filter(ImageFilter.GaussianBlur(side * 0.12)))
+    disc = Image.new("L", (side * 4, side * 4))
+    ImageDraw.Draw(disc).ellipse((0, 0, side * 4 - 1, side * 4 - 1), fill=255)
+    glass = part.crop((pad, pad, pad + side, pad + side)).filter(ImageFilter.GaussianBlur(side * 0.14))
+    part.paste(Image.blend(glass, Image.new("RGB", glass.size, (14, 15, 20)), 0.45), (pad, pad), disc.resize((side, side), Image.LANCZOS))
+    mark = Image.open(MARK).convert("RGBA").resize((side, side), Image.LANCZOS)
+    lines = mark.convert("L").point([max(0, min(255, round((v - 70) * 255 / 185))) for v in range(256)])   # its white parts only
+    part.paste((255, 255, 255), (pad, pad), ImageChops.multiply(lines, mark.getchannel("A")).point([round(v * 0.95) for v in range(256)]))
+    im.paste(part, (x - pad, y - pad))
+    return im
+
+
+def sealed(photo_bytes):
+    """A lead picture's bytes with the round mark on it (seal), as JPEG."""
+    im = Image.open(io.BytesIO(photo_bytes))
+    im.load()
+    icc = im.info.get("icc_profile") if im.mode in ("RGB", "RGBA") else None    # its colours stay as they are
+    im = ImageOps.exif_transpose(im)
+    if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+        im = im.convert("RGBA")
+        flat = Image.new("RGBA", im.size, "white")
+        flat.alpha_composite(im)
+        im = flat
+    buf = io.BytesIO()
+    seal(im).save(buf, "JPEG", quality=90, optimize=True, progressive=True, icc_profile=icc)
+    return buf.getvalue()
+
+
+AI_MADE = (b'<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description '
+           b'rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" Iptc4xmpExt:DigitalSourceType='
+           b'"http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta>')
+
+
+def ai_made(jpeg_bytes):
+    """A JPEG with the standard note, in the file itself, that a part of it was drawn by an AI (IPTC; search engines read it)."""
+    part = b"http://ns.adobe.com/xap/1.0/\x00" + AI_MADE
+    at = 4 + int.from_bytes(jpeg_bytes[4:6], "big") if jpeg_bytes[2:4] == b"\xff\xe0" else 2     # after the JFIF header
+    return jpeg_bytes[:at] + b"\xff\xe1" + (len(part) + 2).to_bytes(2, "big") + part + jpeg_bytes[at:]
 
 
 def jpeg(im, quality=82):

@@ -2,7 +2,8 @@
 
 Every new post gets the same pair of images as an automated post:
   image         1200x675 (16:9) for the blog: the chosen photo cropped as-is (lead_style "crop",
-                the default) or DynaSage branded artwork (lead_style "branded")
+                the default) with the round DS mark (config.json picture_mark), or DynaSage branded
+                artwork (lead_style "branded", which has the mark already)
   social_image  1080x1440 (3:4) branded portrait for the social mirror (RSS -> Make -> Buffer)
 
 The photo is front matter `lead_source` (set by the admin: the image picked with right-click,
@@ -18,6 +19,7 @@ to the media repo), else to static/images/auto/YYYY/MM/ on this site."""
 import glob
 import hashlib
 import io
+import json
 import os
 import re
 import sys
@@ -44,6 +46,12 @@ def hugo_param(key, default):
     except OSError:
         pass
     return default
+
+
+def mark_on():
+    """Do lead pictures get the round DS mark? (admin -> Automation -> Lead picture)"""
+    with open(os.path.join(HERE, "config.json"), encoding="utf-8") as f:
+        return json.load(f).get("picture_mark", True)
 
 
 def split(text):
@@ -123,7 +131,11 @@ def make(path):
     if style == "branded":
         land = brandart.jpeg(brandart.landscape(brandart._open(data) or photo))
     else:
-        land = brandart.cropped(data, min_side=1) or brandart.jpeg(brandart.landscape(photo))
+        land = brandart.cropped(data, min_side=1)
+        if not land:
+            land = brandart.jpeg(brandart.landscape(photo))
+        elif mark_on():
+            land = brandart.sealed(land)
     port = brandart.jpeg(brandart.portrait(brandart._open(data) or photo, title, label))
 
     url = get(fm, "url") or os.path.basename(path)

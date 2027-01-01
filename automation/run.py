@@ -37,6 +37,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blogger  # noqa: E402
+import drawings  # noqa: E402
 import finds  # noqa: E402
 import providers  # noqa: E402
 
@@ -604,18 +605,25 @@ def social_text(raw, labels, limit=240):
     return (text + " " + tag).strip()
 
 
-def threads_text(raw, labels):
+def threads_text(raw, labels, app=""):
     """The Threads post: one line that says what it is, then two to four short facts under each other, and
     exactly one hashtag, a normal word of the first line ("a free #Android app"). The link is added when
-    it is sent (social.py). "" when the model gave nothing of that shape: then the short caption is used."""
+    it is sent (social.py), and the name of an app that the first line leaves out (app, see riddle). "" when the model
+    gave nothing of that shape: then the short caption is used."""
     lines = [scrub_ai(ascii_punct(strip_tags(ln))).strip() for ln in str(raw or "").replace("\r", "").split("\n")]
     lines = [re.sub(r"^(?:[-*\u2022\u00b7\u25aa\u25cf>]|\d[.)])\s*", "", ln) for ln in lines if ln]
     lines = [ln for ln in lines if ln and not re.search(r"https?://|(?i:link in bio|^how to get it\W*$)", ln)]
     if len(lines) < 3 or not 30 <= len(lines[0]) <= 200:
         return ""
-    first, facts = lines[0], [clip_words(ln, 90).rstrip(".") for ln in lines[1:5]]
-    tags = [t for t in re.findall(r"#([^\W_]+)", " ".join(lines)) if t.lower() not in GENERIC_TAGS]
+    first, facts = unnamed(lines[0], app) if app else lines[0], [clip_words(ln, 90).rstrip(".") for ln in lines[1:5]]
+    tags = [t for t in re.findall(r"#([^\W_]+)", " ".join(lines)) if t.lower() not in GENERIC_TAGS and t.lower() != re.sub(r"\W", "", app).lower()]
     first, facts = re.sub(r"#(?=\w)", "", first), [re.sub(r"\s*#\w+", "", ln).strip() for ln in facts]
+
+    def two_words(m):       # "OpenSource" is a tag, but not a word: in a sentence it becomes two, and the tag goes to the end
+        before = first[:m.start()].rstrip()
+        new = not before or before[-1] in ".!?"
+        return m.group(0) if before and new and not first[m.end():].strip() else ("Open" if new else "open") + " source"
+    first = re.sub(r"(?i)\bopensource\b", two_words, first)
     for word in tags[:1] + [w for w in labels if " " not in w]:   # on the word itself where the line has it
         if re.search(r"\b%s\b" % re.escape(word), first):
             first = re.sub(r"\b%s\b" % re.escape(word), "#" + word, first, count=1)
@@ -643,6 +651,73 @@ def instagram_text(raw, fallback, labels):
 
 
 # ----------------------------------------------------------------------------- AI
+SLIDES_PROMPT = """
+
+INSTAGRAM CAROUSEL: on Instagram this post is a carousel. First comes the image with the hook, then real screens of the app, each
+under one line of yours, and at the end where to get it. The screens to choose from:
+%s
+So the JSON gets one more key: "slides": {"lines": [{"screen": 2, "line": "Paid games go free. | Then time runs out."}], "know": "..."}
+- "lines": the 2 to 4 screens that tell the story best, in the order that tells it: what people get first. Leave out a screen that
+  adds nothing.
+- "line": what the reader gets or can do with what this screen shows, said as you would say it to a friend. Two halves with " | "
+  between them, each 2 to 5 words and at most 28 characters, together at most 45. It must fit what the screen shows, and be true by the source. No app
+  name, no emoji, no hashtag, not the hook again, no two lines that start alike. Good ones: "Pick only | the stores you use.",
+  "Type two letters. | Find anything.", "See the rain | before it comes."
+- "know": the one thing to know before installing it: what it needs, what it costs, what it cannot do. One sentence of 30 to 80
+  characters, such as "You still claim each game yourself in the store." Empty ("") if there is nothing."""
+
+
+RIDDLE = """
+
+WHICH APP IS IT? Hardly anybody who scrolls past this post knows the app yet, so its name says nothing to them. The image shows its
+icon, and people should wonder which app that is. So for this post:
+- The hook never names the app. It says what the reader gets or can do with it, in concrete words, as you would tell a friend. Speak
+  to the reader ("your", "you"). Do not start with "This free app": a label on the image says that already. Good ones: "Your
+  Windows PC can have a Dynamic Island too", "Control your phone from any browser on your PC", "Type with your voice, even with no
+  internet".
+- Line 1 of "threads_caption" does not name it either, for example "A free #Android app that plays every video and song on your
+  phone, with no ads and no account." The pipeline adds the name at the end.
+- "title", "meta_description", "social_caption", "instagram_caption" and "html" do name it."""
+
+
+def riddle(cfg, facts):
+    """The app's name if the social image shows its icon and leaves the name out (admin -> Automation -> Lead picture), else "":
+    an app that 50 million people have from Google Play needs no riddle, its name is why they stop."""
+    if not facts or not facts.get("readme") or not cfg.get("app_icon", True):
+        return ""
+    known = finds.amount(((facts.get("shop") or {}).get("Google Play") or {}).get("downloads") or "0")
+    return facts["name"] if known < 50_000_000 else ""
+
+
+DOES = ("can|will|now|also|never|won't|doesn't|(?:add|ask|answer|back|block|bring|change|check|clean|connect|control|convert|copie|count|create|cut|"
+        "delete|do|download|draw|edit|fill|find|fixe|free|get|give|guide|ha|help|hide|identifie|keep|let|lock|make|map|measure|mirror|"
+        "monitor|move|need|open|organi[sz]e|pin|play|print|protect|put|read|recogni[sz]e|record|remind|remove|replace|run|save|scan|"
+        "search|send|set|share|show|shrink|sort|speak|speed|start|stop|store|stream|summari[sz]e|switche|sync|take|tell|tidie|track|"
+        "transfer|translate|turn|type|unlock|update|use|wake|warn|watche|work|write)s")
+
+
+def unnamed(line, name):
+    """A line without the app's name, for when the AI put it there all the same. It knows the ways such lines are built; any
+    other line stays as it is."""
+    first = name.split()[0]
+    own = [name] + ([first] if first != name and re.search(r"[a-z][A-Z]|\d", first) else [])     # "VoxSherpa" of "VoxSherpa TTS"
+    n = r"#?(?:%s)(?![\w'])" % "|".join(re.escape(x) for x in own + [re.sub(r"\s+", "", name)])
+    for form, new in (
+            (n + r"(?: app)? is an? (.+?) (?:that|which) (.+)", r"This \1 \2"),               # X is a free app that reads ...
+            (n + r"(?: app)? is (an? .+)", r"This is \1"),
+            (n + r"(?: app)? ((?:%s)\b .+)" % DOES, r"This free app \1"),                       # X reads ...
+            (r"(?:with|using) " + n + r",? (.+)", r"\1"),                                       # With X, you read ...
+            (r"(?:use|try|get|install|open) " + n + r" (?:to|and) (.+)", r"\1"),                # Use X to read ...
+            (r"(?:meet|this is) " + n + r"[,:] (.+)", r"\1"),
+            (r"(.+?),? (?:with|using|in|on|by|via|through|thanks to) (?:the )?" + n + r"(?: app)?[.!]?", r"\1")):    # Read ... with X
+        m = re.fullmatch("(?i)" + form, line)
+        if m:
+            out = m.expand(new)
+            out = re.sub(r"(?i)^this free app (.*\bfree\b)", r"This app \1", out)
+            return out[0].upper() + out[1:] if len(out) >= 20 else line
+    return line
+
+
 def rewrite(cfg, item, feed, state, pillar=None, facts=None, links=()):
     # The story may have been picked days ago (remembered): has the same thing been posted since?
     posted = [v["title"] for v in state["processed"].values() if v.get("file") and v.get("title")][-40:] if pillar else []
@@ -663,6 +738,10 @@ def rewrite(cfg, item, feed, state, pillar=None, facts=None, links=()):
         if item.get("_screen") and item["_screen"][2]:
             prompt += ("\n\nTHE SOCIAL IMAGE shows a real screen of the app under the hook: %s. Write a hook that fits it; a number "
                        "on it may be used." % item["_screen"][2].rstrip("."))
+        if riddle(cfg, facts):
+            prompt += RIDDLE
+        if item.get("_others"):
+            prompt += SLIDES_PROMPT % "\n".join("%d: %s" % (n, o[2].rstrip(".")) for n, o in enumerate(item["_others"], 1))
         prompt += ("\n\nOFFICIAL LINKS (the only URLs you may link to in the html; "
                    + ("link to the first one where you say how to get or open it" if item.get("_app") else "link where it helps")
                    + "):\n" + "\n".join("- " + u for u in links)
@@ -738,6 +817,10 @@ def hugo_param(key, default):
 # pushes this folder there before committing the posts; the site build then publishes it on
 # the media site next to the search index. Never committed to this repo (.gitignore).
 MEDIA_OUT = os.path.join(ROOT, ".media-out")
+# The slides of Instagram carousels: a branch of their own in the media repo, where only the last days are
+# kept (Buffer has them within minutes). Read from there by social.py.
+SLIDES_OUT = os.path.join(ROOT, ".slides-out")
+SLIDES_URL = "https://raw.githubusercontent.com/%s/slides/"
 
 
 _PAGES = {}
@@ -1079,8 +1162,17 @@ def about_subject(item, *texts):
 
 
 def choose_picture(cfg, state, item, links, pool, facts):
-    """(bytes, image_url, page_url, focus_x, scene, bottom_y) of the best clean, on-topic, high-quality picture, or None.
-    Cheapest sources first; a search is made only when they have nothing good enough."""
+    """(bytes, image_url or None for our own, page_url, focus_x, scene, bottom_y) of the post's lead picture, or None.
+    One of our own comes first (admin -> Automation -> Lead picture): the app's real screens, or the moment the story is
+    about on a phone. Then a photo, or the other way round. Artwork with the official icon is only the last resort."""
+    first = cfg.get("own_pictures", True)
+    return (first and own_picture(cfg, state, item, facts) or best_photo(cfg, state, item, links, pool, facts)
+            or own_picture(cfg, state, item, facts, no_photo=True) or icon_art(cfg, state, item, links, facts))
+
+
+def best_photo(cfg, state, item, links, pool, facts):
+    """The best clean, on-topic, high-quality photo, as choose_picture gives it, or None. Cheapest sources first; a search
+    is made only when they have nothing good enough."""
     min_w = int(cfg.get("image_min_width", 1600))
     link = item.get("link")
     seen = set()
@@ -1143,9 +1235,150 @@ def choose_picture(cfg, state, item, links, pool, facts):
         best = stage(cands)
         if best:
             return best[0], best[1], best[2], best[4], "", best[5]
-    # Nothing good to link to anywhere: our own artwork from the subject's official icon, or for an app
-    # without one from a screen of the app (choose_screen).
-    return icon_art(cfg, state, item, links, facts) or screen_lead(item)
+    return None
+
+
+def own_picture(cfg, state, item, facts, no_photo=False):
+    """A lead picture of our own, as choose_picture gives it, or None. no_photo: a photo was looked for, there is none."""
+    if facts:       # an app from GitHub: its own screens or nothing (then icon_art), never an invented one
+        return app_screens(cfg, state, item, facts)
+    return story_picture(cfg, state, item, no_photo)
+
+
+def recent_art(days=45):
+    """What the front matter of the posts of the last `days` days says about our own pictures, newest first: the layout, the
+    place behind it and its light, the kind of screen and the phone of a story, the pattern or scene without a place."""
+    today, out = datetime.now(IST).date(), []
+    first = (today - timedelta(days=days)).isoformat()
+    for month in {(today - timedelta(days=n)).strftime("%Y/%m") for n in range(days + 1)}:
+        folder = os.path.join(ROOT, "content", "posts", *month.split("/"))
+        for name in os.listdir(folder) if os.path.isdir(folder) else ():
+            if not name.endswith(".html"):
+                continue
+            with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
+                head = f.read(6000)
+            day = re.search(r"(?m)^date: [\"']?(\d{4}-\d\d-\d\d\S*)", head)
+            art = dict(re.findall(r'(?m)^art_(\w+): "([^"\n]*)"', head.split("\n---", 1)[0]))
+            if art and day and day.group(1) >= first:
+                out.append((day.group(1), art))
+    return [art for _, art in sorted(out, key=lambda x: x[0], reverse=True)]
+
+
+def rested(names, key, art, seed):
+    """The one of `names` not seen on the blog for the longest time. key: what the front matter calls it (art_<key>)."""
+    last = [a[key] for a in art if a.get(key)]
+    return max(names, key=lambda k: (last.index(k) if k in last else 99, zlib.crc32(b"%d" % seed + k.encode())))
+
+
+def drawn_place(cfg, state, item, place, light):
+    """The place behind a picture of ours as the image model draws it (drawings.py), or None: no key, the day's share is
+    used up, or nothing good came. Then a pattern stands there."""
+    import brandart
+    import places
+    today, drawn = datetime.now(IST).date().isoformat(), state.setdefault("drawn", {})
+    if drawn.get("day") != today:
+        drawn.update(day=today, n=0)
+    try:
+        if drawn["n"] + drawings.ROUND > drawings.DAY_MAX:
+            raise drawings.DrawError("%d drawn today, that is the most we make" % drawn["n"])
+        drawn["n"] += drawings.ROUND
+        pics = drawings.draw_round(http, drawings.prompt(place, light), zlib.crc32(item["link"].encode("utf-8")) % 10 ** 9)
+        pics = [p for p in map(brandart._open, pics) if p]
+        best = places.best(pics)
+        print("place (%s): %s | worth %s" % (light, place[:90], ", ".join("%d" % places.worth(p) for p in pics)))
+        if best is not None:
+            pic = pics[best].convert("RGB")
+            pic.info["light"] = light       # places.py gives it the colours of this light
+            return pic
+    except drawings.DrawError as e:
+        item["_problem"] = "no place drawn: %s" % e
+    except Exception as e:
+        print("place: %s" % str(e)[:160])
+    return None
+
+
+def app_place(cfg, state, item, facts):
+    """A place where people use this app, drawn for the background: kept with the story, asked for once."""
+    if "_place" not in item:
+        item["_place"] = None
+        if drawings.ready():
+            try:
+                place, light, short = providers.run(http, cfg, state, *drawings.place_question(
+                    facts["name"], facts["about"] or facts["text"], recent_art()), day=datetime.now(IST).date().isoformat())[0]
+                item["_place"] = drawn_place(cfg, state, item, place, light)
+                item["_where"] = {"place": short, "light": light} if item["_place"] else {}
+            except Exception as e:
+                print("place: %s" % str(e)[:160])
+    return item["_place"]
+
+
+def app_look(item, shots):
+    """(layout, pattern, mood) of an app's picture (app_art.py): each the one not seen on the blog for the longest time."""
+    import app_art
+    seed, art = zlib.crc32(item["link"].encode("utf-8")), recent_art()
+    pattern = rested(app_art.PATTERNS, "pattern", art, seed)
+    return rested(app_art.layouts(shots), "layout", art, seed), pattern, rested(app_art.moods(shots[0][0], pattern), "mood", art, seed)
+
+
+def app_screens(cfg, state, item, facts):
+    """The lead picture of an app we have good screens of (choose_screens): app_art.py shows them on the devices it runs on."""
+    if not item.get("_screen"):
+        return None
+    import app_art
+    import brandart
+    shots = [(brandart._open(b), kind, part) for b, kind, _, part in [item["_screen"]] + item.get("_more", [])]
+    place = app_place(cfg, state, item, facts)
+    layout, pattern, mood = app_look(item, shots)
+    item["_art"] = dict({"layout": layout}, **(item["_where"] if place else {"pattern": pattern, "mood": mood}))
+    item["_credit"] = "Screenshots" if len(shots) > 1 else "Screenshot"
+    art = app_art.draw(shots, own_icon(item), layout, zlib.crc32(item["link"].encode("utf-8")), facts["platforms"], pattern, mood, place)
+    return brandart.jpeg(art, 95), None, "https://github.com/" + facts["repo"], 0.5, "", None
+
+
+def story_picture(cfg, state, item, no_photo=False):
+    """The moment the story is about, on a phone (story_art.py), as choose_picture gives it, or None: no usable idea, or
+    readers want to see the real thing (then a photo goes first, unless there is none)."""
+    import brandart
+    import story_art
+    seed, art = zlib.crc32(item["link"].encode("utf-8")), recent_art()
+
+    def ask(question, accept, **k):
+        return providers.run(http, cfg, state, question, accept, day=datetime.now(IST).date().isoformat(), **k)[0]
+    try:
+        if "_idea" not in item:
+            item["_idea"] = None
+            question, accept = story_art.question(item["title"], item.get("_subject"), item.get("text", ""), art)
+            try:
+                item["_idea"] = ask(question, accept)
+            except providers.Unusable as e:     # once more, with the reason
+                item["_idea"] = ask(question + story_art.AGAIN % re.sub(r"^.*unusable answer \((.*)\).*$", r"\1", str(e))[:160], accept)
+        idea = item["_idea"]
+        if not idea or idea["photo"] and not no_photo:
+            return None
+        now = datetime.now(IST)
+        idea["screen"]["day"] = "%s, %d %s" % (now.strftime("%A"), now.day, now.strftime("%B"))     # on the lock screen
+        if "_place" not in item:
+            item["_place"] = drawn_place(cfg, state, item, idea["place"], idea["light"]) if drawings.ready() else None
+            item["_where"] = {"place": idea["short"], "light": idea["light"]} if item["_place"] else {}
+        which, left = story_art.device(item["title"], item.get("text", ""), art), story_art.layouts(idea)
+        for n in range(2):      # a picture with something wrong gets one more chance, built another way
+            layout = rested(left, "layout", art, seed + n)
+            left = [k for k in left if k != layout]
+            wide, tall = (story_art.draw(idea, layout, seed + n, item["_place"], which, size) for size in (story_art.WIDE, story_art.TALL))
+            try:
+                why = ask(*story_art.check_question(item["title"], item.get("text", ""), 2), images=[look_copy(brandart.jpeg(p[0], 90)) for p in (wide, tall)])
+            except (providers.NoProvider, providers.Unusable) as e:     # nobody to look at it: its words were checked before
+                print("story picture not looked at: %s" % str(e)[:120])
+                why = ["", ""]
+            print("story picture (%s, %s): %s" % (idea["kind"], layout, " / ".join(why).strip(" /") or "good"))
+            if not any(why):
+                item["_art"] = dict({"kind": idea["kind"], "layout": layout, "device": which}, **item["_where"])
+                item["_credit"], item["_tall"], item["_alt"] = "Illustration", tall, story_art.alt(idea)
+                return brandart.jpeg(wide[0], 95), None, "", 0.5, "", wide[1]
+        item["_idea"] = None    # not good twice: it is not asked for again when there is no photo either
+    except Exception as e:   # then a photo, if there is a good one
+        print("story picture: %s" % str(e)[:200])
+    return None
 
 
 ICON_MIN = 400  # px: a smaller icon looks soft drawn large
@@ -1178,12 +1411,31 @@ def site_icons(link):
     return [u for size, u in sorted(out, reverse=True) if size == 0 or size >= ICON_MIN // 2]
 
 
+# No apps themselves: what a search for them finds is somebody else's app.
+NOT_APPS = re.compile(r"(?i)((android|iphone|ipad|i(pad)?os|mac(os)?|windows|linux)( phones?| \d+)?|(smart)?phones?|upi|sms|sim( cards?)?|e-?mails?|"
+                      r"wi-?fi|bluetooth|battery|camera|keyboard|browser|settings|files|clipboard|notifications|pass(word|key)s?|ai|"
+                      r"maps|photos|messages|notes|calendar|clock|weather|contacts|calculator)$")
+MAKERS = {"google", "microsoft", "apple", "samsung", "meta", "amazon", "adobe", "proton", "zoho", "jio", "tata", "xiaomi", "mozilla"}
+
+
+def same_name(subject, name):
+    """Is an App Store name the subject's own app, and not another one of its company ("Zoho Mail" for Zoho, "WhatsApp
+    Business" for WhatsApp)? What follows the name ("Google Photos: Backup & Edit", "Claude by Anthropic") does not
+    count, and the maker's name or a feature's may be missing ("Google Chrome" for Chrome, "WhatsApp" for WhatsApp Channels)."""
+    def words(text):
+        return [w for w in re.findall(r"[^\W_]+", (text or "").lower()) if w not in ("app", "messenger", "mobile", "official", "online", "shopping")]
+    want, main = words(subject), words(re.split(r"\s*[:|(,]|\s[-\u2013\u2014]\s|\sby\s", name or "")[0])
+    return bool(want and main) and (set(want) == set(main) or main[1:] == want or want[1:] == main
+                                    or want[:-1] == main and (len(main) > 1 or main[0] not in MAKERS))
+
+
 def app_store_icons(item, links):
-    """The subject's App Store icon (1024px): from an App Store link in the story, else by name."""
+    """The subject's App Store icon (1024px): from an App Store link in the story, else by name: an app of exactly
+    that name which many people have rated, since famous apps have copies with the same name."""
     found = []
     ids = [m for u in links for m in re.findall(r"apps\.apple\.com/.*?/id(\d+)", u or "")]
     queries = (["lookup?" + urllib.parse.urlencode({"id": ",".join(ids)})] if ids else [])
-    if item.get("_subject") and not item.get("_find"):   # a namesake's icon would be wrong
+    if item.get("_subject") and not item.get("_find") and not NOT_APPS.match(item["_subject"].strip()):   # a namesake's icon would be wrong
         queries += ["search?" + urllib.parse.urlencode({"term": item["_subject"], "entity": e, "limit": 5, "country": "us"})
                     for e in ("software", "macSoftware")]
     for q in queries:
@@ -1193,7 +1445,7 @@ def app_store_icons(item, links):
             continue
         for r in data.get("results") or []:
             art = r.get("artworkUrl512") or ""
-            if art and (ids and q.startswith("lookup") or about_subject(item, r.get("trackName"))):
+            if art and (q.startswith("lookup") or same_name(item["_subject"], r.get("trackName")) and (r.get("userRatingCount") or 0) >= 1000):
                 found.append((re.sub(r"/\d+x\d+bb\.\w+$", "/1024x1024bb.png", art), (r.get("trackViewUrl") or "").split("?")[0]))
     return found
 
@@ -1214,24 +1466,6 @@ pay-later service. If the link needs explaining, or is only about one feature of
 Answer with JSON only: {"scene": "gradient"}"""
 
 
-def used_scenes(days):
-    """Themed backgrounds already on a post of the last `days` days (art_scene in its front matter)."""
-    today = datetime.now(IST).date()
-    first, used = (today - timedelta(days=days)).isoformat(), set()
-    for month in {(today - timedelta(days=n)).strftime("%Y/%m") for n in range(days + 1)}:
-        folder = os.path.join(ROOT, "content", "posts", *month.split("/"))
-        for name in os.listdir(folder) if os.path.isdir(folder) else ():
-            if not name.endswith(".html"):
-                continue
-            with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
-                head = f.read(6000)
-            scene = re.search(r'(?m)^art_scene: "(\w+)"', head)
-            day = re.search(r"(?m)^date: [\"']?(\d{4}-\d\d-\d\d)", head)
-            if scene and day and day.group(1) >= first:
-                used.add(scene.group(1))
-    return used
-
-
 def pick_scene(cfg, state, item):
     """The background for our own artwork (scenes.py): the gradient, unless the story plainly calls for
     a themed one that no post has used in the last art_scene_rest_days days (0: always the gradient)."""
@@ -1239,7 +1473,7 @@ def pick_scene(cfg, state, item):
     rest = int(cfg.get("art_scene_rest_days", 90))
     if rest <= 0:
         return "gradient"
-    used = used_scenes(rest)
+    used = {a.get("scene") for a in recent_art(rest)}
     free = {k: v[0] for k, v in scenes.SCENES.items() if k == "gradient" or k not in used}
     if len(free) < 2:
         return "gradient"
@@ -1259,13 +1493,9 @@ def pick_scene(cfg, state, item):
         return "gradient"
 
 
-def icon_art(cfg, state, item, links, facts):
-    """Our own lead artwork from the subject's official icon, for when no good picture could be found
-    to link to: (jpeg bytes, None, page the icon came from, 0.5, background, where
-    the icon ends), or None. The icon has to be the subject's own (the same AI look as the pictures, on
-    the finished artwork)."""
+def find_icons(item, links, facts, least, most):
+    """[(the app's official icon as a picture, page it came from)], at least `least` pixels large, the best sources first."""
     import io
-    import brandart
     from PIL import Image
     cands = item.get("_icons", []) + app_store_icons(item, links)
     for u in links:
@@ -1288,18 +1518,47 @@ def icon_art(cfg, state, item, links, facts):
             ic.load()
         except Exception:
             continue
-        if min(ic.size) < ICON_MIN or not 0.8 <= ic.width / ic.height <= 1.25:
+        if min(ic.size) < least or not 0.8 <= ic.width / ic.height <= 1.25:
             continue
         icons.append((ic, page))
-        if len(icons) >= 3:
+        if len(icons) >= most:
             break
+    return icons
+
+
+def own_icon(item):
+    """The icon of an app we have the facts of, at least 192 px large, or None. Looked for once."""
+    if "_icon" not in item:
+        item["_icon"] = next((ic for ic, _ in find_icons(item, [], item.get("_facts"), 192, 1)), None)
+    return item["_icon"]
+
+
+def icon_art(cfg, state, item, links, facts):
+    """Our own lead artwork from the subject's official icon, for when no good picture could be found
+    to link to: (jpeg bytes, None, page the icon came from, 0.5, background, where
+    the icon ends), or None. The icon has to be the subject's own (the same AI look as the pictures, on
+    the finished artwork). Behind it is a drawn place (background ""), else one of the scenes of scenes.py."""
+    import brandart
+    icons = find_icons(item, links, facts, ICON_MIN, 3)
     if not icons:
         return None
     seed = zlib.crc32(item["link"].encode("utf-8"))   # the same background never looks the same twice
-    for scene in dict.fromkeys((pick_scene(cfg, state, item), "gradient")):   # rejected: the plain one
-        best = look(cfg, state, item, [(brandart.jpeg(brandart.icon_art(ic, scene=scene, seed=seed), 90), None, page, "icon")
-                                       for ic, page in icons])
+    place = app_place(cfg, state, item, facts) if facts else item.get("_place")
+
+    def backgrounds():      # one after the other, when the one before was rejected; the plain one last
+        if place:
+            yield ""
+        yield from dict.fromkeys((pick_scene(cfg, state, item), "gradient"))
+    for scene in backgrounds():
+        arts = [(brandart.jpeg(brandart.icon_art(ic, scene=scene, seed=seed, place=None if scene else place), 90), None, page, "icon") for ic, page in icons]
+        best = look(cfg, state, item, arts)
         if best:
+            item["_icon"] = next(ic for (ic, _), art in zip(icons, arts) if art[0] is best[0])   # for the carousel's last slide
+            if scene:
+                item["_place"] = None
+            else:       # the social image gets its own one: sharp, with the same colours and the same fine grain
+                item["_art"] = item["_where"]
+                item["_tall"] = brandart.icon_art(item["_icon"], (1080, 1000), seed=seed, place=place), brandart.ICON_BOTTOM
             return best[0], None, best[2], 0.5, scene, brandart.ICON_BOTTOM
     return None
 
@@ -1327,6 +1586,15 @@ For each picture answer:
 Answer with JSON only: {"images": [{"id": 0, "shows": "...", "plain": true, "english": true, "private": false, "tells": 8, "looks": 7}]}"""
 SCREEN_TRIES = 14      # pictures downloaded at most to find a good screen
 SCREEN_LOOKS = 2       # AI looks (of LOOK_MAX pictures each) at most
+# asked as well when the post may become a carousel
+SCREEN_MORE = """
+
+Good screens also become slides of an Instagram carousel, each with a line of text over it. So answer for each picture too:
+- "part": [top, left, bottom, right], each 0 to 1000: the box round the part that tells the most, with all that belongs to it
+  (a chart with its title and numbers, a card with its buttons, the line of a list that stands out with its neighbours).
+- "same_as": the id of an earlier picture%s that shows the same page of the app, also in another size, colour or
+  language, or scrolled a little; null if there is none."""
+SLIDES_FEW, SLIDES_MANY = 2, 4   # screens between the first and the last slide
 
 
 def screen_shape(b):
@@ -1348,9 +1616,36 @@ def screen_shape(b):
     return "window" if w >= 1000 and 1.2 <= w / h <= 2.4 else ""
 
 
-def choose_screen(cfg, state, item, facts):
-    """(bytes, "phone" or "window", what it shows) of a real screen of the app for the social image, chosen by an
-    AI that can see, or None: then the social image shows the lead picture, as for other posts."""
+def unlike(pics):
+    """Every screen once, the sharpest copy of it: projects show the same ones in several places. Small ones go last.
+    pics: [(bytes, kind)]."""
+    import io
+    from PIL import Image, ImageOps
+    out = []
+    for b, kind in pics:
+        im = Image.open(io.BytesIO(b))
+        tiny = ImageOps.autocontrast(im.convert("L").resize((24, 48) if kind == "phone" else (48, 30), Image.BOX)).tobytes()
+        twin = next((o for o in out if o[1] == kind and sum(abs(x - y) for x, y in zip(o[3], tiny)) < 3 * len(tiny)), None)
+        if twin is None:
+            out.append([b, kind, im.width, tiny])
+        elif im.width > twin[2]:
+            twin[0], twin[2] = b, im.width
+    return [(b, kind) for b, kind, w, _ in sorted(out, key=lambda o: o[2] < 700)]
+
+
+def box(v):
+    """The AI's [top, left, bottom, right] (0 to 1000) as (left, top, right, bottom), 0 to 1; the upper half if it makes no sense."""
+    try:
+        top, left, bottom, right = (min(1.0, max(0.0, float(x) / 1000)) for x in v)
+        return (left, top, right, bottom) if right - left > 0.05 and bottom - top > 0.02 else (0, 0, 1, 0.5)
+    except (TypeError, ValueError):
+        return 0, 0, 1, 0.5
+
+
+def choose_screens(cfg, state, item, facts, slides=False):
+    """Real screens of the app, chosen by an AI that can see: (the one for the social image, [more for the lead picture and
+    a carousel]). Each is (bytes, "phone" or "window", what it shows, the part that tells the most). Without a good one
+    (None, []): then the social image shows the lead picture, as for other posts. More are only looked for with `slides`."""
     phone, wide, seen, prints = [], [], 0, set()
     for url, _ in finds.screens(facts, fetch_page):
         if seen >= SCREEN_TRIES:
@@ -1367,9 +1662,17 @@ def choose_screen(cfg, state, item, facts):
             prints.add(mark)
             (phone if kind == "phone" else wide).append((b, kind))
     pics = phone + wide if "android" in facts["platforms"][:1] else wide + phone
+    if slides:
+        pics = unlike(pics)
+    good, best = [], None      # good: [points, fit for the social image, screen]
     for n in range(0, min(len(pics), SCREEN_LOOKS * LOOK_MAX), LOOK_MAX):
         part = pics[n:n + LOOK_MAX]
         prompt = SCREEN_PROMPT % (len(part) - 1, facts["name"], (facts["about"] or item["title"])[:300])
+        if slides:
+            before = "; ".join("%s: %s" % (chr(65 + i), g[2][2][:80]) for i, g in enumerate(good))
+            ask, answer = prompt.rsplit("\n\nAnswer with", 1)
+            prompt = ask + SCREEN_MORE % (" or the letter of one of these from before (%s)" % before if before else "") + "\n\nAnswer with" \
+                + answer.replace('"looks": 7', '"looks": 7, "part": [120, 40, 560, 960], "same_as": null')
 
         def accept(text):
             data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
@@ -1382,53 +1685,60 @@ def choose_screen(cfg, state, item, facts):
                                  images=[look_copy(b) for b, _ in part])[0]
         except Exception as e:   # a screen is worth having, never worth losing the post over
             print("screens: %s" % str(e)[:160])
-            return None
-        best, top = None, 0
+            break
+        here = {chr(65 + i) for i in range(len(good))}   # the pictures a later one can be the same as
         for r in rows:
             try:
                 i, tells, looks = int(r.get("id")), int(r.get("tells", 0)), int(r.get("looks", 0))
             except (TypeError, ValueError, AttributeError):
                 continue
-            print("screen %s: %s | plain=%s english=%s private=%s tells=%s looks=%s" % (
-                i, str(r.get("shows", ""))[:60], r.get("plain"), r.get("english"), r.get("private"), tells, looks))
+            print("screen %s: %s | plain=%s english=%s private=%s tells=%s looks=%s%s" % (
+                i, str(r.get("shows", ""))[:60], r.get("plain"), r.get("english"), r.get("private"), tells, looks,
+                " same_as=%s part=%s" % (r.get("same_as"), r.get("part")) if slides else ""))
             if (0 <= i < len(part) and r.get("plain") is True and r.get("english") is True and r.get("private") is False
-                    and tells >= 6 and looks >= 6 and 2 * tells + looks > top):
-                best, top = part[i] + (re.sub(r"\s+", " ", str(r.get("shows") or "")).strip()[:200],), 2 * tells + looks
-        if best:
-            return best
-    return None
-
-
-def screen_lead(item):
-    """The lead picture for an app without a usable icon: its screen on a plain background, or None."""
-    if not item.get("_screen"):
-        return None
-    import brandart
-    b, kind = item["_screen"][:2]
-    im, low = brandart.screen_art(brandart._open(b), kind, 2400, 1350, seed=zlib.crc32(item["link"].encode("utf-8")))
-    return brandart.jpeg(im, 90), None, item["link"], 0.5, "", low
+                    and min(tells, looks) >= (5 if slides else 6) and str(r.get("same_as")) not in here):
+                here.add(str(i))
+                good.append((2 * tells + looks, min(tells, looks) >= 6, part[i] + (
+                    re.sub(r"\s+", " ", str(r.get("shows") or "")).strip()[:200], box(r.get("part")))))
+        best = max((g for g in good if g[1]), key=lambda g: g[0], default=None)
+        if best and (not slides or len(good) > SLIDES_MANY):
+            break
+    if not best:
+        return None, []
+    more = [g[2] for g in sorted(good, key=lambda g: -g[0]) if g is not best][:SLIDES_MANY + 1]
+    return best[2], more if slides else []
 
 
 def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     """Images for a post. Returns (image_url, social_url).
 
-    The lead image is the source photo itself, unchanged and linked straight from where it lives:
-    never stored. The 3:4 social image (automation/brandart.py: the photo, or for an app from GitHub a
-    real screen of it, the pillar tag and the hook) is stored; prune_media.py deletes it after 30 days. Stored in the
-    media repo when the workflow can push there (MEDIA_UPLOAD set), otherwise in
-    static/images/auto/ on this site."""
+    The lead image is our own artwork or the source photo, with the blog's round mark on it (brandart.seal), which
+    needs a copy of our own: Blogger gets it (store_on_blogger), the one written here stays only if that fails. A photo
+    we keep no copy of is linked from where it lives, unchanged. The 3:4 social image (automation/brandart.py: a real
+    screen of an app, the story drawn in its own shape, or the lead picture without the mark; the pillar tag and the
+    hook) is stored; prune_media.py deletes it after 30 days. Stored in the media repo when the workflow can push
+    there (MEDIA_UPLOAD set), otherwise in static/images/auto/ on this site."""
     import brandart  # needs Pillow; imported here so a missing Pillow only disables artwork
     photo, photo_url = find_photo(cfg, item, extra)
     if not photo:
         raise NoImage("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
     top, focus, low = brandart._open(photo), item.get("_focus", 0.5), item.get("_bottom")
-    if item.get("_screen"):
-        shot, kind = item["_screen"][:2]
-        top, low = brandart.screen_art(brandart._open(shot), kind, icon=brandart._open(photo) if item.get("_icon_art") else None,
-                                       seed=zlib.crc32(item["link"].encode("utf-8")))
-        focus = 0.5
-    por = brandart.jpeg(brandart.portrait(top, headline, label, focus, low, note=item.get("_note"),
-                                          as_is=bool(item.get("_screen"))))
+    ours, icon = not photo_url, None
+    if item.get("_tall"):    # drawn for this story a second time, in the shape the social image needs
+        top, low = item["_tall"]
+    elif item.get("_screen"):
+        shot, kind = brandart._open(item["_screen"][0]), item["_screen"][1]
+        look = item.get("_art") or {}
+        look = (look["pattern"], look["mood"]) if look.get("pattern") else app_look(item, [(shot, kind, None)])[1:]
+        icon = own_icon(item)
+        top, low = brandart.screen_art(shot, kind, icon, zlib.crc32(item["link"].encode("utf-8")),
+                                       (item.get("_facts") or {}).get("platforms", ()), look, item.get("_place"))
+    as_is = bool(item.get("_tall") or item.get("_screen"))
+    icon = (icon, item["_screen"][3]) if icon and cfg.get("app_icon", True) else None      # on the device: which app is this?
+    social = lambda **k: brandart.portrait(top, headline, label, 0.5 if as_is else focus, low, note=item.get("_note"), as_is=as_is, icon=icon, **k)
+    por = brandart.jpeg(social())
+    if item.get("_others"):     # the first slide of its carousel: the same picture, only "Swipe" in the corner
+        item["_cover"] = social(swipe=True)
     sub = "%04d/%02d" % (d.year, d.month)
     if os.environ.get("MEDIA_UPLOAD"):
         folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
@@ -1439,11 +1749,141 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, stem + "-social.jpg"), "wb") as f:
         f.write(por)
-    if not photo_url:  # our own artwork (icon_art): stored for good next to it, never pruned
+    if item.get("_photo") and cfg.get("picture_mark", True) and (not photo_url or keeps_copies(cfg)):
+        photo = item["_lead"] = brandart.sealed(photo)   # only now: every look at the picture needs it clean
+        photo_url = None
+    if ours and item.get("_place"):
+        photo = item["_lead"] = brandart.ai_made(photo)
+    if not photo_url:  # our own artwork, or a photo with our mark: stored for good next to it, never pruned
         with open(os.path.join(folder, stem + ".jpg"), "wb") as f:
             f.write(photo)
         photo_url = base + sub + "/" + stem + ".jpg"
     return photo_url, base + sub + "/" + stem + "-social.jpg"
+
+
+def carousels(cfg):
+    """Does Instagram get carousels? (admin -> Automation -> Social posts -> Instagram; they need the media repo's key.)"""
+    s = cfg.get("social") or {}
+    o = (s.get("networks") or {}).get("instagram") or {}
+    return bool(s.get("on") and o.get("on") and o.get("carousel") and os.environ.get("MEDIA_UPLOAD"))
+
+
+def where_to_get(facts):
+    """The last slide's words, by the checked facts: ("Get Trail Sense", "free on Google Play")."""
+    names = {"Microsoft Store": "the Microsoft Store", "Chrome Web Store": "the Chrome Web Store", "App Store": "the App Store"}
+    ours = [u for u in finds.free_stores(facts) if finds.store_of(u)[1] in ("android", "windows", "browser")]
+    place = (finds.store_of(ours[0])[0] if ours else "GitHub" if finds.only_there(facts) or not facts["stores"] else
+             finds.store_of((finds.free_stores(facts) or facts["stores"])[0])[0])
+    free = place == "GitHub" or finds.free_stores(facts)
+    # the app is shown on an iPhone then (devices.pick)
+    both = place == "Google Play" and any(finds.store_of(u)[1] == "iphone" for u in finds.free_stores(facts))
+    return "Get " + facts["name"], ("free on " if free else "on ") + names.get(place, place) + (" and the App Store" if both else "")
+
+
+def slide_lines(cfg, data, count):
+    """([(screen, white half, coloured half)], the one thing to know) from the writer's answer. A line of another shape
+    than asked for is left out. count: how many screens there were to choose from."""
+    def tidy(text):
+        text = scrub_ai(ascii_punct(strip_tags(str(text or ""))))
+        return re.sub(r"\s+", " ", re.sub(r"[^ -~\u00a0-\u024f\u20ac\u20b9]", "", text)).strip()
+    got, out, used = data.get("slides"), [], set()
+    got = got if isinstance(got, dict) else {}
+    for ln in got.get("lines") if isinstance(got.get("lines"), list) else []:
+        text = tidy(ln.get("line")) if isinstance(ln, dict) else ""
+        halves, n = [h.strip() for h in text.split("|")], str(ln.get("screen")) if isinstance(ln, dict) else ""
+        if (len(halves) == 2 and all(3 <= len(h) <= 34 for h in halves) and n.isdigit() and 0 < int(n) <= count and n not in used
+                and not re.search(r"#\w|https?:", text) and not never_hit(cfg, text)):
+            used.add(n)
+            out.append((int(n) - 1, halves[0], halves[1]))
+        else:
+            print("slides: line left out: %s" % str(ln)[:120])
+    know = tidy(got.get("know"))
+    return out[:SLIDES_MANY], know if 15 <= len(know) <= 100 and not never_hit(cfg, know) else ""
+
+
+SLIDES_CHECK = """These are the finished slides of an Instagram carousel about the app %s, in order, id 0 to %d. Id 0 is the cover, the last one
+says where to get the app, and each one between them shows a real screen of it under a line of text. They go out as they are now, so
+look at each with the eye of a careful editor. Do not judge taste, only say what a reader would notice as wrong.
+
+WHAT THE APP DOES: %s
+
+For each slide answer:
+- "fits": false if the line says something else than what the screen under it shows, or something that is not true of the app.
+  For the cover and the last slide always true.
+- "clean": false if words of the slide's own text are cut off, cover each other or cannot be read, or if the screen is empty, broken or badly
+  blurred. A screen that runs off the lower or side edge, or comes out of the dark at its top, is meant to be like that.
+- "private": true if it shows what looks like a real person's own things: their face, phone number, email address, private
+  chat, account or home address. Made-up example people are fine.
+- "icon": only for the last slide: false if the large picture is not this app's own icon but an empty tile, a placeholder, or the
+  logo of something else (another product, or the tool the app was built with: Flutter, Electron, Tauri, Android).
+- "wrong": what is wrong in a few words, "" if nothing is.
+
+Answer with JSON only: {"slides": [{"id": 0, "fits": true, "clean": true, "private": false, "icon": true, "wrong": ""}]}"""
+
+
+def check_slides(cfg, state, item, pics, about):
+    """The slides with something wrong, by an AI that looks at them as they will go out: {number: what}."""
+    import brandart
+
+    def accept(text):
+        rows = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
+        rows = {int(r["id"]): r for r in (rows.get("slides") if isinstance(rows, dict) else rows)}
+        if set(rows) != set(range(len(pics))):
+            raise ValueError("not every slide was looked at")
+        return rows
+    rows = providers.run(http, cfg, state, SLIDES_CHECK % (item["_get"][0][4:], len(pics) - 1, about[:400]), accept,
+                         day=datetime.now(IST).date().isoformat(), images=[look_copy(brandart.jpeg(p)) for p in pics])[0]
+    bad = {}
+    for i, r in rows.items():
+        if (r.get("fits") is False or r.get("clean") is False or r.get("private") is True
+                or i == len(pics) - 1 and r.get("icon") is False):
+            bad[i] = str(r.get("wrong") or "something")[:100]
+            print("slide %d: %s" % (i, bad[i]))
+    return bad
+
+
+def make_slides(cfg, state, item, data, stem, d):
+    """The slides of the post's Instagram carousel (slides.py), stored for social.py: their addresses in order, or []
+    if it gets none: too few screens with a good line, or something wrong with the finished slides. Then Instagram
+    gets the single picture. Whatever happens here, the post goes out."""
+    try:
+        import brandart
+        import slides
+        others = item["_others"]
+        lines, know = slide_lines(cfg, data, len(others))
+        lines = [ln for ln in lines if slides.fits(*ln[1:])]
+        icon = own_icon(item)
+        if not icon:
+            print("slides: no icon")
+            return []
+        cover = {"picture": item["_cover"], "shot": item["_screen"][0], "platforms": item["_facts"]["platforms"]}
+        pics = []
+        while len(lines) >= SLIDES_FEW:
+            pics = slides.draw(item["_facts"]["name"], icon, cover, [others[n][:2] for n, _, _ in lines],
+                               [(a, b, others[n][3]) for n, a, b in lines], item["_get"], know,
+                               seed=zlib.crc32(item["link"].encode("utf-8")), place=item.get("_place"))
+            bad = check_slides(cfg, state, item, pics, item["_facts"]["about"] or item["title"]) if pics else {0: "a text does not fit"}
+            if not bad:
+                break
+            pics = []
+            if 0 in bad or len(lines) + 1 in bad:
+                lines = []       # the cover or the last slide: nothing to leave out
+            lines = [ln for i, ln in enumerate(lines, 1) if i not in bad]
+        if not pics:
+            print("slides: too few for a carousel")
+            return []
+        folder = os.path.join(SLIDES_OUT, d.date().isoformat())
+        os.makedirs(folder, exist_ok=True)
+        out = []
+        for i, pic in enumerate(pics, 1):
+            name = "%s-%d.jpg" % (stem, i)
+            with open(os.path.join(folder, name), "wb") as f:
+                f.write(brandart.jpeg(pic, 88))
+            out.append(SLIDES_URL % (os.environ.get("MEDIA_REPO") or "DynaSage/media") + d.date().isoformat() + "/" + name)
+        return out
+    except Exception as e:
+        print("slides: %s" % str(e)[:200])
+        return []
 
 
 def drop_copy(url):
@@ -1457,6 +1897,11 @@ def drop_copy(url):
                 os.remove(path)
 
 
+def keeps_copies(cfg):
+    """Is every lead picture stored on the Blogger blog, photos from other sites too?"""
+    return cfg.get("blogger_pictures", "own") == "all" and blogger.ready()
+
+
 def store_on_blogger(cfg, item, stem):
     """(link or "", warning or None): the lead picture stored on the Blogger blog, as config.json
     blogger_pictures says: "own" = only artwork we made, "all" = every lead picture, "off". When it
@@ -1465,7 +1910,7 @@ def store_on_blogger(cfg, item, stem):
     if not pic or mode not in ("own", "all") or (pic[1] and mode != "all") or not blogger.ready():
         return "", None
     try:
-        return blogger.upload(http, pic[0], stem), None
+        return blogger.upload(http, item.get("_lead") or pic[0], stem), None
     except blogger.BloggerError as e:
         return "", "picture not stored on Blogger: %s" % e
     except Exception as e:  # the type only: a message could carry a private address
@@ -1600,8 +2045,11 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     # The social image carries the hook (a short line made for the feed) and the pillar's tag
     # (FREE TOOL / AI TIP / SCAM ALERT); old news mode: the title and the first label.
     hook = clip_words(scrub_ai(ascii_punct(strip_tags(data.get("hook") or ""))), 80) if pillar else ""
-    if len(hook) < 30:
-        hook = ""   # too short to fill the image (asked for 40-60): the headline says the same, longer
+    hook = re.sub(r"(?<!\.)\.$", "", hook.strip())     # a headline has no full stop
+    app = riddle(cfg, item.get("_facts"))
+    hook = unnamed(hook, app) if app else hook
+    if len(hook) < (20 if app else 30):
+        hook = ""   # too short to fill the image (asked for 35-55): the headline says the same, longer, but it names the app
     if pillar:
         pv = pillars(cfg).get(pillar, {})
         label = pv.get("label", "")
@@ -1619,18 +2067,20 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         raise
     except Exception as e:
         raise ArtworkError("artwork: %s (will retry next run)" % e)
-    first = image   # where the picture is without Blogger: the media repo's copy, or its own site
+    slides = make_slides(cfg, state, item, data, os.path.basename(rel)[:-5], d) if item.get("_others") else []
+    source = (item.get("_photo") or (None, ""))[1]   # a photo from another site: where it lives
     stored, warn = store_on_blogger(cfg, item, os.path.basename(rel)[:-5])
-    if stored and item["_photo"][1] is None:   # our own artwork is on Blogger now: no copy on GitHub
-        drop_copy(first)
-        first = stored
-    image = stored or image
+    if stored:
+        if image != source:   # it is on Blogger now: no copy on GitHub
+            drop_copy(image)
+        image = stored
+    first = source or image
     img = ""
     if image:
         img = ("<img src=\"%s\" alt=\"%s\" class=\"wp-post-image\" "
                "style=\"display:block; width:100%%; height:auto; margin:0 0 16px;\" "
                "loading=\"lazy\" referrerpolicy=\"no-referrer\" />\n"
-               % (html.escape(image, quote=True), html.escape(title, quote=True)))
+               % (html.escape(image, quote=True), html.escape(item.get("_alt") or title, quote=True)))
     main = sanitize(scrub_ai(ascii_punct(data["html"])))
     if pillar:
         main = keep_links(main, links)
@@ -1640,10 +2090,13 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     # source article (rel=nofollow), then a picture from another site than the article. (Older posts
     # keep the old "from ... -via DynaSage" line; they are never rewritten.)
     pic_page = item.get("_photo_page") or ""
-    own_art = bool(item.get("_photo")) and not item["_photo"][1]  # our artwork from the official icon
-    pic_credit = ("<br>\n%s: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>"
-                  % ("Logo" if own_art else "Image", html.escape(pic_page, quote=True), html.escape(host(pic_page)))
-                  if pic_page and (own_art or host(pic_page) != host(item["link"])) else "")
+    own_art = bool(item.get("_photo")) and not item["_photo"][1]  # our artwork: the official icon, screens, or a story on a phone
+    kind = item.get("_credit") if own_art and item.get("_credit") else "Logo" if own_art else "Image"
+    with_ai = ", background made with AI" if own_art and item.get("_place") else ""
+    pic_credit = ("<br>\nIllustration: DynaSage" + with_ai if kind == "Illustration" else
+                  "<br>\n%s: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s"
+                  % (kind, html.escape(pic_page, quote=True), html.escape(host(pic_page)), with_ai)
+                  if pic_page and (kind == "Logo" or with_ai or host(pic_page) != host(item["link"])) else "")
     body = img + main + (
         "\n<div class='source-credit'><br>\nWritten by <a href=\"https://blog.dynasage.com\">DynaSage</a><br>\n"
         "Source: <a href=\"%s\" rel=\"nofollow noopener\" target=\"_blank\">%s</a>%s</div>\n"
@@ -1655,7 +2108,7 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     caption = social_text(data.get("social_caption"), labels) or title
     # Instagram's own caption (links do not work there, so "Link in bio" goes above the hashtags).
     ig_caption = instagram_text(data.get("instagram_caption"), caption, labels)
-    threads = threads_text(data.get("threads_caption"), labels)   # the one with short facts, for Threads
+    threads = threads_text(data.get("threads_caption"), labels, app)   # the one with short facts, for Threads
     iso = d.replace(microsecond=0).isoformat()
     # Unique Blogger-format post id. The RSS feed builds each item's <guid> as
     # "...blog-<id>.{{ .Params.blogger_id }}"; without this every automation post
@@ -1678,10 +2131,11 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         # where the lead photo came from (our own artwork: where it is stored): what to go
         # back to if the Blogger copy ever disappears (not shown on the page)
         "source_image: " + json.dumps(first, ensure_ascii=False),
-    ] + ([
-        # our own artwork on a themed background: kept so it is not used again soon (used_scenes)
-        "art_scene: " + json.dumps(item["_scene"]),
-    ] if item.get("_scene") not in (None, "", "gradient") else []) + [
+    ] + [
+        # what our own picture looks like, so that the next ones look different (recent_art)
+        "art_%s: %s" % (k, json.dumps(v, ensure_ascii=False)) for k, v in dict(
+            item.get("_art") or {}, scene=item.get("_scene") if item.get("_scene") != "gradient" else "").items() if v
+    ] + [
         "snippet: " + json.dumps(text if len(text) <= 90 else text[:87].rstrip() + "…", ensure_ascii=False),
         "summary_text: " + json.dumps(text[:140] + ("..." if len(text) > 140 else ""), ensure_ascii=False),
         "description: " + json.dumps(scrub_ai(ascii_punct(data.get("meta_description") or ""))[:160], ensure_ascii=False),
@@ -1690,7 +2144,12 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     ] + ([
         "threads_caption: " + json.dumps(threads, ensure_ascii=False),
     ] if threads else []) + ([
+        "social_slides: " + json.dumps(slides),   # the slides of the Instagram carousel (social.py)
+    ] if slides else []) + ([
         "pillar: " + json.dumps(pillar),
+    ] if pillar else []) + ([
+        "app_name: " + json.dumps(app, ensure_ascii=False),      # left out on the social image: social.py says it at the end
+    ] if app else []) + ([
         "hook: " + json.dumps(hook or title, ensure_ascii=False),
     ] if pillar else []) + [
         "comments: true",
@@ -1710,12 +2169,14 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     return rel, warn
 
 
-def image_note(facts):
+def image_note(facts, kind=""):
     """What stands next to the label on the social image of an open-source app: (stars, words). Stars only from
-    1,000 up (1571 -> "1.6K", as GitHub writes it), a small number says little to someone scrolling by."""
+    1,000 up (1571 -> "1.6K", as GitHub writes it), a small number says little to someone scrolling by. The words name
+    two systems it runs on, those of the device it is shown on first (kind: "phone" or "window")."""
     n = facts["stars"]
     stars = "" if n < 1000 else ("%.1fK" % (n / 1000)).replace(".0K", "K") if n < 99950 else "%dK" % round(n / 1000)
-    ours = [finds.PLATFORM_NAMES[p] for p in facts.get("platforms", []) if p in ("android", "windows", "browser")][:2]
+    order = ("windows", "mac", "browser", "android", "iphone") if kind == "window" else ("android", "iphone", "windows", "browser", "mac")
+    ours = [finds.PLATFORM_NAMES[p] for p in order if p in facts.get("platforms", [])][:2]
     return stars, "Open source" + (" \u00b7 " + " & ".join(ours) if ours else "")
 
 
@@ -1802,17 +2263,23 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
     # The picture comes first: a story without a clean, on-topic, high-quality picture is skipped
     # before the rewrite. write_post reuses the picture found here.
     run["pictures"] = run.get("pictures", 0) + 1
+    item = dict(item)
     try:
-        if facts and facts.get("readme"):   # the social image shows a real screen of the app
-            item = dict(item, _screen=choose_screen(cfg, state, item, facts))
+        if facts and facts.get("readme"):   # the lead picture and the social image show real screens of the app
+            slides = carousels(cfg)
+            best, more = choose_screens(cfg, state, item, facts, slides or cfg.get("own_pictures", True))
+            item.update(_screen=best, _more=more, _others=more if slides and len(more) >= SLIDES_FEW else [], _facts=facts,
+                        _get=where_to_get(facts))
         pic = choose_picture(cfg, state, item, links, pool, facts)
+        if item.get("_problem"):
+            run["errors"].append("%s: %s" % (item["title"][:60], item["_problem"]))
     except ImportError as e:  # Pillow missing: try again next slot
         raise ArtworkError("artwork: %s" % e)
     if not pic:
         return skip("no clean, on-topic picture of at least %spx" % cfg.get("image_min_width", 1600))
     item = dict(item, _photo=(pic[0], pic[1]), _photo_page=pic[2], _focus=pic[3],
-                _scene=pic[4], _bottom=pic[5], _icon_art=pic[1] is None,
-                _note=image_note(facts) if facts and facts.get("license") else None)
+                _scene=pic[4], _bottom=pic[5],
+                _note=image_note(facts, (item.get("_screen") or ("", ""))[1]) if facts and facts.get("license") else None)
     run["tries"] = run.get("tries", 0) + 1
     data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
     if data.get("skip"):
@@ -1859,7 +2326,8 @@ def main():
     run = {"started": now.isoformat(), "result": "ok", "created": 0, "files": [], "errors": [], "skipped_feeds": []}
     if os.environ.get("TEST_PROVIDERS") == "true":
         save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg),
-                                "blogger": blogger.check(http) if cfg.get("blogger_pictures", "own") != "off" else None})
+                                "blogger": blogger.check(http) if cfg.get("blogger_pictures", "own") != "off" else None,
+                                "drawings": drawings.check(http)})
         return
     force = os.environ.get("FORCE_RUN") == "true"
     slot = None if run_now or force else due_slot(cfg, now, state)

@@ -211,7 +211,8 @@ def readable(readme):
 
 def installers(files, name=""):
     """{platform: the file an ordinary reader should take} of a release that has many: the normal installer of
-    the app itself (`name`) for the usual phone or PC, never the command-line version or a test build."""
+    the app itself (`name`) for the usual phone, PC or Mac (since 2020 those with Apple's own chip), never the command-line
+    version or a test build."""
     out = {}
     for kind, pattern in INSTALLERS:
         best = None
@@ -223,7 +224,7 @@ def installers(files, name=""):
             other = bool(re.search(r"arm64|aarch64", n)) if kind == "windows" else bool(re.search(r"x86|x64", n)) if kind == "android" else False
             points = (4 * bool(re.search(r"setup|install", n)) + 3 * ("universal" in n) - 4 * old - 5 * other
                       - 3 * n.endswith(".zip") - 2 * ("portable" in n) + 6 * bool(name and flat(name) in flat(file))
-                      + (kind == "android" and "arm64" in n), -len(file))
+                      + (kind == "android" and "arm64" in n) + 2 * (kind == "mac" and bool(re.search(r"arm64|aarch64|apple|silicon", n))), -len(file))
             if best is None or points > best[0]:
                 best = (points, file)
         if best:
@@ -281,6 +282,17 @@ def own_stores(text, names, page):
             out.append((u, title))
     order = [a for a, _, _ in STORES]
     return sorted(out, key=lambda x: next(i for i, a in enumerate(order) if a in x[0]))
+
+
+def own_pages(site, readme, own):
+    """The pages for phones and for downloads on the app's own website that its README or its first page links to, at most 3."""
+    host = re.sub(r"(?i)^https?://(?:www\.)?|[/?#:].*$", "", site).lower()
+    if not host or "github.com" in host or store_of(site):
+        return []
+    there = r"(?:[\w-]+/)?(?:ios|iphone|android|mobile|downloads?|get|install)/?"
+    found = re.findall(r"(?i)https?://(?:www\.)?%s/%s(?=[\s\"')\]>?#]|$)" % (re.escape(host), there), readme + "\n" + own)
+    found += ["https://%s/%s" % (host, x) for x in re.findall(r"""(?i)href=["']/(%s)["'?#]""" % there, own)]
+    return list({u.rstrip("/").lower(): u for u in reversed(found)}.values())[::-1][:3]
 
 
 def amount(s):
@@ -396,6 +408,8 @@ def vet(r, cfg, now, api, readme_of, page):
     names = {flat(t) for t in file_names(ready.values())} | {flat(called(repo)), flat(re.split(r"\s[-:|]\s|:\s|\u2013|\u2014", head)[0])} - {""}
     site = r.get("homepage") or ""   # the app's own website often has the store link its README lacks
     own = page(site) if site.startswith("http") and "github.com/" not in site and not store_of(site) else ""
+    for u in own_pages(site, readme, own):   # "Also on iOS" often leads to a page of its own with the store link (Amical)
+        own += "\n" + page(u)
     stores = own_stores(" ".join((readme, site, own)), names, page)
     shop = {store_of(u)[0]: store_facts(u, store_page(u, page)[0]) for u, _ in stores}
     for where in list(shop)[:2]:   # what the app does, in the words made for people who install it
@@ -536,7 +550,8 @@ def tell(facts):
             facts["name"], facts["license"], "{:,}".format(facts["stars"]), when(facts["started"] + "T00:00:00Z").strftime("%B %Y"),
             ", newest version from " + when(facts["release"] + "T00:00:00Z").strftime("%B %Y") if facts["release"] else ""),
         "Runs on: %s." % ", ".join(PLATFORM_NAMES[p] for p in facts["platforms"]),
-        "Official store pages: %s." % where if where else "In no official store.",
+        "Official store pages: %s." % where if where else
+        "We found no page for it in an official store. Do not write that it is in no store, only where people get it.",
         "It costs money in the %s, but the same app is free from the project's page on GitHub: say both, and call it "
         "free only there." % " and the ".join(paid) if paid and rest else
         "It costs money in the %s: say so, and do not call the app free." % " and the ".join(paid) if paid else "",

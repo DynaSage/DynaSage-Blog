@@ -219,6 +219,12 @@ function bloggerLine(c, ai) {
   if (ai.secrets && !['BLOGGER_EMAIL', 'BLOGGER_BLOG', 'GMAIL_USER', 'GMAIL_APP_PASSWORD'].every(n => ai.secrets.has(n))) return 'Blogger is not set up yet: our own pictures are kept in the media repo';
   return what + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers below)');
 }
+/* The Drawn places row (automation/drawings.py) */
+function drawnLine(c, ai) {
+  const t = ai.test && ai.test.drawings;
+  if (ai.secrets && !ai.secrets.has('CLOUDFLARE_AI_KEY') && !['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_TOKEN'].every(n => ai.secrets.has(n))) return 'No Cloudflare key yet: our pictures stand in front of a pattern';
+  return 'An AI draws the place behind our pictures, such as a kitchen or a street, free on your Cloudflare account' + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers below)');
+}
 async function automationView() {
   loading();
   const [conf, runsF, ai, runs, idx, soc] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
@@ -247,10 +253,15 @@ async function automationView() {
   })();
   shell(`<div class="pg">
     <h1>Automation</h1>
-    <div class="set in"><section class="scard"><h3>Settings</h3>
-      <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">Fetch the feeds below on a schedule and write posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
+    <div class="set in"><section class="scard"><h3>Blog posts</h3>
+      <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">${P && G.on ? 'Reads the feeds below and GitHub' : 'Reads the feeds below'} on a schedule and writes posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
       <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
       <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
+      <div class="sr opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><div class="txt"><div class="k">Feeds</div><div class="v">${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off</div></div>${ic('expand_more', 'chev')}</div>
+      <div class="srsub"${autoFold.feeds ? '' : ' hidden'}>
+      ${c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="sr" data-fedit="${i}"><div class="txt"><div class="k">${esc(f.name)}</div><div class="v url" title="${esc(f.url)}">${esc(f.url.replace(/^https?:\/\/(www\.)?/, ''))}</div><div class="v">${esc([P ? ((f.pillars || []).length ? 'For ' + f.pillars.map(pName).join(', ') : 'For every kind of post') : '', (f.labels || []).length ? 'Labels: ' + f.labels.join(', ') : ''].filter(Boolean).join(' · '))}</div>${f.reuse_allowed ? '' : '<div class="v warn">No republishing: short summaries with a link only</div>'}</div>${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div>`).join('')}
+      <div class="sr" id="fadd"><div class="txt"><div class="k lnk">Add feed</div></div></div>
+      </div>
       ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, lead picture, open-source apps and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${rulesOpen ? '' : ' hidden'}>
       <div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
@@ -260,7 +271,8 @@ async function automationView() {
       <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
-      <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">At least ${esc(c.image_min_width || 1600)} px wide, no watermark, checked by Gemini for how exactly it shows the story. If none is good enough, one is made from the app's own icon</div></div></div>
+      <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">${c.own_pictures !== false ? 'Our own first: real screens of the app on a phone or laptop it runs on, or the moment the story is about, on a phone. A photo only if that does not work out' : `A photo of at least ${esc(c.image_min_width || 1600)} px, no watermark, checked by Gemini. Our own picture if none is good enough`} · ${c.picture_mark !== false ? 'with our round mark' : 'without our round mark'}</div></div></div>
+      <div class="sr" data-a="drawn"><div class="txt"><div class="k">Drawn places</div><div class="v">${esc(drawnLine(c, ai))}</div></div></div>
       <div class="sr" data-a="search"><div class="txt"><div class="k">Picture search</div><div class="v">${ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? esc(`Brave Search key added · at most ${c.search_daily_max || 25} searches a day`) : 'No Brave Search key: only the feeds and official websites are searched'}</div></div></div>
       <div class="sr" data-a="store"><div class="txt"><div class="k">Picture storage</div><div class="v">${esc(bloggerLine(c, ai))}</div></div></div>
       <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source apps</div><div class="v">${esc(G.on ? `Found on GitHub: ${Number(G.min_stars).toLocaleString()} to ${Number(c.max_stars || 10000).toLocaleString()} stars, for ${G.platforms.map(p => GP[p] || p).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `GitHub is not searched, only apps the feeds write about, up to ${Number(c.max_stars || 10000).toLocaleString()} stars`)}${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger one${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. Each is checked first and never posted twice</div></div></div>
@@ -277,13 +289,6 @@ async function automationView() {
       <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}` : ''}
     <div class="set in">
     ${socialCard(c, ai, soc)}
-    <section class="scard"><h3>Feeds</h3>
-      <div class="sr opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><div class="txt"><div class="k">Feed list</div><div class="v">${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off</div></div>${ic('expand_more', 'chev')}</div>
-      <div class="srsub"${autoFold.feeds ? '' : ' hidden'}>
-      ${c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="sr" data-fedit="${i}"><div class="txt"><div class="k">${esc(f.name)}</div><div class="v url" title="${esc(f.url)}">${esc(f.url.replace(/^https?:\/\/(www\.)?/, ''))}</div><div class="v">${esc([P ? ((f.pillars || []).length ? 'For ' + f.pillars.map(pName).join(', ') : 'For every kind of post') : '', (f.labels || []).length ? 'Labels: ' + f.labels.join(', ') : ''].filter(Boolean).join(' · '))}</div>${f.reuse_allowed ? '' : '<div class="v warn">No republishing: short summaries with a link only</div>'}</div>${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div>`).join('')}
-      <div class="sr" id="fadd"><div class="txt"><div class="k lnk">Add feed</div></div></div>
-      </div>
-    </section>
     <section class="scard" id="release"><h3>Staged release</h3>
       <div class="sr opens" data-fold="release" role="button" tabindex="0" aria-expanded="${autoFold.release}"><div class="txt"><div class="k">Publish, no-index or hide many posts at once</div><div class="v">A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${autoFold.release ? '' : ' hidden'}><div class="srbox">
@@ -354,18 +359,33 @@ async function automationView() {
     if (a === 'screen') { const v = await textDialog('Story picker prompt', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('story picker prompt'); } }
     if (a === 'score') { const v = await textDialog('Story score (minimum)', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
     if (a === 'image') { let out = null;
-      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">Where the picture is kept is set under Picture storage. Gemini looks at each one: any watermark, site logo, photo credit or big text rules it out, and it must show the story itself. The best clean one is used, from the article, the same story in the other feeds, the official website or a picture search. Only when none is good enough is one made from the official icon and stored as set under Picture storage; without an icon either, the story is skipped. The social image of an open-source app shows a real screen of it, if there is a good one.</p>'
-        + mfHTML('lp-w', 'Minimum width (px)', String(c.image_min_width || 1600), { type: 'number' })
+      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">Our own pictures show real screens of the app on a device it runs on (iPhone, Galaxy, MacBook or another laptop). For other stories they show the moment the story is about, such as a scam message, on a phone. The words on it are made-up examples without real names. Gemini looks at each one before it is used, and checks every photo for watermarks, credits and big text. The official icon is the last resort; without any good picture the story is skipped.</p>'
+        + `<div class="mrow"><span><span class="lbl">Our own pictures first</span><div class="sub">A photo only if that does not work out. Off: the best photo first.</div></span>${swHTML('lp-own', c.own_pictures !== false)}</div>`
+        + `<div class="mrow"><span><span class="lbl">Round mark on new pictures</span><div class="sub">White, at the bottom right. Not on older posts, social images or photos that are only linked.</div></span>${swHTML('lp-mark', c.picture_mark !== false)}</div>`
+        + `<div class="mrow"><span><span class="lbl">App icon instead of its name</span><div class="sub">For an open-source app few people know: its icon stands on the phone or laptop on the social image, and the headline leaves its name out.</div></span>${swHTML('lp-icon', c.app_icon !== false)}</div>`
+        + mfHTML('lp-w', 'Photos: minimum width (px)', String(c.image_min_width || 1600), { type: 'number' })
         + mfHTML('lp-on', 'How exactly it shows the story (1 to 10)', String(c.image_min_on_topic || 8), { type: 'number' })
         + mfHTML('lp-q', 'How good it looks as a header (1 to 10)', String(c.image_min_quality || 6), { type: 'number' })
-        + mfHTML('lp-sc', 'Reuse a themed background after (days)', String(c.art_scene_rest_days ?? 90), { type: 'number', hint: 'Our own pictures use a colour gradient. Only a story that plainly calls for it gets a matching background, such as stars for an AI model named Astra. 0 means always the gradient.' }),
+        + mfHTML('lp-sc', 'Reuse a themed background after (days)', String(c.art_scene_rest_days ?? 90), { type: 'number', hint: 'Only for pictures with the official icon that have no drawn place behind them: the icon stands on a colour gradient, or on a matching background if the story plainly calls for one, such as stars for an AI model named Astra. 0 means always the gradient.' }),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
-          out = { w: parseInt($('#lp-w', sc).value, 10), on: parseInt($('#lp-on', sc).value, 10), q: parseInt($('#lp-q', sc).value, 10), sc: parseInt($('#lp-sc', sc).value, 10) };
+          out = { w: parseInt($('#lp-w', sc).value, 10), on: parseInt($('#lp-on', sc).value, 10), q: parseInt($('#lp-q', sc).value, 10), sc: parseInt($('#lp-sc', sc).value, 10), own: $('#lp-own', sc).checked, mark: $('#lp-mark', sc).checked, icon: $('#lp-icon', sc).checked };
           if (!(out.w >= 600)) { snack('Width: at least 600 px', 4000, null, 'warn'); return false; }
           if (![out.on, out.q].every(n => n >= 1 && n <= 10)) { snack('Use numbers from 1 to 10', 4000, null, 'warn'); return false; }
           if (!(out.sc >= 0)) { snack('Background: enter a number of days, or 0', 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
-      if (ok) { c.image_min_width = out.w; c.image_min_on_topic = out.on; c.image_min_quality = out.q; c.art_scene_rest_days = out.sc; saveConf('lead picture rules'); } }
+      if (ok) { c.image_min_width = out.w; c.image_min_on_topic = out.on; c.image_min_quality = out.q; c.art_scene_rest_days = out.sc; c.own_pictures = out.own; c.picture_mark = out.mark; c.app_icon = out.icon; saveConf('lead picture rules'); } }
+    if (a === 'drawn') { let out = null; const has = n => !!(ai.secrets && ai.secrets.has(n));
+      const F = [['CLOUDFLARE_ACCOUNT_ID', 'dp-acc', 'Account ID', 'text'], ['CLOUDFLARE_AI_TOKEN', 'dp-key', 'API token', 'password']];
+      const ok = await dialog({ title: 'Drawn places', body: '<p class="dtxt">Behind the phones and computers in our pictures is a place that suits the story, out of focus: a kitchen in the evening, a market, a desk at a window. A model on your Cloudflare account draws it three times and the best one is used. The free plan covers about 100 drawings a day. We make at most 60, so it never costs anything. Without a key a pattern takes its place.</p>'
+        + '<p class="dtxt">Get the key at <a href="https://dash.cloudflare.com/?to=/:account/ai/workers-ai" target="_blank" rel="noopener">Cloudflare → Workers AI</a>: Use REST API → Create a Workers AI API Token. The account ID is on the same page. Both are saved as GitHub secrets.</p>'
+        + F.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved, leave empty to keep)' : ''), '', { type })).join(''),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+          out = F.map(([n, id]) => [n, $('#' + id, sc).value.trim()]).filter(x => x[1]);
+          const g = Object.fromEntries(out);
+          if (g.CLOUDFLARE_ACCOUNT_ID && !/^[0-9a-f]{32}$/i.test(g.CLOUDFLARE_ACCOUNT_ID)) { snack('The account ID has 32 letters and numbers', 4000, null, 'warn'); return false; }
+          if (g.CLOUDFLARE_AI_TOKEN && !/^\S{30,}$/.test(g.CLOUDFLARE_AI_TOKEN)) { snack('Paste the whole API token, without spaces', 4000, null, 'warn'); return false; }
+          return true; } }], onOpen: wireFields });
+      if (ok && out.length) { for (const [n, v] of out) if (!(await aiPutSecret(n, v))) return; snack('Saved'); automationView(); } }
     if (a === 'search') { let out = null; const has = ai.secrets && ai.secrets.has('BRAVE_API_KEY');
       const ok = await dialog({ title: 'Picture search', body: '<p class="dtxt">When the article, the other feeds and the official website have no clean picture, Brave Search looks for the same story elsewhere on the web. Make a free account at <a href="https://api-dashboard.search.brave.com/" target="_blank" rel="noopener">api-dashboard.search.brave.com</a> (about 1,000 searches a month free) and paste its key here. It is saved as a GitHub secret, never in the site.</p>'
         + mfHTML('ps-key', has ? 'New key (leave empty to keep the current one)' : 'Brave Search API key', '', { type: 'password' })

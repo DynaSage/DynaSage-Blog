@@ -375,10 +375,11 @@ def already_there(net, acc, post, text):
     return None
 
 
-def create(net, acc, text, asset, delay=0, draft=False):
-    """Hand the post to Buffer. Returns (its id, due time or None)."""
+def create(net, acc, text, pictures, delay=0, draft=False, reply=""):
+    """Hand the post to Buffer. Returns (its id, due time or None). pictures: the ids of its uploaded pictures,
+    several for a carousel. reply: what goes out as the first reply under it (X)."""
     due = now() + timedelta(minutes=delay) if delay and not draft else None
-    post = {"channelId": acc["id"], "text": text, "assets": [{"image": {"id": asset}}] if asset else [],
+    post = {"channelId": acc["id"], "text": text, "assets": [{"image": {"id": i}} for i in pictures],
             # Buffer cannot publish to a personal Instagram profile, only remind its owner
             "schedulingType": "notification" if net == "instagram" and acc.get("type") == "profile" else "automatic",
             "mode": "addToQueue" if draft else "customScheduled" if due else "shareNow"}
@@ -390,6 +391,8 @@ def create(net, acc, text, asset, delay=0, draft=False):
         post["metadata"] = {"facebook": {"type": "post"}}
     if net == "instagram":
         post["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
+    if reply:    # a thread of two: Buffer publishes what stands in "thread", the first one again included
+        post["metadata"] = {NETS[net][2]: {"thread": [{"text": text, "assets": post["assets"]}, {"text": reply}]}}
     got = ask(net, "mutation M($i: CreatePostInput!) { createPost(input: $i) { __typename "
                    "... on PostActionSuccess { post { id } } ... on MutationError { message } } }", {"i": post})
     got = got.get("createPost") or {}
@@ -417,6 +420,15 @@ def field(fm, name):
     return v[1:-1].replace("''", "'") if len(v) > 1 and v[0] == v[-1] == "'" else v
 
 
+def slide_list(text):
+    """The addresses of a carousel's slides, as run.py wrote them: two to ten, or none."""
+    try:
+        got = json.loads(text or "[]")
+    except ValueError:
+        got = []
+    return got if isinstance(got, list) and 2 <= len(got) <= 10 and all(str(u).startswith("https://") for u in got) else []
+
+
 def read_post(path, base):
     """A published article with its social image, or None."""
     with open(path, encoding="utf-8") as f:
@@ -431,7 +443,8 @@ def read_post(path, base):
     return {"file": rel, "date": date, "title": field(fm, "title"), "url": base + url,
             "image": base + image if image.startswith("/") else image, "auto": field(fm, "automation") == "true",
             "short": field(fm, "social_caption"), "long": field(fm, "instagram_caption"),
-            "points": field(fm, "threads_caption"), "pillar": field(fm, "pillar")}
+            "points": field(fm, "threads_caption"), "pillar": field(fm, "pillar"), "app": field(fm, "app_name"),
+            "slides": slide_list(field(fm, "social_slides"))}
 
 
 def recent_posts():
@@ -451,16 +464,22 @@ def size(net, text):
     return sum(2 if ord(c) > 0x10FF else 1 for c in re.sub(r"https?://\S+", "x" * 23, text))
 
 
+def lead(post):
+    return LEAD.get(post.get("pillar"), "Read more: ")
+
+
 def caption(net, opts, post):
     """The words of the post: "short" (with a question), "points" (what it is, then short facts) or "long".
-    An article without the chosen one, such as one written by hand, gets the short one."""
+    An article without the chosen one, such as one written by hand, gets the short one. An app that the picture and
+    the facts do not name (run.py: riddle) is named at the end."""
     kind = opts.get("caption")
     long, points = kind == "long" and post["long"], kind == "points" and post.get("points")
-    text, link = (long or points or post["short"] or post["title"]).strip(), opts.get("link")
-    if link and long:   # the real link is there: no "Link in bio"
+    text, link = (long or points or post["short"] or post["title"]).strip(), opts.get("link") and not opts.get("reply")
+    if opts.get("link") and long:   # the real link is there: no "Link in bio"
         text = re.sub(r"\n{3,}", "\n\n", re.sub(r"(?im)^.*\blink in bio\b.*$", "", text)).strip()
-    lead = LEAD.get(post.get("pillar"), "Read more: ") if points else ""
-    end, limit = "\n\n" + lead + post["url"] if link else "", NETS[net][3]
+    name = "It's called %s. " % post["app"] if points and post.get("app") and post["app"].lower() not in text.lower() else ""
+    end, limit = name + ((lead(post) if points else "") + post["url"] if link else ""), NETS[net][3]
+    end = "\n\n" + end.strip() if end else ""
     while points and size(net, text + end) > limit and text.count("\n\u2022 ") > 1:   # a fact less, not half a fact
         text = text.rsplit("\n", 1)[0]
     if size(net, text + end) > limit:
@@ -478,6 +497,7 @@ def options(conf, net):
     d.update((conf.get("networks") or {}).get(net) or {})
     if net == "instagram":
         d["image"] = True     # Instagram has no posts without one
+    d["reply"] = net == "x" and d["link"] and bool(d.get("reply"))    # the link in the first reply: only on X
     return d
 
 
@@ -500,6 +520,38 @@ def due_networks(conf, state, post, t):
     return out
 
 
+def reply_text(opts, post):
+    return lead(post) + post["url"] if opts["reply"] else ""
+
+
+def slide(url):
+    """One slide of a carousel. GitHub limits how often an unknown caller may ask: then once more with the run's own token."""
+    for login in ({}, {"Authorization": "Bearer " + os.environ.get("GITHUB_TOKEN", "")}):
+        status, b = http(url, headers=login)
+        if status == 200 and b[:3] == b"\xff\xd8\xff":
+            return b
+        if not os.environ.get("GITHUB_TOKEN") or not url.startswith("https://raw.githubusercontent.com/"):
+            break
+    raise SocialError("a slide could not be read (HTTP %d)" % status)
+
+
+def upload_all(net, acc, opts, post, picture, single=False):
+    """The pictures of a post, uploaded: on Instagram all slides of its carousel, if it has one and this is switched on,
+    else its one picture. single: only that one, because the carousel did not get through before."""
+    name = os.path.basename(post["file"]).rsplit(".", 1)[0]
+    if not opts["image"]:
+        return []
+    if net == "instagram" and opts.get("carousel") and post.get("slides") and not single:
+        try:
+            slides = [slide(u) for u in post["slides"]]
+            return [upload(net, acc, b, "%s-%d.jpg" % (name, i)) for i, b in enumerate(slides, 1)]
+        except LoginLost:
+            raise
+        except SocialError as e:    # the post matters more than its slides
+            print("%s: single picture instead of a carousel (%s)" % (NETS[net][0], e))
+    return [upload(net, acc, picture(), name + ".jpg")]
+
+
 def share(state, conf, post, net, picture):
     """One article to one network. Every outcome is recorded."""
     row = state.setdefault("posts", {}).setdefault(post["file"], {"title": post["title"], "url": post["url"],
@@ -515,10 +567,12 @@ def share(state, conf, post, net, picture):
             if there.get("externalLink"):
                 rec["link"] = there["externalLink"]
         else:
-            asset = None
-            if opts["image"]:
-                asset = upload(net, acc, picture(), os.path.basename(post["file"]).rsplit(".", 1)[0] + ".jpg")
-            rec["id"], due = create(net, acc, text, asset, int(conf.get("delay_min") or 0))
+            if old.get("slides") or old.get("single"):
+                rec["single"] = True
+            pictures = upload_all(net, acc, opts, post, picture, rec.get("single"))
+            if len(pictures) > 1:
+                rec["slides"] = len(pictures)
+            rec["id"], due = create(net, acc, text, pictures, int(conf.get("delay_min") or 0), reply=reply_text(opts, post))
             rec["status"] = "sending"
             if due:
                 rec["due"] = stamp(due)
@@ -630,8 +684,8 @@ def drafts(state, conf):
                 raise SocialError("no article with a social image yet")
             opts = options(conf, net)
             acc = account(state, net, opts, fresh=True)
-            asset = upload(net, acc, fetch_picture(post)(), "test.jpg") if opts["image"] else None
-            create(net, acc, caption(net, opts, post), asset, draft=True)
+            create(net, acc, caption(net, opts, post), upload_all(net, acc, opts, post, fetch_picture(post)), draft=True,
+                   reply=reply_text(opts, post))
             done = {"ok": True}
         except SocialError as e:
             done = {"ok": False, "message": str(e)}

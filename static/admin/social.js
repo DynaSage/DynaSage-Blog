@@ -10,7 +10,10 @@ const SOCCAP = { short: ['short caption', 'Short, with a question'], points: ['s
 /* fills in what is missing, in place: open dialogs and switches all hold the same object */
 const socFill = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; return o; };
 const socConf = c => { const s = c.social = socFill(c.social || {}, { on: false, app: '', since: '', posts: 'all', delay_min: 0, retries: 3, networks: {} });
-  for (const n in SOC) s.networks[n] = socFill(s.networks[n] || {}, { on: false, since: '', caption: SOC[n][2], link: n !== 'instagram', image: true, channel: '' }); return s; };
+  for (const n in SOC) s.networks[n] = socFill(s.networks[n] || {}, { on: false, since: '', caption: SOC[n][2], link: n !== 'instagram', image: true, channel: '', ...(n === 'x' ? { reply: false } : n === 'instagram' ? { carousel: false } : {}) }); return s; };
+/* where the article's address goes: TwitterX may have it in the first reply */
+const socLink = o => (!o.link ? 'none' : o.reply ? 'reply' : 'post');
+const SOCLINK = { post: ['In the post', ' with link'], reply: ['In the first reply', ', link in the first reply'], none: ['No link', ''] };
 const socLogin = n => SOC[n][1].replace('_', '_LOGIN_');
 const socKey = (n, ai) => !ai.secrets || ai.secrets.has(socLogin(n)) || ai.secrets.has(SOC[n][1]);
 /* still on a Buffer key, which ends after a year at most, not on a login that renews itself */
@@ -25,7 +28,7 @@ function socialCard(c, ai, d) {
   const linked = all.filter(n => socKey(n, ai)).length, trouble = all.filter(n => wrong(n).length || (s.networks[n].on && !socKey(n, ai))).length;
   const net = n => {
     const o = s.networks[n], a = acc[n] || {}, has = socKey(n, ai), bad = wrong(n);
-    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (SOCCAP[o.caption] || SOCCAP.short)[0] + (o.link ? ' with link' : ''), ...(o.image ? [] : ['no image']), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
+    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (SOCCAP[o.caption] || SOCCAP.short)[0] + SOCLINK[socLink(o)][1], ...(o.image ? [] : ['no image']), ...(o.carousel ? ['carousels'] : []), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
     return `<div class="sr" data-soc="${n}"><div class="txt"><div class="k">${SOC[n][0]}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('soc-' + n, o.on)}</div>`;
   };
   return `<section class="scard" id="social"><h3>Social posts</h3>
@@ -45,7 +48,7 @@ function socialHistory(d) {
   const rows = Object.entries(d.posts || {});
   const failed = rows.reduce((k, [, p]) => k + Object.keys(SOC).filter(n => (p[n] || {}).status === 'failed').length, 0);
   const line = (f, p, n) => { const r = p[n]; if (!r) return '';
-    const said = r.status === 'sent' ? (r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">sent</a>` : 'sent') + (r.n ? esc(` · ${r.n.views.toLocaleString()} views · ${r.n.likes} likes · ${r.n.replies} ${r.n.replies === 1 ? 'reply' : 'replies'}`) : '')
+    const said = r.status === 'sent' ? (r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">sent</a>` : 'sent') + (r.slides ? ` · ${+r.slides} slides` : '') + (r.n ? esc(` · ${r.n.views.toLocaleString()} views · ${r.n.likes} likes · ${r.n.replies} ${r.n.replies === 1 ? 'reply' : 'replies'}`) : '')
       : r.status === 'sending' ? (r.due && Date.parse(r.due) > Date.now() ? 'waiting until ' + esc(new Date(r.due).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : 'handed to Buffer') : esc(r.error || 'failed');
     return `<div class="meta${r.status === 'failed' ? ' bad' : ''}">${SOC[n][0]}: ${said}${r.status === 'failed' ? ` · <a href="#" data-soc-again="${n}" data-f="${esc(f)}">Try again</a>` : ''}</div>`; };
   return `<div class="sr opens" data-fold="social" role="button" tabindex="0" aria-expanded="${autoFold.social}"><div class="txt"><div class="k">Social posts</div><div class="v${failed ? ' warn' : ''}">${rows.length ? `${rows.length} post${rows.length > 1 ? 's' : ''}${failed ? ` · ${failed} not sent` : ''}` : 'Nothing shared yet'}</div></div>${ic('expand_more', 'chev')}</div>
@@ -147,19 +150,23 @@ const socChecked = (n, x) => { const r = (x.accounts || {})[n] || {}; return r.o
 /* one network: its connection, account and what goes into its posts */
 async function socialDialog(n, c, ai, d, saveConf) {
   const o = socConf(c).networks[n], a = (d.accounts || {})[n] || {}, has = !!ai.secrets && socKey(n, ai), many = (a.choices || []).length > 1; let v = null;
-  const read = sc => { v = { caption: $('[name="sk-cap"]:checked', sc).value, link: $('#sk-link', sc).checked, image: n === 'instagram' || $('#sk-img', sc).checked, channel: many ? $('#sk-acc', sc).value : o.channel }; return true; };
+  const where = sc => (n === 'x' ? $('[name="sk-where"]:checked', sc).value : $('#sk-link', sc).checked ? 'post' : 'none');
+  const read = sc => { const l = where(sc); v = { caption: $('[name="sk-cap"]:checked', sc).value, link: l !== 'none', image: n === 'instagram' || $('#sk-img', sc).checked, channel: many ? $('#sk-acc', sc).value : o.channel,
+    ...(n === 'x' ? { reply: l === 'reply' } : n === 'instagram' ? { carousel: $('#sk-car', sc).checked } : {}) }; return true; };
   const ok = await dialog({ title: SOC[n][0], body: `<p class="dtxt">${has ? `Connected${a.ok ? ' to ' + esc(a.name) : ''}. ${socOld(n, ai) ? `This uses a Buffer key, which expires. To never renew it by hand, sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with this account, then press Connect.` : 'The login renews itself.'}` : `First sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with the account that has your ${SOC[n][0]}. Then press Connect here, and Allow on Buffer’s page.`}</p>`
     + (many ? ctlHTML('sk-acc', 'Account to post to', `<select id="sk-acc"><option value="">Choose…</option>${a.choices.map(x => `<option value="${esc(x.id)}"${x.id === (o.channel || a.id) ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : '')
-    + '<p class="dtxt">Caption</p>' + Object.keys(SOCCAP).map(k => radioHTML('sk-cap', k, SOCCAP[k][1], k === (SOCCAP[o.caption] ? o.caption : 'short'))).join('')
-    + `<div class="mrow"><span class="lbl">Add the article link</span>${swHTML('sk-link', o.link)}</div>`
-    + (n === 'instagram' ? '' : `<div class="mrow"><span class="lbl">Add the social image</span>${swHTML('sk-img', o.image)}</div>`),
+    + '<div class="grp">Caption</div>' + Object.keys(SOCCAP).map(k => radioHTML('sk-cap', k, SOCCAP[k][1], k === (SOCCAP[o.caption] ? o.caption : 'short'))).join('')
+    + (n === 'x' ? '<div class="grp">Article link</div>' + Object.keys(SOCLINK).map(k => radioHTML('sk-where', k, SOCLINK[k][0], k === socLink(o))).join('')
+      : `<div class="mrow"><span class="lbl">Add the article link</span>${swHTML('sk-link', o.link)}</div>`)
+    + (n === 'instagram' ? `<div class="mrow"><span><span class="lbl">Carousel for app posts</span><div class="sub">The single image with “Swipe” in its corner, then two to four real screens of the app and where to get it. Without enough good screens only the single image is posted.</div></span>${swHTML('sk-car', o.carousel)}</div>`
+      : `<div class="mrow"><span class="lbl">Add the social image</span>${swHTML('sk-img', o.image)}</div>`),
     actions: has ? [{ label: socOld(n, ai) ? 'Connect' : 'Connect again', value: 'connect', left: true, check: read }, { label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: read }]
       : [{ label: 'Cancel', value: false }, { label: 'Save', value: true, check: read }, { label: 'Connect', value: 'connect', acc: true, check: read }], onOpen: wireFields });
   if (!ok) return;
   const check = v.channel !== o.channel;
   if (ok === 'connect') v.channel = ''; /* another account may have another list */
-  const changed = ['caption', 'link', 'image', 'channel'].some(k => v[k] !== o[k]);
-  Object.assign(o, { caption: v.caption, link: v.link, image: v.image, channel: v.channel });
+  const changed = Object.keys(v).some(k => v[k] !== o[k]);
+  Object.assign(o, v);
   if (changed) await saveConf(SOC[n][0] + ' settings');
   if (ok === 'connect') return socialConnect(n, c, ai, saveConf);
   if (check) socialRun({ action: 'check' }, 'Checking the Buffer account, about a minute…', x => socChecked(n, x));

@@ -58,7 +58,7 @@ jobs:
         # automation/brandart.py draws each post's 3:4 social image. Without Pillow a post
         # cannot get its social image, so the run skips posting.
         continue-on-error: true
-        run: python3 -m pip install --quiet --user --break-system-packages "pillow>=10"
+        run: python3 -m pip install --quiet --user --break-system-packages "pillow>=10.3"
 
       - name: Fetch, rewrite, write posts
         id: run
@@ -192,6 +192,9 @@ jobs:
           # Optional (admin → Automation → Content rules → Picture search): finds a clean picture of
           # the same story elsewhere on the web when the feeds have none.
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+          # The AI model that draws the places behind our own pictures (automation/drawings.py), free on Cloudflare
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
           # Optional (admin → Automation → Content rules → Picture storage): lead pictures are emailed
           # to a Blogger blog and linked from there (automation/blogger.py).
           BLOGGER_EMAIL: ${{ secrets.BLOGGER_EMAIL }}
@@ -202,6 +205,7 @@ jobs:
           # Only a yes/no: artwork goes to the media repo when its deploy key exists, else into
           # static/images/auto/. The key itself is used by the next step, never by run.py.
           MEDIA_UPLOAD: ${{ secrets.MEDIA_DEPLOY_KEY != '' && '1' || '' }}
+          MEDIA_REPO: ${{ vars.MEDIA_REPO || 'DynaSage/media' }}   # where the slides of a carousel can be read later
         run: python3 automation/run.py
 
       - name: Upload artwork to the media repo (and drop old social images)
@@ -265,6 +269,24 @@ jobs:
           git ls-files --others --exclude-standard content/posts | while read -r f; do
             sed -i "s#${media}#${site}#g" "$f"
           done
+
+      - name: Store the slides of Instagram carousels
+        # On a branch of their own in the media repo (slides), always as a single commit: Buffer has the slides within
+        # minutes, so only the last four days with a carousel are kept and no history grows. If this does not work, the
+        # post goes to Instagram with its single picture (automation/social.py).
+        if: always() && steps.due.outputs.due == 'true'
+        continue-on-error: true
+        env:
+          MEDIA_DEPLOY_KEY: ${{ secrets.MEDIA_DEPLOY_KEY }}
+          MEDIA_REPO: ${{ vars.MEDIA_REPO || 'DynaSage/media' }}
+        run: |
+          if [ ! -d .slides-out ] || [ -z "$MEDIA_DEPLOY_KEY" ]; then echo "No slides this run"; exit 0; fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$MEDIA_DEPLOY_KEY" > ~/.ssh/media_key
+          chmod 600 ~/.ssh/media_key
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/media_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          bash automation/store_slides.sh "git@github.com:${MEDIA_REPO}.git" .slides-out "${RUNNER_TEMP:-/tmp}/media-slides"
+          echo "Slides stored: ${MEDIA_REPO}, branch slides" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit new posts and state (one commit per run)
         if: always() && steps.due.outputs.due == 'true'
