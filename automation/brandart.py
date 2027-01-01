@@ -5,10 +5,11 @@ feed) with a fine film grain. Only the portrait gets a faint brand-green light l
 
   landscape 1200x675  - kept for older callers; new posts lead with the source photo itself,
                         linked from where it lives and never stored.
-  portrait  1080x1440 - the 3:4 image Make/Buffer posts to Threads, X, Facebook and
+  portrait  1080x1440 - the 3:4 image Buffer posts to Threads, X, Facebook and
                         Instagram: the photo fades into an ink panel with the tag (the
-                        pillar: FREE TOOL, AI TIP, SCAM ALERT), the hook line and the logo
-                        (drawn after the grain, so the text stays crisp).
+                        pillar: FREE APP, AI TIP, SCAM ALERT), the hook line and the logo
+                        (drawn after the grain, so the text stays crisp). For an app from
+                        GitHub the photo is a real screen of the app (screen_art).
 
 The automation never calls this without a good on-topic photo (it skips the post instead). Pillow only; the font (Poppins Bold, OFL) and logo live in automation/assets/.
 """
@@ -18,6 +19,7 @@ import itertools
 import math
 import os
 import random
+import re
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps, ImageStat
 
@@ -38,12 +40,14 @@ def _font(size):
     return ImageFont.truetype(FONT, size)
 
 
-def _picture(photo, w, h, focus=0.5):
+def _picture(photo, w, h, focus=0.5, as_is=False):
     """Colour photo, cropped to fill, contrast stretched (hues kept), a little more saturation.
     focus: where the main subject is across the photo (0 left, 0.5 middle, 1 right); the crop
-    keeps it in view."""
+    keeps it in view. as_is: its colours stay as they are (a screen of an app)."""
     if photo is None:
         return _glow(w, h)
+    if as_is:
+        return ImageOps.fit(photo.convert("RGB"), (w, h), Image.LANCZOS)
     g = ImageOps.fit(photo.convert("RGB"), (w, h), Image.LANCZOS, centering=(min(1.0, max(0.0, focus)), 0.4))
     g = ImageOps.autocontrast(g, cutoff=1, preserve_tone=True)
     g = ImageEnhance.Color(g).enhance(1.2)
@@ -86,9 +90,15 @@ def _grain(im, amount=9):
     return ImageChops.overlay(im, n)
 
 
+def _words(text):
+    """The words of a title; a number and its unit ("229 MB", "2 lakh") count as one, so no line ends between them."""
+    unit = r"(?<=\d) (?=(?:[KMGT]B|[MG]bps|[MG]Hz|fps|km|cm|mm|kg|mAh|lakh|crore|million|billion)\b)"
+    return [w.replace("\0", " ") for w in re.sub(unit, "\0", text).split()]
+
+
 def _wrap(d, text, font, maxw):
     lines, cur = [], ""
-    for word in text.split():
+    for word in _words(text):
         t = (cur + " " + word).strip()
         if d.textlength(t, font=font) <= maxw or not cur:
             cur = t
@@ -125,8 +135,9 @@ def _fit(d, text, maxw, max_lines, sizes, min_lines=1):
         f = _font(s)
         lines = _wrap(d, text, f, maxw)
         if len(lines) <= max_lines:
-            want = max(len(lines), min(min_lines, max_lines, len(text.split())))
-            return f, _split(d, text.split(), f, want, maxw) or lines
+            words = _words(text)
+            want = max(len(lines), min(min_lines, max_lines, len(words)))
+            return f, _split(d, words, f, want, maxw) or lines
     return f, lines[:max_lines]
 
 
@@ -189,7 +200,29 @@ def _fade_top(photo, bottom, W, ph, text):
     return round(max(long, min(top, (text - 0.8 * ph) / 0.2)))     # 94% dark behind the headline
 
 
-def portrait(photo, title, label, focus=0.5, bottom=None):
+def _star(d, x, y, r, fill):
+    """A five-pointed star with softly rounded points, its middle at (x, y)."""
+    pts = [(x + (r if i % 2 == 0 else r * 0.45) * math.sin(i * math.pi / 5),
+            y - (r if i % 2 == 0 else r * 0.45) * math.cos(i * math.pi / 5)) for i in range(10)]
+    d.polygon(pts, fill=fill)
+    d.line(pts + pts[:2], fill=fill, width=max(1, round(r * 0.22)), joint="curve")
+
+
+def _note(im, x, y, stars, text):
+    """Next to the label: how many people starred the project on GitHub ("" = not shown), and a word or two."""
+    k, r = 4, 13                                     # drawn larger and scaled down: smooth edges
+    d, f = ImageDraw.Draw(im), _font(26)
+    if stars:
+        big = Image.new("L", (2 * (r + 3) * k,) * 2)
+        _star(ImageDraw.Draw(big), (r + 3) * k, (r + 4) * k, r * k, 255)
+        im.paste((255, 196, 61), (round(x), y - r - 3), big.resize((2 * (r + 3),) * 2, Image.LANCZOS))
+        d.text((x + 2 * r + 14, y), stars, font=f, fill=PAPER, anchor="lm")
+        x += 2 * r + 14 + d.textlength(stars, font=f) + 24
+    d.text((x, y), text, font=f, fill=(176, 178, 184), anchor="lm")
+
+
+def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False):
+    """The 3:4 social image. note: (stars, words) shown next to the label, for an open-source project."""
     W, H, ph = 1080, 1440, 1000             # photo runs under the panel
     im = Image.new("RGB", (W, H), INK)
     m = 72
@@ -203,8 +236,10 @@ def portrait(photo, title, label, focus=0.5, bottom=None):
     last = H - 72 - lg.height + ink_top - G            # baseline of the last line
     first = last - lh * (len(lines) - 1)
     cap = -f.getbbox("H", anchor="ls")[1]              # cap height in pixels
-    im.paste(_picture(photo, W, ph, focus), (0, 0))
+    im.paste(_picture(photo, W, ph, focus, as_is), (0, 0))
     top = _fade_top(photo, bottom, W, ph, first - cap)
+    if note:    # the words next to the label need the dark behind them as well: at least 90%
+        top = max(ph - 560, min(top, round((first - cap - G - 22 - 0.75 * ph) / 0.25)))
     im.paste(Image.new("RGB", (W, ph - top), INK), (0, top), _fade(W, ph - top))
     im = _grain(_leak(im, reach=0.5, strength=90))   # a faint hint of brand green for the feed
     d = ImageDraw.Draw(im)
@@ -214,6 +249,8 @@ def portrait(photo, title, label, focus=0.5, bottom=None):
         bot = first - cap - G
         d.rounded_rectangle((m, bot - 44, m + tw + 34, bot), 22, fill=GREEN)
         d.text((m + 17, bot - 22), label.upper(), font=lf, fill=INK, anchor="lm")
+        if note:
+            _note(im, m + tw + 34 + 26, bot - 22, *note)
     for i, ln in enumerate(lines):
         d.text((m, first + i * lh), ln, font=f, fill=PAPER, anchor="ls")
     im.paste(lg, (m, H - 72 - lg.height), lg)
@@ -330,6 +367,76 @@ def _raised(tile, mark, xy):
     tile.alpha_composite(lit, xy)
 
 
+def _hue(im, least=0):
+    """A picture's own colour (0..1), from its most colourful visible pixels; None if it is grey, white or
+    has many colours, or if less than `least` (0..1) of it is colourful at all."""
+    px = [p for p in im.convert("RGBA").resize((64, 64)).getdata() if p[3] > 200]
+    px.sort(key=lambda p: max(p[:3]) - min(p[:3]), reverse=True)
+    top = [p for p in px[: max(1, len(px) // 4)] if max(p[:3]) - min(p[:3]) > 40]
+    hues = [colorsys.rgb_to_hsv(*(v / 255 for v in p[:3]))[0] * 2 * math.pi for p in top]
+    cx, sx = sum(map(math.cos, hues)), sum(map(math.sin, hues))
+    spread = 1 - math.hypot(cx, sx) / max(1, len(hues))
+    return (math.atan2(sx, cx) / (2 * math.pi)) % 1 if len(hues) > least * len(px) and spread <= 0.35 else None
+
+
+def _rounded(size, r):
+    """Mask of a rectangle with round corners, smooth edges."""
+    m = Image.new("L", (size[0] * 3, size[1] * 3))
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, size[0] * 3 - 1, size[1] * 3 - 1), r * 3, fill=255)
+    return m.resize(size, Image.LANCZOS)
+
+
+def _phone(shot, w):
+    """The screenshot on a plain dark phone, w pixels wide."""
+    b, r = round(w * 0.028), round(w * 0.135)
+    s = shot.convert("RGB").resize((w - 2 * b, round(shot.height * (w - 2 * b) / shot.width)), Image.LANCZOS)
+    size = (w, s.height + 2 * b)
+    out = Image.new("RGBA", size)
+    out.paste((74, 76, 84, 255), (0, 0), _rounded(size, r))
+    out.paste((8, 8, 10, 255), (2, 2), _rounded((w - 4, size[1] - 4), r - 2))
+    out.paste(s, (b, b), _rounded(s.size, r - b))
+    return out
+
+
+def _window(shot, w):
+    """The screenshot as a window: softly rounded corners and a hairline round the edge."""
+    s = shot.convert("RGB").resize((w, round(shot.height * w / shot.width)), Image.LANCZOS)
+    r = max(12, round(w * 0.016))
+    out = Image.new("RGBA", (w + 4, s.height + 4))
+    out.paste((255, 255, 255, 70), (0, 0), _rounded(out.size, r + 2))
+    out.paste(s, (2, 2), _rounded(s.size, r))
+    return out
+
+
+def screen_art(shot, kind, W=1080, H=1000, icon=None, seed=1):
+    """(picture, where the screen ends in it, 0 top to 1 bottom): a real screen of an app, large, on a background
+    in the app's own colour, on a phone or as a window ("window") for a computer program. As the upper part of
+    the social image (1080x1000) the phone runs on under the text; wider, as a blog picture, all of it is in
+    view. No text, no second screen."""
+    import scenes
+    wide = W > 1.3 * H
+    if kind == "phone":
+        w = round(min(0.42 * W, (H * 0.9 - 32) * shot.width / shot.height)) if wide else 500
+        thing = _phone(shot, w)
+    else:
+        w = round(min((W * 0.84), H * 0.84 * shot.width / shot.height, shot.width * 1.25)) if wide else W - 2 * 56
+        thing = _window(shot, w)
+    x = (W - thing.width) // 2
+    y = (H - thing.height) // 2 if wide else 70 if kind == "phone" else max(60, (880 - thing.height) // 2)
+    h = _hue(icon) if icon else None
+    h = _hue(shot, 0.015) if h is None else h     # not from one little green dot on a black screen
+    im = _grain(scenes.draw("gradient", W, H, 0.62 if h is None else h, random.Random(seed)), 4).convert("RGBA")
+    sh = Image.new("L", (W, H))
+    sh.paste(thing.getchannel("A").point(lambda v: 255 * (v > 128) * 150 // 255), (x, y + 22))
+    dark = Image.new("RGBA", (W, H), (4, 6, 20, 0))
+    dark.putalpha(sh.filter(ImageFilter.GaussianBlur(34)))
+    im.alpha_composite(dark)
+    layer = Image.new("RGBA", (W, H))
+    layer.paste(thing, (x, y))
+    im.alpha_composite(layer)
+    return im.convert("RGB"), 0.8 if kind == "phone" and not wide else min(1.0, (y + thing.height) / H)
+
+
 def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
     """Blog lead artwork from an app's or project's official icon, used only when no good picture
     of the subject could be found to link to. Like the artwork on Apple news sites: the icon large
@@ -360,15 +467,9 @@ def icon_art(icon, W=2400, H=1350, scene="gradient", seed=1):
     icon = _glass(icon)
     icon.putalpha(_squircle(side))
     alpha = icon.getchannel("A")
-    # the icon's own hue: from its most colourful visible pixels
-    px = [p for p in icon.resize((64, 64)).getdata() if p[3] > 200]
-    px.sort(key=lambda p: max(p[:3]) - min(p[:3]), reverse=True)
-    top = [p for p in px[: max(1, len(px) // 4)] if max(p[:3]) - min(p[:3]) > 40]
-    hues = [colorsys.rgb_to_hsv(*(v / 255 for v in p[:3]))[0] * 2 * math.pi for p in top]
-    cx, sx = sum(map(math.cos, hues)), sum(map(math.sin, hues))
-    spread = 1 - math.hypot(cx, sx) / max(1, len(hues))
     # one clear colour: shades around it; grey, white or many colours: blue to violet to pink
-    h = (math.atan2(sx, cx) / (2 * math.pi)) % 1 if hues and spread <= 0.35 else 0.70
+    h = _hue(icon)
+    h = 0.70 if h is None else h
 
     # a little grain: no banding in the smooth parts
     im = _grain(scenes.draw(scene, W, H, h, random.Random(seed)), 4).convert("RGBA")

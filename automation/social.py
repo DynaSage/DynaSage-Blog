@@ -54,6 +54,8 @@ SETTLE = 20                       # seconds before asking Buffer whether the pos
 KEEP = 60                         # articles kept in the record
 PER_RUN = 5                       # articles in one run
 STATS_EVERY = timedelta(hours=20)  # Buffer itself reads the numbers once a day
+# what the link under a caption with short facts leads to, for each kind of post
+LEAD = {"apps": "How to get it: ", "ai": "How to use it: ", "tools": "Full guide: ", "alerts": "What to do: "}
 
 
 class SocialError(Exception):
@@ -428,7 +430,8 @@ def read_post(path, base):
     url = field(fm, "url") or "/" + rel.split("content/posts/", 1)[1]
     return {"file": rel, "date": date, "title": field(fm, "title"), "url": base + url,
             "image": base + image if image.startswith("/") else image, "auto": field(fm, "automation") == "true",
-            "short": field(fm, "social_caption"), "long": field(fm, "instagram_caption")}
+            "short": field(fm, "social_caption"), "long": field(fm, "instagram_caption"),
+            "points": field(fm, "threads_caption"), "pillar": field(fm, "pillar")}
 
 
 def recent_posts():
@@ -449,11 +452,17 @@ def size(net, text):
 
 
 def caption(net, opts, post):
-    long = opts.get("caption") == "long" and post["long"]
-    text, link = (post["long"] if long else post["short"] or post["title"]).strip(), opts.get("link")
+    """The words of the post: "short" (with a question), "points" (what it is, then short facts) or "long".
+    An article without the chosen one, such as one written by hand, gets the short one."""
+    kind = opts.get("caption")
+    long, points = kind == "long" and post["long"], kind == "points" and post.get("points")
+    text, link = (long or points or post["short"] or post["title"]).strip(), opts.get("link")
     if link and long:   # the real link is there: no "Link in bio"
         text = re.sub(r"\n{3,}", "\n\n", re.sub(r"(?im)^.*\blink in bio\b.*$", "", text)).strip()
-    end, limit = "\n\n" + post["url"] if link else "", NETS[net][3]
+    lead = LEAD.get(post.get("pillar"), "Read more: ") if points else ""
+    end, limit = "\n\n" + lead + post["url"] if link else "", NETS[net][3]
+    while points and size(net, text + end) > limit and text.count("\n\u2022 ") > 1:   # a fact less, not half a fact
+        text = text.rsplit("\n", 1)[0]
     if size(net, text + end) > limit:
         while text and size(net, text + "…" + end) > limit:
             cut = re.sub(r"\s*\S+$", "", text)
@@ -464,7 +473,8 @@ def caption(net, opts, post):
 
 # ----------------------------------------------------------------------------- one run
 def options(conf, net):
-    d = {"on": False, "caption": "long" if net == "instagram" else "short", "link": net != "instagram", "image": True}
+    d = {"on": False, "caption": {"instagram": "long", "threads": "points"}.get(net, "short"),
+         "link": net != "instagram", "image": True}
     d.update((conf.get("networks") or {}).get(net) or {})
     if net == "instagram":
         d["image"] = True     # Instagram has no posts without one

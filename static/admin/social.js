@@ -4,7 +4,9 @@
 'use strict';
 
 /*              name, secret, caption used at first */
-const SOC = { threads: ['Threads', 'BUFFER_THREADS', 'short'], x: ['TwitterX', 'BUFFER_X', 'short'], facebook: ['Facebook', 'BUFFER_FACEBOOK', 'short'], instagram: ['Instagram', 'BUFFER_INSTAGRAM', 'long'] };
+const SOC = { threads: ['Threads', 'BUFFER_THREADS', 'points'], x: ['TwitterX', 'BUFFER_X', 'short'], facebook: ['Facebook', 'BUFFER_FACEBOOK', 'short'], instagram: ['Instagram', 'BUFFER_INSTAGRAM', 'long'] };
+/* the three captions the AI writes for each article (run.py): in the list, in the dialog */
+const SOCCAP = { short: ['short caption', 'Short, with a question'], points: ['short facts', 'What it is, then short facts'], long: ['long caption', 'Long, with the main points'] };
 /* fills in what is missing, in place: open dialogs and switches all hold the same object */
 const socFill = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; return o; };
 const socConf = c => { const s = c.social = socFill(c.social || {}, { on: false, app: '', since: '', posts: 'all', delay_min: 0, retries: 3, networks: {} });
@@ -23,7 +25,7 @@ function socialCard(c, ai, d) {
   const linked = all.filter(n => socKey(n, ai)).length, trouble = all.filter(n => wrong(n).length || (s.networks[n].on && !socKey(n, ai))).length;
   const net = n => {
     const o = s.networks[n], a = acc[n] || {}, has = socKey(n, ai), bad = wrong(n);
-    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (o.caption === 'long' ? 'long' : 'short') + ' caption' + (o.link ? ' with link' : ''), ...(o.image ? [] : ['no image']), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
+    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (SOCCAP[o.caption] || SOCCAP.short)[0] + (o.link ? ' with link' : ''), ...(o.image ? [] : ['no image']), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
     return `<div class="sr" data-soc="${n}"><div class="txt"><div class="k">${SOC[n][0]}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('soc-' + n, o.on)}</div>`;
   };
   return `<section class="scard" id="social"><h3>Social posts</h3>
@@ -148,7 +150,7 @@ async function socialDialog(n, c, ai, d, saveConf) {
   const read = sc => { v = { caption: $('[name="sk-cap"]:checked', sc).value, link: $('#sk-link', sc).checked, image: n === 'instagram' || $('#sk-img', sc).checked, channel: many ? $('#sk-acc', sc).value : o.channel }; return true; };
   const ok = await dialog({ title: SOC[n][0], body: `<p class="dtxt">${has ? `Connected${a.ok ? ' to ' + esc(a.name) : ''}. ${socOld(n, ai) ? `This uses a Buffer key, which expires. To never renew it by hand, sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with this account, then press Connect.` : 'The login renews itself.'}` : `First sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with the account that has your ${SOC[n][0]}. Then press Connect here, and Allow on Buffer’s page.`}</p>`
     + (many ? ctlHTML('sk-acc', 'Account to post to', `<select id="sk-acc"><option value="">Choose…</option>${a.choices.map(x => `<option value="${esc(x.id)}"${x.id === (o.channel || a.id) ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : '')
-    + '<p class="dtxt">Caption</p>' + radioHTML('sk-cap', 'short', 'Short, with a question', o.caption !== 'long') + radioHTML('sk-cap', 'long', 'Long, with the main points', o.caption === 'long')
+    + '<p class="dtxt">Caption</p>' + Object.keys(SOCCAP).map(k => radioHTML('sk-cap', k, SOCCAP[k][1], k === (SOCCAP[o.caption] ? o.caption : 'short'))).join('')
     + `<div class="mrow"><span class="lbl">Add the article link</span>${swHTML('sk-link', o.link)}</div>`
     + (n === 'instagram' ? '' : `<div class="mrow"><span class="lbl">Add the social image</span>${swHTML('sk-img', o.image)}</div>`),
     actions: has ? [{ label: socOld(n, ai) ? 'Connect' : 'Connect again', value: 'connect', left: true, check: read }, { label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: read }]

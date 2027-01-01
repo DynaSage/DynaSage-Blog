@@ -7,9 +7,10 @@ nothing: stories that would leave their feed before the next posting time are fo
 Standard library (+ Pillow for the artwork).
   1. Read automation/config.json (editable from the admin panel)
   2. Fetch enabled feeds, skip items already in automation/state.json (dedupe by link/guid).
-     A feed that cannot be read is only noted (skipped_feeds); the run fails if none can be
-  3. Pillar mode (config "pillars"): one AI call sorts the new stories into the pillars (free tools
-     and tips, free AI tools, security alerts); the pillar furthest behind its share gets the slot.
+     A feed that cannot be read is only noted (skipped_feeds); the run fails if none can be.
+     Open-source apps come straight from GitHub, each one checked first (finds.py)
+  3. Pillar mode (config "pillars"): the AI sorts the new stories into the pillars (open-source apps,
+     free AI tools, phone tips, security alerts); the pillar furthest behind its share gets the slot.
      A good story that gets no slot is remembered for max_age_days, also after it left its feed.
      Open-source projects are checked on GitHub (stars, license, activity) before writing.
   4. Rewrite with the AI providers that are on, sharing the work between them (providers.py)
@@ -36,6 +37,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blogger  # noqa: E402
+import finds  # noqa: E402
 import providers  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -303,7 +305,9 @@ def mark_slot(state, now, slot):
 MAX_TRIES = 4  # rewrite calls per posting time at most (the AI may skip stories it finds unfit)
 MAX_PICTURES = 8  # stories whose pictures are checked per posting time at most
 LOOK_BATCHES = 4  # AI calls (of screen_max stories each) to sort what a look finds, at most
-PILLAR_NAMES = {"tools": "Free tools and tips", "ai": "Free AI tools", "alerts": "Security alerts"}
+PILLAR_NAMES = {"apps": "Open-source apps", "ai": "Free AI tools", "tools": "Phone tips and other free tools",
+                "alerts": "Security alerts"}
+APP_PILLARS = ("apps", "ai", "tools")   # posts that send readers to an app or tool
 
 
 def pillars(cfg):
@@ -319,29 +323,31 @@ def feed_pillars(cfg, feed):
 
 def pillar_order(cfg, state, today):
     """Pillars to try for this slot, most behind its share first (over the last 20 posts). A pillar
-    that already has its max_per_day today is left out."""
+    that already has its max_per_day today is left out, or with "fill" tried last: better one app more
+    than an empty slot, but never a second alert."""
     on = pillars(cfg)
     made = [v for v in state["processed"].values() if v.get("file") and v.get("pillar")]
     hist = [v["pillar"] for v in made][-20:]
     total = sum(float(v["share"]) for v in on.values())
-    out = []
+    out, last = [], []
     for p, v in on.items():
         cap = v.get("max_per_day")
         if cap is not None and sum(1 for x in made if x["pillar"] == p and x.get("day") == today) >= int(cap):
+            last += [p] * bool(v.get("fill"))
             continue
         out.append((float(v["share"]) / total * (len(hist) + 1) - hist.count(p), p))
-    return [p for _, p in sorted(out, reverse=True)]
+    return [p for _, p in sorted(out, reverse=True)] + last
 
 
 def screen(cfg, state, cands, recent):
     """One AI call that reads the candidate stories and says which pillar each fits, with a 1-10
-    score for how likely people are to save or share a post about it, and the exact thing the story
-    is about (the picture search looks for that).
-    cands: [(key, feed, item, allowed_pillars)]. Returns {key: (pillar or None, score, why, subject)}."""
+    score for how likely people are to save or share a post about it, the exact thing the story is
+    about (the picture search looks for that) and, for an app, what kind of app it is.
+    cands: [(key, feed, item, allowed_pillars)]. Returns {key: (pillar or None, score, why, subject, kind)}."""
     lines = []
     for i, (key, feed, item, allowed) in enumerate(cands):
         lines.append("%d. [%s] (%s) %s :: %s" % (i, "/".join(allowed), feed["name"], item["title"],
-                                                  re.sub(r"\s+", " ", item["text"])[:280]))
+                                                  item.get("_brief") or re.sub(r"\s+", " ", item["text"])[:280]))
     prompt = "%s\n\nPILLARS:\n%s\n\nALREADY POSTED (never pick the same tool or story again):\n%s\n\nCANDIDATES (id. [allowed pillars] (source) title :: summary):\n%s" % (
         cfg.get("screen_prompt", ""),
         "\n".join("- %s: %s" % (p, v.get("brief", PILLAR_NAMES.get(p, p))) for p, v in pillars(cfg).items()),
@@ -357,29 +363,54 @@ def screen(cfg, state, cands, recent):
         return picks
 
     picks = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat())[0]
-    out = {key: (None, 0, "off-topic", "") for key, *_ in cands}
+    out = {key: (None, 0, "off-topic", "", "") for key, *_ in cands}
     for p in picks:
         try:
             i, pil, score = int(p.get("id")), str(p.get("pillar") or ""), int(p.get("score") or 0)
         except (TypeError, ValueError, AttributeError):
             continue
         if 0 <= i < len(cands) and pil in cands[i][3]:
-            out[cands[i][0]] = (pil, score, str(p.get("why") or "")[:120], clip_words(str(p.get("subject") or ""), 60))
+            out[cands[i][0]] = (pil, score, str(p.get("why") or "")[:120], clip_words(str(p.get("subject") or ""), 60),
+                                clip_words(str(p.get("kind") or "").lower(), 30))
     return out
 
 
-def story_copy(feed, item):
+def story_copy(feed, item, kind=""):
     """What is remembered of a good story, because some feeds let a story go within 10 hours. Never
     its text: that is read from the article when its turn comes."""
     d = item.get("published")
-    return {"feed": feed["url"], "title": item["title"], "image": item.get("image") or "",
-            "published": d.isoformat() if d else "", "categories": item.get("categories", [])}
+    out = {"feed": feed["url"], "title": item["title"], "image": item.get("image") or "",
+           "published": d.isoformat() if d else "", "categories": item.get("categories", [])}
+    if kind:
+        out["kind"] = kind
+    if item.get("_stores"):   # in an official store
+        out["stores"] = item["_stores"]
+    return out
+
+
+def is_find(entry):
+    """Is this sorted story an app from GitHub?"""
+    return len(entry) > 4 and entry[4].get("feed") == finds.URL
+
+
+def story_ends(entry, cfg, now):
+    """Is this sorted story too old to be used? One from the news after max_age_days, an app from GitHub
+    after finds.FOUND_DAYS (it is no news, and checked again before it is written about)."""
+    days = finds.FOUND_DAYS if is_find(entry) else int(cfg.get("max_age_days", 7))
+    return entry[2] < (now - timedelta(days=days)).date().isoformat()
+
+
+def rank(entry, rested):
+    """A story's place in the line: its score; an app in an official store goes a little ahead, and one of
+    a kind (`rested`) that was posted in the last days waits, so the week does not become five note apps."""
+    c = entry[4] if len(entry) > 4 else {}
+    return entry[1] + (0.5 if c.get("stores") else 0) - (2 if c.get("kind") and c["kind"] in rested else 0)
 
 
 def remembered(cfg, state, here):
     """[(feed, item)] of the good stories from earlier posting times that are no longer in their feed
     (`here`: the stories that are), newest first. Stories of a feed switched off since stay out."""
-    feeds = {f["url"]: f for f in cfg.get("feeds", []) if f.get("enabled")}
+    feeds = {f["url"]: f for f in cfg.get("feeds", []) + [finds.feed(cfg, pillars(cfg))] if f and f.get("enabled")}
     out = []
     for key, v in reversed(list(state.get("screen", {}).items())):
         c = v[4] if len(v) > 4 else {}
@@ -397,6 +428,41 @@ def gh_api(path):
     if os.environ.get("GITHUB_TOKEN"):
         head["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
     return json.loads(http("https://api.github.com" + path, headers=head, timeout=20))
+
+
+def gh_readme(repo):
+    """A project's README as HTML: from the API, which knows us, or without a token (a try-out on a Mac)
+    from the project's page. An error if it cannot be read, "" if there is none."""
+    if not os.environ.get("GITHUB_TOKEN"):
+        page = fetch_page("https://github.com/" + repo)
+        if not page:
+            raise OSError("its page did not open")
+        m = re.search(r"(?is)<article\b.*</article>", page)
+        return m.group(0) if m else ""
+    try:
+        return http("https://api.github.com/repos/%s/readme" % repo, timeout=25, headers={
+            "Accept": "application/vnd.github.html+json", "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]}).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return ""
+        raise
+
+
+def posted_projects(state):
+    """GitHub projects that already had a post ("owner/name", lower case): the ones on record, and those
+    linked in the automation's posts of the last 12 months."""
+    out = {r.lower() for r in state.get("posted_repos", [])}
+    d = datetime.now(IST).date().replace(day=1)
+    for _ in range(12):
+        folder = os.path.join(ROOT, "content", "posts", d.strftime("%Y"), d.strftime("%m"))
+        for name in os.listdir(folder) if os.path.isdir(folder) else ():
+            if name.endswith(".html"):
+                with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
+                    post = f.read()
+                if "\nautomation: true" in post:
+                    out |= {("%s/%s" % r).lower().removesuffix(".git") for r in REPO_RE.findall(post)}
+        d = (d - timedelta(days=1)).replace(day=1)
+    return out
 
 
 def main_repo(repos, item):
@@ -538,6 +604,27 @@ def social_text(raw, labels, limit=240):
     return (text + " " + tag).strip()
 
 
+def threads_text(raw, labels):
+    """The Threads post: one line that says what it is, then two to four short facts under each other, and
+    exactly one hashtag, a normal word of the first line ("a free #Android app"). The link is added when
+    it is sent (social.py). "" when the model gave nothing of that shape: then the short caption is used."""
+    lines = [scrub_ai(ascii_punct(strip_tags(ln))).strip() for ln in str(raw or "").replace("\r", "").split("\n")]
+    lines = [re.sub(r"^(?:[-*\u2022\u00b7\u25aa\u25cf>]|\d[.)])\s*", "", ln) for ln in lines if ln]
+    lines = [ln for ln in lines if ln and not re.search(r"https?://|(?i:link in bio|^how to get it\W*$)", ln)]
+    if len(lines) < 3 or not 30 <= len(lines[0]) <= 200:
+        return ""
+    first, facts = lines[0], [clip_words(ln, 90).rstrip(".") for ln in lines[1:5]]
+    tags = [t for t in re.findall(r"#([^\W_]+)", " ".join(lines)) if t.lower() not in GENERIC_TAGS]
+    first, facts = re.sub(r"#(?=\w)", "", first), [re.sub(r"\s*#\w+", "", ln).strip() for ln in facts]
+    for word in tags[:1] + [w for w in labels if " " not in w]:   # on the word itself where the line has it
+        if re.search(r"\b%s\b" % re.escape(word), first):
+            first = re.sub(r"\b%s\b" % re.escape(word), "#" + word, first, count=1)
+            break
+    else:
+        first = (first + " " + ("#" + tags[0] if tags else label_tags(labels, 1))).strip()
+    return first + "\n\n" + "\n".join("\u2022 " + ln for ln in facts if ln)
+
+
 def instagram_text(raw, fallback, labels):
     """Instagram caption: the model's lines cleaned one by one, "Link in bio" above a clean line
     of 3-5 hashtags (taken from labels when the model gave none)."""
@@ -567,10 +654,15 @@ def rewrite(cfg, item, feed, state, pillar=None, facts=None, links=()):
     if pillar:
         pv = pillars(cfg).get(pillar, {})
         prompt += "\n\nPILLAR: %s (%s)\n%s" % (pillar, PILLAR_NAMES.get(pillar, pillar), pv.get("instructions", ""))
-        if facts:
+        if facts and facts.get("readme"):   # checked by finds.py
+            prompt += "\n\nPROJECT FACTS (checked just now):\n" + finds.tell(facts)
+        elif facts:
             prompt += ("\n\nPROJECT FACTS (checked on GitHub just now): %s, %s GitHub stars, license %s%s."
                        % (facts.get("repo"), facts.get("stars"), facts.get("license"),
                           ", latest release " + facts["release"] if facts.get("release") else ""))
+        if item.get("_screen") and item["_screen"][2]:
+            prompt += ("\n\nTHE SOCIAL IMAGE shows a real screen of the app under the hook: %s. Write a hook that fits it; a number "
+                       "on it may be used." % item["_screen"][2].rstrip("."))
         prompt += ("\n\nOFFICIAL LINKS (the only URLs you may link to in the html; "
                    + ("link to the first one where you say how to get or open it" if item.get("_app") else "link where it helps")
                    + "):\n" + "\n".join("- " + u for u in links)
@@ -1046,12 +1138,14 @@ def choose_picture(cfg, state, item, links, pool, facts):
                 continue
             yield p.get("url"), r.get("url") or "", "web"
 
-    for cands in (own(), news(), images()):
+    # A little-known app from GitHub has namesakes: only its own pages are asked, never a search by name.
+    for cands in (own(),) if item.get("_find") else (own(), news(), images()):
         best = stage(cands)
         if best:
             return best[0], best[1], best[2], best[4], "", best[5]
-    # Nothing good to link to anywhere: our own artwork from the subject's official icon.
-    return icon_art(cfg, state, item, links, facts)
+    # Nothing good to link to anywhere: our own artwork from the subject's official icon, or for an app
+    # without one from a screen of the app (choose_screen).
+    return icon_art(cfg, state, item, links, facts) or screen_lead(item)
 
 
 ICON_MIN = 400  # px: a smaller icon looks soft drawn large
@@ -1089,7 +1183,7 @@ def app_store_icons(item, links):
     found = []
     ids = [m for u in links for m in re.findall(r"apps\.apple\.com/.*?/id(\d+)", u or "")]
     queries = (["lookup?" + urllib.parse.urlencode({"id": ",".join(ids)})] if ids else [])
-    if item.get("_subject"):
+    if item.get("_subject") and not item.get("_find"):   # a namesake's icon would be wrong
         queries += ["search?" + urllib.parse.urlencode({"term": item["_subject"], "entity": e, "limit": 5, "country": "us"})
                     for e in ("software", "macSoftware")]
     for q in queries:
@@ -1173,7 +1267,7 @@ def icon_art(cfg, state, item, links, facts):
     import io
     import brandart
     from PIL import Image
-    cands = app_store_icons(item, links)
+    cands = item.get("_icons", []) + app_store_icons(item, links)
     for u in links:
         if u and not STORE_RE.match(u) and "github.com" not in u and "cybercrime.gov.in" not in u:
             cands += [(i, u) for i in site_icons(u)]
@@ -1210,20 +1304,131 @@ def icon_art(cfg, state, item, links, facts):
     return None
 
 
+SCREEN_PROMPT = """You choose the screenshot for a social media post about an app. People see it for a second while
+scrolling and should understand what the app does. Look at each picture (in order, id 0 to %d).
+
+APP: %s
+WHAT IT DOES: %s
+
+For each picture answer:
+- "shows": what the picture shows, in 5-25 words, with a number on it that tells what the app did (such as "a video that
+  went from 229 MB to 14 MB").
+- "plain": true only if the whole picture is one screenshot of this app itself, edge to edge, on a phone, computer or
+  in a browser, or a photo before and after this app improved it. False if a phone, laptop or frame is drawn around it, if a headline, slogan or advert text was added,
+  if several screens are put together, if it is a logo, banner, drawing, diagram or photo, or shows another product.
+- "english": true if the words on the screen are English, or there are hardly any.
+- "private": true if it shows what looks like a real person's own things: their face, phone number, email address,
+  private chat, account or home address.
+- "tells": 0-10, how well a stranger sees at a glance what the app does (10: unmistakable and interesting; low: a
+  settings page, an empty list, a login or permission page).
+- "looks": 0-10, how good it looks large in a feed (10: colourful, clear, full of life; low: blurry, bare, crowded
+  with tiny text).
+
+Answer with JSON only: {"images": [{"id": 0, "shows": "...", "plain": true, "english": true, "private": false, "tells": 8, "looks": 7}]}"""
+SCREEN_TRIES = 14      # pictures downloaded at most to find a good screen
+SCREEN_LOOKS = 2       # AI looks (of LOOK_MAX pictures each) at most
+
+
+def screen_shape(b):
+    """"phone" or "window" for a picture that has the shape and size of such a screen, else ""."""
+    import io
+    from PIL import Image
+    try:
+        im = Image.open(io.BytesIO(b))
+        w, h = im.size
+        if "A" in im.getbands() or "transparency" in im.info:   # see-through round the edges: a drawn frame
+            a = im.convert("RGBA").getchannel("A")
+            if sum(a.histogram()[:250]) > 0.01 * w * h:
+                return ""
+        im.convert("RGB").load()
+    except Exception:
+        return ""
+    if w >= 480 and 1.6 <= h / w <= 2.5:
+        return "phone"
+    return "window" if w >= 1000 and 1.2 <= w / h <= 2.4 else ""
+
+
+def choose_screen(cfg, state, item, facts):
+    """(bytes, "phone" or "window", what it shows) of a real screen of the app for the social image, chosen by an
+    AI that can see, or None: then the social image shows the lead picture, as for other posts."""
+    phone, wide, seen, prints = [], [], 0, set()
+    for url, _ in finds.screens(facts, fetch_page):
+        if seen >= SCREEN_TRIES:
+            break
+        if watermarked(url):
+            continue
+        seen += 1
+        try:
+            b = http(url, timeout=25)
+        except Exception:
+            continue
+        kind, mark = screen_shape(b), zlib.crc32(b)
+        if kind and mark not in prints:
+            prints.add(mark)
+            (phone if kind == "phone" else wide).append((b, kind))
+    pics = phone + wide if "android" in facts["platforms"][:1] else wide + phone
+    for n in range(0, min(len(pics), SCREEN_LOOKS * LOOK_MAX), LOOK_MAX):
+        part = pics[n:n + LOOK_MAX]
+        prompt = SCREEN_PROMPT % (len(part) - 1, facts["name"], (facts["about"] or item["title"])[:300])
+
+        def accept(text):
+            data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
+            rows = data.get("images") if isinstance(data, dict) else data
+            if not isinstance(rows, list):
+                raise ValueError("no images list")
+            return rows
+        try:
+            rows = providers.run(http, cfg, state, prompt, accept, day=datetime.now(IST).date().isoformat(),
+                                 images=[look_copy(b) for b, _ in part])[0]
+        except Exception as e:   # a screen is worth having, never worth losing the post over
+            print("screens: %s" % str(e)[:160])
+            return None
+        best, top = None, 0
+        for r in rows:
+            try:
+                i, tells, looks = int(r.get("id")), int(r.get("tells", 0)), int(r.get("looks", 0))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            print("screen %s: %s | plain=%s english=%s private=%s tells=%s looks=%s" % (
+                i, str(r.get("shows", ""))[:60], r.get("plain"), r.get("english"), r.get("private"), tells, looks))
+            if (0 <= i < len(part) and r.get("plain") is True and r.get("english") is True and r.get("private") is False
+                    and tells >= 6 and looks >= 6 and 2 * tells + looks > top):
+                best, top = part[i] + (re.sub(r"\s+", " ", str(r.get("shows") or "")).strip()[:200],), 2 * tells + looks
+        if best:
+            return best
+    return None
+
+
+def screen_lead(item):
+    """The lead picture for an app without a usable icon: its screen on a plain background, or None."""
+    if not item.get("_screen"):
+        return None
+    import brandart
+    b, kind = item["_screen"][:2]
+    im, low = brandart.screen_art(brandart._open(b), kind, 2400, 1350, seed=zlib.crc32(item["link"].encode("utf-8")))
+    return brandart.jpeg(im, 90), None, item["link"], 0.5, "", low
+
+
 def make_artwork(cfg, item, headline, label, stem, d, extra=()):
     """Images for a post. Returns (image_url, social_url).
 
     The lead image is the source photo itself, unchanged and linked straight from where it lives:
-    never stored. The 3:4 social image for the mirror (automation/brandart.py: the photo, the
-    pillar tag and the hook) is stored; prune_media.py deletes it after 30 days. Stored in the
+    never stored. The 3:4 social image (automation/brandart.py: the photo, or for an app from GitHub a
+    real screen of it, the pillar tag and the hook) is stored; prune_media.py deletes it after 30 days. Stored in the
     media repo when the workflow can push there (MEDIA_UPLOAD set), otherwise in
     static/images/auto/ on this site."""
     import brandart  # needs Pillow; imported here so a missing Pillow only disables artwork
     photo, photo_url = find_photo(cfg, item, extra)
     if not photo:
         raise NoImage("no on-topic image of at least %spx" % cfg.get("image_min_width", 1200))
-    por = brandart.jpeg(brandart.portrait(brandart._open(photo), headline, label, item.get("_focus", 0.5),
-                                          item.get("_bottom")))
+    top, focus, low = brandart._open(photo), item.get("_focus", 0.5), item.get("_bottom")
+    if item.get("_screen"):
+        shot, kind = item["_screen"][:2]
+        top, low = brandart.screen_art(brandart._open(shot), kind, icon=brandart._open(photo) if item.get("_icon_art") else None,
+                                       seed=zlib.crc32(item["link"].encode("utf-8")))
+        focus = 0.5
+    por = brandart.jpeg(brandart.portrait(top, headline, label, focus, low, note=item.get("_note"),
+                                          as_is=bool(item.get("_screen"))))
     sub = "%04d/%02d" % (d.year, d.month)
     if os.environ.get("MEDIA_UPLOAD"):
         folder = os.path.join(MEDIA_OUT, "uploads", "auto", sub)
@@ -1399,7 +1604,11 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         hook = ""   # too short to fill the image (asked for 40-60): the headline says the same, longer
     if pillar:
         pv = pillars(cfg).get(pillar, {})
-        label = pv.get("label_breach") if pillar == "alerts" and data.get("alert_kind") == "breach" and pv.get("label_breach") else pv.get("label", "")
+        label = pv.get("label", "")
+        if pillar == "alerts" and data.get("alert_kind") == "breach":
+            label = pv.get("label_breach") or label
+        elif item.get("_find"):   # an AI app from GitHub is more than a tip
+            label = pv.get("label_app") or label
     else:
         label = (list(feed.get("labels") or []) + labels + [""])[0]
     warn = None
@@ -1446,6 +1655,7 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     caption = social_text(data.get("social_caption"), labels) or title
     # Instagram's own caption (links do not work there, so "Link in bio" goes above the hashtags).
     ig_caption = instagram_text(data.get("instagram_caption"), caption, labels)
+    threads = threads_text(data.get("threads_caption"), labels)   # the one with short facts, for Threads
     iso = d.replace(microsecond=0).isoformat()
     # Unique Blogger-format post id. The RSS feed builds each item's <guid> as
     # "...blog-<id>.{{ .Params.blogger_id }}"; without this every automation post
@@ -1478,6 +1688,8 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
         "social_caption: " + json.dumps(caption, ensure_ascii=False),
         "instagram_caption: " + json.dumps(ig_caption, ensure_ascii=False),
     ] + ([
+        "threads_caption: " + json.dumps(threads, ensure_ascii=False),
+    ] if threads else []) + ([
         "pillar: " + json.dumps(pillar),
         "hook: " + json.dumps(hook or title, ensure_ascii=False),
     ] if pillar else []) + [
@@ -1498,6 +1710,15 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     return rel, warn
 
 
+def image_note(facts):
+    """What stands next to the label on the social image of an open-source app: (stars, words). Stars only from
+    1,000 up (1571 -> "1.6K", as GitHub writes it), a small number says little to someone scrolling by."""
+    n = facts["stars"]
+    stars = "" if n < 1000 else ("%.1fK" % (n / 1000)).replace(".0K", "K") if n < 99950 else "%dK" % round(n / 1000)
+    ours = [finds.PLATFORM_NAMES[p] for p in facts.get("platforms", []) if p in ("android", "windows", "browser")][:2]
+    return stars, "Open source" + (" \u00b7 " + " & ".join(ours) if ours else "")
+
+
 def never_hit(cfg, text):
     """The never-post pattern (config "never_patterns") this text matches, or ""."""
     for p in cfg.get("never_patterns", []):
@@ -1509,23 +1730,58 @@ def never_hit(cfg, text):
     return ""
 
 
+def check_project(cfg, repo, now):
+    """(facts, "", "") for a project on GitHub that readers can install and trust, else (None, reason, day to
+    look again or ""): the checks of finds.py, made again just before the post is written."""
+    try:
+        r = gh_api("/repos/" + repo)
+        why = finds.first_look(r, cfg, now, lambda text: never_hit(cfg, text))
+        return (None, why, "") if why else finds.vet(r, cfg, now, gh_api, gh_readme, fetch_page)
+    except Exception as e:   # the project is not at fault: tried again next time
+        raise ArtworkError("GitHub did not answer (%s), will retry next run" % str(e)[:60])
+
+
 def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=()):
     """Write one post for a pillar. Returns the file path, or None after marking the item skipped."""
-    def skip(why):
+    def skip(why, again=""):
         state["processed"][key] = {"day": today, "skipped": why, "pillar": pillar}
+        if again:
+            state["processed"][key]["again"] = again
         return None
+    find = feed["url"] == finds.URL   # an app straight from GitHub: its own page is the source
     min_chars = int(cfg.get("min_source_chars", 400))
-    if len(item["text"]) < min_chars:  # most feeds carry a summary only: read the article itself
+    if not find and len(item["text"]) < min_chars:  # most feeds carry a summary only: read the article itself
         full = article_text(fetch_page(item["link"]))
         if len(full) > len(item["text"]):
             item = dict(item, text=full)
-    if len(item["text"]) < min_chars:
+    if not find and len(item["text"]) < min_chars:
         return skip("too short")
-    repos, stores = page_links(item)
-    facts, links = None, []
-    if pillar in ("tools", "ai"):
+    repos, stores = ([], []) if find else page_links(item)
+    facts, links, repo = None, [], ""
+    if find:
+        repo = item["link"].split("github.com/", 1)[-1]
+        if repo.lower() in posted_projects(state):
+            return skip("already posted: " + repo)
+    elif pillar in APP_PILLARS:
         item = dict(item, _app=True, _subject=name_app(cfg, state, item))
         repo = main_repo(repos, item) or repo_by_name(item) or repo_of_app(item)
+    if find or pillar == "apps":
+        # A post that says "open source" and sends people to an installer: every check, whoever wrote about it
+        if not repo:
+            return skip("no open-source project found for it")
+        if repo.lower() in [r.lower() for r in state.get("posted_repos", [])]:
+            return skip("already posted: " + repo)
+        facts, why, again = check_project(cfg, repo, now)
+        if not facts:
+            return skip("github %s: %s" % (repo, why), again if find else "")
+        links = finds.links(facts)
+        item = dict(item, _app=True, _icons=finds.icons(facts, fetch_page) + finds.repo_icons(facts, gh_api))
+        if find:
+            said = finds.flat(item.get("_subject"))   # the picker's name for it, if it is the project's
+            item.update(_find=True, text=facts["text"],
+                        _subject=item["_subject"] if said and (said in finds.flat(facts["name"] + facts["repo"])
+                                                               or finds.flat(facts["name"]) in said) else facts["name"])
+    elif item.get("_app"):
         if repo:
             if repo.lower() in [r.lower() for r in state.get("posted_repos", [])]:
                 return skip("already posted: " + repo)
@@ -1535,24 +1791,28 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
             links.append(facts["url"])
             if facts.get("homepage", "").startswith("http"):
                 links.append(facts["homepage"])
-    links += [u for u in stores if u not in links]
-    if item.get("_app"):
+        links += [u for u in stores if u not in links]
         links = official_links(cfg, state, item, links)
         if facts and facts["url"] not in links:   # checked above: the project itself
             links.append(facts["url"])
+    else:
+        links = list(stores)
     if pillar == "alerts":
         links.append("https://cybercrime.gov.in")
     # The picture comes first: a story without a clean, on-topic, high-quality picture is skipped
     # before the rewrite. write_post reuses the picture found here.
     run["pictures"] = run.get("pictures", 0) + 1
     try:
+        if facts and facts.get("readme"):   # the social image shows a real screen of the app
+            item = dict(item, _screen=choose_screen(cfg, state, item, facts))
         pic = choose_picture(cfg, state, item, links, pool, facts)
     except ImportError as e:  # Pillow missing: try again next slot
         raise ArtworkError("artwork: %s" % e)
     if not pic:
         return skip("no clean, on-topic picture of at least %spx" % cfg.get("image_min_width", 1600))
     item = dict(item, _photo=(pic[0], pic[1]), _photo_page=pic[2], _focus=pic[3],
-                _scene=pic[4], _bottom=pic[5])
+                _scene=pic[4], _bottom=pic[5], _icon_art=pic[1] is None,
+                _note=image_note(facts) if facts and facts.get("license") else None)
     run["tries"] = run.get("tries", 0) + 1
     data, pid, model = rewrite(cfg, item, feed, state, pillar, facts, links)
     if data.get("skip"):
@@ -1574,6 +1834,8 @@ def make_pillar_post(cfg, state, run, feed, item, key, pillar, now, today, pool=
     if facts:
         state.setdefault("posted_repos", []).append(facts["repo"])
     state["processed"][key] = {"day": today, "file": rel, "ai": pid, "title": item["title"], "pillar": pillar}
+    if item.get("_kind"):   # the next app of this kind waits a while (rank)
+        state["processed"][key]["kind"] = item["_kind"]
     run.setdefault("ai", {})[pid] = run.get("ai", {}).get(pid, 0) + 1
     run.setdefault("pillars", {})[pillar] = run.get("pillars", {}).get(pillar, 0) + 1
     return rel
@@ -1673,12 +1935,24 @@ def main():
                     run["skipped_feeds"].append("%s: %s" % (feed["name"], e))
             if run["skipped_feeds"] and not feeds_items:
                 run["errors"].append("no feed could be read")
+        # Open-source apps straight from GitHub, checked before the AI ever sees them (finds.py)
+        source, looked, turn = finds.feed(cfg, on) if budget > 0 and on else None, "", state.get("finds", {}).get("turn", 0)
+        if source:
+            waiting = sum(1 for k, v in state.get("screen", {}).items() if is_find(v) and k not in state["processed"])
+            stories, looked, problems = finds.look(cfg, state, now, today, gh_api, gh_readme, fetch_page,
+                                                   lambda text: never_hit(cfg, text), posted_projects(state),
+                                                   int(cfg.get("screen_max", 40)) if waiting < finds.ENOUGH else finds.FEW_NEW)
+            feeds_items.append((source, stories))
+            run["skipped_feeds"] += problems
         queue = []
         for i in range(max((len(items) for _, items in feeds_items), default=0)):
             for feed, items in feeds_items:
                 if i < len(items):
                     queue.append((feed, items[i]))
         if budget > 0 and on:  # after the feeds' own: of two stories with the same score the newer one goes first
+            cache = state.setdefault("screen", {})
+            for k in [k for k, v in cache.items() if story_ends(v, cfg, now)]:
+                del cache[k]
             queue += remembered(cfg, state, {it["link"] or it["id"] for _, it in queue})
         pool = [it for _, it in queue]  # every story of this run: the same story elsewhere may have a better picture
         cands = []
@@ -1696,37 +1970,53 @@ def main():
             if not on and len(item["text"]) < int(cfg.get("min_source_chars", 400)):
                 state["processed"][key] = {"day": today, "skipped": "too short"}
                 continue
-            tokens = title_tokens(item["title"])
-            if any(similar(tokens, t) >= dup_thresh for t in seen_titles):
+            tokens = title_tokens(item["title"])   # (two projects are told apart by their address)
+            if feed["url"] != finds.URL and any(similar(tokens, t) >= dup_thresh for t in seen_titles):
                 state["processed"][key] = {"day": today, "skipped": "duplicate"}
                 continue
             cands.append((key, feed, item, feed_pillars(cfg, feed) if on else []))
         if budget > 0 and on:
-            # Pillar mode: one AI call sorts the new stories into pillars (cached for later slots),
-            # then the pillar most behind its share gets this slot, best-scoring story first.
-            cache = state.setdefault("screen", {})
-            for k in [k for k, v in cache.items() if v[2] < cutoff.date().isoformat()]:
-                del cache[k]
+            # Pillar mode: the AI sorts the new stories into pillars (cached for later slots; the apps from
+            # GitHub in a call of their own, so they and the news never crowd each other out), then the
+            # pillar most behind its share gets this slot, best story first.
             size, min_score = max(1, int(cfg.get("screen_max", 40))), int(cfg.get("min_score", 6))
-            fresh = [c for c in cands if c[0] not in cache][:size * (LOOK_BATCHES if look else 1)]
+            fresh = [c for c in cands if c[0] not in cache]
+            found = [c for c in fresh if c[1]["url"] == finds.URL][:size]
+            news = [c for c in fresh if c[1]["url"] != finds.URL][:size * (LOOK_BATCHES if look else 1)]
+            fresh = news + found
             recent = [v["title"] for v in state["processed"].values() if v.get("file") and v.get("title")]
+            rest = (now.astimezone(IST).date() - timedelta(days=finds.KIND_REST)).isoformat()
+            rested = {v["kind"] for v in state["processed"].values() if v.get("kind") and v.get("day", "") >= rest}
             try:
-                for n in range(0, len(fresh), size):
-                    for k, (pil, score, why, subject) in screen(cfg, state, fresh[n:n + size], recent).items():
-                        if pil:
+                for part in [news[n:n + size] for n in range(0, len(news), size)] + [found] * bool(found):
+                    told = {c[0]: c for c in part}
+                    for k, (pil, score, why, subject, kind) in screen(cfg, state, part, recent).items():
+                        if pil and score >= min_score:   # remembered from now on, until it is used or too old
+                            cache[k] = [pil, score, today, subject, story_copy(told[k][1], told[k][2], kind)]
+                        elif part is found:   # an app of little use may have become a better one by then
+                            state["processed"][k] = {"day": today, "skipped": "score %d" % score if pil else "off-topic",
+                                                     "again": (now + timedelta(days=finds.FOUND_DAYS)).date().isoformat()}
+                        elif pil:
                             cache[k] = [pil, score, today, subject]
                         else:
                             state["processed"][k] = {"day": today, "skipped": "off-topic"}
+                waiting = sorted((k for k, v in cache.items() if is_find(v) and k not in state["processed"]),
+                                 key=lambda k: rank(cache[k], ()))   # the weakest first
+                for k in waiting[:max(0, len(waiting) - finds.KEEP)]:
+                    del cache[k]
+                    state["processed"][k] = {"day": today, "skipped": "better apps are waiting",
+                                             "again": (now + timedelta(days=finds.FOUND_DAYS)).date().isoformat()}
                 for pillar in [] if look else pillar_order(cfg, state, today):
                     picks = sorted([c for c in cands if c[0] in cache and cache[c[0]][0] == pillar
                                     and cache[c[0]][1] >= min_score and c[0] not in state["processed"]],
-                                   key=lambda c: -cache[c[0]][1])
+                                   key=lambda c: -rank(cache[c[0]], rested))
                     for key, feed, item, _ in picks:
                         if run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
                             break
                         subject = cache[key][3] if len(cache[key]) > 3 else ""
+                        kind = cache[key][4].get("kind", "") if len(cache[key]) > 4 else ""
                         try:
-                            rel = make_pillar_post(cfg, state, run, feed, dict(item, _subject=subject), key, pillar, now, today, pool)
+                            rel = make_pillar_post(cfg, state, run, feed, dict(item, _subject=subject, _kind=kind), key, pillar, now, today, pool)
                         except ArtworkError as e:  # not marked processed: tried again next slot
                             run["errors"].append("%s: %s" % (item["title"][:60], e))
                             continue
@@ -1742,7 +2032,8 @@ def main():
                             run["created"] += 1
                             budget -= 1
                             if item.get("_kept"):
-                                run["note"] = "a good story remembered from %s" % (
+                                run["note"] = ("an app found on GitHub on %s" if feed["url"] == finds.URL else
+                                               "a good story remembered from %s") % (
                                     datetime.fromisoformat(item["_kept"]).strftime("%d %b").lstrip("0"))
                             break
                     if budget <= 0 or run.get("tries", 0) >= MAX_TRIES or run.get("pictures", 0) >= MAX_PICTURES:
@@ -1755,7 +2046,9 @@ def main():
             except providers.NoProvider as e:  # stories stay queued; the slot is tried again
                 run["errors"].append("no AI provider available, stopping: %s" % e)
                 stalled = True
-            for k, feed, item, _ in cands:  # the good stories still waiting: remembered from now on
+                if source:   # the same searches again next time: what they found was not sorted
+                    state["finds"]["turn"] = turn
+            for k, feed, item, _ in cands:  # sorted before stories were remembered: remembered from now on
                 if len(cache.get(k, [])) == 4 and cache[k][1] >= min_score:
                     cache[k].append(story_copy(feed, item))
         for key, feed, item, _ in (cands if budget > 0 and not on else []):
@@ -1781,6 +2074,8 @@ def main():
             except Exception as e:
                 run["errors"].append("%s: %s" % (item["title"][:60], e))
                 state["processed"][key] = {"day": today, "error": str(e)[:200]}
+        if looked:
+            run["note"] = "; ".join(x for x in (run.get("note"), looked) if x)
         if run["errors"] and not run["created"]:
             # Keys all resting/over-share is a transient stall, not a failure: do not red the workflow.
             run["result"] = "stalled" if stalled else "failed"
@@ -1788,9 +2083,10 @@ def main():
             run["result"] = "partial"
     if slot and slot != "legacy" and not stalled:
         mark_slot(state, now, slot)
-    # keep the dedupe list bounded (last 5,000 items)
+    # keep the dedupe list bounded: the last 5,000 stories, and longer than those the ones that became posts
     if len(state["processed"]) > 5000:
-        state["processed"] = dict(list(state["processed"].items())[-5000:])
+        known = list(state["processed"].items())
+        state["processed"] = dict([x for x in known[:-5000] if x[1].get("file")][-1000:] + known[-5000:])
     run["finished"] = datetime.now(timezone.utc).isoformat()
     save("state.json", state)
     save("runs.json", ([run] + runs)[:200])

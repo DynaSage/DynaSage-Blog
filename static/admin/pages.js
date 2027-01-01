@@ -224,9 +224,11 @@ async function automationView() {
   const [conf, runsF, ai, runs, idx, soc] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
     gh(`${R()}/actions/workflows/automation.yml/runs?per_page=10`).catch(() => ({ workflow_runs: [] })), loadIndex(), getFile('automation/social.json').then(f => (f ? JSON.parse(f.text) : {})).catch(() => ({}))]);
   const c = conf ? JSON.parse(conf.text) : { feeds: [] };
-  /* the kinds of post (config "pillars"): tools, ai, alerts */
+  /* the kinds of post (config "pillars"): apps, ai, tools, alerts */
   const P = c.pillars && Object.keys(c.pillars).length ? c.pillars : null, PK = P ? Object.keys(P) : [];
-  const pName = k => ({ tools: 'Free tools', ai: 'AI tools', alerts: 'Security alerts' })[k] || k;
+  const pName = k => ({ apps: 'Open-source apps', ai: 'AI tools', tools: 'Tips and other tools', alerts: 'Security alerts' })[k] || k;
+  /* apps straight from GitHub (config "github", automation/finds.py) */
+  const G = Object.assign({ on: true, min_stars: 200, min_age_days: 60, platforms: ['android', 'windows', 'browser'], topics: [] }, c.github || {}), GP = { android: 'Android', windows: 'Windows', browser: 'browsers' };
   const log = runsF ? JSON.parse(runsF.text) : [];
   const queue = idx.filter(x => x.a && x.s === 'draft');
   const health = (() => {
@@ -249,11 +251,11 @@ async function automationView() {
       <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">Fetch the feeds below on a schedule and write posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
       <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
       <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
-      ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, lead picture, tools and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
+      ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, lead picture, open-source apps and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
       <div class="srsub"${rulesOpen ? '' : ' hidden'}>
       <div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
       <div class="sr" data-a="looks"><div class="txt"><div class="k">Quiet check (IST)</div><div class="v">${(c.look_times || []).length ? esc(c.look_times.join(' · ')) + ': reads and scores new stories, posts nothing' : 'Off'}</div></div></div>
-      <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%`).join(' · '))}${P.alerts && P.alerts.max_per_day ? esc(`, at most ${P.alerts.max_per_day} alert a day`) : ''}</div></div></div>
+      <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%${P[k].max_per_day ? `, at most ${P[k].max_per_day} a day` : ''}`).join(' · '))}</div></div></div>
       <div class="sr" data-a="pillar"><div class="txt"><div class="k">What each kind of post covers</div><div class="v">${esc(PK.map(k => `${pName(k)} (${P[k].label || k})`).join(' · '))}: topics, image tag and how each is written</div></div></div>
       <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
@@ -261,7 +263,7 @@ async function automationView() {
       <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">At least ${esc(c.image_min_width || 1600)} px wide, no watermark, checked by Gemini for how exactly it shows the story. If none is good enough, one is made from the app's own icon</div></div></div>
       <div class="sr" data-a="search"><div class="txt"><div class="k">Picture search</div><div class="v">${ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? esc(`Brave Search key added · at most ${c.search_daily_max || 25} searches a day`) : 'No Brave Search key: only the feeds and official websites are searched'}</div></div></div>
       <div class="sr" data-a="store"><div class="txt"><div class="k">Picture storage</div><div class="v">${esc(bloggerLine(c, ai))}</div></div></div>
-      <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source tools</div><div class="v">Up to ${esc(Number(c.max_stars || 10000).toLocaleString())} GitHub stars${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger tool${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. A tool is never posted twice</div></div></div>
+      <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source apps</div><div class="v">${esc(G.on ? `Found on GitHub: ${Number(G.min_stars).toLocaleString()} to ${Number(c.max_stars || 10000).toLocaleString()} stars, for ${G.platforms.map(p => GP[p] || p).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `GitHub is not searched, only apps the feeds write about, up to ${Number(c.max_stars || 10000).toLocaleString()} stars`)}${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger one${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. Each is checked first and never posted twice</div></div></div>
       <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>
       </div></div>` : `<div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>`}
       ${aiCard(c, ai)}
@@ -325,32 +327,34 @@ async function automationView() {
       validate: timesOk });
       if (v != null) { c.post_times = timesOf(v); saveConf('posting times ' + c.post_times.join(' ')); } }
     if (a === 'mix') { let out = null;
-      const ok = await dialog({ title: 'Content mix', body: '<p class="dtxt">Share of posts for each kind, in percent (adds up to 100). Each slot goes to the kind furthest behind its share over the last 20 posts.</p>'
-        + PK.map(k => mfHTML('mx-' + k, pName(k) + ' (%)', String(P[k].share || 0), { type: 'number' })).join('')
-        + (P.alerts ? mfHTML('mx-max', 'Security alerts per day (maximum, 0 = no limit)', String(P.alerts.max_per_day || 0), { type: 'number' }) : ''),
+      const ok = await dialog({ title: 'Content mix', body: '<p class="dtxt">Share of posts for each kind, in percent (adds up to 100). Each posting time goes to the kind furthest behind its share over the last 20 posts. Most a day: 0 means no limit.</p>'
+        + PK.map(k => `<div class="mfpair">${mfHTML('mx-' + k, pName(k) + ' (%)', String(P[k].share || 0), { type: 'number' })}${mfHTML('mm-' + k, 'Most a day', String(P[k].max_per_day || 0), { type: 'number' })}</div>`).join('')
+        + (P.apps ? `<div class="mrow"><span class="lbl">Post one more app when nothing else is good enough</span>${swHTML('mx-fill', !!P.apps.fill)}</div>` : ''),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
           out = Object.fromEntries(PK.map(k => [k, Math.max(0, parseInt($('#mx-' + k, sc).value, 10) || 0)]));
           const sum = Object.values(out).reduce((x, y) => x + y, 0);
           if (sum !== 100) { snack(`The shares add up to ${sum}%, not 100%`, 4000, null, 'warn'); return false; }
-          if (P.alerts) out._max = Math.max(0, parseInt($('#mx-max', sc).value, 10) || 0);
+          out._max = Object.fromEntries(PK.map(k => [k, Math.max(0, parseInt($('#mm-' + k, sc).value, 10) || 0)])); out._fill = !!P.apps && $('#mx-fill', sc).checked;
           return true; } }], onOpen: wireFields });
-      if (ok) { PK.forEach(k => { P[k].share = out[k]; }); if (P.alerts) P.alerts.max_per_day = out._max; saveConf('content mix ' + PK.map(k => k + ' ' + out[k]).join(' ')); } }
+      if (ok) { PK.forEach(k => { P[k].share = out[k]; if (out._max[k]) P[k].max_per_day = out._max[k]; else delete P[k].max_per_day; }); if (P.apps) P.apps.fill = out._fill; saveConf('content mix ' + PK.map(k => k + ' ' + out[k]).join(' ')); } }
     if (a === 'pillar') { const k = await choiceDialog('What each kind of post covers', PK.map(x => [x, pName(x)]), PK[0]); if (!k) return;
       const q = P[k]; let out = null;
       const ok = await dialog({ title: pName(k), wide: true, body: mfHTML('pl-label', 'Tag on the image', q.label || '', { max: 20 })
         + (k === 'alerts' ? mfHTML('pl-breach', 'Tag for a data breach or security flaw', q.label_breach || '', { max: 20 }) : '')
+        + (k === 'ai' ? mfHTML('pl-app', 'Tag for an open-source AI app', q.label_app || '', { max: 20 }) : '')
         + mfHTML('pl-brief', 'What it covers (the story picker reads this)', q.brief || '', { textarea: true, rows: 5 })
         + mfHTML('pl-ins', 'How to write it (added to the rewrite prompt)', q.instructions || '', { textarea: true, rows: 8 }),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
           out = { label: $('#pl-label', sc).value.trim(), brief: $('#pl-brief', sc).value.trim(), instructions: $('#pl-ins', sc).value.trim() };
           if (k === 'alerts') out.label_breach = $('#pl-breach', sc).value.trim();
+          if (k === 'ai') out.label_app = $('#pl-app', sc).value.trim();
           if (!out.label || !out.brief) { snack('Fill in the tag and what it covers', 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
       if (ok) { Object.assign(q, out); saveConf('pillar ' + k); } }
     if (a === 'screen') { const v = await textDialog('Story picker prompt', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('story picker prompt'); } }
     if (a === 'score') { const v = await textDialog('Story score (minimum)', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
     if (a === 'image') { let out = null;
-      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">Where the picture is kept is set under Picture storage. Gemini looks at each one: any watermark, site logo, photo credit or big text rules it out, and it must show the story itself. The best clean one is used, from the article, the same story in the other feeds, the official website or a picture search. Only when none is good enough is one made from the official icon and stored as set under Picture storage; without an icon either, the story is skipped.</p>'
+      const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">Where the picture is kept is set under Picture storage. Gemini looks at each one: any watermark, site logo, photo credit or big text rules it out, and it must show the story itself. The best clean one is used, from the article, the same story in the other feeds, the official website or a picture search. Only when none is good enough is one made from the official icon and stored as set under Picture storage; without an icon either, the story is skipped. The social image of an open-source app shows a real screen of it, if there is a good one.</p>'
         + mfHTML('lp-w', 'Minimum width (px)', String(c.image_min_width || 1600), { type: 'number' })
         + mfHTML('lp-on', 'How exactly it shows the story (1 to 10)', String(c.image_min_on_topic || 8), { type: 'number' })
         + mfHTML('lp-q', 'How good it looks as a header (1 to 10)', String(c.image_min_quality || 6), { type: 'number' })
@@ -389,16 +393,28 @@ async function automationView() {
       if (ok) { for (const [n, v] of out.v) if (!(await aiPutSecret(n, v))) return;
         if (out.mode !== mode) { c.blogger_pictures = out.mode; saveConf('picture storage'); } else if (out.v.length) { snack('Saved'); automationView(); } } }
     if (a === 'tools') { let out = null;
-      const ok = await dialog({ title: 'Open-source tools', body: '<p class="dtxt">A tool with a GitHub repository is posted only if it is maintained (updated in the last 90 days, a release in the last year or a store listing), has a licence, and is not too famous. Bigger tools can be allowed by name.</p>'
-        + mfHTML('tl-stars', 'GitHub stars (maximum)', String(c.max_stars || 10000), { type: 'number' })
-        + mfHTML('tl-allow', 'Allowed bigger tools (owner/repo, one per line)', (c.tool_allowlist || []).join('\n'), { textarea: true, rows: 4, ph: 'TeamNewPipe/NewPipe' }),
+      const ok = await dialog({ title: 'Open-source apps', wide: true, body: '<p class="dtxt">Every app is checked before it is written about: an open-source licence, updated in the last 90 days, a new version in the last year, something to install for our readers, and no sign of bought stars. An app that is in no official store also needs two finished versions and real downloads.</p>'
+        + `<div class="mrow"><span class="lbl">Look for apps on GitHub</span>${swHTML('tl-on', !!G.on)}</div>`
+        + `<div class="mfpair even">${mfHTML('tl-min', 'Stars, at least', String(G.min_stars), { type: 'number' })}${mfHTML('tl-stars', 'Stars, at most', String(c.max_stars || 10000), { type: 'number' })}</div>`
+        + mfHTML('tl-age', 'Days an app must exist if no official store has it', String(G.min_age_days), { type: 'number' })
+        + '<p class="dtxt">It has to run on at least one of these</p>'
+        + Object.entries({ android: 'Android', windows: 'Windows', browser: 'Browser (as an add-on)' }).map(([k, t]) => `<label class="radio"><input type="checkbox" class="tl-pf" value="${k}"${G.platforms.includes(k) ? ' checked' : ''}><span>${t}</span></label>`).join('')
+        + mfHTML('tl-topics', 'What to search for (one per line)', G.topics.join('\n'), { textarea: true, rows: 6, ph: 'topic:android-app', hint: 'As in GitHub’s own search: topic:android-app or language:Kotlin. Three are searched each time, in turn. Empty: the built-in list.' })
+        + mfHTML('tl-allow', 'Allowed bigger apps (owner/repo, one per line)', (c.tool_allowlist || []).join('\n'), { textarea: true, rows: 4, ph: 'TeamNewPipe/NewPipe' }),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
-          out = { stars: parseInt($('#tl-stars', sc).value, 10), allow: $('#tl-allow', sc).value.split(/\n/).map(x => x.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '')).filter(Boolean) };
-          if (!(out.stars > 0)) { snack('Enter the maximum number of stars', 4000, null, 'warn'); return false; }
+          const list = id => $(id, sc).value.split(/\n/).map(x => x.trim()).filter(Boolean);
+          out = { on: $('#tl-on', sc).checked, min: parseInt($('#tl-min', sc).value, 10), stars: parseInt($('#tl-stars', sc).value, 10), age: parseInt($('#tl-age', sc).value, 10), pf: $$('.tl-pf:checked', sc).map(i => i.value),
+            topics: list('#tl-topics'), allow: list('#tl-allow').map(x => x.replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '')) };
+          if (!(out.min >= 0 && out.stars > out.min)) { snack('Stars: the second number must be higher than the first', 4000, null, 'warn'); return false; }
+          if (!(out.age >= 0)) { snack('Enter a number of days, or 0', 4000, null, 'warn'); return false; }
+          if (!out.pf.length) { snack('Tick at least one: Android, Windows or Browser', 4000, null, 'warn'); return false; }
+          const odd = out.topics.find(x => !/^(topic|language):[\w+#.-]+$/i.test(x)); if (odd) { snack('Start with topic: or language: ' + odd, 4000, null, 'warn'); return false; }
           const bad = out.allow.find(x => !/^[\w.-]+\/[\w.-]+$/.test(x)); if (bad) { snack('Not owner/repo: ' + bad, 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
-      if (ok) { c.max_stars = out.stars; c.tool_allowlist = out.allow; saveConf('tool rules'); } }
-    if (a === 'never') { const v = await textDialog('Never post', (c.never_patterns || []).join('\n'), { textarea: true, rows: 12, wide: true, mono: true, intro: 'A story whose headline matches any of these is never posted. For free tools and AI tools, the finished article\'s own headline is checked too. One pattern per line, case does not matter; \\b marks a word edge.',
+      if (ok) { c.max_stars = out.stars; c.tool_allowlist = out.allow; c.github = Object.assign({}, c.github, { on: out.on, min_stars: out.min, min_age_days: out.age, platforms: out.pf });
+        if (out.topics.length) c.github.topics = out.topics; else delete c.github.topics;
+        saveConf('open-source apps'); } }
+    if (a === 'never') { const v = await textDialog('Never post', (c.never_patterns || []).join('\n'), { textarea: true, rows: 12, wide: true, mono: true, intro: 'A story whose headline matches any of these is never posted. For apps, AI tools and other tools, the finished article\'s own headline is checked too. One pattern per line, case does not matter; \\b marks a word edge.',
       validate: x => { for (const l of x.split('\n').map(y => y.trim()).filter(Boolean)) { try { new RegExp(l); } catch (err) { return 'Not a valid pattern: ' + l; } } return ''; } });
       if (v != null) { c.never_patterns = v.split('\n').map(y => y.trim()).filter(Boolean); saveConf('never-post list'); } }
     if (a === 'prompt') { const k = 'prompt' in c ? 'prompt' : 'rewrite_prompt'; const v = await textDialog('Rewrite prompt', c[k] || '', { textarea: true, rows: 10, wide: true }); if (v != null) { c[k] = v; saveConf('rewrite prompt'); } }
