@@ -31,30 +31,30 @@ function socialCard(c, ai, d) {
     const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (SOCCAP[o.caption] || SOCCAP.short)[0] + SOCLINK[socLink(o)][1], ...(o.image ? [] : ['no image']), ...(o.carousel ? ['carousels'] : []), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
     return `<div class="sr" data-soc="${n}"><div class="txt"><div class="k">${SOC[n][0]}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('soc-' + n, o.on)}</div>`;
   };
+  const app = autoRow('data-soc-app', 'Buffer app', s.app ? 'Set up' : 'Set this up first, once');
   return `<section class="scard" id="social"><h3>Social posts</h3>
-    <div class="sr" data-soc-app><div class="txt"><div class="k">Buffer app</div><div class="v">${s.app ? 'Set up' : 'Set this up first, once'}</div></div></div>
+    ${s.app ? '' : app}
     <div class="sr" data-soc-main><div class="txt"><div class="k">Share new posts</div><div class="v">${s.on ? (on.length ? 'On for ' + on.map(n => SOC[n][0]).join(', ') : 'On, but no network is switched on') : 'Off: nothing is shared from here'}</div></div>${swHTML('soc-on', s.on)}</div>
-    <div class="sr opens" data-fold="nets" role="button" tabindex="0" aria-expanded="${autoFold.nets}"><div class="txt"><div class="k">Social networks</div><div class="v${trouble ? ' warn' : ''}">${linked ? `${linked} of ${all.length} connected` : 'None connected yet'}${trouble ? ` · ${trouble} need${trouble > 1 ? '' : 's'} attention` : ''}</div></div>${ic('expand_more', 'chev')}</div>
-    <div class="srsub"${autoFold.nets ? '' : ' hidden'}>${all.map(net).join('')}</div>
-    <div class="sr" data-soc-set="delay"><div class="txt"><div class="k">When to post</div><div class="v">${socDelay(+s.delay_min)}</div></div></div>
-    <div class="sr" data-soc-set="posts"><div class="txt"><div class="k">Which posts</div><div class="v">${s.posts === 'auto' ? 'Automated posts only' : 'Every new post, also the ones you write'}</div></div></div>
-    <div class="sr" data-soc-set="retries"><div class="txt"><div class="k">If a post fails</div><div class="v">${+s.retries ? `Try again up to ${+s.retries} time${+s.retries > 1 ? 's' : ''}` : 'Do not try again'}</div></div></div>
-    <div class="sr" data-soc-test><div class="txt"><div class="k lnk">Send a test</div><div class="v">Saves the newest post as a draft in each Buffer account. Nothing is published</div></div></div>
+    ${foldRow('nets', 'Social networks', (linked ? `${linked} of ${all.length} connected` : 'None connected yet') + (trouble ? ` · ${trouble} need${trouble > 1 ? '' : 's'} attention` : ''), all.map(net).join(''), trouble ? 'warn' : '')}
+    ${autoRow('data-soc-set="delay"', 'When to share', socDelay(+s.delay_min))}
+    ${autoRow('data-soc-set="posts"', 'Which posts to share', s.posts === 'auto' ? 'Automated posts only' : 'Every new post, also the ones you write')}
+    ${autoRow('data-soc-set="retries"', 'If sharing fails', +s.retries ? `Try again up to ${+s.retries} time${+s.retries > 1 ? 's' : ''}` : 'Do not try again')}
+    ${s.app ? app : ''}
+    ${autoRow('data-soc-test', 'Send a test', 'Saves the newest post as a draft in each Buffer account. Nothing is published', true)}
   </section>`;
 }
 
-/* what was shared where: shown in the History card */
+/* Activity → Social posts: what was shared where */
 function socialHistory(d) {
   const rows = Object.entries(d.posts || {});
   const failed = rows.reduce((k, [, p]) => k + Object.keys(SOC).filter(n => (p[n] || {}).status === 'failed').length, 0);
   const line = (f, p, n) => { const r = p[n]; if (!r) return '';
     const said = r.status === 'sent' ? (r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">sent</a>` : 'sent') + (r.slides ? ` · ${+r.slides} slides` : '') + (r.n ? esc(` · ${r.n.views.toLocaleString()} views · ${r.n.likes} likes · ${r.n.replies} ${r.n.replies === 1 ? 'reply' : 'replies'}`) : '')
-      : r.status === 'sending' ? (r.due && Date.parse(r.due) > Date.now() ? 'waiting until ' + esc(new Date(r.due).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : 'handed to Buffer') : esc(r.error || 'failed');
+      : r.status === 'sending' ? (r.due && Date.parse(r.due) > Date.now() ? 'waiting until ' + istISO(new Date(r.due)).slice(11, 16) : 'handed to Buffer') : esc(r.error || 'failed');
     return `<div class="meta${r.status === 'failed' ? ' bad' : ''}">${SOC[n][0]}: ${said}${r.status === 'failed' ? ` · <a href="#" data-soc-again="${n}" data-f="${esc(f)}">Try again</a>` : ''}</div>`; };
-  return `<div class="sr opens" data-fold="social" role="button" tabindex="0" aria-expanded="${autoFold.social}"><div class="txt"><div class="k">Social posts</div><div class="v${failed ? ' warn' : ''}">${rows.length ? `${rows.length} post${rows.length > 1 ? 's' : ''}${failed ? ` · ${failed} not sent` : ''}` : 'Nothing shared yet'}</div></div>${ic('expand_more', 'chev')}</div>
-    <div class="srsub"${autoFold.social ? '' : ' hidden'}><div class="srbox">${rows.length ? `<table class="list runs"><tr><th>Published</th><th>Post</th><th>Shared</th></tr>
-      ${rows.slice(0, 20).map(([f, p]) => `<tr><td data-label="Published">${esc(new Date(p.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}</td><td data-label="Post"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td data-label="Shared"><div>${Object.keys(SOC).map(n => line(f, p, n)).join('')}</div></td></tr>`).join('')}</table>`
-      : '<p class="dtxt">Posts shared from here are listed with their link and any error.</p>'}</div></div>`;
+  return foldRow('social', 'Social posts', rows.length ? `${rows.length} post${rows.length > 1 ? 's' : ''}${failed ? ` · ${failed} not sent` : ', all sent'}` : 'Nothing shared yet', `<div class="srbox">${rows.length ? `<table class="list runs"><tr><th>When</th><th>Post</th><th>Shared</th></tr>
+      ${rows.slice(0, 20).map(([f, p]) => `<tr><td data-label="When">${esc(dayTime(p.at))}</td><td data-label="Post"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></td><td data-label="Shared"><div>${Object.keys(SOC).map(n => line(f, p, n)).join('')}</div></td></tr>`).join('')}</table>`
+      : '<p class="dtxt">Posts shared from here are listed with their link and any error.</p>'}</div>`, failed ? 'warn' : rows.length ? 'ok' : '');
 }
 
 function socialWire(c, ai, d, saveConf) {
@@ -73,8 +73,8 @@ function socialWire(c, ai, d, saveConf) {
   });
   $$('[data-soc-set]').forEach(r => r.onclick = async () => {
     const a = r.dataset.socSet;
-    if (a === 'posts') { const v = await choiceDialog('Which posts', [['all', 'Every new post, also the ones you write'], ['auto', 'Automated posts only']], s.posts); if (v) { s.posts = v; saveConf('social posts: which'); } return; }
-    const delay = a === 'delay', v = await textDialog(delay ? 'When to post' : 'If a post fails', String(delay ? s.delay_min : s.retries), { type: 'number', label: delay ? 'Minutes to wait' : 'Extra tries', intro: delay ? 'Minutes after the article is online. 0 posts right away.' : 'A failed post is tried again about every hour. 0 turns this off.',
+    if (a === 'posts') { const v = await choiceDialog('Which posts to share', [['all', 'Every new post, also the ones you write'], ['auto', 'Automated posts only']], s.posts); if (v) { s.posts = v; saveConf('social posts: which'); } return; }
+    const delay = a === 'delay', v = await textDialog(delay ? 'When to share' : 'If sharing fails', String(delay ? s.delay_min : s.retries), { type: 'number', label: delay ? 'Minutes to wait' : 'Extra tries', intro: delay ? 'Minutes after the article is online. 0 posts right away.' : 'A failed post is tried again about every hour. 0 turns this off.',
       validate: x => (/^\d+$/.test(x.trim()) && +x <= (delay ? 1440 : 10) ? '' : `Enter a number from 0 to ${delay ? 1440 : 10}`) });
     if (v != null) { s[delay ? 'delay_min' : 'retries'] = +v; saveConf(delay ? 'social posts: delay' : 'social posts: tries'); }
   });
@@ -182,5 +182,5 @@ async function socialRun(inputs, wait, done) {
     const t = await read();
     if (t && t !== before) { if ($('#social')) await automationView(); else $$('.snack.k-busy').forEach(s => s.remove()); snack(done(JSON.parse(t)), 8000); return; }
   }
-  snack('It is taking long. Look at the Social posts workflow on GitHub.', 8000, null, 'warn');
+  snack('It is taking long', 10000, onGitHub('social.yml'), 'warn');
 }

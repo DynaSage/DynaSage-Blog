@@ -6,7 +6,7 @@ emailed to that private address, then read back from the blog's public feed. The
 =s0, which serves the stored file at full size (without it Blogger serves a smaller copy), and the
 picture is checked against ours before it is used.
 
-GitHub secrets (admin -> Automation -> Content rules -> Picture storage):
+GitHub secrets (admin -> Automation -> Pictures -> Picture storage):
   BLOGGER_EMAIL       the blog's private posting address
   BLOGGER_BLOG        the blog's public address
   GMAIL_USER          the Gmail address that sends the emails

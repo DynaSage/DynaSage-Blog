@@ -35,27 +35,35 @@ async function gh(path, opts = {}) {
   return j;
 }
 const R = () => `/repos/${cfg.owner}/${cfg.repo}`;
-async function getFile(path) {
+async function getFile(path, ref) {
   try {
-    const j = await gh(`${R()}/contents/${encodeURI(path)}?ref=${cfg.branch}`);
+    const j = await gh(`${R()}/contents/${encodeURI(path)}?ref=${ref || cfg.branch}`);
     if (j.content === '' && j.size > 0) { const b = await gh(`${R()}/git/blobs/${j.sha}`); return { text: b64dec(b.content), sha: j.sha }; }
     return { text: b64dec(j.content), sha: j.sha };
   } catch (e) { if (/Not Found/.test(e.message)) return null; throw e; }
 }
-/* One commit for any number of file changes: [{path, text} | {path, base64} | {path, delete:true}].
+/* The automation's own files: the blog is not rebuilt for them (paths-ignore in .github/workflows/pages.yml) */
+const QUIET = /^automation\/(config|state|runs|providers|deployed|social)\.json$/;
+/* One commit for any number of file changes: [{path, text} | {path, base64} | {path, delete:true}], or a function that
+   makes this list from the commit it is built on (so that it can read a file's newest version first).
    Commit summaries are always "initial commit" (owner's rule); the description says what changed. */
 async function commit(changes, description) {
-  const tree = [];
-  for (const c of changes) {
-    if (c.delete) { tree.push({ path: c.path, mode: '100644', type: 'blob', sha: null }); continue; }
-    const blob = await gh(`${R()}/git/blobs`, { method: 'POST', body: JSON.stringify(c.base64 ? { content: c.base64, encoding: 'base64' } : { content: c.text, encoding: 'utf-8' }) });
-    tree.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
-  }
+  const blobs = async list => {
+    const tree = [];
+    for (const c of list) {
+      if (c.delete) { tree.push({ path: c.path, mode: '100644', type: 'blob', sha: null }); continue; }
+      const blob = await gh(`${R()}/git/blobs`, { method: 'POST', body: JSON.stringify(c.base64 ? { content: c.base64, encoding: 'base64' } : { content: c.text, encoding: 'utf-8' }) });
+      tree.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    return tree;
+  };
+  const made = typeof changes === 'function' ? null : await blobs(changes);
   // If another commit lands between reading the branch and moving it (the hourly build, the
   // automation, or a save in another tab), rebuild on the new head and try again.
   for (let attempt = 1; ; attempt++) {
     const ref = await gh(`${R()}/git/ref/heads/${cfg.branch}`, { cache: 'no-store' });
     const head = await gh(`${R()}/git/commits/${ref.object.sha}`);
+    const tree = made || await blobs(await changes(ref.object.sha));
     const t = await gh(`${R()}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
     const cm = await gh(`${R()}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'initial commit\n\n' + description, tree: t.sha, parents: [head.sha] }) });
     try {
@@ -64,13 +72,15 @@ async function commit(changes, description) {
       if (attempt < 4 && /fast.forward/i.test(e.message)) { await new Promise(r => setTimeout(r, 600 * attempt)); continue; }
       throw e;
     }
-    watchBuild();
+    if (!tree.every(x => QUIET.test(x.path))) watchBuild();
     return cm;
   }
 }
 async function dispatch(workflow, inputs) {
   await gh(`${R()}/actions/workflows/${workflow}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: cfg.branch, inputs: inputs || {} }) });
 }
+/* for a message: a link to the runs of a workflow */
+const onGitHub = workflow => ({ label: 'Open', fn: () => window.open(`https://github.com/${cfg.owner}/${cfg.repo}/actions/workflows/${workflow}`, '_blank') });
 /* hugo.toml: replace one key's value, keeping comments and layout */
 function tomlSet(text, key, value, section) {
   const v = typeof value === 'string' ? JSON.stringify(value) : String(value);
@@ -166,6 +176,10 @@ function shortDate(iso) { // Blogger list format: "Nov 28" this year, "Jan 7, 20
   const d = new Date(new Date(iso).getTime() + 330 * 60000);
   const y = d.getUTCFullYear(), now = new Date(Date.now() + 330 * 60000);
   return MON[d.getUTCMonth()] + ' ' + d.getUTCDate() + (y === now.getUTCFullYear() ? '' : ', ' + y);
+}
+function dayTime(iso) { // "Today, 12:31", "Yesterday, 22:00", "Dec 30, 15:31": India time in 24 hours, as the posting times are
+  const at = istISO(new Date(iso)), ago = (Date.parse(istISO(new Date()).slice(0, 10)) - Date.parse(at.slice(0, 10))) / 864e5;
+  return (ago === 0 ? 'Today' : ago === 1 ? 'Yesterday' : ago < 300 ? shortDate(iso).split(',')[0] : shortDate(iso)) + ', ' + at.slice(11, 16);
 }
 function longStamp(iso) { // "3/4/24 11:24 PM"
   const d = new Date(new Date(iso || Date.now()).getTime() + 330 * 60000);
@@ -443,12 +457,12 @@ function shell(inner, o = {}) {
   };
   $('#helpBtn').onclick = () => window.open(`https://github.com/${cfg.owner}/${cfg.repo}/blob/${cfg.branch}/legacy/README.md`, '_blank');
   $('#appsBtn').onclick = e => menu(e.currentTarget, [
-    { label: 'Staged release', icon: 'rocket_launch', value: 'release' }, { label: 'Automation', icon: 'autorenew', value: 'automation' }, { sep: 1 },
+    { label: 'Change many posts at once', icon: 'list', value: 'release' }, { label: 'Automation', icon: 'autorenew', value: 'automation' }, { sep: 1 },
     { label: 'GitHub repository', icon: 'code', value: 'gh' }, { label: 'Site builds', icon: 'refresh', value: 'builds' },
     { label: 'GoatCounter', icon: 'bar_chart', value: 'gc' }, { label: 'Disqus', icon: 'comment', value: 'dq' }],
     v => ({ release: () => { autoFold.release = autoFold.jump = true; if (location.hash === '#automation') automationView(); else location.hash = 'automation'; }, automation: () => { location.hash = 'automation'; },
       gh: () => window.open(`https://github.com/${cfg.owner}/${cfg.repo}`, '_blank'), builds: () => window.open(`https://github.com/${cfg.owner}/${cfg.repo}/actions`, '_blank'),
-      gc: () => window.open('https://dynasage.goatcounter.com', '_blank'), dq: () => window.open('https://dopesatan.disqus.com/admin/moderate/', '_blank') })[v](), { alignRight: true, width: 240 });
+      gc: () => window.open('https://dynasage.goatcounter.com', '_blank'), dq: () => window.open('https://dopesatan.disqus.com/admin/moderate/', '_blank') })[v](), { alignRight: true, width: 260 });
   $('#avBtn').onclick = e => menu(e.currentTarget, [{ head: me ? (me.name || me.login) : '' }, { head: me ? '@' + me.login + ' · ' + cfg.owner + '/' + cfg.repo : '' }, { sep: 1 },
     { label: 'Profile', icon: 'person', value: 'profile' }, { label: 'Sign out', icon: 'logout', value: 'out' }],
     v => { if (v === 'out') logout(); else window.open((me && me.html_url) || `https://github.com/${me ? me.login : cfg.owner}`, '_blank'); }, { alignRight: true, width: 280 });

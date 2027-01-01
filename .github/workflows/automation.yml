@@ -189,13 +189,13 @@ jobs:
           RUN_NOW: ${{ github.event_name == 'workflow_dispatch' && !inputs.test && !inputs.scheduled }}
           # Read-only GitHub API calls (checking a tool's repository: stars, licence, releases).
           GITHUB_TOKEN: ${{ github.token }}
-          # Optional (admin → Automation → Content rules → Picture search): finds a clean picture of
+          # Optional (admin → Automation → Pictures → Picture search): finds a clean picture of
           # the same story elsewhere on the web when the feeds have none.
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
           # The AI model that draws the places behind our own pictures (automation/drawings.py), free on Cloudflare
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
-          # Optional (admin → Automation → Content rules → Picture storage): lead pictures are emailed
+          # Optional (admin → Automation → Pictures → Picture storage): lead pictures are emailed
           # to a Blogger blog and linked from there (automation/blogger.py).
           BLOGGER_EMAIL: ${{ secrets.BLOGGER_EMAIL }}
           BLOGGER_BLOG: ${{ secrets.BLOGGER_BLOG }}

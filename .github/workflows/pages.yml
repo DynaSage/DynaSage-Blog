@@ -1,12 +1,13 @@
 # Build the Hugo site and deploy it to GitHub Pages.
 # Runs on every push to main (every admin-panel save is a commit), every hour (publishes
-# scheduled posts when their time arrives) and on demand.
+# scheduled posts when their time arrives) and on demand. Not for the automation's own files and settings:
+# nothing on the site is made from them, and a build started for them would cancel the one of a new post.
 name: Build and deploy
 
 on:
   push:
     branches: [main]
-    paths-ignore: ["README.md", "docs/**", "automation/state.json", "automation/runs.json", "automation/providers.json", "automation/deployed.json", "automation/social.json"]
+    paths-ignore: ["README.md", "docs/**", "automation/config.json", "automation/state.json", "automation/runs.json", "automation/providers.json", "automation/deployed.json", "automation/social.json"]
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:

@@ -44,7 +44,7 @@ const aiIco = id => {
 const aiSecret = (id, n) => AI[id][1] + (n === 1 ? '' : '_' + n), aiUnit = (id, n) => (n === 1 ? id : id + '#' + n);
 const aiSlots = (id, d) => [...Array(AI_MAX_KEYS)].map((_, i) => i + 1).filter(n => d.secrets && d.secrets.has(aiSecret(id, n)));
 const aiToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-const aiUsed = (id, n, d) => { const u = d.usage[aiUnit(id, n)] || {}; return { n: u.day === aiToday() ? u.n : 0, until: u.until * 1000 > Date.now() ? new Date(u.until * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '' }; };
+const aiUsed = (id, n, d) => { const u = d.usage[aiUnit(id, n)] || {}; return { n: u.day === aiToday() ? u.n : 0, until: u.until * 1000 > Date.now() ? istISO(new Date(u.until * 1000)).slice(11, 16) : '' }; };
 /* this browser's copy of the keys it saved, kept like the GitHub token (logout removes it); not shown once the secret was changed elsewhere */
 const AI_KEYS = 'dsadmin.aikeys';
 const aiStore = () => (localStorage.getItem(TOKEN_KEY) ? localStorage : sessionStorage);
@@ -70,7 +70,6 @@ function aiFold(head, body, then) {
   head.onclick = () => { const open = head.getAttribute('aria-expanded') !== 'true'; head.setAttribute('aria-expanded', open); if (then) then(open); slide(body, open); };
   head.onkeydown = e => { if (e.target === head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); head.onclick(); } };
 }
-let aiOpen = false;
 const aiSecretsPage = () => `https://github.com/${cfg.owner}/${cfg.repo}/settings/secrets/actions`;
 
 /* what the page needs besides config.json: which secrets exist (null = the token may not look), today's use, the last test */
@@ -78,7 +77,7 @@ async function aiLoad() {
   const json = f => getFile(f).then(x => (x ? JSON.parse(x.text) : {})).catch(() => ({}));
   const [secrets, state, test, names] = await Promise.all([
     gh(`${R()}/actions/secrets?per_page=100`).then(j => new Map(j.secrets.map(s => [s.name, s.updated_at]))).catch(() => null), json('automation/state.json'), json('automation/providers.json'), aiLoadNames()]);
-  return { secrets, names, usage: state.usage || {}, drawn: state.drawn, test };
+  return { secrets, names, state, usage: state.usage || {}, drawn: state.drawn, test };
 }
 /* Cloudflare Workers AI has a job of its own: it writes nothing, it draws the places behind our pictures (automation/drawings.py,
    "drawn_places" in config.json). Its account ID and token are two secrets, so its row is always there and it is not in "Add provider" */
@@ -135,14 +134,13 @@ function aiCard(c, d) {
     if (s.model) bits.push(s.model);
     return `<div class="sr" data-ai="${id}">${aiIco(id)}<div class="txt"><div class="k">${esc(AI[id][0])}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('ai-' + id, !!s.enabled)}</div>`;
   };
-  const link = (attr, text, v) => `<div class="sr" ${attr}><div class="txt"><div class="k lnk">${text}</div>${v ? `<div class="v">${esc(v)}</div>` : ''}</div></div>`;
-  return `<div id="aiCard"><div class="sr opens" data-ai-fold role="button" tabindex="0" aria-expanded="${aiOpen}"><div class="txt"><div class="k">AI providers</div><div class="v">${on.length ? `${keys} ${keys === 1 ? 'key' : 'keys'} from ${on.length} ${on.length === 1 ? 'provider' : 'providers'} · about ${aiNum(total)} requests a day` : mine.length ? 'All are off' : 'None yet'}</div></div>${ic('expand_more', 'chev')}</div>
-    <div class="srsub"${aiOpen ? '' : ' hidden'}>
+  const failed = mine.filter(id => on.includes(id) && slotsOf(id).some(n => (results[aiUnit(id, n)] || { ok: true }).ok === false)).length + (c.drawn_places !== false && d.test && d.test.drawings && !d.test.drawings.ok ? 1 : 0);
+  return `<div id="aiCard">${foldRow('ai', 'AI providers', (on.length ? `${keys} ${keys === 1 ? 'key' : 'keys'} from ${on.length} ${on.length === 1 ? 'provider' : 'providers'} · about ${aiNum(total)} requests a day` : mine.length ? 'All are off' : 'None yet') + (failed ? ` · ${failed} need${failed > 1 ? '' : 's'} attention` : ''), `
     ${mine.map(row).join('')}
     ${drawRow(c, d)}
-    ${aiMore(mine).length ? link('data-ai-add', 'Add provider') : ''}
-    ${link(`data-ai-test${mine.length || drawKey(d) ? '' : ' hidden'}`, 'Test providers', d.test && d.test.checked ? 'Last tested ' + new Date(d.test.checked).toLocaleString() : '')}
-  </div></div>`;
+    ${aiMore(mine).length ? autoRow('data-ai-add', 'Add provider', '', true) : ''}
+    ${autoRow(`data-ai-test${mine.length || drawKey(d) ? '' : ' hidden'}`, 'Test providers', d.test && d.test.checked ? 'Last tested: ' + dayTime(d.test.checked) : '', true)}
+  `, failed ? 'warn' : '')}</div>`;
 }
 function aiWire(c, d, saveConf) {
   const P = c.providers, set = (id, v) => { P[id] = Object.assign({}, P[id], v); };
@@ -160,7 +158,6 @@ function aiWire(c, d, saveConf) {
     c.drawn_places = draw.checked; saveConf((draw.checked ? 'turn on' : 'turn off') + ' drawn places');
   };
   $('[data-ai-draw]').onclick = e => { if (!e.target.closest('.sw')) drawDialog(d); };
-  aiFold($('[data-ai-fold]'), $('#aiCard .srsub'), o => { aiOpen = o; });
   if ($('[data-ai-add]')) $('[data-ai-add]').onclick = async () => {
     const mine = aiMine(c, d);
     const id = await dialog({ title: 'Add provider',
@@ -278,5 +275,5 @@ async function aiTest() {
     const now = await read();
     if (now && now !== before) { if ($('#aiCard')) { await automationView(); snack('Test finished'); } else $$('.snack.k-busy').forEach(s => s.remove()); return; }
   }
-  snack('The test is taking long. Look at History, under Automation runs.', 8000, null, 'warn');
+  snack('The test is taking long', 10000, onGitHub('automation.yml'), 'warn');
 }

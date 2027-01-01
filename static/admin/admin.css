@@ -372,7 +372,7 @@ table.list tr:last-child td{border-bottom:0}
 table.list th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.1px}
 table.list td.r,table.list th.r{text-align:right;font-variant-numeric:tabular-nums}
 table.list a{color:var(--text)}table.list a:hover{color:var(--accent)}
-/* History: too many columns for a phone; stack each row as a labelled card */
+/* Activity: too many columns for a phone; stack each row as a labelled card */
 @media (max-width:600px){
   table.list.runs tr:first-child{display:none}
   table.list.runs,table.list.runs tbody,table.list.runs tr{display:block}
@@ -825,16 +825,19 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
 [aria-expanded=true]>.chev{transform:rotate(180deg)}
 .set .sr.opens .chev{flex:none;width:24px;height:24px;color:var(--muted)}
 .srsub .sr{padding-left:30px}
+.srsub .srsub .sr{padding-left:46px}
 /* brand logo on each configured AI-provider row (smaller than the Add-provider picker tile) */
 .srsub .sr .gico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--raised)}
 .srsub .sr .gico .mi{width:22px;height:22px}
 .srsub .sr .gico.letter{color:var(--text2);font:500 15px/1 var(--head)}
 .set .sr .v.bad,.meta.bad{color:var(--danger)}
 .set .sr .v.warn{color:var(--warn)}.set .sr .v.ok{color:var(--accent)}
-/* a form or table that opens inside a settings card (Automation: Staged release, History), lined up with the sub-rows */
+/* a form or table that opens inside a settings card (Automation: Activity, Advanced), lined up with the sub-rows */
 .srsub .srbox{padding:6px 14px 16px 30px}
+.srbox .dtxt{font-size:14px;line-height:20px;color:var(--muted);margin:0 0 12px}.srbox .dtxt:last-child{margin-bottom:0}.srbox table+.dtxt{margin-top:12px}.srbox .dtxt a{color:var(--accent)}.srbox .dtxt+.mf.fl{margin-top:20px}
 .set .sr .v.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.list.runs .meta{color:var(--muted);font-size:13px}table.list.runs .meta.bad{color:var(--danger)}
+table.list.runs .meta{color:var(--muted);font-size:13px}table.list.runs .meta.bad{color:var(--danger)}table.list.runs .meta.warn{color:var(--warn)}
+table.list.runs td:first-child{white-space:nowrap}
 .srsub .srbox .fbtn{margin-top:12px}
 /* ... and a box in a dialog, which looks like a field: what is in it is 16px from its edges, like the text and icons of fields */
 .fold{margin:8px 0 20px;border:1px solid var(--muted);border-radius:var(--r);background:var(--surface);overflow:hidden}

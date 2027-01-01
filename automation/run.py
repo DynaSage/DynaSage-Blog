@@ -2442,6 +2442,9 @@ def main():
             for feed, items in feeds_items:
                 if i < len(items):
                     queue.append((feed, items[i]))
+        for key in cfg.get("skip_stories") or []:   # taken out by hand (admin, Activity: Up next), for good
+            state["processed"].setdefault(key, {"day": today, "skipped": "by hand"}).pop("again", None)
+            state.get("screen", {}).pop(key, None)
         if budget > 0 and on:  # after the feeds' own: of two stories with the same score the newer one goes first
             cache = state.setdefault("screen", {})
             for k in [k for k, v in cache.items() if story_ends(v, cfg, now)]:

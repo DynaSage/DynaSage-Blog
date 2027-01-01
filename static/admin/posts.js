@@ -410,7 +410,7 @@ async function editView(f) {
       ${settings.searchDescriptionEnabled !== false ? sec('desc', 'Search Description', '', mfHTML('pdesc', '', vals.desc, { textarea: true, rows: 3, max: 150 })) : ''}
       ${sec('robots', 'Custom Robots Tags', vals.robots === 'noindex' ? 'noindex' : 'Default', `${radioHTML('pr', 'default', 'Default', vals.robots === 'default')}${radioHTML('pr', 'noindex', 'noindex (keep it off search engines)', vals.robots === 'noindex')}`)}
       ${sec('opt', 'Options', '', `<div class="grp" style="margin-top:4px">Reader comments</div>${radioHTML('pc', 'allow', 'Allow', vals.comments === 'allow')}${radioHTML('pc', 'noshow', 'Do not allow, show existing', vals.comments === 'noshow')}${radioHTML('pc', 'hide', 'Do not allow, hide existing', vals.comments === 'hide')}
-        <div class="mrow" style="margin-top:12px"><span><span class="lbl">Hide from blog</span><div class="sub">Staged release: keep it off the blog without deleting it</div></span>${swHTML('phid', vals.hidden)}</div>
+        <div class="mrow" style="margin-top:12px"><span><span class="lbl">Hide from blog</span><div class="sub">Keep it off the blog without deleting it</div></span>${swHTML('phid', vals.hidden)}</div>
         ${fm.automation ? '<div class="hint" style="color:var(--muted);font-size:13px">Created by automation.</div>' : ''}`)}`;
     wireFields($('#ps'));
     $$('.psec .ph', $('#ps')).forEach(h => h.onclick = () => { const id = h.parentNode.dataset.s; collect(); st.open[id] = !st.open[id]; drawPS(); });

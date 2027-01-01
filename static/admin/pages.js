@@ -1,4 +1,4 @@
-/* Stats, Comments, Earnings, Theme, Reading List, Automation (+ staged release). */
+/* Stats, Comments, Earnings, Theme, Reading List, Automation. */
 'use strict';
 
 /* ====================================================================== Stats (GoatCounter numbers, fetched hourly by the deploy) */
@@ -208,115 +208,201 @@ async function readingView() {
   $$('[data-rm]').forEach(b => b.onclick = async () => { list.splice(+b.dataset.rm, 1); await saveSettings({ readingList: list }, 'Reading list: unfollow'); readingView(); });
 }
 
-/* ====================================================================== Automation (the one addition to Blogger) + staged release */
-let rulesOpen = false; /* the folds stay open across a save (the view redraws) */
-const autoFold = { feeds: false, runs: false, release: false, jump: false, social: false, nets: false }; /* jump: the apps menu asked for Staged release */
+/* ====================================================================== Automation (the one addition to Blogger) */
+/* Lists that are open stay open when the view is drawn again after a save. jump: the apps menu asked for "Change many posts at once" */
+const autoFold = { jump: false };
+let autoTurn = 0; /* counts the drawings: one that is no longer wanted (a newer change, another view) is dropped */
+const autoRow = (attr, k, v, link) => `<div class="sr" ${attr}><div class="txt"><div class="k${link ? ' lnk' : ''}">${esc(k)}</div>${v ? `<div class="v">${esc(v)}</div>` : ''}</div></div>`;
+/* a row that opens the list under it. tone: ok, warn or bad */
+const foldRow = (id, k, v, inner, tone) => `<div class="sr opens" data-fold="${id}" role="button" tabindex="0" aria-expanded="${!!autoFold[id]}"><div class="txt"><div class="k">${esc(k)}</div><div class="v${tone ? ' ' + tone : ''}">${esc(v)}</div></div>${ic('expand_more', 'chev')}</div>
+      <div class="srsub"${autoFold[id] ? '' : ' hidden'}>${inner}</div>`;
+/* the start of a long text, whole words only */
+const firstWords = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s.,:;]+$/, '') + '…' : s);
+const isMap = x => !!x && typeof x === 'object' && !Array.isArray(x), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* What is saved: the settings as they are on GitHub (now) with only what was changed here (was: as loaded, mine: as they
+   are here), so a page that was open for hours does not bring old settings back. Lists are joined item by item, feeds by address. */
+function mergeConf(was, mine, now) {
+  if (same(was, mine)) return now;
+  if (same(was, now)) return mine;
+  if (isMap(mine) && isMap(now)) {
+    const old = isMap(was) ? was : {}, out = {};
+    for (const k of new Set([...Object.keys(now), ...Object.keys(mine)])) {
+      const v = !(k in mine) ? (k in old ? undefined : now[k]) : !(k in now) ? (k in old && same(old[k], mine[k]) ? undefined : mine[k]) : mergeConf(old[k], mine[k], now[k]);
+      if (v !== undefined) out[k] = v;
+    }
+    return out;
+  }
+  if (!Array.isArray(mine) || !Array.isArray(now)) return mine;
+  const list = Array.isArray(was) ? was : [], id = x => (isMap(x) ? x.url : x), had = new Map(list.map(x => [id(x), x])), have = new Set(mine.map(id));
+  /* a feed whose address was changed here is still the same feed */
+  const ids = mine.map((x, i) => (isMap(x) && mine.length === list.length && !had.has(x.url) && !have.has(list[i].url) ? list[i].url : id(x)));
+  const at = new Map(ids.map((k, i) => [k, mine[i]])), there = new Set(now.map(id));
+  return now.filter(x => !had.has(id(x)) || at.has(id(x))).map(x => (at.has(id(x)) ? mergeConf(had.get(id(x)), at.get(id(x)), x) : x))
+    .concat(mine.filter((x, i) => !there.has(ids[i]) && !(had.has(ids[i]) && same(had.get(ids[i]), x))));
+}
 /* The Picture storage row: what goes to Blogger, and how the last test went (automation/blogger.py) */
 function bloggerLine(c, ai) {
   const mode = c.blogger_pictures || 'own', t = ai.test && ai.test.blogger;
   if (mode === 'off') return 'Blogger is off: our own pictures are kept in the media repo, others are linked from where they live';
   const what = mode === 'all' ? 'Every lead picture goes to Blogger' : 'Our own pictures go to Blogger, others are linked from where they live';
   if (ai.secrets && !['BLOGGER_EMAIL', 'BLOGGER_BLOG', 'GMAIL_USER', 'GMAIL_APP_PASSWORD'].every(n => ai.secrets.has(n))) return 'Blogger is not set up yet: our own pictures are kept in the media repo';
-  return what + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers below)');
+  return what + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers under AI providers)');
+}
+/* Activity → Blog posts: how it goes today, what is wrong first. lost: runs that stopped before they could write their record */
+function autoHealth(c, log, state, lost) {
+  const now = istISO(new Date()), today = now.slice(0, 10), min = t => { const [h, m] = t.split(':'); return h * 60 + +m; }, at = min(now.slice(11, 16));
+  const last = log[0] || {}, mb = last.deployed_mb != null ? last.deployed_mb : last.size_mb;
+  if (last.result === 'halted') return { k: 'bad', t: 'Paused: the site is near its storage limit' + (mb != null ? ` (${Math.round(mb)} MB)` : '') };
+  const n = Object.values(state.processed || {}).filter(v => v.file && v.day === today).length, cap = +c.daily_cap || 0, gone = (state.slots || {})[today] || [];
+  const times = (c.post_times || []).map(t => t.padStart(5, '0')).sort(), due = times.filter(t => min(t) <= at && at - min(t) <= 150).pop(), next = times.find(t => min(t) > at);
+  const bits = [times.length ? `${n} of ${Math.max(n, Math.min(cap, times.length))} posted today` : `${n} posted today`];
+  if (!c.enabled) return { k: '', t: ['Switched off', ...bits].join(' · ') };
+  if (times.length) bits.push(n < cap && due && !gone.includes(due) ? 'the next one is due now' : n < cap && next ? 'next one at ' + next : 'next one tomorrow at ' + times[0]);
+  if (!log.length) return { k: '', t: ['No runs yet', ...bits.slice(1)].join(' · ') };
+  const post = log.find(r => r.created > 0), hours = post ? (Date.now() - new Date(post.started)) / 36e5 : null, fails = log.slice(0, 5).filter(r => r.result === 'failed' || r.result === 'stalled').length;
+  const wrong = [lost && 'A run stopped with an error', fails && `${fails} of the last 5 runs had a problem`, hours > 26 && (hours > 47 ? `No post for ${Math.round(hours / 24)} days` : 'No post since yesterday')].filter(Boolean);
+  return { k: fails >= 3 || hours > 48 || (!post && log.length >= 3) ? 'bad' : wrong.length ? 'warn' : 'ok', t: wrong.concat(bits).join(' · ') };
+}
+/* ... and its list: what each run did, in words (an entry of automation/runs.json) */
+function runRow(r, idx, state, pName) {
+  const big = s => s[0].toUpperCase() + s.slice(1), notes = String(r.note || '').split('; ').filter(Boolean), look = /^looked for stories only: (\d+) new, (\d+)/.exec(notes[0] || '');
+  const none = look ? `Quiet check: ${look[1]} new stories, ${look[2]} good enough to keep` : 'Nothing posted' + (r.result === 'disabled' ? ': new posts were switched off' : r.result === 'halted' ? ': the site is near its storage limit'
+    : r.result === 'stalled' ? ': no AI provider was available' : /^nothing good enough/.test(notes[0] || '') ? ': no story was good enough' : /^daily cap/.test(notes[0] || '') ? ': that day already had its most posts' : '');
+  if (look || /^(nothing good enough|daily cap)/.test(notes[0] || '')) notes.shift();
+  const posts = (r.files || []).map(f => { const x = idx.find(i => i.f === f); return x ? `<div><a ${x.s === 'published' ? `href="${esc(SITE + x.u)}" target="_blank" rel="noopener"` : `href="#edit/${encodeURIComponent(f)}"`}>${esc(x.t)}</a></div>`
+    : `<div>${esc((Object.values(state.processed || {}).find(v => v.file === f) || {}).title || f.split('/').pop())}</div>`; }).join('');
+  const how = Object.keys(r.pillars || {}).map(pName).concat(Object.keys(r.ai || {}).map(k => (AI[k] || [k])[0])).join(' · ');
+  const bad = (r.errors || []).slice(0, 3).map(big), more = notes.map(big).concat((r.skipped_feeds || []).map(x => 'Feed not read: ' + x));
+  return `<tr><td data-label="When"><div>${esc(dayTime(r.started))}${r.slot ? '' : '<div class="meta">started by hand</div>'}</div></td><td data-label="Post"><div>${posts || esc(none)}${how ? `<div class="meta">${esc(how)}</div>` : ''}</div></td>
+      <td data-label="Notes"${bad.length || more.length ? '' : ' class="empty"'}><div>${bad.map(x => `<div class="meta ${r.created ? 'warn' : 'bad'}">${esc(x)}</div>`).join('')}${more.map(x => `<div class="meta">${esc(x)}</div>`).join('')}</div></td></tr>`;
+}
+/* Activity → Up next: the stories waiting (automation/state.json "screen": address → [kind, score, day, subject, story]), in the order
+   run.py would take them if nothing better came in: the kind of post furthest behind its share (pillar_order), then its best story (rank) */
+const GIT = 'https://github.com/search'; /* stands for "Apps from GitHub" where a feed's address is kept (automation/finds.py) */
+function upNext(c, state) {
+  const day = n => istISO(new Date(Date.now() - n * 864e5)).slice(0, 10), done = state.processed || {}, on = Object.entries(c.pillars || {}).filter(x => +x[1].share > 0);
+  const from = new Map((c.feeds || []).filter(f => f.enabled).map(f => [f.url, f.name])), skip = new Set(c.skip_stories || []); if ((c.github || {}).on !== false) from.set(GIT, 'GitHub');
+  const never = (c.never_patterns || []).flatMap(p => { try { return [new RegExp(p, 'i')]; } catch (e) { return []; } }), age = s => (s.feed === GIT ? 60 : +c.max_age_days || 7);
+  const left = Object.entries(state.screen || {}).reverse().filter(([k, [, score, found, , s]]) => s && from.has(s.feed) && !done[k] && !skip.has(k) && score >= (+c.min_score || 6) && found >= day(age(s))
+    && !(s.published && Date.parse(s.published) < Date.now() - age(s) * 864e5) && ![s.title, ...(s.categories || [])].some(t => never.some(r => r.test(t))))
+    .map(([k, [kind, score, found, , s]]) => ({ k, kind, score, found, title: s.title, from: from.get(s.feed), git: s.feed === GIT, sort: s.kind, rank: score + (s.stores ? .5 : 0) }));
+  const made = Object.values(done).filter(v => v.file && v.pillar), hist = made.map(v => v.pillar), rested = new Set(Object.values(done).filter(v => v.kind && v.day >= day(14)).map(v => v.kind));
+  const sum = on.reduce((n, x) => n + +x[1].share, 0), most = Math.max(1, Math.min(+c.daily_cap || 5, (c.post_times || []).length || 99)), out = [];
+  let n = Object.values(done).filter(v => v.file && v.day === day(0)).length, had = made.filter(v => v.day === day(0)).map(v => v.pillar);
+  while (left.length) {
+    const h = hist.slice(-20), first = [], last = [], times = (a, k) => a.filter(x => x === k).length;
+    for (const [k, v] of on) if (v.max_per_day != null && times(had, k) >= +v.max_per_day) { if (v.fill) last.push(k); } else first.push([v.share / sum * (h.length + 1) - times(h, k), k]);
+    const kind = n < most && first.sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? 1 : -1)).map(x => x[1]).concat(last).find(k => left.some(s => s.kind === k));
+    if (!kind) { if (!n) break; n = 0; had = []; continue; } /* the next day */
+    const worth = s => s.rank - (s.sort && rested.has(s.sort) ? 2 : 0), best = left.filter(s => s.kind === kind).reduce((a, b) => (worth(b) > worth(a) ? b : a));
+    left.splice(left.indexOf(best), 1); out.push(best); hist.push(kind); had.push(kind); n++; if (best.sort) rested.add(best.sort);
+  }
+  return out;
+}
+const NEXT_SHOWN = 12;
+function nextRows(list, pName) {
+  const found = d => { const t = dayTime(d + 'T12:00:00+05:30').split(', ')[0]; return 'found ' + (/day$/.test(t) ? t.toLowerCase() : 'on ' + t); };
+  const row = s => `<div class="sr" data-story="${esc(s.k)}"><div class="txt"><div class="k">${esc(firstWords(s.title, 110))}</div><div class="v">${esc([pName(s.kind), `score ${s.score} of 10`, s.from, found(s.found)].join(' · '))}</div></div><button class="ib" data-skip title="Skip this story" aria-label="Skip this story">${ic('close')}</button></div>`;
+  const rest = list.length - NEXT_SHOWN;
+  return !list.length ? '<div class="srbox"><p class="dtxt">New stories are looked for at every posting time.</p></div>'
+    : `<div class="srbox"><p class="dtxt">The order can change: better stories may come in, and each one is checked again before it is written. A story you skip is never posted.</p></div>${list.slice(0, NEXT_SHOWN).map(row).join('')}`
+      + (rest > 0 ? (autoFold.allnext ? '' : autoRow('data-allnext', `Show ${rest} more`, '', true)) + `<div${autoFold.allnext ? '' : ' hidden'}>${list.slice(NEXT_SHOWN).map(row).join('')}</div>` : '');
 }
 async function automationView() {
-  loading();
+  const again = !!$('#autoPage') && view.name === 'automation', turn = ++autoTurn;
+  if (!again) loading(); /* drawn again after a save: the page stays as it is until the new one is ready */
   const [conf, runsF, ai, runs, idx, soc] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
-    gh(`${R()}/actions/workflows/automation.yml/runs?per_page=10`).catch(() => ({ workflow_runs: [] })), loadIndex(), getFile('automation/social.json').then(f => (f ? JSON.parse(f.text) : {})).catch(() => ({}))]);
-  const c = conf ? JSON.parse(conf.text) : { feeds: [] };
+    gh(`${R()}/actions/workflows/automation.yml/runs?status=failure&per_page=5`).catch(() => ({ workflow_runs: [] })), loadIndex(), getFile('automation/social.json').then(f => (f ? JSON.parse(f.text) : {})).catch(() => ({}))]);
+  if (turn !== autoTurn || view.name !== 'automation') return;
+  const c = conf ? JSON.parse(conf.text) : { feeds: [] }, state = ai.state;
   /* the kinds of post (config "pillars"): apps, ai, tools, alerts */
   const P = c.pillars && Object.keys(c.pillars).length ? c.pillars : null, PK = P ? Object.keys(P) : [];
   const pName = k => ({ apps: 'Open-source apps', ai: 'AI tools', tools: 'Tips and other tools', alerts: 'Security alerts' })[k] || k;
   /* apps straight from GitHub (config "github", automation/finds.py) */
   const G = Object.assign({ on: true, min_stars: 200, min_age_days: 60, platforms: ['android', 'windows', 'browser'], topics: [] }, c.github || {}), GP = { android: 'Android', windows: 'Windows', browser: 'browsers' };
-  const log = runsF ? JSON.parse(runsF.text) : [];
-  const queue = idx.filter(x => x.a && x.s === 'draft');
-  const health = (() => {
-    if (!log.length) return { k: '', t: 'No runs yet' };
-    if (log[0].result === 'halted') { const mb = log[0].deployed_mb != null ? log[0].deployed_mb : log[0].size_mb;
-      return { k: 'bad',
-        t: 'Posting paused: the site is near its storage limit' + (mb != null ? ` (${Math.round(mb)} MB)` : '') }; }
-    const lastPost = log.find(r => r.created > 0);
-    const since = lastPost ? Math.round((Date.now() - new Date(lastPost.started)) / 36e5) : null;
-    const fails = log.slice(0, 5).filter(r => r.result === 'failed' || r.result === 'stalled').length;
-    const parts = [lastPost ? `Last post ${since < 1 ? 'under an hour' : since + 'h'} ago` : 'No posts yet'];
-    if (fails) parts.push(`${fails} of the last 5 runs had a problem`);
-    const bad = fails >= 3 || (lastPost && since > 48) || (!lastPost && log.length >= 3);
-    const warn = !bad && (fails >= 1 || (lastPost && since > 26));
-    return { k: bad ? 'bad' : warn ? 'warn' : 'ok', t: parts.join(' · ') };
-  })();
-  shell(`<div class="pg">
+  const log = runsF ? JSON.parse(runsF.text) : [], num = n => Number(n).toLocaleString('en-US'), start = t => firstWords(String(t || ''), 90);
+  const queue = idx.filter(x => x.a && x.s === 'draft'), waiting = P ? upNext(c, state) : [];
+  /* failed on GitHub within a day, but not in our own record: stopped halfway */
+  const lost = (runs.workflow_runs || []).filter(w => Date.now() - Date.parse(w.created_at) < 864e5 && !log.some(r => Date.parse(r.started) >= Date.parse(w.created_at) && Date.parse(r.started) <= Date.parse(w.updated_at)));
+  const health = autoHealth(c, log, state, lost.length), first = waiting[0], on = c.feeds.filter(f => f.enabled).length, times = [...(c.post_times || [])].sort(), feedsOn = `${on} feed${on === 1 ? '' : 's'}`;
+  const row = (a, k, v) => autoRow(`data-a="${a}"`, k, v), promptRow = row('prompt', 'Prompt for writing', start(c.prompt || c.rewrite_prompt));
+  const actions = `https://github.com/${cfg.owner}/${cfg.repo}/actions/workflows/automation.yml`, blogger = ai.test && ai.test.blogger, noStore = (c.blogger_pictures || 'own') !== 'off' && blogger && !blogger.ok;
+  const y = scrollY, focus = again && document.activeElement ? document.activeElement.id : '';
+  shell(`<div class="pg" id="autoPage">
     <h1>Automation</h1>
-    <div class="set in"><section class="scard"><h3>Blog posts</h3>
-      <div class="sr" data-a="enabled"><div class="txt"><div class="k">Automation</div><div class="v">${P && G.on ? 'Reads the feeds below and GitHub' : 'Reads the feeds below'} on a schedule and writes posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
-      <div class="sr" data-a="mode"><div class="txt"><div class="k">New posts</div><div class="v">${c.mode === 'publish' ? 'Publish automatically' : 'Save as drafts for review'}</div></div></div>
-      <div class="sr" data-a="cap"><div class="txt"><div class="k">Posts per day (maximum)</div><div class="v">${esc(c.daily_cap)}</div></div></div>
-      <div class="sr opens" data-fold="feeds" role="button" tabindex="0" aria-expanded="${autoFold.feeds}"><div class="txt"><div class="k">Feeds</div><div class="v">${c.feeds.filter(f => f.enabled).length} on · ${c.feeds.filter(f => !f.enabled).length} off</div></div>${ic('expand_more', 'chev')}</div>
-      <div class="srsub"${autoFold.feeds ? '' : ' hidden'}>
-      ${c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="sr" data-fedit="${i}"><div class="txt"><div class="k">${esc(f.name)}</div><div class="v url" title="${esc(f.url)}">${esc(f.url.replace(/^https?:\/\/(www\.)?/, ''))}</div><div class="v">${esc([P ? ((f.pillars || []).length ? 'For ' + f.pillars.map(pName).join(', ') : 'For every kind of post') : '', (f.labels || []).length ? 'Labels: ' + f.labels.join(', ') : ''].filter(Boolean).join(' · '))}</div>${f.reuse_allowed ? '' : '<div class="v warn">No republishing: short summaries with a link only</div>'}</div>${swHTML('feed-' + i, !!f.enabled)}<button class="ib" data-fdel="${i}" title="Remove">${ic('close')}</button></div>`).join('')}
-      <div class="sr" id="fadd"><div class="txt"><div class="k lnk">Add feed</div></div></div>
-      </div>
-      ${P ? `<div id="rulesCard"><div class="sr opens" data-rules-fold role="button" tabindex="0" aria-expanded="${rulesOpen}"><div class="txt"><div class="k">Content rules</div><div class="v">Posting times, content mix, prompts, story score, lead picture, open-source apps and the never-post list</div></div>${ic('expand_more', 'chev')}</div>
-      <div class="srsub"${rulesOpen ? '' : ' hidden'}>
-      <div class="sr" data-a="times"><div class="txt"><div class="k">Posting times (IST)</div><div class="v">${esc((c.post_times || []).join(' · ') || 'Every 3 hours')}</div></div></div>
-      <div class="sr" data-a="looks"><div class="txt"><div class="k">Quiet check (IST)</div><div class="v">${(c.look_times || []).length ? esc(c.look_times.join(' · ')) + ': reads and scores new stories, posts nothing' : 'Off'}</div></div></div>
-      <div class="sr" data-a="mix"><div class="txt"><div class="k">Content mix</div><div class="v">${esc(PK.map(k => `${pName(k)} ${P[k].share || 0}%${P[k].max_per_day ? `, at most ${P[k].max_per_day} a day` : ''}`).join(' · '))}</div></div></div>
-      <div class="sr" data-a="pillar"><div class="txt"><div class="k">What each kind of post covers</div><div class="v">${esc(PK.map(k => `${pName(k)} (${P[k].label || k})`).join(' · '))}: topics, image tag and how each is written</div></div></div>
-      <div class="sr" data-a="screen"><div class="txt"><div class="k">Story picker prompt</div><div class="v">${esc(String(c.screen_prompt || '').slice(0, 90))}…</div></div></div>
-      <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
-      <div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
-      <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">${c.own_pictures !== false ? 'Our own first: real screens of the app on a phone or laptop it runs on, or the moment the story is about, on a phone. A photo only if that does not work out' : `A photo of at least ${esc(c.image_min_width || 1600)} px, no watermark, checked by Gemini. Our own picture if none is good enough`} · ${c.picture_mark !== false ? 'with our round mark' : 'without our round mark'}</div></div></div>
-      <div class="sr" data-a="search"><div class="txt"><div class="k">Picture search</div><div class="v">${ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? esc(`Brave Search key added · at most ${c.search_daily_max || 25} searches a day`) : 'No Brave Search key: only the feeds and official websites are searched'}</div></div></div>
-      <div class="sr" data-a="store"><div class="txt"><div class="k">Picture storage</div><div class="v">${esc(bloggerLine(c, ai))}</div></div></div>
-      <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source apps</div><div class="v">${esc(G.on ? `Found on GitHub: ${Number(G.min_stars).toLocaleString()} to ${Number(c.max_stars || 10000).toLocaleString()} stars, for ${G.platforms.map(p => GP[p] || p).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `GitHub is not searched, only apps the feeds write about, up to ${Number(c.max_stars || 10000).toLocaleString()} stars`)}${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger one${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. Each is checked first and never posted twice</div></div></div>
-      <div class="sr" data-a="never"><div class="txt"><div class="k">Never post</div><div class="v">${esc((c.never_patterns || []).length)} patterns: abuse tools, piracy, downloaders, crypto…</div></div></div>
-      </div></div>` : `<div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>`}
-      ${aiCard(c, ai)}
-      <div class="sr" data-a="config"><div class="txt"><div class="k">All automation settings</div><div class="v">automation/config.json</div></div></div>
-      <div class="sr" data-a="run"><div class="txt"><div class="k lnk">${P ? 'Post one now' : 'Run now'}</div>${P ? '<div class="v">Picks the best story waiting and posts it now, whatever the posting times</div>' : ''}</div></div>
+    <div class="set in"><section class="scard" id="activity"><h3>Activity</h3>
+      ${foldRow('runs', 'Blog posts', health.t, `<div class="srbox"><table class="list runs"><tr><th>When</th><th>Post</th><th>Notes</th></tr>
+      ${log.slice(0, 15).map(r => runRow(r, idx, state, pName)).join('') || '<tr><td colspan="3" style="color:var(--muted)">No runs yet</td></tr>'}</table>
+      <p class="dtxt">${lost.length ? `Stopped with an error: ${lost.map(w => `<a href="${esc(w.html_url)}" target="_blank" rel="noopener">${esc(dayTime(w.created_at))}</a>`).join(' · ')}<br>` : ''}<a href="${actions}" target="_blank" rel="noopener">Every run on GitHub</a></p></div>`, health.k)}
+      ${P ? foldRow('next', 'Up next', first ? `${first.git ? first.title.split(': ')[0] : first.title}${waiting.length > 1 ? ` · ${waiting.length - 1} more waiting` : ''}` : 'No story is waiting', nextRows(waiting, pName)) : ''}
+      ${socialHistory(soc)}
     </section></div>
-    ${queue.length || c.mode !== 'publish' ? `<hr class="sep">
-    <div class="pghead sub"><h3>Review queue <span>(${queue.length})</span></h3>
+    ${queue.length || c.mode !== 'publish' ? `<div class="pghead sub"><h3>Review queue <span>(${queue.length})</span></h3>
       ${queue.length ? `<button class="mbtn" id="qAll">Select all</button><button class="mbtn" id="qApprove">Approve selected</button><button class="mbtn" id="qReject" style="color:var(--danger)">Reject selected</button>` : ''}</div>
     ${queue.slice(0, 100).map(x => `<div class="crow" style="align-items:center"><label class="radio pick"><input type="checkbox" class="qsel" data-f="${esc(x.f)}"></label><div class="cb2"><div class="who"><a href="#edit/${encodeURIComponent(x.f)}">${esc(x.t)}</a></div><div class="meta">${esc(shortDate(x.d))} · ${esc((x.l || []).join(', '))}</div></div>
-      <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}` : ''}
-    <div class="set in">
+      <div class="cacts"><button class="ib" data-q="publish" data-f="${esc(x.f)}" title="Approve and publish">${ic('send')}</button><button class="ib" data-q="purge" data-f="${esc(x.f)}" title="Reject">${ic('delete_forever')}</button></div></div>`).join('') || '<p style="color:var(--muted)">Nothing waiting for review.</p>'}<hr class="sep">` : ''}
+    <div class="set in"><section class="scard" id="blogposts"><h3>Blog posts</h3>
+      <div class="sr" data-a="enabled"><div class="txt"><div class="k">Write new posts</div><div class="v">Reads the sources below on a schedule and writes posts with AI</div></div>${swHTML('a-enabled', !!c.enabled)}</div>
+      ${row('mode', 'When a post is ready', c.mode === 'publish' ? 'Publish right away' : 'Save as a draft for review')}
+      ${foldRow('times', 'Schedule', `${times.join(' · ') || 'Every 3 hours'} · at most ${c.daily_cap} a day`, row('times', 'Posting times (IST)', times.join(' · ') || 'Every 3 hours') + row('cap', 'Most posts a day', c.daily_cap)
+        + (P ? row('looks', 'Quiet check (IST)', (c.look_times || []).length ? c.look_times.join(' · ') + ': reads and scores new stories, posts nothing' : 'Off') : ''))}
+      ${foldRow('sources', 'Sources', P && G.on ? `GitHub and ${feedsOn}` : feedsOn, (P ? row('tools', 'Apps from GitHub', (G.on ? `${num(G.min_stars)} to ${num(c.max_stars || 10000)} stars, for ${G.platforms.map(p => GP[p] || p).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `Off: only apps the feeds write about, up to ${num(c.max_stars || 10000)} stars`)
+        + ((c.tool_allowlist || []).length ? `, plus ${c.tool_allowlist.length} allowed bigger one${c.tool_allowlist.length > 1 ? 's' : ''}` : '') + '. Each is checked first and never posted twice') : '')
+        + foldRow('feeds', 'Feeds', `${on} on · ${c.feeds.length - on} off`, c.feeds.map((f, i) => [f, i]).sort((a, b) => !!b[0].enabled - !!a[0].enabled || a[1] - b[1]).map(([f, i]) => `<div class="sr" data-fedit="${i}"><div class="txt"><div class="k">${esc(f.name)}</div><div class="v url" title="${esc(f.url)}">${esc(f.url.replace(/^https?:\/\/(www\.)?/, ''))}</div><div class="v">${esc([P ? ((f.pillars || []).length ? 'For ' + f.pillars.map(pName).join(', ') : 'For every kind of post') : '', (f.labels || []).length ? 'Labels: ' + f.labels.join(', ') : '', f.reuse_allowed ? '' : 'Short summaries with a link only'].filter(Boolean).join(' · '))}</div></div>${swHTML('feed-' + i, !!f.enabled)}</div>`).join('')
+          + autoRow('id="fadd"', 'Add feed', '', true)))}
+      ${foldRow('topics', 'Topics and writing', P ? 'Content mix, kinds of post, prompts, story score and the never-post list' : 'Prompt and the never-post list', (P ? row('mix', 'Content mix', PK.map(k => `${pName(k)} ${P[k].share || 0}%${P[k].max_per_day ? `, at most ${P[k].max_per_day} a day` : ''}`).join(' · '))
+        + row('pillar', 'Kinds of post', PK.map(k => `${pName(k)} (${P[k].label || k})`).join(' · ') + ': topics, image tag and how each is written')
+        + row('score', 'Lowest story score', `${c.min_score || 6} of 10: how likely people are to save or share it. Stories below are not used`)
+        + row('screen', 'Prompt for choosing stories', start(c.screen_prompt)) : '') + promptRow
+        + row('never', 'Never post', `${(c.never_patterns || []).length} patterns: abuse tools, piracy, downloaders, crypto…`))}
+      ${P ? foldRow('pictures', 'Pictures', noStore ? 'Picture storage: the last test failed' : 'Lead picture, picture search and picture storage', row('image', 'Lead picture', (c.own_pictures !== false ? 'Our own first: real screens of the app on a phone or laptop it runs on, or the moment the story is about, on a phone. A photo only if that does not work out' : `A photo of at least ${c.image_min_width || 1600} px, no watermark, checked by Gemini. Our own picture if none is good enough`) + ' · ' + (c.picture_mark !== false ? 'with our round mark' : 'without our round mark'))
+        + row('search', 'Picture search', ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? `Brave Search key added · at most ${c.search_daily_max || 25} searches a day` : 'No Brave Search key: only the feeds and official websites are searched')
+        + row('store', 'Picture storage', bloggerLine(c, ai)), noStore ? 'warn' : '') : ''}
+      ${aiCard(c, ai)}
+      ${autoRow('data-a="run"', P ? 'Post one now' : 'Run now', P ? 'Picks the best story waiting and posts it now, whatever the posting times' : '', true)}
+    </section>
     ${socialCard(c, ai, soc)}
-    <section class="scard" id="release"><h3>Staged release</h3>
-      <div class="sr opens" data-fold="release" role="button" tabindex="0" aria-expanded="${autoFold.release}"><div class="txt"><div class="k">Publish, no-index or hide many posts at once</div><div class="v">A GitHub Action edits the files and makes one commit. Hidden posts are not built; they can be published again any time.</div></div>${ic('expand_more', 'chev')}</div>
-      <div class="srsub"${autoFold.release ? '' : ' hidden'}><div class="srbox">
-      ${ctlHTML('raction', 'Action', '<select id="raction"><option value="published">Publish (indexed)</option><option value="noindex">Publish with no-index</option><option value="hidden">Hide</option></select>')}
+    <section class="scard" id="release"><h3>Advanced</h3>
+      ${foldRow('release', 'Change many posts at once', 'Publish them, hide them or keep them out of Google', `<div class="srbox">
+      <p class="dtxt">Hidden posts stay here in the admin and can be published again any time.</p>
+      ${ctlHTML('raction', 'What to do', '<select id="raction"><option value="published">Publish</option><option value="noindex">Publish, but keep out of Google</option><option value="hidden">Hide</option></select>')}
       ${ctlHTML('rfrom', 'Posts dated from (optional)', '<input type="datetime-local" id="rfrom">')}
       ${ctlHTML('rto', 'Posts dated until (optional)', '<input type="datetime-local" id="rto">')}
       ${mfHTML('rlabel', 'Only posts with this label (optional)', '')}${mfHTML('rlist', 'Only addresses listed in a repository file (optional)', '', { ph: 'automation/release-list.txt' })}
-      ${mfHTML('rlimit', 'Maximum number of posts (newest first, 0 = no limit)', '0', { type: 'number' })}
-      <div class="mrow"><span class="lbl">Dry run (only report what would change)</span>${swHTML('rdry', true)}</div>
-      <button class="fbtn" id="rgo">${ic('rocket_launch')}Run</button></div></div>
-    </section>
-    <section class="scard"><h3>History</h3>
-      <div class="sr opens" data-fold="runs" role="button" tabindex="0" aria-expanded="${autoFold.runs}"><div class="txt"><div class="k">Automation runs</div><div class="v ${health.k}">${esc(health.t)}</div></div>${ic('expand_more', 'chev')}</div>
-      <div class="srsub"${autoFold.runs ? '' : ' hidden'}><div class="srbox">
-    <table class="list runs"><tr><th>Started</th><th>Result</th><th>Posts</th><th>Errors</th></tr>
-      ${log.slice(0, 15).map(r => { const errs = esc((r.errors || []).slice(0, 3).join('; ')); return `<tr><td data-label="Started">${esc(new Date(r.started).toLocaleString())}</td><td data-label="Result"><div>${esc(r.result)}${r.slot && r.slot !== 'legacy' ? ` <span style="color:var(--muted)">(${esc(r.slot)})</span>` : ''}${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}${(r.skipped_feeds || []).length ? `<div class="meta">${esc('Feed not read: ' + r.skipped_feeds.join('; '))}</div>` : ''}</div></td><td data-label="Posts">${r.created}${r.ai ? ` <span style="color:var(--muted)">(${esc(Object.entries(r.ai).map(([k, n]) => `${(AI[k] || [k])[0]} ${n}`).join(', '))})</span>` : ''}${r.pillars ? `<div class="meta">${esc(Object.keys(r.pillars).map(pName).join(', '))}</div>` : ''}</td><td data-label="Errors"${errs ? '' : ' class="empty"'}>${errs}</td></tr>`; }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No runs yet</td></tr>'}</table>
-    <p style="font-size:13px">${(runs.workflow_runs || []).slice(0, 5).map(r => `<a href="${r.html_url}" target="_blank">${esc(new Date(r.created_at).toLocaleString())}: ${esc(r.conclusion || r.status)}</a>`).join(' · ')}</p>
-      </div></div>
-      ${socialHistory(soc)}
+      ${mfHTML('rlimit', 'At most this many posts (0 = all)', '0', { type: 'number', hint: 'The newest ones first.' })}
+      <div class="mrow"><span class="lbl">Only show what would change</span>${swHTML('rdry', true)}</div>
+      <button class="fbtn" id="rgo">${ic('rocket_launch')}Start</button></div>`)}
+      ${row('config', 'Settings file', 'automation/config.json')}
     </section></div>
-    </div>`);
+    </div>`, { still: again });
+  if (again) { scrollTo(0, y); const f = focus && document.getElementById(focus); if (f) f.focus({ preventScroll: true }); }
   wireFields($('#main'));
-  const saveConf = async (msg) => { try { await commit([{ path: 'automation/config.json', text: JSON.stringify(c, null, 2) + '\n' }], 'Automation: ' + msg); snack('Saved'); automationView(); return true; } catch (e) { snack('Could not save: ' + e.message); return false; } };
+  /* was: the settings as this page knows them, with what the cards filled in just now. One save after the other */
+  let was = JSON.parse(JSON.stringify(c)), saves = 0, line = Promise.resolve();
+  const saveConf = (msg, o = {}) => { autoTurn++; saves++; return (line = line.then(async () => {
+    const mine = JSON.parse(JSON.stringify(c)); let ok = true;
+    try {
+      await commit(async sha => { const f = await getFile('automation/config.json', sha); return [{ path: 'automation/config.json', text: JSON.stringify(mergeConf(was, mine, f ? JSON.parse(f.text) : {}), null, 2) + '\n' }]; }, 'Automation: ' + msg);
+      was = mine; snack(o.said || 'Saved', o.undo ? 8000 : 4000, o.undo ? { label: 'Undo', fn: o.undo } : null, 'done');
+    } catch (e) { ok = false; snack('Could not save: ' + e.message); }
+    if (!--saves && ok && view.name === 'automation') automationView();
+    return ok;
+  })); };
   aiWire(c, ai, saveConf);
   socialWire(c, ai, soc, saveConf);
   $$('[data-fold]').forEach(h => aiFold(h, h.nextElementSibling, o => { autoFold[h.dataset.fold] = o; }));
   if (autoFold.jump) { autoFold.jump = false; $('#release').scrollIntoView({ block: 'start' }); }
-  if ($('[data-rules-fold]')) aiFold($('[data-rules-fold]'), $('#rulesCard .srsub'), o => { rulesOpen = o; });
+  $$('[data-story]').forEach(r => r.onclick = e => { const k = r.dataset.story; if (!e.target.closest('[data-skip]')) return window.open(k, '_blank', 'noopener');
+    c.skip_stories = (c.skip_stories || []).filter(x => x !== k).concat(k).slice(-200); slide(r, false);
+    saveConf('skip a story', { said: 'Skipped', undo: () => { c.skip_stories = c.skip_stories.filter(x => x !== k); saveConf('put a story back'); } }); });
+  if ($('[data-allnext]')) $('[data-allnext]').onclick = e => { const r = e.currentTarget; autoFold.allnext = true; slide(r.nextElementSibling, true); r.remove(); };
   $('#a-enabled').onchange = e => { c.enabled = e.target.checked; saveConf(c.enabled ? 'turn on' : 'turn off'); };
   $$('[data-a]').forEach(r => r.onclick = async e => {
     if (e.target.closest('.sw')) return;
     const a = r.dataset.a;
     if (a === 'enabled') { $('#a-enabled').checked = !$('#a-enabled').checked; $('#a-enabled').onchange({ target: $('#a-enabled') }); }
-    if (a === 'mode') { const v = await choiceDialog('New posts', [['review', 'Save as drafts for review'], ['publish', 'Publish automatically']], c.mode || 'review'); if (v) { c.mode = v; saveConf('mode ' + v); } }
-    if (a === 'cap') { const v = await textDialog('Posts per day (maximum)', String(c.daily_cap), { type: 'number' }); if (v != null && parseInt(v, 10) >= 0) { c.daily_cap = parseInt(v, 10); saveConf('daily cap ' + v); } }
+    if (a === 'mode') { const v = await choiceDialog('When a post is ready', [['publish', 'Publish right away'], ['review', 'Save as a draft for review']], c.mode || 'review'); if (v) { c.mode = v; saveConf('mode ' + v); } }
+    if (a === 'cap') { const v = await textDialog('Most posts a day', String(c.daily_cap), { type: 'number' }); if (v != null && parseInt(v, 10) >= 0) { c.daily_cap = parseInt(v, 10); saveConf('daily cap ' + v); } }
     const timesOk = x => (x.split(',').map(t => t.trim()).filter(Boolean).every(t => /^([01]?\d|2[0-3]):[0-5]\d$/.test(t)) ? '' : 'Use 24-hour times like 08:00, 15:30'),
       timesOf = v => [...new Set(v.split(',').map(t => t.trim()).filter(Boolean).map(t => t.padStart(5, '0')))].sort();
     if (a === 'looks') { const v = await textDialog('Quiet check (IST)', (c.look_times || []).join(', '), { ph: '22:00', intro: 'At these times (24-hour, separated by commas) the automation only reads the feeds and remembers the good stories. Nothing is posted. Some feeds let a story go after 10 hours, so without an evening check many are never seen. Leave empty to turn it off.', validate: timesOk });
@@ -335,13 +421,13 @@ async function automationView() {
           out._max = Object.fromEntries(PK.map(k => [k, Math.max(0, parseInt($('#mm-' + k, sc).value, 10) || 0)])); out._fill = !!P.apps && $('#mx-fill', sc).checked;
           return true; } }], onOpen: wireFields });
       if (ok) { PK.forEach(k => { P[k].share = out[k]; if (out._max[k]) P[k].max_per_day = out._max[k]; else delete P[k].max_per_day; }); if (P.apps) P.apps.fill = out._fill; saveConf('content mix ' + PK.map(k => k + ' ' + out[k]).join(' ')); } }
-    if (a === 'pillar') { const k = await choiceDialog('What each kind of post covers', PK.map(x => [x, pName(x)]), PK[0]); if (!k) return;
+    if (a === 'pillar') { const k = await choiceDialog('Kinds of post', PK.map(x => [x, pName(x)]), PK[0]); if (!k) return;
       const q = P[k]; let out = null;
       const ok = await dialog({ title: pName(k), wide: true, body: mfHTML('pl-label', 'Tag on the image', q.label || '', { max: 20 })
         + (k === 'alerts' ? mfHTML('pl-breach', 'Tag for a data breach or security flaw', q.label_breach || '', { max: 20 }) : '')
         + (k === 'ai' ? mfHTML('pl-app', 'Tag for an open-source AI app', q.label_app || '', { max: 20 }) : '')
-        + mfHTML('pl-brief', 'What it covers (the story picker reads this)', q.brief || '', { textarea: true, rows: 5 })
-        + mfHTML('pl-ins', 'How to write it (added to the rewrite prompt)', q.instructions || '', { textarea: true, rows: 8 }),
+        + mfHTML('pl-brief', 'What it covers (read when stories are chosen)', q.brief || '', { textarea: true, rows: 5 })
+        + mfHTML('pl-ins', 'How to write it (added to the prompt for writing)', q.instructions || '', { textarea: true, rows: 8 }),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
           out = { label: $('#pl-label', sc).value.trim(), brief: $('#pl-brief', sc).value.trim(), instructions: $('#pl-ins', sc).value.trim() };
           if (k === 'alerts') out.label_breach = $('#pl-breach', sc).value.trim();
@@ -349,16 +435,16 @@ async function automationView() {
           if (!out.label || !out.brief) { snack('Fill in the tag and what it covers', 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
       if (ok) { Object.assign(q, out); saveConf('pillar ' + k); } }
-    if (a === 'screen') { const v = await textDialog('Story picker prompt', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('story picker prompt'); } }
-    if (a === 'score') { const v = await textDialog('Story score (minimum)', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
+    if (a === 'screen') { const v = await textDialog('Prompt for choosing stories', c.screen_prompt || '', { textarea: true, rows: 10, wide: true, intro: 'One AI call per posting time reads the new stories and scores the ones worth posting. What each kind of post covers, the posts already made and the stories are added after this text.' }); if (v != null) { c.screen_prompt = v; saveConf('prompt for choosing stories'); } }
+    if (a === 'score') { const v = await textDialog('Lowest story score', String(c.min_score || 6), { type: 'number', intro: 'From 1 to 10. Higher: fewer, better posts (a posting time can pass without one). Lower: more posts.', validate: x => /^([1-9]|10)$/.test(x.trim()) ? '' : 'Enter a number from 1 to 10' }); if (v != null) { c.min_score = parseInt(v, 10); saveConf('min score ' + v); } }
     if (a === 'image') { let out = null;
       const ok = await dialog({ title: 'Lead picture', body: '<p class="dtxt">Our own pictures show real screens of the app on a device it runs on (iPhone, Galaxy, MacBook or another laptop). For other stories they show the moment the story is about, such as a scam message, on a phone. The words on it are made-up examples without real names. Gemini looks at each one before it is used, and checks every photo for watermarks, credits and big text. The official icon is the last resort; without any good picture the story is skipped.</p>'
         + `<div class="mrow"><span><span class="lbl">Our own pictures first</span><div class="sub">A photo only if that does not work out. Off: the best photo first.</div></span>${swHTML('lp-own', c.own_pictures !== false)}</div>`
         + `<div class="mrow"><span><span class="lbl">Round mark on new pictures</span><div class="sub">White, at the bottom right. Not on older posts, social images or photos that are only linked.</div></span>${swHTML('lp-mark', c.picture_mark !== false)}</div>`
         + `<div class="mrow"><span><span class="lbl">App icon instead of its name</span><div class="sub">For an open-source app few people know: its icon stands on the phone or laptop on the social image, and the headline leaves its name out.</div></span>${swHTML('lp-icon', c.app_icon !== false)}</div>`
         + mfHTML('lp-w', 'Photos: minimum width (px)', String(c.image_min_width || 1600), { type: 'number' })
-        + mfHTML('lp-on', 'How exactly it shows the story (1 to 10)', String(c.image_min_on_topic || 8), { type: 'number' })
-        + mfHTML('lp-q', 'How good it looks as a header (1 to 10)', String(c.image_min_quality || 6), { type: 'number' })
+        + mfHTML('lp-on', 'Photos: how exactly they show the story (1 to 10)', String(c.image_min_on_topic || 8), { type: 'number' })
+        + mfHTML('lp-q', 'Photos: how good they look (1 to 10)', String(c.image_min_quality || 6), { type: 'number' })
         + mfHTML('lp-sc', 'Reuse a themed background after (days)', String(c.art_scene_rest_days ?? 90), { type: 'number', hint: 'Only for pictures with the official icon that have no drawn place behind them: the icon stands on a colour gradient, or on a matching background if the story plainly calls for one, such as stars for an AI model named Astra. 0 means always the gradient.' }),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
           out = { w: parseInt($('#lp-w', sc).value, 10), on: parseInt($('#lp-on', sc).value, 10), q: parseInt($('#lp-q', sc).value, 10), sc: parseInt($('#lp-sc', sc).value, 10), own: $('#lp-own', sc).checked, mark: $('#lp-mark', sc).checked, icon: $('#lp-icon', sc).checked };
@@ -394,7 +480,7 @@ async function automationView() {
       if (ok) { for (const [n, v] of out.v) if (!(await aiPutSecret(n, v))) return;
         if (out.mode !== mode) { c.blogger_pictures = out.mode; saveConf('picture storage'); } else if (out.v.length) { snack('Saved'); automationView(); } } }
     if (a === 'tools') { let out = null;
-      const ok = await dialog({ title: 'Open-source apps', wide: true, body: '<p class="dtxt">Every app is checked before it is written about: an open-source licence, updated in the last 90 days, a new version in the last year, something to install for our readers, and no sign of bought stars. An app that is in no official store also needs two finished versions and real downloads.</p>'
+      const ok = await dialog({ title: 'Apps from GitHub', wide: true, body: '<p class="dtxt">Every app is checked before it is written about: an open-source licence, updated in the last 90 days, a new version in the last year, something to install for our readers, and no sign of bought stars. An app that is in no official store also needs two finished versions and real downloads.</p>'
         + `<div class="mrow"><span class="lbl">Look for apps on GitHub</span>${swHTML('tl-on', !!G.on)}</div>`
         + `<div class="mfpair even">${mfHTML('tl-min', 'Stars, at least', String(G.min_stars), { type: 'number' })}${mfHTML('tl-stars', 'Stars, at most', String(c.max_stars || 10000), { type: 'number' })}</div>`
         + mfHTML('tl-age', 'Days an app must exist if no official store has it', String(G.min_age_days), { type: 'number' })
@@ -414,31 +500,30 @@ async function automationView() {
           return true; } }], onOpen: wireFields });
       if (ok) { c.max_stars = out.stars; c.tool_allowlist = out.allow; c.github = Object.assign({}, c.github, { on: out.on, min_stars: out.min, min_age_days: out.age, platforms: out.pf });
         if (out.topics.length) c.github.topics = out.topics; else delete c.github.topics;
-        saveConf('open-source apps'); } }
+        saveConf('apps from GitHub'); } }
     if (a === 'never') { const v = await textDialog('Never post', (c.never_patterns || []).join('\n'), { textarea: true, rows: 12, wide: true, mono: true, intro: 'A story whose headline matches any of these is never posted. For apps, AI tools and other tools, the finished article\'s own headline is checked too. One pattern per line, case does not matter; \\b marks a word edge.',
       validate: x => { for (const l of x.split('\n').map(y => y.trim()).filter(Boolean)) { try { new RegExp(l); } catch (err) { return 'Not a valid pattern: ' + l; } } return ''; } });
       if (v != null) { c.never_patterns = v.split('\n').map(y => y.trim()).filter(Boolean); saveConf('never-post list'); } }
-    if (a === 'prompt') { const k = 'prompt' in c ? 'prompt' : 'rewrite_prompt'; const v = await textDialog('Rewrite prompt', c[k] || '', { textarea: true, rows: 10, wide: true }); if (v != null) { c[k] = v; saveConf('rewrite prompt'); } }
-    if (a === 'config') { const v = await textDialog('automation/config.json', JSON.stringify(c, null, 2), { textarea: true, rows: 16, mono: true, wide: true, intro: 'The AI keys are GitHub secrets, never stored here.', validate: x => { try { JSON.parse(x); return ''; } catch (err) { return 'Invalid JSON: ' + err.message; } } });
-      if (v != null) { try { await commit([{ path: 'automation/config.json', text: v.replace(/\s*$/, '\n') }], 'Automation: settings'); snack('Saved'); automationView(); } catch (err) { snack('Could not save: ' + err.message); } } }
+    if (a === 'prompt') { const k = 'prompt' in c ? 'prompt' : 'rewrite_prompt'; const v = await textDialog('Prompt for writing', c[k] || '', { textarea: true, rows: 10, wide: true }); if (v != null) { c[k] = v; saveConf('prompt for writing'); } }
+    if (a === 'config') { const v = await textDialog('Settings file', JSON.stringify(c, null, 2), { textarea: true, rows: 16, mono: true, wide: true, intro: 'This is automation/config.json. The AI keys are GitHub secrets, never stored here.', validate: x => { try { return isMap(JSON.parse(x)) ? '' : 'Invalid JSON: it must start with { and end with }'; } catch (err) { return 'Invalid JSON: ' + err.message; } } });
+      if (v != null) { Object.keys(c).forEach(k => { delete c[k]; }); Object.assign(c, JSON.parse(v)); saveConf('settings file'); } }
     if (a === 'run') { try { await dispatch('automation.yml'); snack(P ? 'Started: one post in a few minutes, if a story is good enough' : 'Automation started', 5000); } catch (err) { snack(err.message, 8000, null, 'error'); } }
   });
   c.feeds.forEach((f, i) => { $('#feed-' + i).onchange = e => { f.enabled = e.target.checked; saveConf((f.enabled ? 'enable' : 'disable') + ' feed ' + f.name); }; });
-  $$('[data-fdel]').forEach(b => b.onclick = async e => { e.stopPropagation(); if (await confirmBox('Remove this feed?', 'Remove')) { c.feeds.splice(+b.dataset.fdel, 1); saveConf('remove feed'); } });
-  /* one dialog for adding and editing a feed: name, address, labels, republishing */
+  /* one dialog for adding and editing a feed: name, address, labels, republishing. null: cancelled, 'remove': take it out */
   const feedDialog = async f => {
     let v = null;
     const ok = await dialog({ title: f ? 'Edit feed' : 'Add feed',
-      body: mfHTML('fn', 'Name', f ? f.name : '') + mfHTML('fu', 'Feed URL', f ? f.url : '', { type: 'url', ph: 'https://example.com/feed' })
+      body: mfHTML('fn', 'Name', f ? f.name : '') + mfHTML('fu', 'Feed address', f ? f.url : '', { type: 'url', ph: 'https://example.com/feed' })
         + mfHTML('fl', 'Labels (separate by commas)', f ? (f.labels || []).join(', ') : '', { hint: 'Added to every post from this feed, along with the default labels.' })
         + `<div class="mrow"><span class="lbl">Source allows republishing</span>${swHTML('fr', f ? !!f.reuse_allowed : false)}</div>`
         + (P ? `<p class="dtxt">Kinds of post this feed is used for (none ticked: all of them)</p>` + PK.map(k => `<label class="radio"><input type="checkbox" class="fpil" value="${esc(k)}"${f && (f.pillars || []).includes(k) ? ' checked' : ''}><span>${esc(pName(k))}</span></label>`).join('') : ''),
-      actions: [{ label: 'Cancel', value: false }, { label: f ? 'Save' : 'Add', value: true, acc: true, check: sc => {
+      actions: [].concat(f ? [{ label: 'Remove', value: 'remove', left: true }] : [], [{ label: 'Cancel', value: false }, { label: f ? 'Save' : 'Add', value: true, acc: true, check: sc => {
         v = { name: $('#fn', sc).value.trim(), url: $('#fu', sc).value.trim(), labels: $('#fl', sc).value.split(',').map(s => s.trim()).filter(Boolean), reuse: $('#fr', sc).checked, pillars: $$('.fpil:checked', sc).map(i => i.value) };
-        if (!/^https?:\/\//.test(v.url)) { snack('Enter a feed URL'); return false; }
+        if (!/^https?:\/\//.test(v.url)) { snack('Enter the address of the feed'); return false; }
         if (c.feeds.some(x => x !== f && x.url === v.url)) { snack('That feed is already in the list'); return false; }
-        return true; } }], onOpen: wireFields });
-    return ok ? v : null;
+        return true; } }]), onOpen: wireFields });
+    return ok === 'remove' ? ok : ok ? v : null;
   };
   const noReuseNote = () => snack('This source does not allow republishing: posts will be short summaries with commentary and a link.', 6000);
   $('#fadd').onclick = async () => {
@@ -447,9 +532,9 @@ async function automationView() {
     if (!v.reuse) noReuseNote();
     saveConf('add feed ' + v.url);
   };
-  $$('[data-fedit]').forEach(b => b.onclick = async e => { if (e.target.closest('.sw, [data-fdel]')) return;
-    const f = c.feeds[+b.dataset.fedit];
-    const v = await feedDialog(f); if (!v) return;
+  $$('[data-fedit]').forEach(b => b.onclick = async e => { if (e.target.closest('.sw')) return;
+    const f = c.feeds[+b.dataset.fedit], v = await feedDialog(f); if (!v) return;
+    if (v === 'remove') { if (await confirmBox(`Remove the feed ${f.name}?`, 'Remove')) { c.feeds.splice(c.feeds.indexOf(f), 1); saveConf('remove feed ' + f.name); } return; }
     if (f.reuse_allowed && !v.reuse) noReuseNote();
     Object.assign(f, { name: v.name || new URL(v.url).hostname, url: v.url, reuse_allowed: v.reuse, labels: v.labels }, P ? { pillars: v.pillars } : {});
     saveConf('edit feed ' + f.name);
@@ -465,7 +550,7 @@ async function automationView() {
     const v = id => $(id).value.trim();
     try {
       await dispatch('release.yml', { action: v('#raction'), from: v('#rfrom') ? istISO(fromLocalInput(v('#rfrom'))) : '', to: v('#rto') ? istISO(fromLocalInput(v('#rto'))) : '', label: v('#rlabel'), list: v('#rlist'), limit: v('#rlimit') || '0', dry_run: String($('#rdry').checked) });
-      snack('Started. Results appear in the Actions run summary.', 6000);
+      snack('Started. What it changes is listed on GitHub', 10000, onGitHub('release.yml'), 'info');
     } catch (e) { snack('Could not start: ' + e.message); }
   };
 }
