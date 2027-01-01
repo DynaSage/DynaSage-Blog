@@ -457,7 +457,8 @@
         "caption": "long",
         "link": false,
         "image": true,
-        "channel": ""
+        "channel": "",
+        "carousel": true
       }
     },
     "app": "VOesLiSZ1YEUgvkkj0R5nbDqdQBFi6Vzu_jqhbYaoVy",
@@ -494,5 +495,8 @@
       "topic:local-ai",
       "topic:productivity"
     ]
-  }
+  },
+  "skip_stories": [
+    "https://github.com/YashwanthKamireddi/Skykeep"
+  ]
 }
