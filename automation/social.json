@@ -79,6 +79,38 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/anx-reader-adds-built-in-ai-to-your.html": {
+   "title": "Anx Reader Adds Built-In AI to Your Digital Book Library",
+   "url": "https://blog.dynasage.com/2027/01/anx-reader-adds-built-in-ai-to-your.html",
+   "at": "2027-01-01T10:01:15Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T10:07:33Z",
+    "id": "6b377ae81ce30ac4b7f42747",
+    "link": "https://www.threads.com/@thedynasage/post/DhpjQUpln-9"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T10:07:44Z",
+    "id": "6b377af257624d7ef7ab353b",
+    "link": "https://x.com/1400974825347174404/status/2138940240605704698"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-01T10:07:48Z",
+    "id": "6b377af47dc5efb27327057d",
+    "link": "https://facebook.com/103246805316934_1477822684523043"
+   },
+   "instagram": {
+    "status": "sending",
+    "tries": 1,
+    "at": "2027-01-01T10:07:53Z",
+    "id": "6b377af97dc5efb273270602"
+   }
+  },
   "content/posts/2027/01/altersend-send-any-large-file-between.html": {
    "title": "AlterSend: Send any large file between devices without cloud",
    "url": "https://blog.dynasage.com/2027/01/altersend-send-any-large-file-between.html",
