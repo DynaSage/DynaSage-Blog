@@ -4882,38 +4882,240 @@
    "title": "PlainApp: 🔥 PlainApp is an open-source app that lets you securely manage your phone from a web browser. Access files, media, contacts, SMS, calls, and more through a simple, easy-to-use interface on y",
    "pillar": "apps",
    "kind": "device manager"
+  },
+  "https://github.com/nhost/nhost": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/firebase/flutterfire": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/xanderfrangos/twinkle-tray": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/simplezhli/flutter_deer": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/Openpanel-dev/openpanel": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/GeorgeXie2333/usque-app": {
+   "day": "2027-01-01",
+   "skipped": "github: asks people to switch their protection off"
+  },
+  "https://github.com/physicsdolphin/nv-uefi-unlocker": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/henrypp/simplewall": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/jedisct1/dsvpn": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/mylxsw/aidea": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/ARahim3/DigUp": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/OutlineFoundation/outline-apps": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/go-flutter-desktop/go-flutter": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/Elaine-Lynn/GenTV": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/KatrielMoses/MailAccess": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/donutbrowser/donutbrowser": {
+   "day": "2027-01-01",
+   "skipped": "github: one finished version so far, and in no official store",
+   "again": "2027-01-31"
+  },
+  "https://github.com/nimbra-mail/desktop": {
+   "day": "2027-01-01",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-19"
+  },
+  "https://github.com/crest-browser/Crest": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/bernaferrari/FigmaToCode": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/Nwflower/Reims-Go": {
+   "day": "2027-01-01",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-27"
+  },
+  "https://www.androidpolice.com/for-smart-home-tinkerers-tuyas-otto-is-a-talking-robot-you-build/": {
+   "day": "2027-01-01",
+   "skipped": "promo: \\bsponsored\\b"
+  },
+  "https://www.gizbot.com/gaming/move-over-gta-6-here-are-7-games-coming-this-year-130825.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/news/variety/can-ai-predict-when-you-will-die-the-promise-and-risks-of-mortality-prediction/article71879112.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/yang991178/fluent-reader": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/InukaAsith/TwinDesk": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/tutao/tutanota": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/IridiumIO/CompactGUI": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/aistra0528/Hail": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/bleachbit/bleachbit": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/WinMerge/winmerge": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/openstyles/stylus": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/standardnotes/app": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/BornToBeRoot/NETworkManager": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Regncreative/PulseDiagnostics": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/deckerst/aves": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/ClearURLs/Addon": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/fzyzcjy/flutter_rust_bridge": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/rusty4444/ares": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Chevey339/kelivo": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/anonaddy/anonaddy": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/denislupookov/altersend": {
+   "day": "2027-01-01",
+   "file": "content/posts/2027/01/altersend-send-any-large-file-between.html",
+   "ai": "gemini",
+   "title": "AlterSend: Send files directly between devices over the internet - no cloud storage, no size limits.",
+   "pillar": "apps",
+   "kind": "file sharing"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-01",
-   "n": 7,
+   "n": 8,
    "until": 1798711645,
-   "last": 1798781551.633349
+   "last": 1798786921.8848574
   },
   "gemini#2": {
    "day": "2027-01-01",
-   "n": 6,
+   "n": 8,
    "until": 1798528019,
-   "last": 1798781535.1055837
+   "last": 1798786929.3416796
   },
   "gemini#3": {
    "day": "2027-01-01",
-   "n": 6,
+   "n": 8,
    "until": 1798684586,
-   "last": 1798781538.7906394
+   "last": 1798786932.653247
   },
   "gemini#4": {
    "day": "2027-01-01",
-   "n": 6,
+   "n": 7,
    "until": 1798711631,
-   "last": 1798781544.9611058
+   "last": 1798786914.5756466
   },
   "gemini#5": {
    "day": "2027-01-01",
-   "n": 6,
+   "n": 7,
    "until": 1798598183,
-   "last": 1798781547.932468
+   "last": 1798786918.550065
   }
  },
  "screen": {
@@ -5264,6 +5466,40 @@
     "kind": "image upscaler",
     "stores": 1
    }
+  ],
+  "https://www.thehindubusinessline.com/money-and-banking/rbi-ramps-up-cybersecurity-measures-to-shield-indian-banks/article71879269.ece": [
+   "alerts",
+   8,
+   "2027-01-01",
+   "Reserve Bank of India",
+   {
+    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
+    "title": "RBI ramps up cybersecurity measures to shield Indian banks",
+    "image": "https://bl-i.thgim.com/public/incoming/2jwu74/article71875426.ece/alternates/LANDSCAPE_1200/2024-07-22T075628Z_2104611538_RC2609AMT7ZJ_RTRMADP_3_INDIA-BUDGET-INFLATION.JPG",
+    "published": "2027-01-01T11:59:31+05:30",
+    "categories": [
+     "Money & Banking"
+    ]
+   }
+  ],
+  "https://github.com/Anxcye/anx-reader": [
+   "ai",
+   8,
+   "2027-01-01",
+   "Anx Reader",
+   {
+    "feed": "https://github.com/search",
+    "title": "Anx Reader: Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "dart",
+     "ebook reader",
+     "flutter"
+    ],
+    "kind": "ebook reader",
+    "stores": 2
+   }
   ]
  },
  "slots": {
@@ -5292,7 +5528,8 @@
   "2027-01-01": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
@@ -5303,9 +5540,14 @@
   "HeliBorg/HeliBoard",
   "Kaos599/Maglev",
   "amicalhq/amical",
-  "plainhub/plain-app"
+  "plainhub/plain-app",
+  "denislupookov/altersend"
  ],
  "finds": {
-  "turn": 6
+  "turn": 9
+ },
+ "drawn": {
+  "day": "2027-01-01",
+  "n": 3
  }
 }
