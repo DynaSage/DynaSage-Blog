@@ -1,5 +1,18 @@
 [
  {
+  "started": "2027-01-01T16:31:23.930572+00:00",
+  "result": "ok",
+  "created": 0,
+  "files": [],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "22:00",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "note": "looked for stories only: 66 new, 2 good enough to keep; GitHub: 40 projects read, 19 can be recommended",
+  "finished": "2027-01-01T16:31:54.620065+00:00"
+ },
+ {
   "started": "2027-01-01T10:01:15.843493+00:00",
   "result": "ok",
   "created": 1,

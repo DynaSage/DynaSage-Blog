@@ -5297,26 +5297,400 @@
    "title": "Anx Reader: Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused.",
    "pillar": "ai",
    "kind": "ebook reader"
+  },
+  "https://github.com/evolus/pencil": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/ech678/Nyxuri": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/beercss/beercss": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/InioX/matugen": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/Myzel394/Alibi": {
+   "day": "2027-01-01",
+   "skipped": "github: its page says too little",
+   "again": "2027-01-31"
+  },
+  "https://github.com/cerebroapp/cerebro": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/jiuyang5354/bilibili-margin": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/koeqaife/hyprland-material-you": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/memexgarden/memex": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/programmersd21/wallr": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/OhMyGuus/I-Still-Dont-Care-About-Cookies": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/grapedjuice/aeri-mobile": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/rayytor/desktop_gifs": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/metawka/expressive-profile": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/luisbocanegra/kde-material-you-colors": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/weolar/miniblink49": {
+   "day": "2027-01-01",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-01-31"
+  },
+  "https://github.com/mi-g-alex/Telegram-Monet": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/prem-k-r/MaterialYouNewTab": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/soupslurpr/Transcribro": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/xushengfeng/eSearch": {
+   "day": "2027-01-01",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/kaajjo/LibreSudoku": {
+   "day": "2027-01-01",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://www.thehindubusinessline.com/money-and-banking/bank-of-maharashtra-fraud-cops-find-chinese-link-woman-accused-converted-crypto-into-cash/article71879831.ece": {
+   "day": "2027-01-01",
+   "skipped": "never: \\bcrypto(currency)?\\b"
+  },
+  "https://www.xda-developers.com/free-open-source-apps-install-on-new-windows-pc-before-anything-else/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-found-free-open-source-launchers-id-recommend-to-niagara-fans/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/even-if-nvidia-brings-back-the-3070-ti-dont-buy-it/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/neuromancer-3-body-problem-apple-netflix-sci-fi-january/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2027/01/01/android-developer-verification-global-2027/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/2642617/how-i-turned-a-dusty-old-radio-into-a-personal-24-7-music-station.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/news/national/parliamentary-committee-asks-govt-to-consider-new-law-for-womens-online-safety/article71880369.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/indias-own-mobile-brand-will-come-in-2027-vaishnaw/article71880890.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/best-wireless-chargers-for-android-and-iphone-5-options-id-consider-buying-for-faster-hassle-free-charging-101798646631476.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.malwarebytes.com/blog/how-to/2027/01/the-30-minute-new-year-security-reset": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-swapped-all-my-productivity-apps-for-a-single-claude-duet-chat-and-i-can-see-the-appeal/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/award-winning-netflix-movies-to-watch-this-weekend-january-1/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/whole-house-surge-protector-furnace/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2027/01/01/ladybird-browser-alpha-windows-download/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3316656/who-will-control-your-pc-in-2027-microsoft-ai-or-you.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/companies/from-ai-to-aircraft-adani-charts-growth-path-mahindra-calls-for-bold-bets-in-2027/article71880243.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/this-little-known-warning-kept-me-from-ruining-my-wet-pixel/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/this-free-open-source-app-tells-me-what-device-manager-never-could/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/gemini-live-camera-fix-broken-things/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3311829/i-made-my-own-steamos-laptop-now-i-know-why-valve-hasnt.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/s-chand-to-expand-google-gemini-notebook-powered-books-from-50-to-2000/article71879654.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/7-apps-changed-how-i-used-galaxy-phone-2026/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/the-raspberry-pi-500-is-the-closest-thing-to-a-modern-commodore-64/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/home-network-speed-test/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2027/01/01/nsa-cryptography-warning-dsa-p256-ed25519/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3317495/my-best-ai-trick-making-two-ais-check-each-others-work.html": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/india-to-get-own-mobile-brand-in-2027-vaishnaw/article71879764.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-set-android-background-process-limit-to-zero-for-a-week-notifications-15-seconds-slower/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/5-google-maps-features-i-wish-id-set-up-sooner/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-put-linux-on-an-old-laptop-that-cant-run-windows-11-and-its-faster-than-the-day-i-bought-it/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.ghacks.net/2027/01/01/thick-as-thieves-open-source-github/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/govt-notifies-simplified-regulatory-framework-to-enhance-ease-of-doing-business-in-tv-radio-broadcasting-sector/article71879814.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/major-features-in-one-ui-9-that-transformed-my-galaxy-watch-experience/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-tested-4-weird-phone-photography-tricks-that-actually-work/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-regret-buying-an-ultrawide-monitor/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/enough-is-enough-its-time-for-the-htpc-to-come-back/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/how-to-use-your-samsung-phone-as-a-wi-fi-extender-without-using-mobile-data/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/build-an-emi-lounge-stock-up-on-second-hand-phones-aimra/article71879873.ece": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/linux-mint-27-is-ubuntu-2604-without-the-snaps-and-its-better-for-it/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-finally-have-iphone-mirroring-on-windows-without-apples-help/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/google-pixel-11-series-gets-a-price-hike-making-waiting-a-costly-mistake/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/ces-2027-will-have-a-flying-robot-pet-walking-robots-and-no-sony/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/tired-of-not-being-able-to-tell-what-my-usb-c-cables-can-actually-do/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/microsoft-365-family-onedrive-storage-cut-6tb-to-2tb/": {
+   "day": "2027-01-01",
+   "skipped": "off-topic"
+  },
+  "https://github.com/RetroMusicPlayer/RetroMusicPlayer": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/dessant/buster": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/wasi-master/wmkeyboard": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Yigder/Prism": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/stratumauth/app": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/DIYgod/RSSHub-Radar": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/rajendra7169/blazify": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/iorate/ublacklist": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/obsidianmd/obsidian-clipper": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/mockoon/mockoon": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/setube/stackprism": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/cyb3rko/flashdim": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/hushenghao/AndroidEasterEggs": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/mullvad/mullvadvpn-app": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/Anthonyy232/Paperize": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/konabe-studio/konode": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/electron/fiddle": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
+  },
+  "https://github.com/salarcode/SmartProxy": {
+   "day": "2027-01-01",
+   "skipped": "off-topic",
+   "again": "2027-03-02"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-01",
-   "n": 9,
+   "n": 10,
    "until": 1798711645,
-   "last": 1798797743.1472654
+   "last": 1798821112.6141522
   },
   "gemini#2": {
    "day": "2027-01-01",
-   "n": 9,
+   "n": 10,
    "until": 1798528019,
-   "last": 1798797746.505631
+   "last": 1798821113.366148
   },
   "gemini#3": {
    "day": "2027-01-01",
-   "n": 9,
+   "n": 10,
    "until": 1798684586,
-   "last": 1798797749.3321307
+   "last": 1798821113.9751003
   },
   "gemini#4": {
    "day": "2027-01-01",
@@ -5855,6 +6229,52 @@
     "kind": "icloud client",
     "stores": 1
    }
+  ],
+  "https://www.ghacks.net/2027/01/01/second-seat-windows-11-two-users-one-pc/": [
+   "apps",
+   9,
+   "2027-01-01",
+   "Second Seat",
+   {
+    "feed": "https://www.ghacks.net/feed/",
+    "title": "Second Seat Turns One Windows 11 PC Into Two Gaming Seats Sharing One Graphics Card",
+    "image": "https://www.ghacks.net/wp-content/uploads/2027/01/second-seat-windows-11-two-users-one-pc.webp",
+    "published": "2027-01-01T11:41:11+00:00",
+    "categories": [
+     "Windows 11"
+    ],
+    "kind": "hardware sharing tool"
+   }
+  ],
+  "https://github.com/daryan044/tessera-linux": [
+   "apps",
+   9,
+   "2027-01-01",
+   "Tessera",
+   {
+    "feed": "https://github.com/search",
+    "title": "Tessera: Run Linux desktop apps on Android as native-looking apps: Debian and Flathub, GPU acceleration, a desktop mode, PRoot or chroot, Material You theming.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "android app",
+     "chroot",
+     "debian",
+     "jetpack compose",
+     "linux",
+     "linux apps",
+     "linux on android",
+     "material you",
+     "proot",
+     "termux",
+     "tessera",
+     "turnip",
+     "x11",
+     "zink"
+    ],
+    "kind": "virtual machine"
+   }
   ]
  },
  "slots": {
@@ -5885,7 +6305,8 @@
    "09:30",
    "11:00",
    "12:30",
-   "15:30"
+   "15:30",
+   "22:00"
   ]
  },
  "search": {
@@ -5901,7 +6322,7 @@
   "Anxcye/anx-reader"
  ],
  "finds": {
-  "turn": 12
+  "turn": 15
  },
  "drawn": {
   "day": "2027-01-01",
