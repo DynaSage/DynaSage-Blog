@@ -219,12 +219,6 @@ function bloggerLine(c, ai) {
   if (ai.secrets && !['BLOGGER_EMAIL', 'BLOGGER_BLOG', 'GMAIL_USER', 'GMAIL_APP_PASSWORD'].every(n => ai.secrets.has(n))) return 'Blogger is not set up yet: our own pictures are kept in the media repo';
   return what + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers below)');
 }
-/* The Drawn places row (automation/drawings.py) */
-function drawnLine(c, ai) {
-  const t = ai.test && ai.test.drawings;
-  if (ai.secrets && !ai.secrets.has('CLOUDFLARE_AI_KEY') && !['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_TOKEN'].every(n => ai.secrets.has(n))) return 'No Cloudflare key yet: our pictures stand in front of a pattern';
-  return 'An AI draws the place behind our pictures, such as a kitchen or a street, free on your Cloudflare account' + (t ? (t.ok ? ' · last test worked' : ' · last test failed: ' + t.message) : ' · not tested yet (press Test providers below)');
-}
 async function automationView() {
   loading();
   const [conf, runsF, ai, runs, idx, soc] = await Promise.all([getFile('automation/config.json'), getFile('automation/runs.json'), aiLoad(),
@@ -272,7 +266,6 @@ async function automationView() {
       <div class="sr" data-a="prompt"><div class="txt"><div class="k">Rewrite prompt</div><div class="v">${esc(String(c.prompt || c.rewrite_prompt || '').slice(0, 90))}…</div></div></div>
       <div class="sr" data-a="score"><div class="txt"><div class="k">Story score (minimum)</div><div class="v">${esc(c.min_score || 6)} of 10: the story picker's guess at how likely people are to save or share it</div></div></div>
       <div class="sr" data-a="image"><div class="txt"><div class="k">Lead picture</div><div class="v">${c.own_pictures !== false ? 'Our own first: real screens of the app on a phone or laptop it runs on, or the moment the story is about, on a phone. A photo only if that does not work out' : `A photo of at least ${esc(c.image_min_width || 1600)} px, no watermark, checked by Gemini. Our own picture if none is good enough`} · ${c.picture_mark !== false ? 'with our round mark' : 'without our round mark'}</div></div></div>
-      <div class="sr" data-a="drawn"><div class="txt"><div class="k">Drawn places</div><div class="v">${esc(drawnLine(c, ai))}</div></div></div>
       <div class="sr" data-a="search"><div class="txt"><div class="k">Picture search</div><div class="v">${ai.secrets && ai.secrets.has('BRAVE_API_KEY') ? esc(`Brave Search key added · at most ${c.search_daily_max || 25} searches a day`) : 'No Brave Search key: only the feeds and official websites are searched'}</div></div></div>
       <div class="sr" data-a="store"><div class="txt"><div class="k">Picture storage</div><div class="v">${esc(bloggerLine(c, ai))}</div></div></div>
       <div class="sr" data-a="tools"><div class="txt"><div class="k">Open-source apps</div><div class="v">${esc(G.on ? `Found on GitHub: ${Number(G.min_stars).toLocaleString()} to ${Number(c.max_stars || 10000).toLocaleString()} stars, for ${G.platforms.map(p => GP[p] || p).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `GitHub is not searched, only apps the feeds write about, up to ${Number(c.max_stars || 10000).toLocaleString()} stars`)}${(c.tool_allowlist || []).length ? esc(`, plus ${c.tool_allowlist.length} allowed bigger one${c.tool_allowlist.length > 1 ? 's' : ''}`) : ''}. Each is checked first and never posted twice</div></div></div>
@@ -374,21 +367,9 @@ async function automationView() {
           if (!(out.sc >= 0)) { snack('Background: enter a number of days, or 0', 4000, null, 'warn'); return false; }
           return true; } }], onOpen: wireFields });
       if (ok) { c.image_min_width = out.w; c.image_min_on_topic = out.on; c.image_min_quality = out.q; c.art_scene_rest_days = out.sc; c.own_pictures = out.own; c.picture_mark = out.mark; c.app_icon = out.icon; saveConf('lead picture rules'); } }
-    if (a === 'drawn') { let out = null; const has = n => !!(ai.secrets && ai.secrets.has(n));
-      const F = [['CLOUDFLARE_ACCOUNT_ID', 'dp-acc', 'Account ID', 'text'], ['CLOUDFLARE_AI_TOKEN', 'dp-key', 'API token', 'password']];
-      const ok = await dialog({ title: 'Drawn places', body: '<p class="dtxt">Behind the phones and computers in our pictures is a place that suits the story, out of focus: a kitchen in the evening, a market, a desk at a window. A model on your Cloudflare account draws it three times and the best one is used. The free plan covers about 100 drawings a day. We make at most 60, so it never costs anything. Without a key a pattern takes its place.</p>'
-        + '<p class="dtxt">Get the key at <a href="https://dash.cloudflare.com/?to=/:account/ai/workers-ai" target="_blank" rel="noopener">Cloudflare → Workers AI</a>: Use REST API → Create a Workers AI API Token. The account ID is on the same page. Both are saved as GitHub secrets.</p>'
-        + F.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved, leave empty to keep)' : ''), '', { type })).join(''),
-        actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
-          out = F.map(([n, id]) => [n, $('#' + id, sc).value.trim()]).filter(x => x[1]);
-          const g = Object.fromEntries(out);
-          if (g.CLOUDFLARE_ACCOUNT_ID && !/^[0-9a-f]{32}$/i.test(g.CLOUDFLARE_ACCOUNT_ID)) { snack('The account ID has 32 letters and numbers', 4000, null, 'warn'); return false; }
-          if (g.CLOUDFLARE_AI_TOKEN && !/^\S{30,}$/.test(g.CLOUDFLARE_AI_TOKEN)) { snack('Paste the whole API token, without spaces', 4000, null, 'warn'); return false; }
-          return true; } }], onOpen: wireFields });
-      if (ok && out.length) { for (const [n, v] of out) if (!(await aiPutSecret(n, v))) return; snack('Saved'); automationView(); } }
     if (a === 'search') { let out = null; const has = ai.secrets && ai.secrets.has('BRAVE_API_KEY');
-      const ok = await dialog({ title: 'Picture search', body: '<p class="dtxt">When the article, the other feeds and the official website have no clean picture, Brave Search looks for the same story elsewhere on the web. Make a free account at <a href="https://api-dashboard.search.brave.com/" target="_blank" rel="noopener">api-dashboard.search.brave.com</a> (about 1,000 searches a month free) and paste its key here. It is saved as a GitHub secret, never in the site.</p>'
-        + mfHTML('ps-key', has ? 'New key (leave empty to keep the current one)' : 'Brave Search API key', '', { type: 'password' })
+      const ok = await dialog({ title: 'Picture search', body: '<p class="dtxt">When the article, the other feeds and the official website have no clean picture, Brave Search looks for the same story elsewhere on the web. Make a free account at <a href="https://api-dashboard.search.brave.com/" target="_blank" rel="noopener">api-dashboard.search.brave.com</a> (about 1,000 searches a month free) and paste its key here. It is saved as a GitHub secret, never in the site.' + (has ? ' Leave the field empty to keep the saved key.' : '') + '</p>'
+        + mfHTML('ps-key', has ? 'Brave key (saved)' : 'Brave Search API key', '', { type: 'password' })
         + mfHTML('ps-max', 'Searches a day (maximum)', String(c.search_daily_max || 25), { type: 'number', hint: 'A post uses at most 2. 25 a day stays inside the free credit.' }),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
           out = { key: $('#ps-key', sc).value.trim(), max: parseInt($('#ps-max', sc).value, 10) };
@@ -398,10 +379,10 @@ async function automationView() {
       if (ok) { if (out.key && !(await aiPutSecret('BRAVE_API_KEY', out.key))) return; c.search_daily_max = out.max; saveConf(out.key ? 'picture search key' : 'picture search limit'); } }
     if (a === 'store') { let out = null; const has = n => !!(ai.secrets && ai.secrets.has(n)), mode = c.blogger_pictures || 'own';
       const F = [['BLOGGER_EMAIL', 'ps-to', 'Blogger posting address', 'text'], ['BLOGGER_BLOG', 'ps-blog', 'Public address of that blog', 'text'], ['GMAIL_USER', 'ps-from', 'Gmail address that sends', 'text'], ['GMAIL_APP_PASSWORD', 'ps-pass', 'Gmail app password', 'password']];
-      const ok = await dialog({ title: 'Picture storage', body: '<p class="dtxt">Pictures are emailed to a Blogger blog and linked from there at full size. If that fails, the post uses the media repo copy or the original link. All four details are saved as GitHub secrets.</p>'
+      const ok = await dialog({ title: 'Picture storage', body: '<p class="dtxt">Pictures are emailed to a Blogger blog and linked from there at full size. If that fails, the post uses the media repo copy or the original link. All four details are saved as GitHub secrets.' + (F.some(x => has(x[0])) ? ' Leave a saved field empty to keep it.' : '') + '</p>'
         + '<p class="dtxt">Posting address: Blogger → Settings → Email → Post using email, with “Publish email immediately”. App password: <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</p>'
         + radioHTML('ps-mode', 'own', 'Only pictures we make ourselves', mode === 'own') + radioHTML('ps-mode', 'all', 'Every lead picture, including other sites’ photos', mode === 'all') + radioHTML('ps-mode', 'off', 'Off', mode === 'off')
-        + F.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved, leave empty to keep)' : ''), '', { type })).join(''),
+        + F.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved)' : ''), '', { type })).join(''),
         actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
           out = { mode: $('[name="ps-mode"]:checked', sc).value, v: F.map(([n, id]) => [n, $('#' + id, sc).value.trim()]).filter(x => x[1]) };
           const g = Object.fromEntries(out.v), mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

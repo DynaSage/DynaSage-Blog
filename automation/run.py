@@ -1270,6 +1270,11 @@ def rested(names, key, art, seed):
     return max(names, key=lambda k: (last.index(k) if k in last else 99, zlib.crc32(b"%d" % seed + k.encode())))
 
 
+def draws(cfg):
+    """May a model draw the places behind our pictures? (admin -> Automation -> AI providers -> Cloudflare Workers AI)"""
+    return cfg.get("drawn_places", True) and drawings.ready()
+
+
 def drawn_place(cfg, state, item, place, light):
     """The place behind a picture of ours as the image model draws it (drawings.py), or None: no key, the day's share is
     used up, or nothing good came. Then a pattern stands there."""
@@ -1301,7 +1306,7 @@ def app_place(cfg, state, item, facts):
     """A place where people use this app, drawn for the background: kept with the story, asked for once."""
     if "_place" not in item:
         item["_place"] = None
-        if drawings.ready():
+        if draws(cfg):
             try:
                 place, light, short = providers.run(http, cfg, state, *drawings.place_question(
                     facts["name"], facts["about"] or facts["text"], recent_art()), day=datetime.now(IST).date().isoformat())[0]
@@ -1358,7 +1363,7 @@ def story_picture(cfg, state, item, no_photo=False):
         now = datetime.now(IST)
         idea["screen"]["day"] = "%s, %d %s" % (now.strftime("%A"), now.day, now.strftime("%B"))     # on the lock screen
         if "_place" not in item:
-            item["_place"] = drawn_place(cfg, state, item, idea["place"], idea["light"]) if drawings.ready() else None
+            item["_place"] = drawn_place(cfg, state, item, idea["place"], idea["light"]) if draws(cfg) else None
             item["_where"] = {"place": idea["short"], "light": idea["light"]} if item["_place"] else {}
         which, left = story_art.device(item["title"], item.get("text", ""), art), story_art.layouts(idea)
         for n in range(2):      # a picture with something wrong gets one more chance, built another way
@@ -2327,7 +2332,7 @@ def main():
     if os.environ.get("TEST_PROVIDERS") == "true":
         save("providers.json", {"checked": now.isoformat(), "results": providers.check(http, cfg),
                                 "blogger": blogger.check(http) if cfg.get("blogger_pictures", "own") != "off" else None,
-                                "drawings": drawings.check(http)})
+                                "drawings": drawings.check(http) if cfg.get("drawn_places", True) else None})
         return
     force = os.environ.get("FORCE_RUN") == "true"
     slot = None if run_now or force else due_slot(cfg, now, state)

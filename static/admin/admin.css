@@ -743,6 +743,7 @@ details[open]>summary .rk-x .mi{transform:rotate(180deg)}
    which would be drawn over the label in some browsers. Icon buttons of a field (.tico) are 8px from its edges, so their icons are as far in (16px) as its text. */
 .mf,.mf.fl{margin:8px 0 20px}
 .mf.fl label{position:absolute;left:12px;top:0;height:20px;max-width:calc(100% - 24px);box-sizing:border-box;margin:0;padding:0 4px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:400;line-height:20px;letter-spacing:0;color:var(--muted);background:linear-gradient(var(--surface),var(--surface)) center 9.2px/0 4.8px no-repeat;pointer-events:none;transform:translateY(18px);transform-origin:0 0;transition:transform .2s var(--ease),color .2s var(--ease),background-size .2s var(--ease)}
+.mf.fl:where(:has(>.tico)) label{max-width:calc(100% - 68px)}.mf.fl:where(:has(>.tico>:nth-child(2))) label{max-width:calc(100% - 108px)}
 .mf.fl input,.mf.fl select{display:block;height:56px;box-sizing:border-box;padding:0 16px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
 .mf.fl select{padding-right:40px}
 .mf.fl.content textarea{min-height:120px}

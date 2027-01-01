@@ -91,9 +91,9 @@ function socialWire(c, ai, d, saveConf) {
 const socHome = () => location.origin + '/admin/';
 async function socialApp(c, ai, saveConf, connecting) {
   const s = socConf(c), has = !!(ai.secrets && ai.secrets.has('BUFFER_APP_SECRET')); let v = null;
-  const ok = await dialog({ title: 'Buffer app', body: `<p class="dtxt">Make it once, in any one of your Buffer accounts: <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer → Settings → API</a> → App Clients → New Client. Choose <b>Private</b>, any name without the word Buffer, and allow account (read), posts (read, write) and assets (read, write). All your Buffer accounts can then connect to it.</p>`
+  const ok = await dialog({ title: 'Buffer app', body: `<p class="dtxt">Make it once, in any one of your Buffer accounts: <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer → Settings → API</a> → App Clients → New Client. Choose <b>Private</b>, any name without the word Buffer, and allow account (read), posts (read, write) and assets (read, write). All your Buffer accounts can then connect to it.${has ? ' Leave the client secret empty to keep the saved one.' : ''}</p>`
     + mfHTML('sa-uri', 'Redirect address: copy this into Buffer', socHome()) + mfHTML('sa-id', 'Client ID', s.app)
-    + mfHTML('sa-key', 'Client secret' + (has ? ' (saved, leave empty to keep)' : ''), '', { type: 'password' }),
+    + mfHTML('sa-key', 'Client secret' + (has ? ' (saved)' : ''), '', { type: 'password' }),
     actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
       v = { app: $('#sa-id', sc).value.trim(), key: $('#sa-key', sc).value.trim() };
       if (!/^[\w.-]{6,}$/.test(v.app)) { snack('Paste the client ID from Buffer', 4000, null, 'warn'); return false; }

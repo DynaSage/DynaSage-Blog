@@ -78,7 +78,29 @@ async function aiLoad() {
   const json = f => getFile(f).then(x => (x ? JSON.parse(x.text) : {})).catch(() => ({}));
   const [secrets, state, test, names] = await Promise.all([
     gh(`${R()}/actions/secrets?per_page=100`).then(j => new Map(j.secrets.map(s => [s.name, s.updated_at]))).catch(() => null), json('automation/state.json'), json('automation/providers.json'), aiLoadNames()]);
-  return { secrets, names, usage: state.usage || {}, test };
+  return { secrets, names, usage: state.usage || {}, drawn: state.drawn, test };
+}
+/* Cloudflare Workers AI has a job of its own: it writes nothing, it draws the places behind our pictures (automation/drawings.py,
+   "drawn_places" in config.json). Its account ID and token are two secrets, so its row is always there and it is not in "Add provider" */
+const DRAW = [['CLOUDFLARE_ACCOUNT_ID', 'dp-acc', 'Account ID', 'text'], ['CLOUDFLARE_AI_TOKEN', 'dp-key', 'API token', 'password']], DRAW_MAX = 60;
+const drawKey = d => !d.secrets || d.secrets.has(AI.cloudflare[1]) || DRAW.every(x => d.secrets.has(x[0]));
+function drawRow(c, d) {
+  const has = drawKey(d), on = has && c.drawn_places !== false, t = has && d.test && d.test.drawings, n = (d.drawn || {}).day === aiToday() ? d.drawn.n : 0;
+  const bits = ['Draws the places behind our pictures'].concat(!has ? 'no key yet: a pattern stands there' : !on ? 'off: a pattern stands there' : [`${n} of ${DRAW_MAX} drawings today`, ...(!t ? ['not tested yet'] : t.ok ? ['tested, works'] : [])]);
+  return `<div class="sr" data-ai-draw>${aiIco('cloudflare')}<div class="txt"><div class="k">${AI.cloudflare[0]}</div><div class="v">${esc(bits.join(' · '))}</div>${t && !t.ok ? `<div class="v bad">${esc(t.message)}</div>` : ''}</div>${swHTML('a-drawn', on)}</div>`;
+}
+async function drawDialog(d) {
+  const has = n => !!(d.secrets && d.secrets.has(n)); let out = [];
+  const ok = await dialog({ title: AI.cloudflare[0], body: '<p class="dtxt">It writes no articles. It draws what is behind the phones and computers in our pictures: a place that suits the story, out of focus, such as a kitchen in the evening, a market or a desk at a window. Each place is drawn three times and the best one is used. The free plan covers about 100 drawings a day. We make at most ' + DRAW_MAX + ', so it never costs anything. Without a key a pattern takes its place.</p>'
+    + '<p class="dtxt">Get the key at <a href="https://dash.cloudflare.com/?to=/:account/ai/workers-ai" target="_blank" rel="noopener">Cloudflare → Workers AI</a>: Use REST API → Create a Workers AI API Token. The account ID is on the same page. Both are saved as GitHub secrets.' + (DRAW.some(x => has(x[0])) ? ' Leave a saved field empty to keep it.' : '') + '</p>'
+    + DRAW.map(([n, id, label, type]) => mfHTML(id, label + (has(n) ? ' (saved)' : ''), '', { type })).join(''),
+    actions: [{ label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: sc => {
+      out = DRAW.map(([n, id]) => [n, $('#' + id, sc).value.trim()]).filter(x => x[1]);
+      const g = Object.fromEntries(out);
+      if (g.CLOUDFLARE_ACCOUNT_ID && !/^[0-9a-f]{32}$/i.test(g.CLOUDFLARE_ACCOUNT_ID)) { snack('The account ID has 32 letters and numbers', 4000, null, 'warn'); return false; }
+      if (g.CLOUDFLARE_AI_TOKEN && !/^\S{30,}$/.test(g.CLOUDFLARE_AI_TOKEN)) { snack('Paste the whole API token, without spaces', 4000, null, 'warn'); return false; }
+      return true; } }], onOpen: wireFields });
+  if (ok && out.length) { for (const [n, v] of out) if (!(await aiPutSecret(n, v))) return; snack('Saved'); automationView(); }
 }
 /* settings from before there were several providers */
 function aiMigrate(c) {
@@ -94,6 +116,7 @@ function aiMigrate(c) {
 const aiLimit = (id, s) => parseInt(s.limit, 10) || AI[id][3];
 /* the ones listed: with a key (or, when the token may not look, the ones that are set up) */
 const aiMine = (c, d) => Object.keys(AI).filter(id => (d.secrets ? aiSlots(id, d).length : c.providers[id]));
+const aiMore = mine => Object.keys(AI).filter(id => id !== 'cloudflare' && !mine.includes(id)); /* the ones that can be added */
 const aiNum = n => n.toLocaleString('en-US');
 function aiCard(c, d) {
   const P = aiMigrate(c), known = !!d.secrets, results = (d.test && d.test.results) || {}, mine = aiMine(c, d);
@@ -116,8 +139,9 @@ function aiCard(c, d) {
   return `<div id="aiCard"><div class="sr opens" data-ai-fold role="button" tabindex="0" aria-expanded="${aiOpen}"><div class="txt"><div class="k">AI providers</div><div class="v">${on.length ? `${keys} ${keys === 1 ? 'key' : 'keys'} from ${on.length} ${on.length === 1 ? 'provider' : 'providers'} · about ${aiNum(total)} requests a day` : mine.length ? 'All are off' : 'None yet'}</div></div>${ic('expand_more', 'chev')}</div>
     <div class="srsub"${aiOpen ? '' : ' hidden'}>
     ${mine.map(row).join('')}
-    ${mine.length < Object.keys(AI).length ? link('data-ai-add', 'Add provider') : ''}
-    ${link(`data-ai-test${mine.length ? '' : ' hidden'}`, 'Test providers', d.test && d.test.checked ? 'Last tested ' + new Date(d.test.checked).toLocaleString() : '')}
+    ${drawRow(c, d)}
+    ${aiMore(mine).length ? link('data-ai-add', 'Add provider') : ''}
+    ${link(`data-ai-test${mine.length || drawKey(d) ? '' : ' hidden'}`, 'Test providers', d.test && d.test.checked ? 'Last tested ' + new Date(d.test.checked).toLocaleString() : '')}
   </div></div>`;
 }
 function aiWire(c, d, saveConf) {
@@ -130,11 +154,17 @@ function aiWire(c, d, saveConf) {
     };
     r.onclick = e => { if (!e.target.closest('.sw')) aiDialog(id, c, d, saveConf); };
   });
+  const draw = $('#a-drawn');
+  draw.onchange = () => {
+    if (draw.checked && !drawKey(d)) { draw.checked = false; snack('Add a key first'); return drawDialog(d); }
+    c.drawn_places = draw.checked; saveConf((draw.checked ? 'turn on' : 'turn off') + ' drawn places');
+  };
+  $('[data-ai-draw]').onclick = e => { if (!e.target.closest('.sw')) drawDialog(d); };
   aiFold($('[data-ai-fold]'), $('#aiCard .srsub'), o => { aiOpen = o; });
   if ($('[data-ai-add]')) $('[data-ai-add]').onclick = async () => {
     const mine = aiMine(c, d);
     const id = await dialog({ title: 'Add provider',
-      body: Object.keys(AI).filter(x => !mine.includes(x)).map(x => `<div class="gpick" data-pick="${x}" role="button" tabindex="0">${aiIco(x)}<div><b>${esc(AI[x][0])}</b><span>${esc(AI[x][5])}</span></div></div>`).join(''),
+      body: aiMore(mine).map(x => `<div class="gpick" data-pick="${x}" role="button" tabindex="0">${aiIco(x)}<div><b>${esc(AI[x][0])}</b><span>${esc(AI[x][5])}</span></div></div>`).join(''),
       actions: [{ label: 'Cancel', value: null }],
       onOpen: sc => $$('[data-pick]', sc).forEach(r => { r.onclick = () => sc._close(r.dataset.pick); r.onkeydown = e => { if (e.key === 'Enter') r.onclick(); }; }) });
     if (id) aiDialog(id, c, d, saveConf);

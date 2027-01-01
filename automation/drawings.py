@@ -6,7 +6,7 @@ makes the best background. As nobody sees more than soft shapes and lights, smal
 
 The model is FLUX.2 [klein] 4B on Cloudflare Workers AI. Its free plan gives 10,000 "neurons" a day; a picture of SIZE takes
 about 90 of them, an article 270. DAY_MAX keeps a day well below the free amount, so this never costs anything. The key is made
-at dash.cloudflare.com -> Workers AI -> Use REST API and kept in two GitHub secrets (KEYS; admin -> Automation -> Drawn places);
+at dash.cloudflare.com -> Workers AI -> Use REST API and kept in two GitHub secrets (KEYS; admin -> Automation -> AI providers -> Cloudflare Workers AI);
 a Cloudflare key under AI providers works as well. Without one, or if Cloudflare does not answer, the pictures get one of the
 patterns of app_art.py behind them."""
 import base64
