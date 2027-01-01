@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T00:35:03.667171+00:00",
+ "checked": "2027-01-01T06:39:36.619317+00:00",
  "results": {
   "gemini": {
    "ok": true,
@@ -26,5 +26,13 @@
    "model": "gemini-2.5-flash",
    "message": "Works"
   }
+ },
+ "blogger": {
+  "ok": true,
+  "message": "Works"
+ },
+ "drawings": {
+  "ok": true,
+  "message": "Works"
  }
 }
