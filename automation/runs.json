@@ -1,5 +1,28 @@
 [
  {
+  "started": "2027-01-02T04:01:11.123902+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2027/01/cicada-gives-you-live-subtitles-and-ai.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "09:30",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "apps": 1
+  },
+  "note": "an app found on GitHub on 1 Jan; GitHub: 40 projects read, 14 can be recommended",
+  "finished": "2027-01-02T04:02:17.187233+00:00"
+ },
+ {
   "started": "2027-01-02T02:31:01.949204+00:00",
   "result": "ok",
   "created": 1,

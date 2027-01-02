@@ -5970,38 +5970,244 @@
    "title": "Tessera: Run Linux desktop apps on Android as native-looking apps: Debian and Flathub, GPU acceleration, a desktop mode, PRoot or chroot, Material You theming.",
    "pillar": "apps",
    "kind": "virtual machine"
+  },
+  "https://github.com/ACE-Music/ACE-Music-V1-Flash": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-09"
+  },
+  "https://github.com/Chesire/Nekome": {
+   "day": "2027-01-02",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/ever-co/gauzy": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/drumih/turbo-fieldfare": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/mizorewww/laya-mlx": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/di-sukharev/opencommit": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Neywa-Labs/nativ": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/mizorewww/laya-coreml": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Luce-Org/lucebox": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/alainm23/planify": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/RICHQAQ/PasteMD": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/leits/MeetingBar": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/elvisun/newsjack": {
+   "day": "2027-01-02",
+   "skipped": "github: 317 downloads, 1769 stars, 192 forks: too little sign of real use, and in no official store",
+   "again": "2027-02-01"
+  },
+  "https://github.com/johnste/finicky": {
+   "day": "2027-01-02",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/omnichar/OmniChar": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/swiftbar/SwiftBar": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/fmaclen/hollama": {
+   "day": "2027-01-02",
+   "skipped": "github: its page says too little",
+   "again": "2027-02-01"
+  },
+  "https://github.com/namannn04/veronica": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/FuJacob/cotabby": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Zyphra/ZONOS3-Mini": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/OmniNull/OmniWM": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/alesha-pro/Tundra": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-24"
+  },
+  "https://github.com/ganeshmshetty/openclip": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Aisland-SJL/dsh-worktable": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/cristipufu/strata-files": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/huawei-csl/MACaQ": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://www.gizbot.com/news/sim-binding-is-live-in-india-but-your-whatsapp-wont-stop-overnight-heres-what-happens-next-130827.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/article71882555.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/pixel-11-series-now-costs-up-to-rs-15-000-more-in-india-but-you-can-still-buy-some-at-the-old-price-130829.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/videos/watch-new-sim-binding-rules-come-into-effect-what-changes-for-whatsapp-and-telegram/article71880810.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://github.com/leejet/stable-diffusion.cpp": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/techlore/Plexus-app": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/passbolt/passbolt_api": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/tasks/tasks": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ggml-org/Llama-Windows": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ggml-org/Llama-macOS": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/sybil-solutions/local-studio": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Lertaro/Lertaro": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ardanlabs/kronk": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/estebanstifli/LocalText2Voice": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/timoncool/ACE-Step-Studio": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/wquguru/cicada": {
+   "day": "2027-01-02",
+   "file": "content/posts/2027/01/cicada-gives-you-live-subtitles-and-ai.html",
+   "ai": "gemini",
+   "title": "Cicada: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.",
+   "pillar": "apps",
+   "kind": "live subtitles"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-02",
-   "n": 2,
+   "n": 3,
    "until": 1798711645,
-   "last": 1798857116.9200072
+   "last": 1798862507.4761548
   },
   "gemini#2": {
    "day": "2027-01-02",
-   "n": 2,
+   "n": 3,
    "until": 1798528019,
-   "last": 1798857122.134866
+   "last": 1798862509.8466837
   },
   "gemini#3": {
    "day": "2027-01-02",
-   "n": 2,
+   "n": 3,
    "until": 1798684586,
-   "last": 1798857128.9932292
+   "last": 1798862519.6669204
   },
   "gemini#4": {
    "day": "2027-01-02",
-   "n": 1,
+   "n": 3,
    "until": 1798711631,
-   "last": 1798857104.273375
+   "last": 1798862523.8915994
   },
   "gemini#5": {
    "day": "2027-01-02",
-   "n": 1,
+   "n": 3,
    "until": 1798598183,
-   "last": 1798857107.045272
+   "last": 1798862525.9556696
   }
  },
  "screen": {
@@ -6436,34 +6642,6 @@
     "kind": "network booster"
    }
   ],
-  "https://github.com/wquguru/cicada": [
-   "apps",
-   9,
-   "2027-01-01",
-   "Cicada",
-   {
-    "feed": "https://github.com/search",
-    "title": "Cicada: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.",
-    "image": "",
-    "published": "",
-    "categories": [
-     "android",
-     "linux",
-     "live captions",
-     "macos",
-     "meeting notes",
-     "menubar app",
-     "simultaneous interpretation",
-     "speech recognition",
-     "subtitles",
-     "swift",
-     "swiftui",
-     "translation",
-     "windows"
-    ],
-    "kind": "live subtitles"
-   }
-  ],
   "https://github.com/codeforreal1/compressO": [
    "apps",
    8,
@@ -6622,6 +6800,95 @@
     ],
     "kind": "lecture summarizer"
    }
+  ],
+  "https://github.com/TomBadash/Mouser": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Mouser",
+   {
+    "feed": "https://github.com/search",
+    "title": "Mouser: A lightweight, open-source, fully local alternative to Logitech Options+ for remapping Logitech HID++ mice.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "automation",
+     "controler",
+     "free",
+     "linux",
+     "linux app",
+     "logi",
+     "logitech",
+     "logitech options",
+     "macos",
+     "macos app",
+     "mouse",
+     "mouse remapping",
+     "mx master",
+     "mx master 3s",
+     "mx master 4",
+     "open source",
+     "productivity",
+     "python"
+    ],
+    "kind": "mouse remapper"
+   }
+  ],
+  "https://github.com/hsr88/mouzi": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Mouzi",
+   {
+    "feed": "https://github.com/search",
+    "title": "Mouzi: A free, privacy-first automatic file organizer that quietly sorts your Downloads folder from the system tray.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "automation",
+     "desktop app",
+     "downloads organizer",
+     "file management",
+     "file organizer",
+     "linux",
+     "linux app",
+     "linux application",
+     "local first",
+     "open source",
+     "privacy first",
+     "productivity",
+     "rust",
+     "tauri",
+     "windows"
+    ],
+    "kind": "file organizer",
+    "stores": 1
+   }
+  ],
+  "https://github.com/Deepender25/Edge-Drop": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Edge Drop",
+   {
+    "feed": "https://github.com/search",
+    "title": "Edge Drop: Edge-Drop is a clipboard shelf on the edge of your screen. Hover to open it. Drag files and images into any app, click to copy text and links. Free and open-source for Windows.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "clipboard",
+     "clipboard manager",
+     "desktop app",
+     "drag and drop",
+     "electron",
+     "open source",
+     "productivity",
+     "productivity tool",
+     "windows"
+    ],
+    "kind": "clipboard manager",
+    "stores": 1
+   }
   ]
  },
  "slots": {
@@ -6649,7 +6916,8 @@
    "22:00"
   ],
   "2027-01-02": [
-   "08:00"
+   "08:00",
+   "09:30"
   ]
  },
  "search": {
@@ -6663,13 +6931,14 @@
   "plainhub/plain-app",
   "denislupookov/altersend",
   "Anxcye/anx-reader",
-  "daryan044/tessera-linux"
+  "daryan044/tessera-linux",
+  "wquguru/cicada"
  ],
  "finds": {
-  "turn": 18
+  "turn": 21
  },
  "drawn": {
   "day": "2027-01-02",
-  "n": 6
+  "n": 12
  }
 }
