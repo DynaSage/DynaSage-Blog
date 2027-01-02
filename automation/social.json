@@ -84,10 +84,11 @@
    "url": "https://blog.dynasage.com/2027/01/cicada-gives-you-live-subtitles-and-ai.html",
    "at": "2027-01-02T04:01:11Z",
    "threads": {
-    "status": "failed",
+    "status": "sent",
     "tries": 1,
-    "at": "2027-01-02T04:06:53Z",
-    "error": "the social image could not be read (HTTP 404)"
+    "at": "2027-01-02T04:25:02Z",
+    "id": "6b387c216f411e80c7d9ae4b",
+    "link": "https://www.threads.com/@thedynasage/post/Dhrg2ZujrAY"
    },
    "x": {
     "status": "failed",
