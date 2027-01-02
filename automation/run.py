@@ -1751,7 +1751,7 @@ def choose_screens(cfg, state, item, facts, slides=False):
             if r.get("plain") is not False:
                 plain.add(mark(b))
             if (r.get("plain") is True and r.get("english") is True and r.get("private") is False
-                    and not (kind == "phone" and r.get("on") == "computer")         # a tall window is no phone's screen
+                    and not (kind == "phone" and r.get("on") == "computer" and shapes != ("phone",))    # a tall window is no phone's screen
                     and min(tells, looks) >= (5 if slides else 6) and str(r.get("same_as")) not in here):
                 here.add(str(i))
                 page, share = pages[mark(b)], cutout.real(Image.open(io.BytesIO(b)))

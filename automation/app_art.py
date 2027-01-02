@@ -380,7 +380,7 @@ def draw(shots, icon=None, layout="", seed=1, platforms=(), pattern="soft", mood
             _put(im, device(phones[1], w * 0.9)[0], W / 2 + flip * 262, H / 2 + 140, -8 * flip)
             _put(im, device(phones[0], w)[0], W / 2 - flip * 232, H / 2 + 92, 6 * flip)
         elif layout == "wall":
-            w, a, n = 330, -14 * flip, 0
+            w, a, there = 330, -14 * flip, []
             things = [device(s, w)[0] for s in phones]
             step, t = max(p.height for p in things) / 2 + 44, math.radians(-a)
             for col in (0, -1, 1, -2, 2, -3, 3):          # the best screens in the middle
@@ -388,8 +388,11 @@ def draw(shots, icon=None, layout="", seed=1, platforms=(), pattern="soft", mood
                     u, v = col * (w + 44), row * step + (col % 2) * step * 0.42 - 60
                     x, y = W / 2 + u * math.cos(t) - v * math.sin(t), H / 2 + u * math.sin(t) + v * math.cos(t)
                     if -w < x < W + w and -step / 1.6 < y < H + step / 1.6:
-                        _put(im, things[n % len(things)], x, y, a, 0.42)
-                        n += 1
+                        # each one once, then the one whose copies are farthest away: never the same screen side by side
+                        n = len(there) if len(there) < len(things) else max(range(len(things)), key=lambda k: min(
+                            math.dist((x, y), at) for m, at in there if m == k))
+                        there.append((n, (x, y)))
+                        _put(im, things[n], x, y, a, 0.42)
         elif layout == "row":
             n = min(5, len(phones))
             w = 345 if n == 4 else 335
