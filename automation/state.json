@@ -5671,54 +5671,340 @@
    "day": "2027-01-01",
    "skipped": "off-topic",
    "again": "2027-03-02"
+  },
+  "https://github.com/Uberi/speech_recognition": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/tw93/MiaoYan": {
+   "day": "2027-01-02",
+   "skipped": "github: 2558 downloads, 8944 stars, 538 forks: too little sign of real use, and few people have it from a store",
+   "again": "2027-02-01"
+  },
+  "https://github.com/TalAter/annyang": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/modelscope/FunClip": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/aliumutidiz/frame-rust": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-11"
+  },
+  "https://github.com/JerryZLiu/Dayflow": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/builtbybel/Bloatynosy": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/memstechtips/UnattendedWinstall": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/ferloom/Wireless-Device-Battery-Monitor": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-21"
+  },
+  "https://github.com/microsoft/sudo": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/loro-dev/loro": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/GS-ZeroHook/ZeroHook": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-25"
+  },
+  "https://github.com/af-desktop/AF-Desktop": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/ErickWendel/localstudio": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/FluidInference/FluidAudio": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/iagoesteevezz/toysRust": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-25"
+  },
+  "https://github.com/pandaJS404/ViewRS": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/tornikegomareli/Talkify": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/nuttyartist/notes": {
+   "day": "2027-01-02",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/zenvyzenshiro/zenlink": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-02"
+  },
+  "https://github.com/0x6d69636b/windows_hardening": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/meetrevision/playbook": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/yazinsai/OpenOats": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/YashwanthKamireddi/Skykeep": {
+   "day": "2027-01-02",
+   "skipped": "by hand"
+  },
+  "https://www.androidpolice.com/i-built-my-own-subscription-tracker-with-google-antigravity-and-never-wrote-a-line-of-code/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/things-you-can-connect-to-a-galaxy-tabs-usb-c-port/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/short-netflix-movies-mind-bending-fever-dream-europa-report/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3317594/25-ai-courses-for-14-99-is-the-easiest-new-years-resolution-youll-keep.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/microsoft-launches-mai-cyber-2-flash-to-strengthen-cybersecurity-at-lower-costs/article71882501.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.hindustantimes.com/technology/my-gaming-setup-would-feel-incomplete-without-these-5-pc-and-laptop-accessories-101798745174921.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-tried-claude-quick-write-i-want-more-from-gboard-android/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/6-windows-11-commands-that-reveal-whats-really-wrong-with-your-pc/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-replaced-vlc-on-android-with-a-player-that-organized-my-movies-like-netflix/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2027/01/01/pixel-hilight-potential/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/i-paid-20-a-year-for-sygic-to-replace-google-maps-on-highways-and-in-dead-zones/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/4-ryobi-tools-im-buying-in-2027-and-one-is-a-downgrade/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/windows-btrfs-driver/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://9to5google.com/2027/01/01/google-raises-pixel-11-prices-to-start-2027/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.androidpolice.com/recaps-are-getting-boring-now-spotify-wrapped/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/netflix-documentaries-to-binge-watch-this-weekend-january-1/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-finally-understand-why-every-app-i-self-host-wants-postgresql/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/cool-things-you-can-do-with-an-xbox-controller-that-isnt-playing-games/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/tried-replacing-344-passwords-with-passkeys-what-still-doesnt-work/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/how-to-make-your-smart-home-lights-flash-when-someones-at-the-door-even-with-headphones-on/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/i-moved-my-google-keep-notes-to-notion-and-heres-what-broke/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.makeuseof.com/i-turned-off-windows-reserved-storage-on-a-256gb-laptop-then-let-the-next-big-update-install/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/x11-got-its-first-major-update-in-5-years-and-linux-still-needs-it/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.howtogeek.com/dropped-vs-code-for-sublime-text-neovintageous-finally-feels-like-vim/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://github.com/Rover1218/PixelPerch": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/dulaiduwang003/Pavise-Game": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/builtbybel/FluentCleaner": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/DayuanJiang/PecoFence": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/MicaForEveryone/MicaForEveryone": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/unchihugo/FluentFlyout": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/pbek/QOwnNotes": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/TheJoeFin/Text-Grab": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/t1m0thyj/WinDynamicDesktop": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/std-microblock/breeze-shell": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/flick9000/winscript": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/shrimqy/Sefirah": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ikas-mc/ContextMenuForWindows11": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/iamsrikanthnani/pluely": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://www.ghacks.net/2027/01/01/second-seat-windows-11-two-users-one-pc/": {
+   "day": "2027-01-02",
+   "skipped": "github cziberpv/second-seat: a changed copy or piracy: patched",
+   "pillar": "apps"
+  },
+  "https://github.com/daryan044/tessera-linux": {
+   "day": "2027-01-02",
+   "file": "content/posts/2027/01/run-linux-desktop-apps-on-android.html",
+   "ai": "gemini",
+   "title": "Tessera: Run Linux desktop apps on Android as native-looking apps: Debian and Flathub, GPU acceleration, a desktop mode, PRoot or chroot, Material You theming.",
+   "pillar": "apps",
+   "kind": "virtual machine"
   }
  },
  "usage": {
   "gemini": {
-   "day": "2027-01-01",
-   "n": 10,
+   "day": "2027-01-02",
+   "n": 2,
    "until": 1798711645,
-   "last": 1798821112.6141522
+   "last": 1798857116.9200072
   },
   "gemini#2": {
-   "day": "2027-01-01",
-   "n": 10,
+   "day": "2027-01-02",
+   "n": 2,
    "until": 1798528019,
-   "last": 1798821113.366148
+   "last": 1798857122.134866
   },
   "gemini#3": {
-   "day": "2027-01-01",
-   "n": 10,
+   "day": "2027-01-02",
+   "n": 2,
    "until": 1798684586,
-   "last": 1798821113.9751003
+   "last": 1798857128.9932292
   },
   "gemini#4": {
-   "day": "2027-01-01",
-   "n": 9,
+   "day": "2027-01-02",
+   "n": 1,
    "until": 1798711631,
-   "last": 1798797752.2512288
+   "last": 1798857104.273375
   },
   "gemini#5": {
-   "day": "2027-01-01",
-   "n": 9,
+   "day": "2027-01-02",
+   "n": 1,
    "until": 1798598183,
-   "last": 1798797758.0711591
+   "last": 1798857107.045272
   }
  },
  "screen": {
-  "https://www.androidpolice.com/pixel-4a-alibi-dashcam-app-open-source/": [
-   "tools",
-   8,
-   "2026-12-25",
-   "",
-   {
-    "feed": "https://www.androidpolice.com/feed/",
-    "title": "I turned my old Pixel 4a into a dashcam for my car using this free open source app",
-    "image": "https://static0.anpoimages.com/wordpress/wp-content/uploads/wm/2026/12/img_20261217_134456.jpg?w=1600&h=900&fit=crop",
-    "published": "2026-12-24T22:00:10+00:00",
-    "categories": []
-   }
-  ],
   "https://www.androidpolice.com/hide-private-details-screenshots-google-photos/": [
    "tools",
    8,
@@ -6201,90 +6487,144 @@
     "kind": "file compressor"
    }
   ],
-  "https://github.com/YashwanthKamireddi/Skykeep": [
+  "https://www.makeuseof.com/this-open-source-gallery-app-is-what-i-wanted-google-photos-to-be/": [
    "apps",
-   9,
-   "2027-01-01",
-   "SkyKeep",
+   8,
+   "2027-01-02",
+   "Ente Photos",
+   {
+    "feed": "https://www.makeuseof.com/feed/",
+    "title": "This open-source gallery app is what I wanted Google Photos to be",
+    "image": "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/lavender-photos-android.jpg",
+    "published": "2027-01-01T18:30:20+00:00",
+    "categories": [
+     "Android",
+     "Photo Management",
+     "Android Apps"
+    ],
+    "kind": "photo gallery"
+   }
+  ],
+  "https://www.makeuseof.com/use-old-usb-keyboard-as-windows-macropad/": [
+   "tools",
+   7,
+   "2027-01-02",
+   "HIDeous",
+   {
+    "feed": "https://www.makeuseof.com/feed/",
+    "title": "I finally found something useful to do with my old USB keyboard",
+    "image": "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/nzxt-function-2-with-the-keyboard-backlit-and-arm-rest.jpg",
+    "published": "2027-01-01T16:45:21+00:00",
+    "categories": [
+     "Productivity",
+     "Keyboard",
+     "Keyboard Tips",
+     "Windows Apps"
+    ],
+    "kind": "keyboard tool"
+   }
+  ],
+  "https://www.howtogeek.com/this-secret-samsung-galaxy-camera-toggle-fixes-shutter-lag-instantly/": [
+   "tools",
+   8,
+   "2027-01-02",
+   "Camera Assistant",
+   {
+    "feed": "https://www.howtogeek.com/feed/",
+    "title": "I fixed my Galaxy phone's shutter lag with this free Samsung app",
+    "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/galaxy-s26-ultra-rear-cameras-blurry-background.jpg",
+    "published": "2027-01-01T20:00:20+00:00",
+    "categories": [
+     "Android",
+     "Android Phones & Tablets",
+     "Samsung Phones & Tablets",
+     "Apps & Web Apps"
+    ],
+    "kind": "camera tool"
+   }
+  ],
+  "https://github.com/ACAne0320/Tomoru": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Tomoru",
    {
     "feed": "https://github.com/search",
-    "title": "SkyKeep: iCloud on Windows, Linux and Android: Apple Notes, Reminders, Calendar, Contacts, iCloud Drive and Photos as native Rust apps. Free and open source.",
+    "title": "Tomoru: Live bilingual subtitles for anything your computer plays: videos, streams, games and meetings. Windows, macOS and Linux, running locally or in the cloud.",
     "image": "",
     "published": "",
     "categories": [
-     "android",
-     "apple notes",
-     "apple reminders",
-     "icloud",
-     "icloud calendar",
-     "icloud drive",
-     "icloud photos",
-     "iphone",
+     "asr",
+     "bilingual subtitles",
+     "japanese",
      "linux",
-     "offline first",
-     "rust",
-     "tauri",
+     "live captions",
+     "live subtitles",
+     "live translation",
+     "macos",
+     "mygo",
+     "real time translation",
+     "speech recognition",
+     "speech to text",
+     "subtitle overlay",
+     "subtitle translation",
+     "subtitles",
+     "translate",
      "windows"
     ],
-    "kind": "icloud client",
-    "stores": 1
+    "kind": "live subtitles"
    }
   ],
-  "https://www.ghacks.net/2027/01/01/second-seat-windows-11-two-users-one-pc/": [
+  "https://github.com/tmoroney/auto-subs": [
    "apps",
-   9,
-   "2027-01-01",
-   "Second Seat",
-   {
-    "feed": "https://www.ghacks.net/feed/",
-    "title": "Second Seat Turns One Windows 11 PC Into Two Gaming Seats Sharing One Graphics Card",
-    "image": "https://www.ghacks.net/wp-content/uploads/2027/01/second-seat-windows-11-two-users-one-pc.webp",
-    "published": "2027-01-01T11:41:11+00:00",
-    "categories": [
-     "Windows 11"
-    ],
-    "kind": "hardware sharing tool"
-   }
-  ],
-  "https://github.com/daryan044/tessera-linux": [
-   "apps",
-   9,
-   "2027-01-01",
-   "Tessera",
+   8,
+   "2027-01-02",
+   "AutoSubs",
    {
     "feed": "https://github.com/search",
-    "title": "Tessera: Run Linux desktop apps on Android as native-looking apps: Debian and Flathub, GPU acceleration, a desktop mode, PRoot or chroot, Material You theming.",
+    "title": "AutoSubs: On-device subtitle generation that connects directly to DaVinci Resolve, Premiere, and After Effects.",
     "image": "",
     "published": "",
     "categories": [
-     "android",
-     "android app",
-     "chroot",
-     "debian",
-     "jetpack compose",
-     "linux",
-     "linux apps",
-     "linux on android",
-     "material you",
-     "proot",
-     "termux",
-     "tessera",
-     "turnip",
-     "x11",
-     "zink"
+     "ai",
+     "cross platform",
+     "davinci",
+     "davinci resolve",
+     "premiere",
+     "resolve",
+     "rust",
+     "speech to text",
+     "subtitles",
+     "transcribe",
+     "transcription",
+     "video editing"
     ],
-    "kind": "virtual machine"
+    "kind": "video subtitles"
+   }
+  ],
+  "https://github.com/mizorewww/course2md": [
+   "ai",
+   8,
+   "2027-01-02",
+   "course2md",
+   {
+    "feed": "https://github.com/search",
+    "title": "course2md: Turn YouTube, Bilibili, or local course/meeting recordings into slide-illustrated Markdown and HTML lecture notes.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "bilibili",
+     "lecture notes",
+     "markdown",
+     "rust",
+     "speech to text",
+     "youtube"
+    ],
+    "kind": "lecture summarizer"
    }
   ]
  },
  "slots": {
-  "2026-12-29": [
-   "08:00",
-   "09:30",
-   "11:00",
-   "12:30",
-   "15:30"
-  ],
   "2026-12-30": [
    "08:00",
    "09:30",
@@ -6307,6 +6647,9 @@
    "12:30",
    "15:30",
    "22:00"
+  ],
+  "2027-01-02": [
+   "08:00"
   ]
  },
  "search": {
@@ -6319,13 +6662,14 @@
   "amicalhq/amical",
   "plainhub/plain-app",
   "denislupookov/altersend",
-  "Anxcye/anx-reader"
+  "Anxcye/anx-reader",
+  "daryan044/tessera-linux"
  ],
  "finds": {
-  "turn": 15
+  "turn": 18
  },
  "drawn": {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "n": 6
  }
 }

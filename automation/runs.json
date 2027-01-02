@@ -1,5 +1,28 @@
 [
  {
+  "started": "2027-01-02T02:31:01.949204+00:00",
+  "result": "ok",
+  "created": 1,
+  "files": [
+   "content/posts/2027/01/run-linux-desktop-apps-on-android.html"
+  ],
+  "errors": [],
+  "skipped_feeds": [],
+  "slot": "08:00",
+  "size_mb": 130.6,
+  "deployed_mb": 492.0,
+  "pictures": 1,
+  "tries": 1,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "apps": 1
+  },
+  "note": "an app found on GitHub on 1 Jan; GitHub: 40 projects read, 17 can be recommended",
+  "finished": "2027-01-02T02:32:19.719998+00:00"
+ },
+ {
   "started": "2027-01-01T16:31:23.930572+00:00",
   "result": "ok",
   "created": 0,
