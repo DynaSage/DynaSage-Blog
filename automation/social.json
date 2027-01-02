@@ -105,10 +105,11 @@
     "link": "https://facebook.com/103246805316934_1478808474424464"
    },
    "instagram": {
-    "status": "sending",
+    "status": "sent",
     "tries": 1,
     "at": "2027-01-02T10:09:48Z",
-    "id": "6b38cced7dc5efb273bc025c"
+    "id": "6b38cced7dc5efb273bc025c",
+    "link": "https://www.instagram.com/p/DhsIZqcG9d-/"
    }
   },
   "content/posts/2027/01/local-ai-by-nobodywho-runs-private-ai.html": {
