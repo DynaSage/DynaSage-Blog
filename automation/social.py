@@ -529,15 +529,28 @@ def reply_text(opts, post):
     return lead(post) + post["url"] if opts["reply"] else ""
 
 
-def slide(url):
-    """One slide of a carousel. GitHub limits how often an unknown caller may ask: then once more with the run's own token."""
-    for login in ({}, {"Authorization": "Bearer " + os.environ.get("GITHUB_TOKEN", "")}):
-        status, b = http(url, headers=login)
-        if status == 200 and b[:3] == b"\xff\xd8\xff":
-            return b
-        if not os.environ.get("GITHUB_TOKEN") or not url.startswith("https://raw.githubusercontent.com/"):
-            break
-    raise SocialError("a slide could not be read (HTTP %d)" % status)
+def read_picture(url, what):
+    """A picture of ours. From the media repo itself: its website shows a new one only once it has been built, up to two minutes
+    later, and a post that was looked for before that failed on every network. GitHub limits how often an unknown caller may
+    ask: then once more with the run's own token. The website comes last."""
+    repo = re.sub(r"^https://([\w-]+)\.github\.io/([\w.-]+)/", r"https://raw.githubusercontent.com/\1/\2/HEAD/", url)
+    ways, silent = [(repo, {})], set()
+    if os.environ.get("GITHUB_TOKEN") and repo.startswith("https://raw.githubusercontent.com/"):
+        ways.append((repo, {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]}))
+    if repo != url:
+        ways.append((url, {}))
+    for address, login in ways:
+        if address in silent:      # no answer: a login would not change that, and the whole run has ten minutes
+            continue
+        try:
+            status, b = http(address, headers=login, timeout=20)
+            why = "HTTP %d" % status
+            if status == 200 and (b[:3] == b"\xff\xd8\xff" or b[:4] == b"\x89PNG"):
+                return b
+        except Unsure as e:
+            why = str(e)
+            silent.add(address)
+    raise SocialError("%s could not be read (%s)" % (what, why))
 
 
 def carousel(net, opts, post):
@@ -560,7 +573,7 @@ def upload_all(net, acc, opts, post, picture, single=False):
     urls = [] if single else carousel(net, opts, post)
     if urls:
         try:
-            slides = [slide(u) for u in urls]
+            slides = [read_picture(u, "a slide") for u in urls]
             return [upload(net, acc, b, "%s-%d.jpg" % (name, i)) for i, b in enumerate(slides, 1)]
         except LoginLost:
             raise
@@ -664,10 +677,7 @@ def fetch_picture(post):
 
     def get():
         if not box:
-            status, b = http(post["image"])
-            if status != 200 or b[:3] != b"\xff\xd8\xff" and b[:4] != b"\x89PNG":
-                raise SocialError("the social image could not be read (HTTP %d)" % status)
-            box.append(b)
+            box.append(read_picture(post["image"], "the social image"))
         return box[0]
     return get
 
@@ -741,14 +751,23 @@ def drafts(state, conf):
 
 
 def retry(state, conf, name, net):
+    """"Try again" in admin: this network, and the others this article is still to be tried on. GitHub keeps only one run waiting
+    and drops the rest, so of four quick clicks two would be lost. What has been given up waits for its own click."""
     row = state.get("posts", {}).get(name) or {}
     post = next((p for p in recent_posts() if p["file"] == name), None)
-    if net not in NETS or (row.get(net) or {}).get("status") != "failed" or not post:
+    if net not in NETS or not row.get(net) or not post:
         raise SystemExit("nothing to try again")
+    if row[net].get("status") != "failed":       # an earlier click has done it
+        print("%s: nothing left to try again" % NETS[net][0])
+        return
     if not ready(net):
         raise SystemExit(NETS[net][0] + " is not connected")
     row[net]["tries"] = 0
-    share(state, conf, post, net, fetch_picture(post))
+    others = [n for n in NETS if n != net and (row.get(n) or {}).get("status") == "failed" and options(conf, n)["on"]
+              and row[n].get("tries", 1) <= int(conf.get("retries", 3)) and ready(n)]
+    get = fetch_picture(post)
+    for n in [net] + others:
+        share(state, conf, post, n, get)
 
 
 def run(state, conf):

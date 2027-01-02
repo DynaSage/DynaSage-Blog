@@ -85,8 +85,10 @@ function socialWire(c, ai, d, saveConf) {
     if (ai.secrets && !Object.keys(SOC).some(n => socKey(n, ai))) return snack('Connect a network first', 4000, null, 'warn');
     if (await confirmBox('The newest post is saved as a draft in every connected Buffer account. Look at it in Buffer, then delete it there.', 'Send test', 'Send a test')) socialRun({ action: 'draft' }, 'Saving test drafts, about a minute…', x => { const bad = Object.keys(SOC).filter(n => (((x.accounts || {})[n] || {}).draft || {}).ok === false); return bad.length ? 'The test failed for ' + bad.map(n => SOC[n][0]).join(', ') : 'Test drafts are in Buffer'; });
   };
-  $$('[data-soc-again]').forEach(b => b.onclick = e => { e.preventDefault(); const f = b.dataset.f, n = b.dataset.socAgain;
-    socialRun({ action: 'retry', post: f, network: n }, 'Trying again, about a minute…', x => ((((x.posts || {})[f] || {})[n] || {}).status === 'failed' ? 'It failed again' : 'Shared on ' + SOC[n][0])); });
+  $$('[data-soc-again]').forEach(b => b.onclick = e => { e.preventDefault(); const f = b.dataset.f, was = (d.posts || {})[f] || {}, names = l => l.map(n => SOC[n][0]).join(', ');
+    /* one click does every network this article is still to be tried on, as retry() in social.py */
+    const ns = Object.keys(SOC).filter(n => n === b.dataset.socAgain || ((was[n] || {}).status === 'failed' && s.networks[n].on && (was[n].tries || 1) <= +s.retries));
+    socialRun({ action: 'retry', post: f, network: b.dataset.socAgain }, `Trying again on ${names(ns)}, about a minute…`, x => { const bad = ns.filter(n => (((x.posts || {})[f] || {})[n] || {}).status === 'failed'); return bad.length ? 'It failed again on ' + names(bad) : 'Shared on ' + names(ns); }); });
   if (socBack) { const b = socBack; socBack = null; socialBack(b); }
 }
 
