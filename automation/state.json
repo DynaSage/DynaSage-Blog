@@ -6176,38 +6176,205 @@
    "title": "Cicada: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.",
    "pillar": "apps",
    "kind": "live subtitles"
+  },
+  "https://github.com/mixooo/Soranix": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-21"
+  },
+  "https://github.com/EricTechPro/jarvis": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-21"
+  },
+  "https://github.com/gaopengbin/geo-downloader": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/getting-things-gnome/gtg": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/lullabyX/sone": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/heider-x/vela": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/tschnz/Live-Video-Magnification": {
+   "day": "2027-01-02",
+   "skipped": "github: 545 downloads, 556 stars, 116 forks: too little sign of real use, and in no official store",
+   "again": "2027-02-01"
+  },
+  "https://github.com/incldue/CineFlow": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/parthkhxndelwal/whats-rs": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-23"
+  },
+  "https://github.com/nniiovoo/encrypted-note": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/e2sy/arcode-opensource": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-19"
+  },
+  "https://github.com/Renakoni/Lowerleaf": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-08"
+  },
+  "https://github.com/joeseesun/subcast": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-15"
+  },
+  "https://www.thehindu.com/sci-tech/technology/binance-wallet-suspends-crypto-relay-services-after-security-incident/article71882552.ece": {
+   "day": "2027-01-02",
+   "skipped": "never: \\bcrypto(currency)?\\b"
+  },
+  "https://www.androidpolice.com/google-rings-2027-with-nasty-surprise-for-pixel-11-buyers/": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/samsung-galaxy-s27-ultra-and-s27-pro-design-leaked-130831.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://github.com/tweakphp/tweakphp": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ad-si/Perspec": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/httptoolkit/httptoolkit-desktop": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Icetist/Astraeus": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Hyacinthe-primus/File-Converter-Pro": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/kdsz001/OpenWiki": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Razee4315/Paperling": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/oipoistar/tinta": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Matteo842/SaveState": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/vaibhav-kakde-in/mdhero": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/dota2modmanager/dota2-mod-manager": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/l6t9/Lampcord": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/karem505/whatRust": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/mattenarle10/markamd": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/GXSZone/ClipboardX": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/hamvex/AetherGUI": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/net-merge/net-merge": {
+   "day": "2027-01-02",
+   "skipped": "ai: It requires a command line or terminal for installation and setup on desktop operating systems.",
+   "pillar": "apps"
+  },
+  "https://github.com/battery-hub/battery-hub": {
+   "day": "2027-01-02",
+   "file": "content/posts/2027/01/battery-hub-tracks-all-your-wireless.html",
+   "ai": "gemini",
+   "title": "Battery Hub: Live battery monitor for wireless HID devices (mouse, keyboard, headset, controller) on Windows",
+   "pillar": "apps",
+   "kind": "battery monitor"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-02",
-   "n": 3,
+   "n": 5,
    "until": 1798711645,
-   "last": 1798862507.4761548
+   "last": 1798867892.9837966
   },
   "gemini#2": {
    "day": "2027-01-02",
-   "n": 3,
+   "n": 5,
    "until": 1798528019,
-   "last": 1798862509.8466837
+   "last": 1798867896.0546632
   },
   "gemini#3": {
    "day": "2027-01-02",
-   "n": 3,
+   "n": 5,
    "until": 1798684586,
-   "last": 1798862519.6669204
+   "last": 1798867897.3041182
   },
   "gemini#4": {
    "day": "2027-01-02",
-   "n": 3,
+   "n": 5,
    "until": 1798711631,
-   "last": 1798862523.8915994
+   "last": 1798867901.6263707
   },
   "gemini#5": {
    "day": "2027-01-02",
-   "n": 3,
+   "n": 4,
    "until": 1798598183,
-   "last": 1798862525.9556696
+   "last": 1798867885.3667412
   }
  },
  "screen": {
@@ -6613,35 +6780,6 @@
     "kind": "cloud storage"
    }
   ],
-  "https://github.com/net-merge/net-merge": [
-   "apps",
-   9,
-   "2027-01-01",
-   "net-merge",
-   {
-    "feed": "https://github.com/search",
-    "title": "net-merge: Use all your internet connections at once on Windows, macOS, Linux and Android: per-connection load balancing over Wi-Fi, Ethernet, mobile data and phone tethers",
-    "image": "",
-    "published": "",
-    "categories": [
-     "android",
-     "bandwidth aggregation",
-     "downloader",
-     "golang",
-     "linux",
-     "load balancing",
-     "macos",
-     "net merge",
-     "networking",
-     "tethering",
-     "tun",
-     "wifi",
-     "windows",
-     "wintun"
-    ],
-    "kind": "network booster"
-   }
-  ],
   "https://github.com/codeforreal1/compressO": [
    "apps",
    8,
@@ -6889,6 +7027,111 @@
     "kind": "clipboard manager",
     "stores": 1
    }
+  ],
+  "https://github.com/tover0314-w/opentypeless": [
+   "apps",
+   9,
+   "2027-01-02",
+   "OpenTypeless",
+   {
+    "feed": "https://github.com/search",
+    "title": "OpenTypeless: Open-source AI voice typing for macOS, Windows, and Linux. Press a hotkey, speak naturally, get polished text in any app.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "ai",
+     "ai tools",
+     "byok",
+     "cross platform",
+     "desktop app",
+     "dictation",
+     "linux",
+     "llm",
+     "macos",
+     "open source",
+     "productivity",
+     "rust",
+     "speech to text",
+     "stt",
+     "tauri",
+     "typescript",
+     "voice input",
+     "voice typing",
+     "whisper",
+     "windows"
+    ],
+    "kind": "voice typing"
+   }
+  ],
+  "https://github.com/yapfast/yapfast": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Yapfast",
+   {
+    "feed": "https://github.com/search",
+    "title": "Yapfast: A lightweight Discord client without the web browser. Native, written in Rust, about 30 MB of RAM idle.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "chat",
+     "desktop app",
+     "discord",
+     "discord client",
+     "iced",
+     "iced rs",
+     "lightweight",
+     "linux",
+     "low memory",
+     "matrix",
+     "matrix client",
+     "native",
+     "open source",
+     "rust",
+     "skia",
+     "slint",
+     "voice",
+     "voice chat",
+     "webrtc",
+     "windows"
+    ],
+    "kind": "chat client"
+   }
+  ],
+  "https://github.com/margbug01/MySpotify": [
+   "apps",
+   8,
+   "2027-01-02",
+   "MySpotify",
+   {
+    "feed": "https://github.com/search",
+    "title": "MySpotify: The best Spotify desktop client for Windows & macOS: native Go UI, floating desktop lyrics, music videos. 最好用的 Spotify 桌面客户端：原生界面、桌面歌词与 MV。",
+    "image": "",
+    "published": "",
+    "categories": [
+     "apple silicon",
+     "cross platform",
+     "desktop app",
+     "desktop lyrics",
+     "equalizer",
+     "go",
+     "golang",
+     "gui",
+     "lyrics",
+     "macos",
+     "music player",
+     "music video",
+     "mygo",
+     "open source",
+     "podcasts",
+     "spotify",
+     "spotify client",
+     "spotify connect",
+     "spotify player",
+     "windows"
+    ],
+    "kind": "music player"
+   }
   ]
  },
  "slots": {
@@ -6917,7 +7160,8 @@
   ],
   "2027-01-02": [
    "08:00",
-   "09:30"
+   "09:30",
+   "11:00"
   ]
  },
  "search": {
@@ -6932,13 +7176,14 @@
   "denislupookov/altersend",
   "Anxcye/anx-reader",
   "daryan044/tessera-linux",
-  "wquguru/cicada"
+  "wquguru/cicada",
+  "battery-hub/battery-hub"
  ],
  "finds": {
-  "turn": 21
+  "turn": 24
  },
  "drawn": {
   "day": "2027-01-02",
-  "n": 12
+  "n": 24
  }
 }

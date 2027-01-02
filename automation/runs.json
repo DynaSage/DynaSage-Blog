@@ -1,5 +1,31 @@
 [
  {
+  "started": "2027-01-02T05:30:59.184715+00:00",
+  "result": "partial",
+  "created": 1,
+  "files": [
+   "content/posts/2027/01/battery-hub-tracks-all-your-wireless.html"
+  ],
+  "errors": [
+   "net-merge: Use all your internet connections at once on Wind: no place drawn: Cloudflare answered 429: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers",
+   "Battery Hub: Live battery monitor for wireless HID devices (: no place drawn: Cloudflare answered 429: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers"
+  ],
+  "skipped_feeds": [],
+  "slot": "11:00",
+  "size_mb": 130.6,
+  "deployed_mb": 334.0,
+  "pictures": 2,
+  "tries": 2,
+  "ai": {
+   "gemini": 1
+  },
+  "pillars": {
+   "apps": 1
+  },
+  "note": "GitHub: 33 projects read, 20 can be recommended",
+  "finished": "2027-01-02T05:31:54.372264+00:00"
+ },
+ {
   "started": "2027-01-02T04:01:11.123902+00:00",
   "result": "ok",
   "created": 1,
