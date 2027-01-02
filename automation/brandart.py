@@ -241,16 +241,41 @@ def _swipe(im, x, y):
     ImageDraw.Draw(im).text((x - 54, y), "Swipe", font=_font(32), fill=GREEN, anchor="rm")
 
 
+def step(x, a, b):
+    """0 up to a, 1 from b on, softly in between."""
+    t = min(1.0, max(0.0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def across(size, f):
+    """A grey picture whose columns are f(x), 0 to 1."""
+    k = 4
+    row = Image.new("L", (size[0] // k, 1))
+    row.putdata([round(255 * f((x + 0.5) * k)) for x in range(size[0] // k)])
+    return row.resize(size, Image.BICUBIC)
+
+
+def into(x):
+    """How far the background of a carousel has got dark at x: little by little from the last third of the first slide (it ends at
+    1080) to the first quarter of the second one, where words stand close to the edge."""
+    return step(x, 1080 - 340, 1080 + 240)
+
+
+def calm(im, mask):
+    """The picture darker where the mask is white, its bright spots the most: words can be read on it."""
+    return Image.composite(im.point([round(0.36 * v if v < 150 else 54 + 0.15 * (v - 150)) for v in range(256)] * 3), im, mask)
+
+
 def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False, swipe=False, icon=None):
     """The 3:4 social image. note: (stars, words) shown next to the label, for an open-source project.
-    swipe: as the first slide of a carousel, with "Swipe" in the place of the site's address. icon: (an app's icon, what tells
+    swipe: as the first slide of a carousel, with "Swipe" in the place of the site's address; behind the device it gets a little darker
+    towards the right edge, where the next slide goes on. icon: (an app's icon, what tells
     the most on its screen) for a picture of screen_art: it stands on the device and makes people wonder which app this is."""
     W, H, ph = 1080, 1440, 1000             # photo runs under the panel
-    im = Image.new("RGB", (W, H), INK)
     m = 72
     # three lines, so that the picture stays free: a long headline gets smaller letters, and a fourth line only as the last way out
     f, lines = next(fit for most, least in ((3, 50), (4, 40), (99, 38)) if (
-        fit := _fit(ImageDraw.Draw(im), title, W - 2 * m, most, range(84, least, -2), min_lines=3)))
+        fit := _fit(ImageDraw.Draw(Image.new("RGB", (W, H))), title, W - 2 * m, most, range(84, least, -2), min_lines=3)))
     lh = int(f.size * 1.14)
     # Equal space (G) above and below the headline, measured optically: from the label pill to
     # the capitals' top, and from the last line's baseline to the logo row (descenders hang into it)
@@ -260,12 +285,22 @@ def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False
     last = H - 72 - lg.height + ink_top - G            # baseline of the last line
     first = last - lh * (len(lines) - 1)
     cap = -f.getbbox("H", anchor="ls")[1]              # cap height in pixels
-    im.paste(_picture(photo, W, ph, focus, as_is), (0, 0))
     top = _fade_top(photo, bottom, W, ph, first - cap)
     if note:    # the words next to the label need the dark behind them as well: at least 90%
         top = max(ph - 560, min(top, round((first - cap - G - 22 - 0.75 * ph) / 0.25)))
-    im.paste(Image.new("RGB", (W, ph - top), INK), (0, top), _fade(W, ph - top))
-    im = _leak(im, reach=0.5, strength=90)           # a faint hint of brand green for the feed
+
+    def ground(photo):
+        im = Image.new("RGB", (W, H), INK)
+        im.paste(_picture(photo, W, ph, focus, as_is), (0, 0))
+        im.paste(Image.new("RGB", (W, ph - top), INK), (0, top), _fade(W, ph - top))
+        return _leak(im, reach=0.5, strength=90)     # a faint hint of brand green for the feed
+    behind = photo.info.get("behind") if photo and swipe else None
+    if behind:
+        front = calm(behind, across(behind.size, into)).convert("RGBA")
+        front.alpha_composite(photo.info["front"])
+        im = ground(front)
+    else:
+        im = ground(photo)
     if not as_is:       # a picture of ours has its grain behind the phone or the icon already, and they stay clean
         im = _grain(im)
     if icon and photo.info.get("stand"):    # over the fade: always bright
@@ -284,6 +319,8 @@ def portrait(photo, title, label, focus=0.5, bottom=None, note=None, as_is=False
     im.paste(lg, (m, H - 72 - lg.height), lg)
     if swipe:
         _swipe(im, W - m, H - 72 - lg.height // 2)
+        if behind:          # this slide without the things and words on it, and without getting darker: the next ones go on with it
+            im.info["behind"] = ground(behind)
     else:
         d.text((W - m, H - 72 - lg.height // 2), SITE, font=_font(24), fill=GREEN, anchor="rm")
     return im
@@ -472,6 +509,7 @@ def screen_art(shot, kind, icon=None, seed=1, platforms=(), look=(), place=None)
                 left = x + thing.width + 27 - TILE // 2
                 im.paste(0, (left, 480, left + TILE, 480 + TILE))
         im = places.behind(place, (W, H), seed, seen=places.free(on, (W, H), 0.85)).convert("RGBA")     # the headline comes below
+    behind = im.convert("RGB")
     sh = Image.new("L", (W, H))
     sh.paste(thing.getchannel("A").point(lambda v: 255 * (v > 128) * 150 // 255), (x, y + 22))
     dark = Image.new("RGBA", (W, H), (4, 6, 20, 0))
@@ -482,6 +520,8 @@ def screen_art(shot, kind, icon=None, seed=1, platforms=(), look=(), place=None)
     im.alpha_composite(layer)
     im = im.convert("RGB")
     im.info["stand"] = (x, y, x + thing.width, y + thing.height), scr      # for the icon on it (portrait)
+    dark.alpha_composite(layer)
+    im.info["behind"], im.info["front"] = behind, dark       # a carousel goes on with what is behind (slides.py)
     return im, 0.8 if kind == "phone" else min(1.0, (y + thing.height) / H)
 
 

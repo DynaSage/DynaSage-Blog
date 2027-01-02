@@ -7,10 +7,13 @@
 const SOC = { threads: ['Threads', 'BUFFER_THREADS', 'points'], x: ['TwitterX', 'BUFFER_X', 'short'], facebook: ['Facebook', 'BUFFER_FACEBOOK', 'short'], instagram: ['Instagram', 'BUFFER_INSTAGRAM', 'long'] };
 /* the three captions the AI writes for each article (run.py): in the list, in the dialog */
 const SOCCAP = { short: ['short caption', 'Short, with a question'], points: ['short facts', 'What it is, then short facts'], long: ['long caption', 'Long, with the main points'] };
+/* app posts as a carousel: the networks that can show one, and what readers see there (automation/social.py, carousel) */
+const SOCCAR = { instagram: 'Without enough good screens the single image is posted.', threads: 'Without enough good screens the single image is posted.', x: 'TwitterX only lets readers swipe from five pictures on. With fewer, the single image is posted.' };
+const SOCCARS = [[false, 'Off'], ['half', 'Every second day, to compare'], [true, 'Always']];
 /* fills in what is missing, in place: open dialogs and switches all hold the same object */
 const socFill = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; return o; };
 const socConf = c => { const s = c.social = socFill(c.social || {}, { on: false, app: '', since: '', posts: 'all', delay_min: 0, retries: 3, networks: {} });
-  for (const n in SOC) s.networks[n] = socFill(s.networks[n] || {}, { on: false, since: '', caption: SOC[n][2], link: n !== 'instagram', image: true, channel: '', ...(n === 'x' ? { reply: false } : n === 'instagram' ? { carousel: false } : {}) }); return s; };
+  for (const n in SOC) s.networks[n] = socFill(s.networks[n] || {}, { on: false, since: '', caption: SOC[n][2], link: n !== 'instagram', image: true, channel: '', ...(n === 'x' ? { reply: false } : {}), ...(n in SOCCAR ? { carousel: false } : {}) }); return s; };
 /* where the article's address goes: TwitterX may have it in the first reply */
 const socLink = o => (!o.link ? 'none' : o.reply ? 'reply' : 'post');
 const SOCLINK = { post: ['In the post', ' with link'], reply: ['In the first reply', ', link in the first reply'], none: ['No link', ''] };
@@ -28,7 +31,7 @@ function socialCard(c, ai, d) {
   const linked = all.filter(n => socKey(n, ai)).length, trouble = all.filter(n => wrong(n).length || (s.networks[n].on && !socKey(n, ai))).length;
   const net = n => {
     const o = s.networks[n], a = acc[n] || {}, has = socKey(n, ai), bad = wrong(n);
-    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (SOCCAP[o.caption] || SOCCAP.short)[0] + SOCLINK[socLink(o)][1], ...(o.image ? [] : ['no image']), ...(o.carousel ? ['carousels'] : []), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
+    const bits = !has ? ['Not connected'] : [a.ok ? a.name : a.message ? 'Connected' : 'Account not checked yet', (SOCCAP[o.caption] || SOCCAP.short)[0] + SOCLINK[socLink(o)][1], ...(o.image ? [] : ['no image']), ...(o.carousel && (o.image || n === 'instagram') ? [o.carousel === 'half' ? 'carousels every second day' : 'carousels'] : []), ...(socOld(n, ai) ? ['uses a key that expires'] : [])];
     return `<div class="sr" data-soc="${n}"><div class="txt"><div class="k">${SOC[n][0]}</div><div class="v">${esc(bits.join(' · '))}</div>${bad.map(m => `<div class="v bad">${esc(m)}</div>`).join('')}</div>${swHTML('soc-' + n, o.on)}</div>`;
   };
   const app = autoRow('data-soc-app', 'Buffer app', s.app ? 'Set up' : 'Set this up first, once');
@@ -152,14 +155,14 @@ async function socialDialog(n, c, ai, d, saveConf) {
   const o = socConf(c).networks[n], a = (d.accounts || {})[n] || {}, has = !!ai.secrets && socKey(n, ai), many = (a.choices || []).length > 1; let v = null;
   const where = sc => (n === 'x' ? $('[name="sk-where"]:checked', sc).value : $('#sk-link', sc).checked ? 'post' : 'none');
   const read = sc => { const l = where(sc); v = { caption: $('[name="sk-cap"]:checked', sc).value, link: l !== 'none', image: n === 'instagram' || $('#sk-img', sc).checked, channel: many ? $('#sk-acc', sc).value : o.channel,
-    ...(n === 'x' ? { reply: l === 'reply' } : n === 'instagram' ? { carousel: $('#sk-car', sc).checked } : {}) }; return true; };
+    ...(n === 'x' ? { reply: l === 'reply' } : {}), ...(n in SOCCAR ? { carousel: SOCCARS[$('[name="sk-car"]:checked', sc).value][0] } : {}) }; return true; };
   const ok = await dialog({ title: SOC[n][0], body: `<p class="dtxt">${has ? `Connected${a.ok ? ' to ' + esc(a.name) : ''}. ${socOld(n, ai) ? `This uses a Buffer key, which expires. To never renew it by hand, sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with this account, then press Connect.` : 'The login renews itself.'}` : `First sign in to <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a> with the account that has your ${SOC[n][0]}. Then press Connect here, and Allow on Buffer’s page.`}</p>`
     + (many ? ctlHTML('sk-acc', 'Account to post to', `<select id="sk-acc"><option value="">Choose…</option>${a.choices.map(x => `<option value="${esc(x.id)}"${x.id === (o.channel || a.id) ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : '')
     + '<div class="grp">Caption</div>' + Object.keys(SOCCAP).map(k => radioHTML('sk-cap', k, SOCCAP[k][1], k === (SOCCAP[o.caption] ? o.caption : 'short'))).join('')
     + (n === 'x' ? '<div class="grp">Article link</div>' + Object.keys(SOCLINK).map(k => radioHTML('sk-where', k, SOCLINK[k][0], k === socLink(o))).join('')
       : `<div class="mrow"><span class="lbl">Add the article link</span>${swHTML('sk-link', o.link)}</div>`)
-    + (n === 'instagram' ? `<div class="mrow"><span><span class="lbl">Carousel for app posts</span><div class="sub">The single image with “Swipe” in its corner, then two to four real screens of the app and where to get it. Without enough good screens only the single image is posted.</div></span>${swHTML('sk-car', o.carousel)}</div>`
-      : `<div class="mrow"><span class="lbl">Add the social image</span>${swHTML('sk-img', o.image)}</div>`),
+    + (n === 'instagram' ? '' : `<div class="mrow"><span class="lbl">Add the social image</span>${swHTML('sk-img', o.image)}</div>`)
+    + (n in SOCCAR ? `<div class="grp">Carousel for app posts</div><p class="dtxt">The single image with “Swipe” in its corner, then two to four real screens of the app and where to get it. ${SOCCAR[n]}</p>` + SOCCARS.map(([v, t], i) => radioHTML('sk-car', i, t, v === (o.carousel || false))).join('') : ''),
     actions: has ? [{ label: socOld(n, ai) ? 'Connect' : 'Connect again', value: 'connect', left: true, check: read }, { label: 'Cancel', value: false }, { label: 'Save', value: true, acc: true, check: read }]
       : [{ label: 'Cancel', value: false }, { label: 'Save', value: true, check: read }, { label: 'Connect', value: 'connect', acc: true, check: read }], onOpen: wireFields });
   if (!ok) return;

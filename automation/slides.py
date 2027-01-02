@@ -1,22 +1,24 @@
-"""The Instagram carousel of an app from GitHub: the social image, only with "Swipe" in its corner, then one slide for
-each screen of the app with a short line over it, and a last one that says where to get it. From the second one on they are
-drawn as one long picture that is cut into slides, so the ribbon runs on from one to the next. Pillow only.
+"""The carousel of an app from GitHub (Instagram, Threads, X): the social image, only with "Swipe" in its corner, then one slide
+for each screen of the app with a short line over it, and a last one that says where to get it. They are drawn as one long picture
+that is cut into slides at the very end: whoever swipes sees no seam, neither in the background nor in the ribbon, its glow or the
+shadows. Pillow only.
 
 run.py decides whether a post gets one (three good, different screens at least) and writes the lines.
 """
 import math
 import random
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 import brandart
 import devices
-import places
-from brandart import ASSETS, PAPER
+from brandart import ASSETS, PAPER, step
 
 W, H, M = 1080, 1440, 72
 TOP = 196               # where the line over a screen starts
 LIGHT = "Poppins-Medium.ttf"
+LINE = 0.68             # how light the ribbon is (the button: 0.82)
+VIEW = 0.5              # how much of the place can be seen behind the screens
 
 
 # ----------------------------------------------------------------------------- colours
@@ -51,8 +53,9 @@ GROUNDS = ((0, 300), (30, 295), (45, 205), (80, 185), (105, 168), (140, 178), (1
 
 
 def colours(icon, shots=()):
-    """{pop, pop2: the bright colour of the ribbon, the second half of each line and the button; top, low,
-    glow, glow2: the dark background}, from the app's icon (or its screens). Ours if it has no colour of its own."""
+    """{pop: the bright colour of the button and the second half of each line; line, line2: the ribbon, deeper, so that the button
+    stands out from it; top, low, glow, glow2: the dark background}, from the app's icon (or its screens). Ours if it has no
+    colour of its own."""
     h = brandart._hue(icon) if icon else None
     for s in shots:
         h = brandart._hue(s, 0.015) if h is None else h
@@ -61,8 +64,8 @@ def colours(icon, shots=()):
     k = next(i for i in range(1, len(GROUNDS)) if deg <= GROUNDS[i][0])
     (a, x), (b, y) = GROUNDS[k - 1:k + 1]
     g, p = (x + (y - x) * (deg - a) / (b - a)) / 360, deg / 360
-    return {"pop": _shade(0.87 if 80 < deg < 130 else 0.82, 0.19, p), "pop2": _shade(0.80 if 80 < deg < 130 else 0.74, 0.19, p - 0.035),
-            "top": _shade(0.17, 0.035, g), "low": _shade(0.36, 0.085, g), "glow": _shade(0.62, 0.13, g), "glow2": _shade(0.56, 0.13, g + 0.07)}
+    return {"pop": _shade(0.87 if 80 < deg < 130 else 0.82, 0.19, p), "line": _shade(LINE, 0.17, p), "line2": _shade(LINE - 0.07, 0.17, p - 0.035),
+            "dark": _shade(0.13, 0.03, g), "haze": _shade(0.58, 0.09, g), "top": _shade(0.17, 0.035, g), "low": _shade(0.36, 0.085, g), "glow": _shade(0.62, 0.13, g), "glow2": _shade(0.56, 0.13, g + 0.07)}
 
 
 def _ground(n, c):
@@ -84,27 +87,65 @@ def _ground(n, c):
     return im.resize((n * W, H), Image.BICUBIC)
 
 
-def _there(place, ground, seed):
-    """The last slide stands where the first one does: the place above, beside the icon, and the plain background below,
-    behind the words."""
-    high, side, top = round(0.48 * H), 380, 124         # the icon is where _last puts it
-    seen = places.free(lambda im: im.paste(0, ((W - side) // 2, top, (W + side) // 2, top + side)), (W, high))
-    im = places.behind(place, (W, high), seed, seen=seen)
-    ground.paste(im, (0, 0), places.slope((W, high), 90).point([round(255 * min(1, (255 - v) / 255 / 0.42)) for v in range(256)]))
+def _across(wide, f):
+    return brandart.across((wide, H), f)
+
+
+def _down(wide, f):
+    """A grey picture whose rows are f(y), 0 to 1."""
+    col = Image.new("L", (1, H))
+    col.putdata([round(255 * f(y)) for y in range(H)])
+    return col.resize((wide, H))
+
+
+def _view(cover, n, dark):
+    """What is behind the first slide, over all of them: every second time mirrored, so it goes on at every edge. dark: where it is
+    dark, for the words."""
+    behind = cover.info.get("behind")
+    if not behind:          # only its right edge is known: drawn out
+        return cover.crop((W - 8, 0, W, H)).resize((1, H), Image.BOX).filter(ImageFilter.GaussianBlur(6)).resize((n * W, H))
+    out, turned = Image.new("RGB", (n * W, H)), ImageOps.mirror(behind)
+    for i in range(n):
+        out.paste(turned if i % 2 else behind, (i * W, 0))
+    out = brandart.calm(out, dark)
+    # something on the first slide may reach its edge, a shadow for example: it fades out on the second one
+    a, b = (p.resize((1, H), Image.BOX).filter(ImageFilter.GaussianBlur(3)) for p in (cover.crop((W - 6, 0, W, H)), out.crop((W, 0, W + 6, H))))
+    side, away = (W, 0, 2 * W, H), _across(W, lambda x: 1 - step(x, 0, 300))
+    for more, less, do in ((a, b, ImageChops.add), (b, a, ImageChops.subtract)):
+        gap = ImageChops.multiply(ImageChops.subtract(more, less).resize((W, H)), Image.merge("RGB", (away,) * 3))
+        out.paste(do(out.crop(side), gap), side)
+    return out
+
+
+def _behind(n, c, cover, place):
+    """The background of all slides in one. The first slide's goes on and turns into the dark one in the app's colours, in which the
+    place can still be seen a little; on the last slide it is there again as it is, above the words."""
+    wide, last = n * W, (n - 1) * W
+    ground = _ground(n, c)
+    view = _view(cover, n, _across(wide, lambda x: brandart.into(x) * (1 - step(x, last - 120, last + 320) if place else 1)))
+    if place and VIEW:
+        small = view.resize((wide // 6, H // 6), Image.BOX).convert("L")
+        tinted = ImageOps.colorize(ImageOps.autocontrast(small, 1), c["dark"], c["haze"]).resize((wide, H), Image.BICUBIC)
+        ground.paste(tinted, mask=_down(wide, lambda y: VIEW * (1 - step(y, 480, 1000))))
+    ground = brandart._grain(ground, 6)           # no banding; the screens and the words stay clean
+    ground.paste(view, mask=_across(wide, lambda x: 1 - step(x, W + 60, W + 860)))
+    if place:
+        mask = ImageChops.multiply(_across(wide, lambda x: step(x, last - 260, last + 300)), _down(wide, lambda y: 1 - step(y, 0.24 * H, 0.49 * H)))
+        ground.paste(view, mask=mask)
     return ground
 
 
 # ----------------------------------------------------------------------------- the ribbon
 def _way(n, rnd):
     """The ribbon's way, as points: up from below on the second slide (the first one is the social image as it is), in
-    waves behind the screens, and into the button on the last one. Never where words are."""
+    waves behind the screens, and to its end under the button on the last one. Never where words are."""
     end = (n - 1) * W
     pts = [(W - 60, 1800), (W + 250, 1330)]
     x, low = W + 700, False
     while x < end - 420:
         pts.append((x, (1290 if low else 905) + rnd.uniform(-35, 35)))
         x, low = x + 850, not low
-    return pts + [(end + 60, 1146), (end + W + 300, 1146)]
+    return pts + [(end + 60, 1146), (end + W / 2, 1146)]
 
 
 def _smooth(pts, step=8):
@@ -121,35 +162,30 @@ def _smooth(pts, step=8):
     return out + [pts[-1]]
 
 
-def _band(curve, x0, wide, k=2):
-    """Mask of a band along the curve as it runs through the slide that starts at x0."""
-    pts = [p for p in curve if x0 - 300 < p[0] < x0 + W + 300]
+def _band(curve, broad, wide, k):
+    """Mask of a band along the curve, k times as large."""
     left, right = [], []
-    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+    for (ax, ay), (bx, by) in zip(curve, curve[1:]):
         n = math.hypot(bx - ax, by - ay) or 1
-        nx, ny = -(by - ay) / n * wide / 2, (bx - ax) / n * wide / 2
-        left.append(((ax + nx - x0) * k, (ay + ny) * k))
-        right.append(((ax - nx - x0) * k, (ay - ny) * k))
-    m = Image.new("L", (W * k, H * k))
+        nx, ny = -(by - ay) / n * broad / 2, (bx - ax) / n * broad / 2
+        left.append(((ax + nx) * k, (ay + ny) * k))
+        right.append(((ax - nx) * k, (ay - ny) * k))
+    m = Image.new("L", (round(wide * k), round(H * k)))
     ImageDraw.Draw(m).polygon(left + right[::-1], fill=255)
-    return m.reduce(k)
+    return m
 
 
-def _ribbon(i, n, way, c):
-    """The ribbon as it runs through slide i: a broad band, a thin one under it, and their glow (RGBA)."""
-    x0, curve = i * W, _smooth(way)
-    last = (n - 1) * W
-    thin = [(x, y + 108 * min(1, max(0, (last + 40 - x) / 700)) ** 0.8) for x, y in curve]
-    wide, thin = _band(curve, x0, 72), _band(thin, x0, 26)
-    col = Image.new("RGB", (W, H))
-    for x in range(W):
-        t = 0.5 - 0.5 * math.cos((x0 + x) / 1500 * math.pi)
-        col.paste(tuple(round(a + (b - a) * t) for a, b in zip(c["pop"], c["pop2"])), (x, 0, x + 1, H))
-    small = _band(curve, x0, 150, 1).resize((W // 4, H // 4)).filter(ImageFilter.GaussianBlur(11)).resize((W, H), Image.BICUBIC)
-    alpha = small.point([v * 46 // 100 for v in range(256)])
-    alpha = Image.composite(Image.new("L", (W, H), 255), alpha, wide)
-    alpha = Image.composite(Image.new("L", (W, H), 255), alpha, thin.point([v * 85 // 100 for v in range(256)]))
-    col = brandart._grain(col, 6)
+def _ribbon(n, way, c):
+    """The ribbon over all slides: a broad band, a thin one under it, and their glow (RGBA)."""
+    wide, last, curve = n * W, (n - 1) * W, _smooth(way)
+    under = [(x, y + 108 * min(1, max(0, (last + 40 - x) / 700)) ** 0.8) for x, y in curve]
+    row = Image.new("RGB", (wide, 1))
+    row.putdata([tuple(round(a + (b - a) * (0.5 - 0.5 * math.cos(x / 1500 * math.pi))) for a, b in zip(c["line"], c["line2"])) for x in range(wide)])
+    alpha = _band(curve, 150, wide, 0.25).filter(ImageFilter.GaussianBlur(11)).resize((wide, H), Image.BICUBIC).point([v * 46 // 100 for v in range(256)])
+    full = Image.new("L", (wide, H), 255)
+    alpha = Image.composite(full, alpha, _band(curve, 72, wide, 2).reduce(2))
+    alpha = Image.composite(full, alpha, _band(under, 26, wide, 2).reduce(2).point([v * 85 // 100 for v in range(256)]))
+    col = brandart._grain(row.resize((wide, H)), 6)
     col.putalpha(alpha)
     return col
 
@@ -213,17 +249,31 @@ def _tilted(thing, angle):
 def _shadow(im, alpha, xy, strength=0.55, drop=54, blur=58):
     """A soft shadow under what will stand there (worked out small, it is only a blur)."""
     k = 6
-    sh = Image.new("L", (W // k, H // k))
+    sh = Image.new("L", (im.width // k, im.height // k))
     a = alpha.resize((max(1, alpha.width // k), max(1, alpha.height // k)))
     sh.paste(a, (round(xy[0] / k), round((xy[1] + drop) / k)), a)
-    sh = sh.filter(ImageFilter.GaussianBlur(blur / k)).resize((W, H), Image.BICUBIC)
+    sh = sh.filter(ImageFilter.GaussianBlur(blur / k)).resize(im.size, Image.BICUBIC)
     im.paste((2, 4, 10), mask=sh.point([round(v * strength) for v in range(256)]))
 
 
-def _screen(im, shot, kind, part, below, turn, platforms=()):
-    """The app's screen on the slide, large, running off its lower end, a phone's on a phone it runs on. part: (left, top, right, bottom) of what
-    tells the most on it, 0..1. A computer's screen is enlarged to that part. A phone whose telling part is far
-    down moves up, and comes out of the dark under the words."""
+def _part(shot, left, right):
+    """The screenshot from left to right (pixels), each side moved a little, mostly outwards, to where it cuts through no word or
+    button: where the least changes from top to bottom."""
+    grey, room = shot.convert("L"), shot.width // 22
+    marks = ImageChops.difference(grey, ImageChops.offset(grey, 0, 1)).point([min(255, 5 * v) for v in range(256)])
+    marks = marks.resize((shot.width, 1), Image.BOX).resize((shot.width, 3)).filter(ImageFilter.BoxBlur(3)).tobytes()[:shot.width]
+    if left > 0:
+        left = min(range(max(0, left - room), left + room // 4), key=lambda x: marks[x] + 3 * abs(x - left) / room if x else 0)
+    if right < shot.width:
+        right = min(range(right - room // 4, min(shot.width, right + room) + 1), key=lambda x: marks[x] + 3 * abs(x - right) / room if x < shot.width else 0)
+    return shot.crop((left, 0, right, shot.height))
+
+
+def _screen(shot, kind, part, below, turn, platforms=(), inside=False):
+    """(The device with the app's screen, x, y) for a slide, large, running off its lower end, a phone's on a phone it runs on. part: (left, top, right, bottom) of what
+    tells the most on it, 0..1. A computer's screen is enlarged to that part, and cut left and right of it: nothing but the ribbon
+    goes on over the edge of a slide. inside: it shows no more than the inside of a window; then it gets the window of the system the
+    app runs on. A phone whose telling part is far down moves up, and comes out of the dark under the words."""
     left, top, right, bottom = part
     if kind == "phone":
         angle = (-6, 5, 6, -5)[turn % 4]
@@ -236,10 +286,20 @@ def _screen(im, shot, kind, part, below, turn, platforms=()):
             thing, _ = devices.draw(shot, which, 2 * w, "silver")
         x = (W - w) / 2 + (46, -24, -40, 30)[turn % 4]
     else:
-        angle = (-2.5, 2, 2.5, -2)[turn % 4]
-        w, end = round(max(W - 2 * M, min(1640, shot.width * 1.25, (W - 2 * M) / max(0.3, right - left)))), None
-        thing = brandart._window(shot, 2 * w)
-        x = min(M, max(W - M - w, W / 2 - (left + right) / 2 * w))
+        angle, end = (-2.5, 2, 2.5, -2)[turn % 4], None
+        system = {"macbook": "mac", "laptop": "windows"}.get(devices.pick(shot, kind, platforms)) if inside and platforms else None
+        if system and devices.own_bar(shot):
+            system = None
+        w = max(W - 2 * M, min(1640, shot.width * 1.25, (W - 2 * M) / max(0.3, right - left)))
+        if w < 1.25 * (W - 2 * M):               # hardly larger: rather all of it, as wide as it can lean without reaching the edge
+            w = round(min(w, (W - 24) / (1 + (shot.height / shot.width + 0.05) * math.sin(math.radians(abs(angle))))))
+        else:
+            wide = round(shot.width * (W - 2 * M) / w)
+            x = round(min(shot.width - wide, max(0, (left + right) / 2 * shot.width - wide / 2)))
+            shot, w = _part(shot, x, x + wide), W - 2 * M
+        thing, bar = devices.window(shot, 2 * w, system)
+        top, bottom = ((bar + (thing.height - bar) * v) / thing.height for v in (top, bottom))
+        x = (W - w) / 2
     h, y = thing.height / 2, below + (10 if kind == "phone" else 24)
     if h < H - below - 40:                       # all of it fits: in the middle of the room
         y = below + (H - below - h) / 2
@@ -255,9 +315,8 @@ def _screen(im, shot, kind, part, below, turn, platforms=()):
         for k in range(min(thing.height, below + 220 - y)):
             t = min(1, max(0, (k + y - below + 10) / 230))
             m.paste(round(255 * t * t * (3 - 2 * t)), (0, k, thing.width, k + 1))
-        alpha = ImageChops.multiply(alpha, m)
-    _shadow(im, alpha, (x, y))
-    im.paste(thing.convert("RGB"), (x, y), alpha)
+        thing.putalpha(ImageChops.multiply(alpha, m))
+    return thing, x, y
 
 
 def _head(im, d, name, icon):
@@ -288,19 +347,22 @@ def _inset(mask, size):
 
 
 # ----------------------------------------------------------------------------- slides
-def _inner(im, name, icon, line, shot, turn, platforms):
-    """One screen of the app, with its line over it: the first half white, the second in the app's colour."""
+def _top(line):
+    """Where the words of a slide end and its screen begins."""
+    f, parts = line["set"]
+    return max(round(TOP + f.size * 1.03 * sum(map(len, parts)) + 44), 520)
+
+
+def _words(im, name, icon, line):
+    """The line over a screen: the first half white, the second in the app's colour. Above it our logo and the app's name."""
     d = ImageDraw.Draw(im)
     _head(im, d, name, icon)
     f, parts = line["set"]
-    step = f.size * 1.03
-    below = round(TOP + step * sum(map(len, parts)) + 44)
-    _screen(im, brandart._open(shot[0]), shot[1], line["part"], max(below, 520), turn, platforms)
     y = TOP + f.size * 0.89
     for lines, col in zip(parts, (PAPER, line["pop"])):
         for ln in lines:
             _write(d, M - f.size * 0.03, round(y), ln, f, col)
-            y += step
+            y += f.size * 1.03
 
 
 def _mark(h, col):
@@ -317,10 +379,11 @@ def _mark(h, col):
 
 
 def _last(im, icon, parts, know, c):
-    """The last slide: the icon, where to get the app, one thing to know, and the button."""
+    """The last slide: the icon, where to get the app, one thing to know, the button, and the blog's address. The same words for
+    every network: the link itself is in the bio on Instagram and in the text elsewhere, and a shared slide comes without its text."""
     d = ImageDraw.Draw(im)
     f, got = _headline(parts, W - 2 * M, range(100, 59, -2), 3)
-    step = f.size * 1.08
+    drop = f.size * 1.08
     rows = [(ln, col) for lines, col in zip(got, (PAPER, c["pop"])) for ln in lines]
     small, text = None, []
     for size in range(40, 33, -2) if know else ():       # two lines at most, never cut off
@@ -331,15 +394,15 @@ def _last(im, icon, parts, know, c):
         text = []
     side = 380 if len(rows) + len(text) < 5 else 340
     ic = brandart.app_icon(icon, side)
-    tall = side + 76 + step * (len(rows) - 1) + 0.7 * f.size + (92 + 54 * (len(text) - 1) if text else 0)
+    tall = side + 76 + drop * (len(rows) - 1) + 0.7 * f.size + (92 + 54 * (len(text) - 1) if text else 0)
     y = round(124 + (1072 - 124 - 64 - tall) / 2)
     _shadow(im, ic.getchannel("A"), ((W - side) // 2, y), 0.5, 46, 40)
     im.paste(ic, ((W - side) // 2, y), ic)
     y += side + 76 + 0.7 * f.size                # the capitals' height
     for ln, col in rows:
         _write(d, W / 2, round(y), ln, f, col, middle=True)
-        y += step
-    y += 92 - step
+        y += drop
+    y += 92 - drop
     for ln in text:
         d.text((W / 2, round(y)), ln, font=small, fill=(222, 226, 226), anchor="ms")
         y += 54
@@ -354,7 +417,8 @@ def _last(im, icon, parts, know, c):
     _write(d, x + mk.width + 24, 1072 + 92, words, f, (16, 16, 16), -0.01)
     lg = brandart._logo(52)
     im.paste(lg, (M, 1300), lg)
-    d.text((W - M, 1326), "Link in bio", font=_font(32), fill=PAPER, anchor="rm")
+    d.text((W - M, 1305), "How to get it", font=_font(29, LIGHT), fill=(222, 226, 226), anchor="rm")
+    d.text((W - M, 1346), brandart.SITE, font=_font(35), fill=PAPER, anchor="rm")
 
 
 def _over_screen(parts):
@@ -369,24 +433,27 @@ def fits(white, coloured):
 
 def draw(name, icon, cover, shots, lines, get, know="", seed=1, place=None):
     """The slides, as pictures. cover: the first one, finished (the social image with "Swipe"), the screen on it (bytes) and
-    where the app runs, as {picture, shot, platforms}. shots: [(bytes, kind)], lines: [(white part, coloured part, (left, top,
-    right, bottom) of what tells the most)] for each. get: the two parts of the last headline. place: the drawn place behind the
-    first one (drawings.py). None if a text does not fit."""
+    where the app runs, as {picture, shot, platforms}. shots: [(bytes, kind, only the inside of a window?)], lines: [(white part, coloured part, (left, top,
+    right, bottom) of what tells the most)] for each. get: the two parts of the last headline. place: is a drawn place behind the
+    first one (drawings.py)? None if a text does not fit."""
     rnd, n = random.Random(seed), len(shots) + 2
     c = colours(icon, [brandart._open(cover["shot"])])
     ready = [_over_screen(ln[:2]) for ln in lines]
     if not all(ready) or not _headline(get, W - 2 * M, range(100, 59, -2), 3):
         return None
-    way, ground = _way(n, rnd), _ground(n, c)
-    out = [cover["picture"]]
-    for i in range(1, n):
-        rib = _ribbon(i, n, way, c)
-        im = brandart._grain(ground.crop((i * W, 0, (i + 1) * W, H)), 6)        # no banding; the screens and the words stay clean
-        im = _there(place, im, seed) if place and i == n - 1 else im
-        im.paste(rib.convert("RGB"), mask=rib.getchannel("A"))
-        if i < n - 1:
-            _inner(im, name, icon, {"set": ready[i - 1], "part": lines[i - 1][2], "pop": c["pop"]}, shots[i - 1], i - 1, cover.get("platforms", ()))
-        else:
-            _last(im, icon, get, know, c)
-        out.append(im)
+    ready = [{"set": a, "part": ln[2], "pop": c["pop"]} for a, ln in zip(ready, lines)]
+    im = _behind(n, c, cover["picture"], place)
+    rib = _ribbon(n, _way(n, rnd), c)
+    im.paste(rib.convert("RGB"), mask=rib.getchannel("A"))
+    things = [_screen(brandart._open(shot[0]), shot[1], ln["part"], _top(ln), i, cover.get("platforms", ()), *shot[2:]) for i, (shot, ln) in enumerate(zip(shots, ready))]
+    edge = im.crop((W, 0, W + 100, H))
+    for i, (thing, x, y) in enumerate(things, 1):           # all shadows first: one may reach the next slide
+        _shadow(im, thing.getchannel("A"), (i * W + x, y))
+    im.paste(edge, (W, 0), _across(100, lambda x: 1 - step(x, 0, 100)))       # but none the first one, which stays as it is
+    for i, (thing, x, y) in enumerate(things, 1):
+        im.paste(thing.convert("RGB"), (i * W + x, y), thing.getchannel("A"))
+    out = [cover["picture"]] + [im.crop((i * W, 0, (i + 1) * W, H)) for i in range(1, n)]
+    for one, ln in zip(out[1:], ready):
+        _words(one, name, icon, ln)
+    _last(out[-1], icon, get, know, c)
     return out

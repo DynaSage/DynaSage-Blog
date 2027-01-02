@@ -115,6 +115,14 @@ jobs:
             echo "::warning::Could not push the search index to ${MEDIA_REPO}; keeping it on this site."
           fi
 
+      - name: Make the pages lighter
+        # What is the same on every page (share menu, author box ...) goes into one shared file: about a third
+        # less to publish, the same pages for readers. After the search index, which still needs the full pages.
+        # If anything goes wrong here the pages simply stay as Hugo made them.
+        continue-on-error: true
+        shell: bash      # a failure counts although tee follows
+        run: python3 tools/lighter_pages.py public | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Report size
         run: |
           files=$(find public -type f | wc -l)

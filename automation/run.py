@@ -817,7 +817,7 @@ def hugo_param(key, default):
 # pushes this folder there before committing the posts; the site build then publishes it on
 # the media site next to the search index. Never committed to this repo (.gitignore).
 MEDIA_OUT = os.path.join(ROOT, ".media-out")
-# The slides of Instagram carousels: a branch of their own in the media repo, where only the last days are
+# The slides of carousels: a branch of their own in the media repo, where only the last days are
 # kept (Buffer has them within minutes). Read from there by social.py.
 SLIDES_OUT = os.path.join(ROOT, ".slides-out")
 SLIDES_URL = "https://raw.githubusercontent.com/%s/slides/"
@@ -1351,7 +1351,7 @@ def app_screens(cfg, state, item, facts):
         return None
     import app_art
     import brandart
-    shots = [(brandart._open(b), kind, part) for b, kind, _, part, _ in [item["_screen"]] + item.get("_more", [])]
+    shots = [(brandart._open(b), kind, part) for b, kind, _, part, *_ in [item["_screen"]] + item.get("_more", [])]
     place = app_place(cfg, state, item, facts)
     layout, pattern, mood = app_look(item, shots)
     item["_art"] = dict({"layout": layout}, **(item["_where"] if place else {"pattern": pattern, "mood": mood}))
@@ -1625,7 +1625,10 @@ Good screens also become slides of an Instagram carousel, each with a line of te
 - "part": [top, left, bottom, right], each 0 to 1000: the box round the part that tells the most, with all that belongs to it
   (a chart with its title and numbers, a card with its buttons, the line of a list that stands out with its neighbours).
 - "same_as": the id of an earlier picture%s that shows the same page of the app, also in another size, colour or
-  language, or scrolled a little; null if there is none."""
+  language, or scrolled a little; null if there is none.
+- "inside": true only for a picture from a computer that shows nothing but the inside of a window or web page. False if you see
+  any of this: the buttons to close the window (three dots on the left, or - \u25a1 \u00d7 on the right), a browser's tabs or address,
+  a taskbar, a menu bar, a desktop round it. False for every picture from a phone."""
 SLIDES_FEW, SLIDES_MANY = 2, 4   # screens between the first and the last slide
 
 
@@ -1676,7 +1679,8 @@ def box(v):
 
 def choose_screens(cfg, state, item, facts, slides=False):
     """Real screens of the app, chosen by an AI that can see: (the one for the social image, [more for the lead picture and
-    a carousel]). Each is (bytes, "phone" or "window", what it shows, the part that tells the most, the page it is from).
+    a carousel]). Each is (bytes, "phone" or "window", what it shows, the part that tells the most, the page it is from,
+    whether it is only the inside of a computer's window).
     Many apps show hardly more than adverts in the stores: if there are too few plain screens, the ones on the phones and in
     the windows drawn there are cut out (cutout.py). Without a good one (None, []): then the social image shows the lead
     picture, as for other posts. More are only looked for with `slides`."""
@@ -1722,7 +1726,7 @@ def choose_screens(cfg, state, item, facts, slides=False):
         if slides:
             before = "; ".join("%s: %s" % (chr(65 + i), g[2][2][:80]) for i, g in enumerate(good))
             ask += SCREEN_MORE % (" or the letter of one of these from before (%s)" % before if before else "")
-            answer = answer.replace('"looks": 7', '"looks": 7, "part": [120, 40, 560, 960], "same_as": null')
+            answer = answer.replace('"looks": 7', '"looks": 7, "part": [120, 40, 560, 960], "same_as": null, "inside": false')
 
         def accept(text):
             data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()), strict=False)
@@ -1744,7 +1748,7 @@ def choose_screens(cfg, state, item, facts, slides=False):
                 continue
             print("screen %s%s: %s | plain=%s on=%s english=%s private=%s tells=%s looks=%s%s" % (
                 i, " cut out" if more else "", str(r.get("shows", ""))[:60], r.get("plain"), r.get("on"), r.get("english"), r.get("private"), tells, looks,
-                " same_as=%s part=%s" % (r.get("same_as"), r.get("part")) if slides else ""))
+                " same_as=%s part=%s inside=%s" % (r.get("same_as"), r.get("part"), r.get("inside")) if slides else ""))
             if not 0 <= i < len(part):
                 continue
             b, kind = part[i]
@@ -1759,7 +1763,7 @@ def choose_screens(cfg, state, item, facts, slides=False):
                 # an iPhone is what we draw then: its own screens first; one that is not all there only if the others tell less
                 points = 2 * tells + looks + 3 * ("apps.apple.com" in page and kind == "phone") - 2 * (share < 1)
                 good.append((points, min(tells, looks) >= 6, (b, kind, re.sub(r"\s+", " ", str(r.get("shows") or "")).strip()[:200],
-                                                              (x0, y0 * share, x1, y1 * share), page)))
+                                                              (x0, y0 * share, x1, y1 * share), page, kind == "window" and r.get("inside") is True)))
         return True
     some, many = (SLIDES_FEW + 1, SLIDES_MANY + 1) if slides else (1, 1)
     last = SCREEN_LOOKS * LOOK_MAX
@@ -1833,10 +1837,11 @@ def make_artwork(cfg, item, headline, label, stem, d, extra=()):
 
 
 def carousels(cfg):
-    """Does Instagram get carousels? (admin -> Automation -> Social posts -> Instagram; they need the media repo's key.)"""
+    """Does a network get carousels? (admin -> Automation -> Social posts -> Instagram, Threads, TwitterX; social.py then decides
+    for each post; they need the media repo's key.)"""
     s = cfg.get("social") or {}
-    o = (s.get("networks") or {}).get("instagram") or {}
-    return bool(s.get("on") and o.get("on") and o.get("carousel") and os.environ.get("MEDIA_UPLOAD"))
+    nets = [(s.get("networks") or {}).get(n) or {} for n in ("instagram", "threads", "x")]
+    return bool(s.get("on") and any(o.get("on") and o.get("carousel") for o in nets) and os.environ.get("MEDIA_UPLOAD"))
 
 
 def where_to_get(facts):
@@ -1883,7 +1888,8 @@ For each slide answer:
 - "fits": false if the line says something else than what the screen under it shows, or something that is not true of the app.
   For the cover and the last slide always true.
 - "clean": false if words of the slide's own text are cut off, cover each other or cannot be read, or if the screen is empty, broken or badly
-  blurred. A screen that runs off the lower or side edge, or comes out of the dark at its top, is meant to be like that.
+  blurred. A screen that runs off the lower edge, comes out of the dark at its top, or is only an enlarged part of a window (with
+  words in it cut off at its sides), is meant to be like that.
 - "private": true if it shows what looks like a real person's own things: their face, phone number, email address, private
   chat, account or home address. Made-up example people are fine.
 - "icon": only for the last slide: false if the large picture is not this app's own icon but an empty tile, a placeholder, or the
@@ -1915,9 +1921,9 @@ def check_slides(cfg, state, item, pics, about):
 
 
 def make_slides(cfg, state, item, data, stem, d):
-    """The slides of the post's Instagram carousel (slides.py), stored for social.py: their addresses in order, or []
-    if it gets none: too few screens with a good line, or something wrong with the finished slides. Then Instagram
-    gets the single picture. Whatever happens here, the post goes out."""
+    """The slides of the post's carousel (slides.py), stored for social.py: their addresses in order, or [] if it gets
+    none: too few screens with a good line, or something wrong with the finished slides. Then every network gets the
+    single picture. Whatever happens here, the post goes out."""
     try:
         import brandart
         import slides
@@ -1931,7 +1937,7 @@ def make_slides(cfg, state, item, data, stem, d):
         cover = {"picture": item["_cover"], "shot": item["_screen"][0], "platforms": item["_facts"]["platforms"]}
         pics = []
         while len(lines) >= SLIDES_FEW:
-            pics = slides.draw(item["_facts"]["name"], icon, cover, [others[n][:2] for n, _, _ in lines],
+            pics = slides.draw(item["_facts"]["name"], icon, cover, [others[n][:2] + others[n][5:] for n, _, _ in lines],
                                [(a, b, others[n][3]) for n, a, b in lines], item["_get"], know,
                                seed=zlib.crc32(item["link"].encode("utf-8")), place=item.get("_place"))
             bad = check_slides(cfg, state, item, pics, item["_facts"]["about"] or item["title"]) if pics else {0: "a text does not fit"}
@@ -2236,7 +2242,7 @@ def write_post(cfg, item, feed, data, now, state=None, pillar=None, links=()):
     ] + ([
         "threads_caption: " + json.dumps(threads, ensure_ascii=False),
     ] if threads else []) + ([
-        "social_slides: " + json.dumps(slides),   # the slides of the Instagram carousel (social.py)
+        "social_slides: " + json.dumps(slides),   # the slides of the carousel (social.py)
     ] if slides else []) + ([
         "pillar: " + json.dumps(pillar),
     ] if pillar else []) + ([

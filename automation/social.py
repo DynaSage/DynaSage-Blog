@@ -48,11 +48,14 @@ NETS = {"threads": ("Threads", "BUFFER_THREADS", "threads", 500),
         "x": ("TwitterX", "BUFFER_X", "twitter", 280),
         "facebook": ("Facebook", "BUFFER_FACEBOOK", "facebook", 5000),
         "instagram": ("Instagram", "BUFFER_INSTAGRAM", "instagram", 2200)}
+# networks that can show a carousel, and how many pictures it needs there: X lets readers swipe only from five on, fewer
+# stand in a grid that cuts them off
+CAROUSELS = {"instagram": 2, "threads": 2, "x": 5}
 MAX_AGE = timedelta(hours=24)     # an older article is no longer news: never sent
 PAUSES = [timedelta(minutes=m) for m in (10, 60, 240)]     # before the next try, longer each time: an outage can last
 MISSED = timedelta(hours=1)       # an article that is not online this long after its time: a build is started (todo)
 SETTLE = 20                       # seconds before asking Buffer whether the posts went out
-KEEP = 60                         # articles kept in the record
+KEEP = 90                         # articles kept in the record: two weeks can be compared
 PER_RUN = 5                       # articles in one run
 STATS_EVERY = timedelta(hours=20)  # Buffer itself reads the numbers once a day
 # what the link under a caption with short facts leads to, for each kind of post
@@ -537,15 +540,27 @@ def slide(url):
     raise SocialError("a slide could not be read (HTTP %d)" % status)
 
 
+def carousel(net, opts, post):
+    """The addresses of the slides if this network gets the post as a carousel, else none: the single picture.
+    opts["carousel"] "half": only every second day, to compare them with the single pictures of the days between."""
+    got = post.get("slides") or []
+    if len(got) < CAROUSELS.get(net, 99) or not opts.get("carousel"):
+        return []
+    if opts["carousel"] == "half" and (post["date"] + timedelta(hours=5.5)).toordinal() % 2:
+        return []
+    return got
+
+
 def upload_all(net, acc, opts, post, picture, single=False):
-    """The pictures of a post, uploaded: on Instagram all slides of its carousel, if it has one and this is switched on,
-    else its one picture. single: only that one, because the carousel did not get through before."""
+    """The pictures of a post, uploaded: all slides of its carousel if this network gets it, else its one picture.
+    single: only that one, because the carousel did not get through before."""
     name = os.path.basename(post["file"]).rsplit(".", 1)[0]
     if not opts["image"]:
         return []
-    if net == "instagram" and opts.get("carousel") and post.get("slides") and not single:
+    urls = [] if single else carousel(net, opts, post)
+    if urls:
         try:
-            slides = [slide(u) for u in post["slides"]]
+            slides = [slide(u) for u in urls]
             return [upload(net, acc, b, "%s-%d.jpg" % (name, i)) for i, b in enumerate(slides, 1)]
         except LoginLost:
             raise

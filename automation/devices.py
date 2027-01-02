@@ -1,5 +1,5 @@
 """The devices an app's screen is shown on: an iPhone or a Samsung Galaxy, a MacBook or another laptop, a display to
-stand behind it, a tablet. All drawn here with Pillow: no product photos, no maker's logo.
+stand behind it, a tablet; and the window of a Mac or of Windows round it. All drawn here with Pillow: no product photos, no maker's logo.
 
 Which one (pick) follows from where the app runs: readers who see an iPhone look for the app in the App Store."""
 import functools
@@ -266,6 +266,91 @@ def _tablet(shot, w, tone):
     im.paste((30, 36, 58), (w // 2 - q, rim + b // 2 - q), _mask((2 * q, 2 * q), q))
     im.putalpha(_mask(size, r))
     return im, ((rim + b) / w, (rim + b) / size[1], (rim + b + sw) / w, (rim + b + s.height) / size[1])
+
+
+# ----------------------------------------------------------------------------- windows
+# The buttons of a Mac's window as macOS 27 draws them: glass, with light from below. For light and for dark windows: (at the top,
+# in the middle, where the light falls, the edge: left and right on a light window, above and below on a dark one) of each
+DOTS = {True: (((250, 107, 96), (250, 126, 117), (247, 143, 136), (199, 15, 14)), ((250, 186, 40), (252, 201, 54), (255, 214, 70), (161, 20, 12)),
+               ((96, 207, 39), (131, 215, 91), (158, 223, 125), (14, 91, 12))),
+        False: (((249, 92, 80), (246, 80, 70), (240, 104, 98), (253, 176, 166)), ((251, 181, 0), (252, 179, 0), (254, 206, 50), (255, 236, 90)),
+                ((48, 194, 8), (0, 188, 0), (80, 195, 59), (150, 242, 124)))}
+BAR = 40                # how high a window's bar is, in points; a window counts as 800 points wide, so a phone shows its buttons
+
+
+@functools.lru_cache(maxsize=12)
+def _dot(n, light, size):
+    """One of the three buttons (RGBA), size pixels wide."""
+    k, im = 64, Image.new("RGBA", (64, 64))
+    top, middle, shine, edge = DOTS[light][n]
+    mix = lambda a, b, t: [p + (q - p) * min(1, max(0, t)) for p, q in zip(a, b)]
+    dots = []
+    for i in range(k * k):
+        x, y = (i % k + 0.5) / k * 2 - 1, (i // k + 0.5) / k * 2 - 1
+        r = math.hypot(x, y)
+        col = mix(mix(top, middle, y + 1), shine, 1.15 * math.exp(-(x / (1.1 if light else 0.5)) ** 2 - ((y - 0.6) / 0.45) ** 2))
+        col = mix(col, edge, min(1, max(0, (r - 0.87) / 0.08)) * ((x if light else y) / max(r, 0.01)) ** 2)
+        dots.append(tuple(map(round, col)) + (255 if r <= 1 else 0,))
+    im.putdata(dots)
+    return im.resize((size, size), Image.BOX if size <= k else Image.BICUBIC)
+
+
+def own_bar(shot):
+    """Has a screenshot a Mac's three buttons in its upper left corner already?"""
+    k = 1000 / shot.width
+    s = shot.convert("RGB").crop((0, 0, round(150 / k), min(shot.height, round(90 / k))))
+    s = s.resize((150, max(1, round(s.height * k))), Image.BOX)
+    likes = (lambda r, g, b: r > 190 and g < 145 and b < 140 and r - g > 90, lambda r, g, b: r > 190 and 140 < g < 225 and b < 130,
+             lambda r, g, b: g > 140 and r < 165 and b < 140 and g - r > 50)
+    dots = list(zip(*[iter(s.tobytes())] * 3))
+    found = [[(i % 150, i // 150) for i, p in enumerate(dots) if like(*p)] for like in likes]
+    for top in range(0, s.height - 8, 3):                # row by row: something else below them may have their colours
+        rows = [[x for x, y in at if top <= y < top + 20] for at in found]
+        if all(len(xs) >= 12 and max(xs) - min(xs) <= 20 for xs in rows):
+            a, b, c = (sum(xs) / len(xs) for xs in rows)
+            if 7 < b - a < 32 and abs((c - b) - (b - a)) < 3:
+                return True
+    return False
+
+
+def window(shot, w, system=None):
+    """(the screenshot as a window w pixels wide, see-through round its soft corners; how high the bar over it is). system: "mac"
+    draws a bar with the three buttons on the left, "windows" one with its three signs on the right, None none."""
+    s, u = shot.convert("RGB").resize((w, round(shot.height * w / shot.width)), Image.LANCZOS), w / 800
+    bar, r, hair = round(BAR * u) if system else 0, max(12, round(w * 0.016)), 70
+    if system:
+        r = round((16 if system == "mac" else 8) * u)
+        edge = ImageStat.Stat(s.crop((0, 0, w, max(2, w // 120))))       # the bar goes on with what is at the window's upper edge
+        light, calm = 0.3 * edge.mean[0] + 0.59 * edge.mean[1] + 0.11 * edge.mean[2] > 128, max(edge.stddev) < 9
+        col = tuple(map(round, edge.mean)) if calm else (246, 246, 248) if light else (38, 39, 44)
+        ink, hair = (0, 0, 0) if light else (255, 255, 255), 150 if light else 80
+        shade = lambda t: tuple(round(a + (b - a) * t) for a, b in zip(col, ink))
+        whole = Image.new("RGB", (w, s.height + bar), col)
+        whole.paste(s, (0, bar))
+        if system == "mac":
+            size = round(14 * u)
+            for n in range(3):
+                dot = _dot(n, light, size)
+                whole.paste(dot, (round((20 + 23 * n) * u - size / 2), round(bar / 2 - size / 2)), dot)
+        else:
+            k, q = 4, 5.5 * u * 4
+            signs = Image.new("L", (round(150 * u) * k, bar * k))
+            d, pen = ImageDraw.Draw(signs), round(1.25 * u * k)
+            x, y, z = (signs.width - v * u * k for v in (115, 69, 23))
+            m = signs.height / 2
+            d.line((x - q, m, x + q, m), fill=255, width=pen)
+            d.rounded_rectangle((y - q, m - q, y + q, m + q), q * 0.25, outline=255, width=pen)
+            d.line((z - q, m - q, z + q, m + q), fill=255, width=pen)
+            d.line((z - q, m + q, z + q, m - q), fill=255, width=pen)
+            signs = signs.reduce(k)
+            whole.paste(shade(0.85), (w - signs.width, 0), signs)
+        if not calm:
+            ImageDraw.Draw(whole).line((0, bar - 1, w, bar - 1), fill=shade(0.14), width=max(1, round(u)))
+        s = whole
+    out = Image.new("RGBA", (w + 4, s.height + 4))
+    out.paste((255, 255, 255, hair), (0, 0), _mask(out.size, r + 2))
+    out.paste(s, (2, 2), _mask(s.size, r))
+    return out, bar
 
 
 def draw(shot, which, w, tone="natural", colour=(70, 90, 160)):

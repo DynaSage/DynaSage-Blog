@@ -116,7 +116,7 @@
     "\\btoday only\\b"
   ],
   "deploy_limit_mb": 950,
-  "size_limit_mb": 200,
+  "size_limit_mb": 500,
   "labels_default": [],
   "labels_allowed": [
     "3D Printing",
@@ -433,7 +433,8 @@
         "caption": "points",
         "link": true,
         "image": true,
-        "channel": ""
+        "channel": "",
+        "carousel": "half"
       },
       "x": {
         "on": true,
@@ -441,7 +442,8 @@
         "caption": "short",
         "link": true,
         "image": true,
-        "channel": ""
+        "channel": "",
+        "carousel": true
       },
       "facebook": {
         "on": true,
