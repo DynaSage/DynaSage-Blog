@@ -79,6 +79,39 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/run-linux-desktop-apps-on-android.html": {
+   "title": "Run Linux desktop apps on Android natively with Tessera",
+   "url": "https://blog.dynasage.com/2027/01/run-linux-desktop-apps-on-android.html",
+   "at": "2027-01-02T02:31:01Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T02:37:47Z",
+    "id": "6b3863024ded4d9c9148c3b8",
+    "link": "https://www.threads.com/@thedynasage/post/DhrUlc2FA7h"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T02:38:03Z",
+    "id": "6b38630e5491fab3507aeee6",
+    "link": "https://x.com/1400974825347174404/status/2139189465423712465"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T02:38:07Z",
+    "id": "6b3863104ded4d9c9148db71",
+    "link": "https://facebook.com/103246805316934_1478520001119978"
+   },
+   "instagram": {
+    "status": "sending",
+    "tries": 1,
+    "at": "2027-01-02T02:38:14Z",
+    "slides": 5,
+    "id": "6b38631a392b2fb2d309eeee"
+   }
+  },
   "content/posts/2027/01/anx-reader-adds-built-in-ai-to-your.html": {
    "title": "Anx Reader Adds Built-In AI to Your Digital Book Library",
    "url": "https://blog.dynasage.com/2027/01/anx-reader-adds-built-in-ai-to-your.html",
