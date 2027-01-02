@@ -79,6 +79,35 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/cicada-gives-you-live-subtitles-and-ai.html": {
+   "title": "Cicada gives you live subtitles and AI meeting notes for free",
+   "url": "https://blog.dynasage.com/2027/01/cicada-gives-you-live-subtitles-and-ai.html",
+   "at": "2027-01-02T04:01:11Z",
+   "threads": {
+    "status": "failed",
+    "tries": 1,
+    "at": "2027-01-02T04:06:53Z",
+    "error": "the social image could not be read (HTTP 404)"
+   },
+   "x": {
+    "status": "failed",
+    "tries": 1,
+    "at": "2027-01-02T04:06:56Z",
+    "error": "the social image could not be read (HTTP 404)"
+   },
+   "facebook": {
+    "status": "failed",
+    "tries": 1,
+    "at": "2027-01-02T04:06:57Z",
+    "error": "the social image could not be read (HTTP 404)"
+   },
+   "instagram": {
+    "status": "failed",
+    "tries": 1,
+    "at": "2027-01-02T04:06:57Z",
+    "error": "the social image could not be read (HTTP 404)"
+   }
+  },
   "content/posts/2027/01/run-linux-desktop-apps-on-android.html": {
    "title": "Run Linux desktop apps on Android natively with Tessera",
    "url": "https://blog.dynasage.com/2027/01/run-linux-desktop-apps-on-android.html",
