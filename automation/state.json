@@ -5764,11 +5764,6 @@
    "day": "2027-01-02",
    "skipped": "github: no release in 12 months"
   },
-  "https://github.com/zenvyzenshiro/zenlink": {
-   "day": "2027-01-02",
-   "skipped": "github: too new, and in no official store",
-   "again": "2027-01-02"
-  },
   "https://github.com/0x6d69636b/windows_hardening": {
    "day": "2027-01-02",
    "skipped": "github: nothing to install on Android, Windows, Browser",
@@ -6545,38 +6540,241 @@
    "title": "Local AI by NobodyWho: NobodyWho is an inference engine that lets you run LLMs locally and efficiently on any device.",
    "pillar": "ai",
    "kind": "offline chatbot"
+  },
+  "https://github.com/ParthJadhav/Verve": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/3zwr1/AMD-NR---OptiScaler": {
+   "day": "2027-01-02",
+   "skipped": "github: one finished version so far, and in no official store",
+   "again": "2027-02-01"
+  },
+  "https://github.com/spack/spack": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/specta-rs/tauri-specta": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Azzurriii/egron": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/hectorm/hblock": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/TypeWhisper/typewhisper-mac": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/KiwiTalk/KiwiTalk": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/bitsadmin/wesng": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/aptabase/aptabase": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Kinnara/ModernWpf": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/wm94i/Work-Review": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/Moustachauve/cookie-editor": {
+   "day": "2027-01-02",
+   "skipped": "github: no release in 12 months"
+  },
+  "https://github.com/HotCakeX/Harden-Windows-Security": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/overlayeddev/overlayed": {
+   "day": "2027-01-02",
+   "skipped": "github: its page says too little",
+   "again": "2027-02-01"
+  },
+  "https://github.com/Sujalx77/Rustyrar": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-02-18"
+  },
+  "https://github.com/anyproto/any-sync": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/bezumiya/GoLiveBypass": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/ghostery/ghostery-extension": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://www.pcworld.com/article/3317606/visual-studio-pro-2026-runs-on-arm-laptops-and-a-lifetime-license-is-19-97.html": {
+   "day": "2027-01-02",
+   "skipped": "promo: \\blifetime (access|subscription|license)\\b"
+  },
+  "https://feed.itsfoss.com/link/24361/17583721/interesting-terminal-tools": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/indian-alternative-to-whatsapp-and-telegram-could-emerge-in-2027-ashwini-vaishnaw/article71882814.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.pcworld.com/article/3317618/stop-sleeping-in-earbuds-and-grab-this-12-97-under-pillow-speaker.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/info-tech/big-tech-platforms-could-face-criminal-and-financial-consequences-over-online-harm-union-minister-ashwini-vaishnaw/article71882826.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://github.com/saber-notes/saber": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/AbhishekBarali/SpeakoFlow": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/mdSilo/mdSilo-app": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Hansolox80/gunwale": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/XxMinor/mykvm": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/huoshen80/ReinaManager": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Ka1-S/LYNX-SHARE": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/indiff/qttabbar": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ethereal-developers/OpenScan": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Raicuparta/rai-pal": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/jammaru/sakutto": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/kalkman-code/beamer": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/TriptoAfsin/plugged": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/windirstat/windirstat": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/CalcProgrammer1/OpenRGB": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ShazanZaidii/AirBridge": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/kusule1351-hue/thought-desk": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece": {
+   "day": "2027-01-02",
+   "file": "content/posts/2027/01/zoho-data-breach-what-customer.html",
+   "ai": "gemini",
+   "title": "Zoho discloses security incident involving customer information",
+   "pillar": "alerts"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-02",
-   "n": 7,
-   "until": 1798711645,
-   "last": 1798873314.4251833
+   "n": 8,
+   "until": 1798884525,
+   "last": 1798884224.5770347
   },
   "gemini#2": {
    "day": "2027-01-02",
-   "n": 7,
+   "n": 10,
    "until": 1798528019,
-   "last": 1798873315.6860383
+   "last": 1798884247.280454
   },
   "gemini#3": {
    "day": "2027-01-02",
-   "n": 6,
+   "n": 9,
    "until": 1798684586,
-   "last": 1798873307.7244115
+   "last": 1798884245.5084033
   },
   "gemini#4": {
    "day": "2027-01-02",
-   "n": 6,
-   "until": 1798711631,
-   "last": 1798873311.8229878
+   "n": 7,
+   "until": 1798884523,
+   "last": 1798884223.1154797
   },
   "gemini#5": {
    "day": "2027-01-02",
-   "n": 6,
-   "until": 1798598183,
-   "last": 1798873312.8053844
+   "n": 7,
+   "until": 1798884524,
+   "last": 1798884223.7970507
   }
  },
  "screen": {
@@ -6649,21 +6847,6 @@
     "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/pxl_20261225_114319305-2.avif?w=1600&h=900&fit=crop",
     "published": "2026-12-28T21:01:20+00:00",
     "categories": []
-   }
-  ],
-  "https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece": [
-   "alerts",
-   9,
-   "2026-12-31",
-   "Zoho",
-   {
-    "feed": "https://www.thehindubusinessline.com/info-tech/feeder/default.rss",
-    "title": "Zoho discloses security incident involving customer information",
-    "image": "https://bl-i.thgim.com/public/incoming/16wx4a/article71875212.ece/alternates/LANDSCAPE_1200/Zoho_Logo.jpg",
-    "published": "2026-12-31T08:54:53+05:30",
-    "categories": [
-     "Info-tech"
-    ]
    }
   ],
   "https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece": [
@@ -7456,6 +7639,121 @@
     "kind": "habit tracker",
     "stores": 2
    }
+  ],
+  "https://github.com/MeshLive/meshlive-android": [
+   "apps",
+   8,
+   "2027-01-02",
+   "MeshLive",
+   {
+    "feed": "https://github.com/search",
+    "title": "MeshLive: Encrypted voice and video calls, live audio and video streams between phones over a Bluetooth mesh. No internet needed.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "android app",
+     "anti censorship",
+     "bluetooth",
+     "bluetooth low energy",
+     "censorship resistance",
+     "decentralized",
+     "disaster response",
+     "end to end encryption",
+     "internet shutdown",
+     "kotlin",
+     "live streaming",
+     "mesh network",
+     "off grid",
+     "offline first",
+     "open source",
+     "p2p",
+     "privacy",
+     "video calling",
+     "voice calls"
+    ],
+    "kind": "offline calls",
+    "stores": 2
+   }
+  ],
+  "https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer": [
+   "apps",
+   8,
+   "2027-01-02",
+   "TreeMap",
+   {
+    "feed": "https://github.com/search",
+    "title": "TreeMap: TreeMap is a fully downloadable app that can run on mac, windows, and linux. That visualizeses all of your disk-space into charts and square board. It also lets you delete unwanted files and ",
+    "image": "",
+    "published": "",
+    "categories": [
+     "cleanup",
+     "cross platform",
+     "dashboard",
+     "data visualization",
+     "disk cleanup",
+     "disk management",
+     "disk space analyzer",
+     "disk usage",
+     "electron",
+     "electron app",
+     "file manager",
+     "macos",
+     "nodejs",
+     "storage analyzer",
+     "treemap",
+     "typescript",
+     "windows"
+    ],
+    "kind": "disk cleaner"
+   }
+  ],
+  "https://github.com/subhashhhhhh/Lumen": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Lumen",
+   {
+    "feed": "https://github.com/search",
+    "title": "Lumen: A photo gallery for Android with the smart features of Google Photos and iPhone Photos. Nothing leaves your phone.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "degoogled",
+     "gallery",
+     "jetpack compose",
+     "kotlin",
+     "on device ai",
+     "photos",
+     "privacy"
+    ],
+    "kind": "photo gallery"
+   }
+  ],
+  "https://github.com/ideaplexa/voicetypr": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Voicetypr",
+   {
+    "feed": "https://github.com/search",
+    "title": "Voicetypr: Voicetypr - AI powered offline voice to text dictation tool for busy founders, vibe coders, AI power users on macos, windows. Alternative to wispr flow and superwhisper.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "reactjs",
+     "shadcn ui",
+     "tailwindcss",
+     "tauri",
+     "voice assistant",
+     "voice recognition",
+     "voice to text",
+     "whisper ai"
+    ],
+    "kind": "voice typing",
+    "stores": 1
+   }
   ]
  },
  "slots": {
@@ -7486,7 +7784,8 @@
    "08:00",
    "09:30",
    "11:00",
-   "12:30"
+   "12:30",
+   "15:30"
   ]
  },
  "search": {
@@ -7506,10 +7805,10 @@
   "nobodywho-ooo/nobodywho"
  ],
  "finds": {
-  "turn": 27
+  "turn": 30
  },
  "drawn": {
   "day": "2027-01-02",
-  "n": 30
+  "n": 36
  }
 }
