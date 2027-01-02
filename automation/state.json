@@ -6343,38 +6343,240 @@
    "title": "Battery Hub: Live battery monitor for wireless HID devices (mouse, keyboard, headset, controller) on Windows",
    "pillar": "apps",
    "kind": "battery monitor"
+  },
+  "https://github.com/fw867/hypercar": {
+   "day": "2027-01-02",
+   "skipped": "github: its page is not in English"
+  },
+  "https://github.com/square/wire": {
+   "day": "2027-01-02",
+   "skipped": "github: its page says too little",
+   "again": "2027-02-01"
+  },
+  "https://github.com/cameleonnbss/dolphy-enhanced": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/fzyzcjy/flutter_smooth": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/googlesamples/mlkit": {
+   "day": "2027-01-02",
+   "skipped": "github: its page says too little",
+   "again": "2027-02-01"
+  },
+  "https://github.com/serenader2014/flutter_carousel_slider": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/videolan/vlc-android": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/harshabuddala/bloodytube": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/chayanforyou/OpenScanner": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-03-01"
+  },
+  "https://github.com/NearHuscarl/flutter_login": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/arikw/wrappli": {
+   "day": "2027-01-02",
+   "skipped": "github: too new, and in no official store",
+   "again": "2027-01-28"
+  },
+  "https://github.com/corda/corda": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/vicajilau/flutter_file_picker": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/rive-app/rive-flutter": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/apollographql/apollo-kotlin": {
+   "day": "2027-01-02",
+   "skipped": "github: nothing to install on Android, Windows, Browser",
+   "again": "2027-02-01"
+  },
+  "https://github.com/elhizazi1/ShizuCoreFetch": {
+   "day": "2027-01-02",
+   "skipped": "github: 18223 downloads, 626 stars, 11 forks: too little sign of real use, and in no official store",
+   "again": "2027-02-01"
+  },
+  "https://www.gizbot.com/gaming/news/free-fire-max-redeem-codes-for-january-2-2027-14-codes-to-try-and-a-free-evo-gun-to-claim-130835.html": {
+   "day": "2027-01-02",
+   "skipped": "never: \\bredeem codes?\\b"
+  },
+  "https://www.gizbot.com/gadgets/features/ces-2027-top-trends-to-look-out-for-lgs-walking-cloid-robot-motorola-razr-flex-27-and-more-130837.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindu.com/sci-tech/technology/plaud-informs-users-about-hack-confirms-some-files-were-affected/article71882810.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.thehindubusinessline.com/news/world/us-restricts-chinas-access-to-ai-chips-following-nvidia-scandal/article71882730.ece": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://www.gizbot.com/mobile/news/vivo-t6-lite-5g-india-price-leaked-ahead-of-january-5-launch-details-here-130833.html": {
+   "day": "2027-01-02",
+   "skipped": "off-topic"
+  },
+  "https://github.com/Cateners/tiny_container": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/ProtonVPN/android-app": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Varun7009/Obsidian-Music": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/The412Banner/Bannerlator": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/sameerasw/essentials": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/mateusz-bak/openreads": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/PiggyBackBayonet/MiAuto": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/jarnedemeulemeester/findroid": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/soul-99/SU_IMD": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/owncloud/android": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Livinglist/Hacki": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/andreknieriem/open-headunit": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/FossifyOrg/Gallery": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/tanujnotes/Olauncher": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/NuvioMedia/NuvioTV": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/shihabal3amri/DiAuto": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/twinksoftware/Gearslip": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/astubenbord/paperless-mobile": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/Hy4ri/hermes-mobile": {
+   "day": "2027-01-02",
+   "skipped": "off-topic",
+   "again": "2027-03-03"
+  },
+  "https://github.com/nobodywho-ooo/nobodywho": {
+   "day": "2027-01-02",
+   "file": "content/posts/2027/01/local-ai-by-nobodywho-runs-private-ai.html",
+   "ai": "gemini",
+   "title": "Local AI by NobodyWho: NobodyWho is an inference engine that lets you run LLMs locally and efficiently on any device.",
+   "pillar": "ai",
+   "kind": "offline chatbot"
   }
  },
  "usage": {
   "gemini": {
    "day": "2027-01-02",
-   "n": 5,
+   "n": 7,
    "until": 1798711645,
-   "last": 1798867892.9837966
+   "last": 1798873314.4251833
   },
   "gemini#2": {
    "day": "2027-01-02",
-   "n": 5,
+   "n": 7,
    "until": 1798528019,
-   "last": 1798867896.0546632
+   "last": 1798873315.6860383
   },
   "gemini#3": {
    "day": "2027-01-02",
-   "n": 5,
+   "n": 6,
    "until": 1798684586,
-   "last": 1798867897.3041182
+   "last": 1798873307.7244115
   },
   "gemini#4": {
    "day": "2027-01-02",
-   "n": 5,
+   "n": 6,
    "until": 1798711631,
-   "last": 1798867901.6263707
+   "last": 1798873311.8229878
   },
   "gemini#5": {
    "day": "2027-01-02",
-   "n": 4,
+   "n": 6,
    "until": 1798598183,
-   "last": 1798867885.3667412
+   "last": 1798873312.8053844
   }
  },
  "screen": {
@@ -7132,6 +7334,128 @@
     ],
     "kind": "music player"
    }
+  ],
+  "https://github.com/FriesI23/mhabit": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Table Habit",
+   {
+    "feed": "https://github.com/search",
+    "title": "Table Habit: Open-source Flutter habit tracker with smart scoring, WebDAV sync, local-first storage, privacy-focused design, and support for Android, iOS, Windows, macOS, and Linux.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "cross platform",
+     "dart",
+     "flutter",
+     "goal tracking",
+     "habit tracker",
+     "habit tracking",
+     "ios",
+     "linux",
+     "local first",
+     "macos",
+     "material3",
+     "micro habit",
+     "offline first",
+     "open source",
+     "privacy focused",
+     "productivity",
+     "self improvement",
+     "webdav",
+     "windows"
+    ],
+    "kind": "habit tracker",
+    "stores": 5
+   }
+  ],
+  "https://github.com/Flow-Tube/Flow": [
+   "apps",
+   9,
+   "2027-01-02",
+   "Flow",
+   {
+    "feed": "https://github.com/search",
+    "title": "Flow: A modern, feature-rich YouTube and YouTube Music client with local recommendation for Android built with Jetpack Compose",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "flow",
+     "innertube",
+     "kotlin",
+     "music player",
+     "newpipe extractor",
+     "open source",
+     "video player",
+     "youtube",
+     "youtube client"
+    ],
+    "kind": "video client"
+   }
+  ],
+  "https://github.com/Omega-Destroyer/PairFree": [
+   "apps",
+   8,
+   "2027-01-02",
+   "PairFree",
+   {
+    "feed": "https://github.com/search",
+    "title": "PairFree: Open-source Android and PC app to control earbuds and headphones: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Xiaomi, TOZO, Sennheiser, Jabra, One",
+    "image": "",
+    "published": "",
+    "categories": [
+     "airpods",
+     "android",
+     "bluetooth",
+     "bose",
+     "earbuds",
+     "equalizer",
+     "f droid",
+     "galaxy buds",
+     "headphones",
+     "huawei",
+     "jbl",
+     "noise cancelling",
+     "nothing ear",
+     "oneplus",
+     "open source",
+     "pixel buds",
+     "sennheiser",
+     "sony",
+     "soundcore",
+     "windows"
+    ],
+    "kind": "audio manager",
+    "stores": 1
+   }
+  ],
+  "https://github.com/xpavle00/Habo": [
+   "apps",
+   8,
+   "2027-01-02",
+   "Habo",
+   {
+    "feed": "https://github.com/search",
+    "title": "Habo: Privacy-first habit tracker for iOS and Android. E2EE sync, self-hostable, built with Flutter.",
+    "image": "",
+    "published": "",
+    "categories": [
+     "android",
+     "backup",
+     "e2e encryption",
+     "flutter",
+     "habit tracker",
+     "ios",
+     "minimalistic",
+     "simple",
+     "sync"
+    ],
+    "kind": "habit tracker",
+    "stores": 2
+   }
   ]
  },
  "slots": {
@@ -7161,7 +7485,8 @@
   "2027-01-02": [
    "08:00",
    "09:30",
-   "11:00"
+   "11:00",
+   "12:30"
   ]
  },
  "search": {
@@ -7177,13 +7502,14 @@
   "Anxcye/anx-reader",
   "daryan044/tessera-linux",
   "wquguru/cicada",
-  "battery-hub/battery-hub"
+  "battery-hub/battery-hub",
+  "nobodywho-ooo/nobodywho"
  ],
  "finds": {
-  "turn": 24
+  "turn": 27
  },
  "drawn": {
   "day": "2027-01-02",
-  "n": 24
+  "n": 30
  }
 }
