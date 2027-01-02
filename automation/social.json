@@ -91,22 +91,25 @@
     "link": "https://www.threads.com/@thedynasage/post/Dhrg2ZujrAY"
    },
    "x": {
-    "status": "failed",
-    "tries": 1,
-    "at": "2027-01-02T04:06:56Z",
-    "error": "the social image could not be read (HTTP 404)"
+    "status": "sent",
+    "tries": 2,
+    "at": "2027-01-02T04:25:46Z",
+    "id": "6b387c4c6f411e80c7d9bf85",
+    "link": "https://x.com/1400974825347174404/status/2139216568277975133"
    },
    "facebook": {
-    "status": "failed",
-    "tries": 1,
-    "at": "2027-01-02T04:06:57Z",
-    "error": "the social image could not be read (HTTP 404)"
+    "status": "sent",
+    "tries": 2,
+    "at": "2027-01-02T04:25:50Z",
+    "id": "6b387c4f7dc5efb2739b4621",
+    "link": "https://facebook.com/103246805316934_1478590244446287"
    },
    "instagram": {
-    "status": "failed",
-    "tries": 1,
-    "at": "2027-01-02T04:06:57Z",
-    "error": "the social image could not be read (HTTP 404)"
+    "status": "sent",
+    "tries": 2,
+    "at": "2027-01-02T04:25:55Z",
+    "id": "6b387c545491fab3508450a1",
+    "link": "https://www.instagram.com/p/Dhrg8oejp4N/"
    }
   },
   "content/posts/2027/01/run-linux-desktop-apps-on-android.html": {
