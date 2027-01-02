@@ -79,6 +79,39 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/battery-hub-tracks-all-your-wireless.html": {
+   "title": "Battery Hub Tracks All Your Wireless Gear in One Place",
+   "url": "https://blog.dynasage.com/2027/01/battery-hub-tracks-all-your-wireless.html",
+   "at": "2027-01-02T05:30:59Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T05:36:49Z",
+    "id": "6b388cf557624d7ef726a210",
+    "link": "https://www.threads.com/@thedynasage/post/DhrpEXcjrfX"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T05:37:04Z",
+    "id": "6b388d026f411e80c7e02122",
+    "link": "https://x.com/1400974825347174404/status/2139234512571662514"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T05:37:07Z",
+    "id": "6b388d046f411e80c7e02125",
+    "link": "https://facebook.com/103246805316934_1478634964441815"
+   },
+   "instagram": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T05:37:14Z",
+    "id": "6b388d0b6f411e80c7e02247",
+    "link": "https://www.instagram.com/p/DhrpHGIEX-f/"
+   }
+  },
   "content/posts/2027/01/cicada-gives-you-live-subtitles-and-ai.html": {
    "title": "Cicada gives you live subtitles and AI meeting notes for free",
    "url": "https://blog.dynasage.com/2027/01/cicada-gives-you-live-subtitles-and-ai.html",
