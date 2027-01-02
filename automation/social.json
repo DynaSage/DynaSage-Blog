@@ -79,6 +79,39 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/local-ai-by-nobodywho-runs-private-ai.html": {
+   "title": "Local AI by NobodyWho Runs Private AI Models On Your Phone",
+   "url": "https://blog.dynasage.com/2027/01/local-ai-by-nobodywho-runs-private-ai.html",
+   "at": "2027-01-02T07:01:13Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T07:06:24Z",
+    "id": "6b38a1f46f411e80c7e8992f",
+    "link": "https://www.threads.com/@thedynasage/post/DhrzUgEjnZA"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T07:06:39Z",
+    "id": "6b38a2014ded4d9c9160bee3",
+    "link": "https://x.com/1400974825347174404/status/2139257055391166534"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T07:06:42Z",
+    "id": "6b38a2036f411e80c7e8a17a",
+    "link": "https://facebook.com/103246805316934_1478689257769719"
+   },
+   "instagram": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T07:06:48Z",
+    "id": "6b38a20957624d7ef72f657e",
+    "link": "https://www.instagram.com/p/DhrzXD2jtJw/"
+   }
+  },
   "content/posts/2027/01/battery-hub-tracks-all-your-wireless.html": {
    "title": "Battery Hub Tracks All Your Wireless Gear in One Place",
    "url": "https://blog.dynasage.com/2027/01/battery-hub-tracks-all-your-wireless.html",
