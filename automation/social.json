@@ -79,6 +79,38 @@
  },
  "checked": "2026-12-30T15:32:04Z",
  "posts": {
+  "content/posts/2027/01/zoho-data-breach-what-customer.html": {
+   "title": "Zoho Data Breach: What Customer Information Was Exposed",
+   "url": "https://blog.dynasage.com/2027/01/zoho-data-breach-what-customer.html",
+   "at": "2027-01-02T10:01:39Z",
+   "threads": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T10:09:13Z",
+    "id": "6b38ccd885d68a419cb6792d",
+    "link": "https://www.threads.com/@thedynasage/post/DhsIQy8GzRN"
+   },
+   "x": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T10:09:38Z",
+    "id": "6b38cce56f411e80c7fba78e",
+    "link": "https://x.com/1400974825347174404/status/2139303107808886986"
+   },
+   "facebook": {
+    "status": "sent",
+    "tries": 1,
+    "at": "2027-01-02T10:09:42Z",
+    "id": "6b38cce75871fb99d5ec2930",
+    "link": "https://facebook.com/103246805316934_1478808474424464"
+   },
+   "instagram": {
+    "status": "sending",
+    "tries": 1,
+    "at": "2027-01-02T10:09:48Z",
+    "id": "6b38cced7dc5efb273bc025c"
+   }
+  },
   "content/posts/2027/01/local-ai-by-nobodywho-runs-private-ai.html": {
    "title": "Local AI by NobodyWho Runs Private AI Models On Your Phone",
    "url": "https://blog.dynasage.com/2027/01/local-ai-by-nobodywho-runs-private-ai.html",
